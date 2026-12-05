@@ -1,0 +1,703 @@
+{
+  "schema_version": 1,
+  "scope": "Actual Smart Life Android guest App batch preconditions; standalone software HA entities",
+  "status": "LAB_DNS_SOURCE_TRANSPORT_PRECONDITION_FAILED",
+  "run": {
+    "id": 47523456740,
+    "head_sha": "51a2bdcbacf2ba2300348a96b350868898293ca5",
+    "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47523456740"
+  },
+  "artifact": {
+    "id": 15934438002,
+    "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47523456740/artifacts/15934438002",
+    "archive_sha256": "17b2d6fd705043704500e011d1fb2bd320efa5eb6b5d412c0f2839f4132200f9",
+    "archive_bytes": 88549,
+    "archive_hash_verified_locally": true
+  },
+  "pairing_method": "manual_guest_dns_relay",
+  "counts": {
+    "profiles_entered_preflight": 10,
+    "app_flows_started": 0,
+    "host_producers_with_live_commissionable_records": 10,
+    "guest_relays_with_enetunreach": 10,
+    "guest_relay_frames_sent": 0,
+    "cleanup_verified": 10
+  },
+  "profiles": [
+    {
+      "profile": "light_ct",
+      "app_launch_skipped_by_gate": true,
+      "app_pairing": "NOT_RUN",
+      "functional_app_tests": "NOT_RUN",
+      "lab_precondition_error": "LabGenuineDnsRelayNotReadyBeforeApp",
+      "fabric_count": 0,
+      "commissioned": false,
+      "host_dns_producer": {
+        "produced_live_commissionable_records": true,
+        "final_status": "stopped",
+        "snapshot_count": 29,
+        "last_nonempty_packet_count": 1,
+        "commissionable_packets_produced": 28,
+        "source_fields_match": true,
+        "full_txt_rdata_match": true,
+        "subtype_ptr_values_match": true
+      },
+      "guest_relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "network_error_code": "ENETUNREACH",
+        "network_error_syscall": "connect",
+        "http_source": "http://10.0.2.2:18888/matter-dns/v1.json"
+      },
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 0,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_APP_NOT_STARTED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/light_ct/android-report.json",
+          "sha256": "723519d43ea38f937ac7002a66c6d451b474676a8f338409e27f612522a6c192"
+        },
+        {
+          "artifact_path": "entity-types/light_ct/guest-dns-relay.json",
+          "sha256": "f2b4362a4b818b0702d28dd5854949b0249f52e52e6b3035e8f684d8238c6b2b"
+        },
+        {
+          "artifact_path": "entity-types/light_ct/matter-network-host.json",
+          "sha256": "70e90b9410f43f2860a7d6d53fe87b661db0689f39ba728b019f4d5da1f118de"
+        },
+        {
+          "artifact_path": "entity-types/light_ct/matter-final.json",
+          "sha256": "9a63b44f79b15738d892dde39a58a4a213417fd97fcaeeb91a3b3828e45c6d80"
+        },
+        {
+          "artifact_path": "entity-types/light_ct/matter-cleanup.json",
+          "sha256": "5ab8ed6c1106b3b086c827c3d1fedba7835a01888b562947f05b4937e9e46782"
+        },
+        {
+          "artifact_path": "entity-types/light_ct/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        }
+      ]
+    },
+    {
+      "profile": "cover",
+      "app_launch_skipped_by_gate": true,
+      "app_pairing": "NOT_RUN",
+      "functional_app_tests": "NOT_RUN",
+      "lab_precondition_error": "LabGenuineDnsRelayNotReadyBeforeApp",
+      "fabric_count": 0,
+      "commissioned": false,
+      "host_dns_producer": {
+        "produced_live_commissionable_records": true,
+        "final_status": "stopped",
+        "snapshot_count": 25,
+        "last_nonempty_packet_count": 1,
+        "commissionable_packets_produced": 24,
+        "source_fields_match": true,
+        "full_txt_rdata_match": true,
+        "subtype_ptr_values_match": true
+      },
+      "guest_relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "network_error_code": "ENETUNREACH",
+        "network_error_syscall": "connect",
+        "http_source": "http://10.0.2.2:18888/matter-dns/v1.json"
+      },
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 0,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_APP_NOT_STARTED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/cover/android-report.json",
+          "sha256": "f8aba415cb93778398def4237b5430f7fb4b7e8c6720cdd58330817a53cd4a8e"
+        },
+        {
+          "artifact_path": "entity-types/cover/guest-dns-relay.json",
+          "sha256": "e30761fef11965d7807c4f906a19817275356868ab1b2c3a225dbc9cd84ae8f7"
+        },
+        {
+          "artifact_path": "entity-types/cover/matter-network-host.json",
+          "sha256": "22a2990ad8cf7c826d279afdfdf68e7db42da187f02fad910590f08d5ff00e32"
+        },
+        {
+          "artifact_path": "entity-types/cover/matter-final.json",
+          "sha256": "32f2aa5983c6f6ef9f597c9a9e2f43e9c70c472739932971591fba3fb934ab4f"
+        },
+        {
+          "artifact_path": "entity-types/cover/matter-cleanup.json",
+          "sha256": "5ab8ed6c1106b3b086c827c3d1fedba7835a01888b562947f05b4937e9e46782"
+        },
+        {
+          "artifact_path": "entity-types/cover/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        }
+      ]
+    },
+    {
+      "profile": "temperature",
+      "app_launch_skipped_by_gate": true,
+      "app_pairing": "NOT_RUN",
+      "functional_app_tests": "NOT_RUN",
+      "lab_precondition_error": "LabGenuineDnsRelayNotReadyBeforeApp",
+      "fabric_count": 0,
+      "commissioned": false,
+      "host_dns_producer": {
+        "produced_live_commissionable_records": true,
+        "final_status": "stopped",
+        "snapshot_count": 25,
+        "last_nonempty_packet_count": 1,
+        "commissionable_packets_produced": 24,
+        "source_fields_match": true,
+        "full_txt_rdata_match": true,
+        "subtype_ptr_values_match": true
+      },
+      "guest_relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "network_error_code": "ENETUNREACH",
+        "network_error_syscall": "connect",
+        "http_source": "http://10.0.2.2:18888/matter-dns/v1.json"
+      },
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 0,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_APP_NOT_STARTED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/temperature/android-report.json",
+          "sha256": "a1c1185d9046a4b7509aac60d87613d054a99a923f844898abb86ceb740773e3"
+        },
+        {
+          "artifact_path": "entity-types/temperature/guest-dns-relay.json",
+          "sha256": "29ae21ca0ee3c7644d659f246dd976930a06359d39908493077d0605f9bcbadf"
+        },
+        {
+          "artifact_path": "entity-types/temperature/matter-network-host.json",
+          "sha256": "7e356c7d76a891518413fa334b336eba07629a4955fdf943ee1dbe75838ea602"
+        },
+        {
+          "artifact_path": "entity-types/temperature/matter-final.json",
+          "sha256": "e72b3182b4f9545a745dcfcb53e9a219dd38927a020db98363bbef7de2f250c1"
+        },
+        {
+          "artifact_path": "entity-types/temperature/matter-cleanup.json",
+          "sha256": "5ab8ed6c1106b3b086c827c3d1fedba7835a01888b562947f05b4937e9e46782"
+        },
+        {
+          "artifact_path": "entity-types/temperature/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        }
+      ]
+    },
+    {
+      "profile": "light_onoff",
+      "app_launch_skipped_by_gate": true,
+      "app_pairing": "NOT_RUN",
+      "functional_app_tests": "NOT_RUN",
+      "lab_precondition_error": "LabGenuineDnsRelayNotReadyBeforeApp",
+      "fabric_count": 0,
+      "commissioned": false,
+      "host_dns_producer": {
+        "produced_live_commissionable_records": true,
+        "final_status": "stopped",
+        "snapshot_count": 25,
+        "last_nonempty_packet_count": 1,
+        "commissionable_packets_produced": 24,
+        "source_fields_match": true,
+        "full_txt_rdata_match": true,
+        "subtype_ptr_values_match": true
+      },
+      "guest_relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "network_error_code": "ENETUNREACH",
+        "network_error_syscall": "connect",
+        "http_source": "http://10.0.2.2:18888/matter-dns/v1.json"
+      },
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 0,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_APP_NOT_STARTED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/light_onoff/android-report.json",
+          "sha256": "cc621677b7e0c9ff9314a3602fb1091fb7a4057e0be35acfdcce56f924683b40"
+        },
+        {
+          "artifact_path": "entity-types/light_onoff/guest-dns-relay.json",
+          "sha256": "3d841dd984880c536188fd86487c37677caa063a0a63fa989c992c8991d62f29"
+        },
+        {
+          "artifact_path": "entity-types/light_onoff/matter-network-host.json",
+          "sha256": "43ab434c8e4c1a5120b0125eb4fe878ae792b593b8a4e90fa73491cab812cc0c"
+        },
+        {
+          "artifact_path": "entity-types/light_onoff/matter-final.json",
+          "sha256": "7cf3eb66a0848570e98664041fef0c61eabf8e3bd1080d717b368680c1db42f4"
+        },
+        {
+          "artifact_path": "entity-types/light_onoff/matter-cleanup.json",
+          "sha256": "5ab8ed6c1106b3b086c827c3d1fedba7835a01888b562947f05b4937e9e46782"
+        },
+        {
+          "artifact_path": "entity-types/light_onoff/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        }
+      ]
+    },
+    {
+      "profile": "light_dimmable",
+      "app_launch_skipped_by_gate": true,
+      "app_pairing": "NOT_RUN",
+      "functional_app_tests": "NOT_RUN",
+      "lab_precondition_error": "LabGenuineDnsRelayNotReadyBeforeApp",
+      "fabric_count": 0,
+      "commissioned": false,
+      "host_dns_producer": {
+        "produced_live_commissionable_records": true,
+        "final_status": "stopped",
+        "snapshot_count": 31,
+        "last_nonempty_packet_count": 1,
+        "commissionable_packets_produced": 30,
+        "source_fields_match": true,
+        "full_txt_rdata_match": true,
+        "subtype_ptr_values_match": true
+      },
+      "guest_relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "network_error_code": "ENETUNREACH",
+        "network_error_syscall": "connect",
+        "http_source": "http://10.0.2.2:18888/matter-dns/v1.json"
+      },
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 0,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_APP_NOT_STARTED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/light_dimmable/android-report.json",
+          "sha256": "cb3f9d9197bce797cb950fdedec59db68b4f1d7162630e2250599221d934eff2"
+        },
+        {
+          "artifact_path": "entity-types/light_dimmable/guest-dns-relay.json",
+          "sha256": "21d9e71e4162120b7cb1a4ba68bc0fe7e3cf1a687e2431e45a59e4d10a12b462"
+        },
+        {
+          "artifact_path": "entity-types/light_dimmable/matter-network-host.json",
+          "sha256": "b905aa5241548ffe309cde7d8146de2893e1e7636ef0a03d38d68b0175f835fe"
+        },
+        {
+          "artifact_path": "entity-types/light_dimmable/matter-final.json",
+          "sha256": "e2a95adb31d1a956f80d773c17e87ff03dfc46dcf6e37cd25060ed2f16ee4739"
+        },
+        {
+          "artifact_path": "entity-types/light_dimmable/matter-cleanup.json",
+          "sha256": "5ab8ed6c1106b3b086c827c3d1fedba7835a01888b562947f05b4937e9e46782"
+        },
+        {
+          "artifact_path": "entity-types/light_dimmable/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        }
+      ]
+    },
+    {
+      "profile": "light_rgb",
+      "app_launch_skipped_by_gate": true,
+      "app_pairing": "NOT_RUN",
+      "functional_app_tests": "NOT_RUN",
+      "lab_precondition_error": "LabGenuineDnsRelayNotReadyBeforeApp",
+      "fabric_count": 0,
+      "commissioned": false,
+      "host_dns_producer": {
+        "produced_live_commissionable_records": true,
+        "final_status": "stopped",
+        "snapshot_count": 25,
+        "last_nonempty_packet_count": 1,
+        "commissionable_packets_produced": 24,
+        "source_fields_match": true,
+        "full_txt_rdata_match": true,
+        "subtype_ptr_values_match": true
+      },
+      "guest_relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "network_error_code": "ENETUNREACH",
+        "network_error_syscall": "connect",
+        "http_source": "http://10.0.2.2:18888/matter-dns/v1.json"
+      },
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 0,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_APP_NOT_STARTED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/light_rgb/android-report.json",
+          "sha256": "527b73a848c03a349a2f845cb91a0269128eafe4e113ccd8794102bc00e3ea93"
+        },
+        {
+          "artifact_path": "entity-types/light_rgb/guest-dns-relay.json",
+          "sha256": "c6a91ead043625a52d622ffff927c6e31088c1949bec7b80b6f048f03aae5fc9"
+        },
+        {
+          "artifact_path": "entity-types/light_rgb/matter-network-host.json",
+          "sha256": "df1732f900f09e39d9ed65c3cd531a2b28a519f728e1e6615181f8aed242964d"
+        },
+        {
+          "artifact_path": "entity-types/light_rgb/matter-final.json",
+          "sha256": "847e187f57b241e445c6b2e15d1e6ef51afdb804cd413163feb3dc22cecca08f"
+        },
+        {
+          "artifact_path": "entity-types/light_rgb/matter-cleanup.json",
+          "sha256": "5ab8ed6c1106b3b086c827c3d1fedba7835a01888b562947f05b4937e9e46782"
+        },
+        {
+          "artifact_path": "entity-types/light_rgb/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        }
+      ]
+    },
+    {
+      "profile": "light_rgbw",
+      "app_launch_skipped_by_gate": true,
+      "app_pairing": "NOT_RUN",
+      "functional_app_tests": "NOT_RUN",
+      "lab_precondition_error": "LabGenuineDnsRelayNotReadyBeforeApp",
+      "fabric_count": 0,
+      "commissioned": false,
+      "host_dns_producer": {
+        "produced_live_commissionable_records": true,
+        "final_status": "stopped",
+        "snapshot_count": 25,
+        "last_nonempty_packet_count": 1,
+        "commissionable_packets_produced": 24,
+        "source_fields_match": true,
+        "full_txt_rdata_match": true,
+        "subtype_ptr_values_match": true
+      },
+      "guest_relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "network_error_code": "ENETUNREACH",
+        "network_error_syscall": "connect",
+        "http_source": "http://10.0.2.2:18888/matter-dns/v1.json"
+      },
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 0,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_APP_NOT_STARTED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/light_rgbw/android-report.json",
+          "sha256": "2b95061ea69b3a10b99d925c62337a98c09dd2263a7116ef84e789e753a1a3b9"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbw/guest-dns-relay.json",
+          "sha256": "a272fd18c6d669bf1d0137a2b1a2f2f125fe27741785e41e45de794aee656afd"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbw/matter-network-host.json",
+          "sha256": "b063037ee491aca2eb5b714f779a33f1dd6ce8524ef5ff2300ca38ff7f6488c0"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbw/matter-final.json",
+          "sha256": "572c6f86815144e925f17379fcfcff88dccf5cff20e5f1527d6ebeeda753ba0b"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbw/matter-cleanup.json",
+          "sha256": "5ab8ed6c1106b3b086c827c3d1fedba7835a01888b562947f05b4937e9e46782"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbw/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        }
+      ]
+    },
+    {
+      "profile": "light_rgbww",
+      "app_launch_skipped_by_gate": true,
+      "app_pairing": "NOT_RUN",
+      "functional_app_tests": "NOT_RUN",
+      "lab_precondition_error": "LabGenuineDnsRelayNotReadyBeforeApp",
+      "fabric_count": 0,
+      "commissioned": false,
+      "host_dns_producer": {
+        "produced_live_commissionable_records": true,
+        "final_status": "stopped",
+        "snapshot_count": 25,
+        "last_nonempty_packet_count": 1,
+        "commissionable_packets_produced": 24,
+        "source_fields_match": true,
+        "full_txt_rdata_match": true,
+        "subtype_ptr_values_match": true
+      },
+      "guest_relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "network_error_code": "ENETUNREACH",
+        "network_error_syscall": "connect",
+        "http_source": "http://10.0.2.2:18888/matter-dns/v1.json"
+      },
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 0,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_APP_NOT_STARTED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/light_rgbww/android-report.json",
+          "sha256": "af5872dfbd3abde02fae043e26770d307ccc0ed58e1d51e5ffd1538e3878a3a7"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbww/guest-dns-relay.json",
+          "sha256": "0edf647cae1923bc2816fa81c1c53ac0552645e712fd9276094093c6f37afd1c"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbww/matter-network-host.json",
+          "sha256": "33652e88dd88e72d9e1a865d2a522eaea50be33486f707b3c87a13f7c51b61a4"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbww/matter-final.json",
+          "sha256": "183c8e21bcdc174ccca9e42c559a318f1e2c184594424ae336e2e2c64c9cf497"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbww/matter-cleanup.json",
+          "sha256": "5ab8ed6c1106b3b086c827c3d1fedba7835a01888b562947f05b4937e9e46782"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbww/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        }
+      ]
+    },
+    {
+      "profile": "climate",
+      "app_launch_skipped_by_gate": true,
+      "app_pairing": "NOT_RUN",
+      "functional_app_tests": "NOT_RUN",
+      "lab_precondition_error": "LabGenuineDnsRelayNotReadyBeforeApp",
+      "fabric_count": 0,
+      "commissioned": false,
+      "host_dns_producer": {
+        "produced_live_commissionable_records": true,
+        "final_status": "stopped",
+        "snapshot_count": 25,
+        "last_nonempty_packet_count": 1,
+        "commissionable_packets_produced": 24,
+        "source_fields_match": true,
+        "full_txt_rdata_match": true,
+        "subtype_ptr_values_match": true
+      },
+      "guest_relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "network_error_code": "ENETUNREACH",
+        "network_error_syscall": "connect",
+        "http_source": "http://10.0.2.2:18888/matter-dns/v1.json"
+      },
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 0,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_APP_NOT_STARTED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/climate/android-report.json",
+          "sha256": "947239493844098e9d07806dde97e664b4d5fefb80b546f1a30e85b7f23f4567"
+        },
+        {
+          "artifact_path": "entity-types/climate/guest-dns-relay.json",
+          "sha256": "9941f2a377dde91cef7a4e734616c6dd590322b4fd3b1e6f829465258b319450"
+        },
+        {
+          "artifact_path": "entity-types/climate/matter-network-host.json",
+          "sha256": "d70d13709a449a830c4e9762408250647fe86adcfb29026c8bc83f0b022d8e5e"
+        },
+        {
+          "artifact_path": "entity-types/climate/matter-final.json",
+          "sha256": "c95a5243e6f8e2fd1cc129612922859615a4ade3a356be1e117c60645791dd23"
+        },
+        {
+          "artifact_path": "entity-types/climate/matter-cleanup.json",
+          "sha256": "5ab8ed6c1106b3b086c827c3d1fedba7835a01888b562947f05b4937e9e46782"
+        },
+        {
+          "artifact_path": "entity-types/climate/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        }
+      ]
+    },
+    {
+      "profile": "fan",
+      "app_launch_skipped_by_gate": true,
+      "app_pairing": "NOT_RUN",
+      "functional_app_tests": "NOT_RUN",
+      "lab_precondition_error": "LabGenuineDnsRelayNotReadyBeforeApp",
+      "fabric_count": 0,
+      "commissioned": false,
+      "host_dns_producer": {
+        "produced_live_commissionable_records": true,
+        "final_status": "stopped",
+        "snapshot_count": 25,
+        "last_nonempty_packet_count": 1,
+        "commissionable_packets_produced": 24,
+        "source_fields_match": true,
+        "full_txt_rdata_match": true,
+        "subtype_ptr_values_match": true
+      },
+      "guest_relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "network_error_code": "ENETUNREACH",
+        "network_error_syscall": "connect",
+        "http_source": "http://10.0.2.2:18888/matter-dns/v1.json"
+      },
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 0,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_APP_NOT_STARTED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/fan/android-report.json",
+          "sha256": "90103435a8752792fac4c85ce62b01c2f285b631f5b5e24bda1829dbce1f9fc2"
+        },
+        {
+          "artifact_path": "entity-types/fan/guest-dns-relay.json",
+          "sha256": "ebb31af8e582b27d7b7341fd7a965ae918d891ae502da0ac5c1ff18f2a66e1c8"
+        },
+        {
+          "artifact_path": "entity-types/fan/matter-network-host.json",
+          "sha256": "fb0ad8f01e423a218300b45ddf2f4f5231dc17949a1ee101e428ab28dd89a559"
+        },
+        {
+          "artifact_path": "entity-types/fan/matter-final.json",
+          "sha256": "78bce8689a9d4f3a541c0f05dfd3eb14484c7437f7a49f960f4f265efc7c45cb"
+        },
+        {
+          "artifact_path": "entity-types/fan/matter-cleanup.json",
+          "sha256": "5ab8ed6c1106b3b086c827c3d1fedba7835a01888b562947f05b4937e9e46782"
+        },
+        {
+          "artifact_path": "entity-types/fan/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        }
+      ]
+    }
+  ],
+  "diagnosis": {
+    "observed": "All ten host producers generated genuine commissionable records with preserved source fields and complete TXT. Guest Node fetch failed with ENETUNREACH at connect to 10.0.2.2:18888; no relay frames were sent. The readiness gate stopped automation before the Smart Life launch and pairing flow.",
+    "root_cause_proven": false,
+    "limits": [
+      "Java WiFi readiness does not prove that this glibc Node socket has a usable host HTTP route.",
+      "The artifacts do not establish whether Android UID routing, network transition timing, or another route condition caused ENETUNREACH.",
+      "Host producer final status is stopped after cleanup; production during each case is established by snapshot and generated-packet counters.",
+      "No App Error 3007 is claimed for this batch because App pairing did not run."
+    ]
+  },
+  "interpretation": {
+    "device_type_support": "UNKNOWN",
+    "unsupported_device_claim_allowed": false,
+    "functional_app_tests": "NOT_RUN",
+    "independent_controller_substituted": false,
+    "physical_devices_tested": false,
+    "corrected_real_app_retest_required": true
+  },
+  "publication": {
+    "allowlisted_summary_only": true,
+    "pairing_codes_tokens_and_keys_included": false,
+    "images_included": false,
+    "private_absolute_paths_included": false,
+    "raw_ci_results_rewritten": false
+  }
+}

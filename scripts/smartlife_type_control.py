@@ -214,8 +214,8 @@ def run(report, result, frame, adb):
         check = {'name': 'ha_to_app_' + service, 'direction': 'ha_to_app',
                  'ha_service': service, 'body': body, 'started_at': time.time(),
                  'app_inputs': 0, 'status': 'VISUAL_REVIEW_REQUIRED', 'captures': []}
+        check['before']=snapshot()
         data['checks'].append(check); save()
-        ha(service, body)
         def matches(state):
             attrs=state.get('ha_attributes',{})
             if service=='matter_lab.set_fixture':
@@ -225,7 +225,14 @@ def run(report, result, frame, adb):
             if 'hvac_mode' in body and state['ha_state']!=body['hvac_mode']:return False
             for key,attribute in [('position','current_position'),('tilt_position','current_tilt_position'),('temperature','temperature'),('humidity','humidity'),('brightness','brightness'),('percentage','percentage'),('color_temp_kelvin','color_temp_kelvin')]:
                 if key in body and abs(attrs.get(attribute,-10000)-body[key])>2:return False
+            if 'hs_color' in body:
+                actual=attrs.get('hs_color')
+                if not actual or any(abs(a-b)>2 for a,b in zip(actual,body['hs_color'])):return False
             return True
+        if matches(check['before']):
+            check['status']='NOT_TESTED_REVERSE_PRECONDITION_ALREADY_MATCHES';save()
+            raise RuntimeError('ReversePreconditionAlreadyMatches')
+        ha(service, body)
         deadline=time.monotonic()+30;stable=0;check['ha_observations']=[]
         while time.monotonic()<deadline:
             state=snapshot();check['ha_observations'].append(state)
@@ -290,6 +297,7 @@ def run(report, result, frame, adb):
                 elif kind == 'fan':
                     reverse('fan.turn_on', {'percentage':75})
                 elif kind == 'humidifier':
+                    reverse('humidifier.turn_on', {})
                     reverse('humidifier.set_humidity', {'humidity':60})
                 else:
                     reverse(domain+'.turn_on', {})

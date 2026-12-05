@@ -21,24 +21,35 @@ for bad in ['unknown','light_ct,light_ct','../light_ct']:
     else:raise AssertionError('Untrusted profile selection accepted')
 
 
-def case(*,lost=False,foreign=False,missing=False,sensor=False):
+def case(*,lost=False,foreign=False,missing=False,sensor=False,humidifier=False,reverse_already=False):
     initial=Path.cwd();clock=[0.0];trace=[];frames=[]
     state={'state':'21.5' if sensor else 'off'}
+    attributes={'humidity':40} if humidifier else {}
     profile={'id':'temperature' if sensor else 'light_onoff',
              'entity_id':'sensor.lab_temperature' if sensor else 'light.lab_onoff',
              'kind':'sensor' if sensor else 'light_onoff','values':[23.5,18.5]}
+    if humidifier:
+        profile.update(id='humidifier',entity_id='humidifier.lab_humidifier',kind='humidifier')
+    if reverse_already:
+        assert sensor
+        profile['values']=[21.5,18.5]
     def snap():
         return {'at':clock[0],'fabric_count':1,'commissioned':True,'bridge_status':'running',
-                'ha_state':state['state'],'ha_attributes':{},'entity_id':profile['entity_id']}
+                'ha_state':state['state'],'ha_attributes':dict(attributes),'entity_id':profile['entity_id']}
     def request(url,body,token):
         assert len([x for x in trace if x=='tap'])>=2 or sensor,'HA wrote before App on/off'
-        trace.append(('ha_write',url,body.copy()))
-        state['state']=str(body['value']) if sensor else ('off' if url.endswith('/turn_off') else 'on')
+        trace.append(('ha_write',url,body.copy(),state['state']))
+        if url.endswith('/set_humidity'):
+            attributes['humidity']=body['humidity']
+        else:
+            state['state']=str(body['value']) if sensor else ('off' if url.endswith('/turn_off') else 'on')
         return []
     def adb(*args):
         assert args[:3]==('shell','input','tap'),args
         trace.append('tap')
-        if not lost:state['state']='on' if state['state']=='off' else 'off'
+        if not lost:
+            if humidifier and args[-1]=='700':attributes['humidity']+=5
+            else:state['state']='on' if state['state']=='off' else 'off'
     def sleep(seconds):clock[0]+=seconds
     with TemporaryDirectory(prefix='entity-app-guards-') as temp:
         root=Path(temp);os.chdir(root)
@@ -52,6 +63,9 @@ def case(*,lost=False,foreign=False,missing=False,sensor=False):
                 if not missing:
                     ET.SubElement(tree,'node',{'package':'com.tuya.smartlife','text':'Power',
                         'enabled':'true','visible-to-user':'true','clickable':'true','bounds':'[400,1800][600,2000]'})
+                    if humidifier:
+                        ET.SubElement(tree,'node',{'package':'com.tuya.smartlife','text':'+',
+                            'enabled':'true','visible-to-user':'true','clickable':'true','bounds':'[400,600][600,800]'})
                 (out/(identity+'.png')).write_bytes(raw)
                 step={'capture':identity,'packages':['com.android.settings' if foreign else 'com.tuya.smartlife'],
                       'hierarchy_capture':{'focus_package':'com.tuya.smartlife','focus_stable':True},
@@ -88,4 +102,12 @@ _,data,trace,_=case(sensor=True,missing=True)
 assert len(trace)==2 and all(t[1].endswith('/matter_lab/set_fixture') for t in trace)
 assert all(len(c['captures'])==2 for c in data['checks'])
 assert data['status']=='SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW'
+_,data,trace,_=case(sensor=True,missing=True,reverse_already=True)
+assert trace==[] and len(data['checks'])==1,'Reverse no-op continued or wrote to HA'
+assert data['checks'][0]['status']=='NOT_TESTED_REVERSE_PRECONDITION_ALREADY_MATCHES'
+assert data['checks'][0]['captures']==[],'Reverse no-op produced completion captures'
+_,data,trace,_=case(humidifier=True)
+writes=[t for t in trace if isinstance(t,tuple)]
+assert [t[1].rsplit('/',1)[-1] for t in writes]==['turn_on','set_humidity','turn_off'],writes
+assert writes[0][3]=='off' and writes[-1][3]=='on','Reverse power test did not change state'
 print('PASS: profile allowlist, command timeout/no retry/no HA write, fresh failure frame, foreground and missing-control rejection, phase ordering, sensor-only updates')

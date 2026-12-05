@@ -127,6 +127,12 @@ def run_case(repo, profile, batch):
                           status='evidence_collected')
         else:
             result.update(status='app_report_unavailable', probe_exit_code=code)
+            android_report=output/'android-report.json'
+            if android_report.exists():
+                error=json.loads(android_report.read_text()).get('error','')
+                if error in ('LabGenuineDnsRelayNotReadyBeforeApp','LabGenuineDnsRelayLostBeforeApp',
+                             'LabDefaultWifiTransportNotObservedBeforeApp'):
+                    result.update(status='lab_precondition_failed',lab_precondition_error=error)
     except subprocess.TimeoutExpired:
         result['status'] = 'case_timeout'
     except Exception as error:
@@ -160,8 +166,9 @@ def run_case(repo, profile, batch):
         result['finished_at'] = time.time()
         relay_manifest=work/'runtime/android-controller/dns-relay-process.json'
         relay_report=output/'guest-dns-relay.json'
-        relay_ok=(not relay_manifest.exists() or (relay_report.exists() and
-                  json.loads(relay_report.read_text()).get('process_exit_observed') is True))
+        relay_data=json.loads(relay_report.read_text()) if relay_report.exists() else {}
+        relay_ok=(not relay_manifest.exists() or (relay_data.get('process_exit_observed') is True
+                  and relay_data.get('adb_reverse_removed_verified',True) is True))
         stack_manifest=work/'runtime/matter/processes.json'
         stack_report=output/'matter-cleanup.json'
         stack_ok=(not stack_manifest.exists() or (stack_report.exists() and
@@ -192,10 +199,22 @@ def main():
             work=repo/'runtime/entity-app-batch'/profile['id']
             if not (work/'runtime/matter/processes.json').exists():continue
             done=work/'artifacts/matter-cleanup.json'
-            if done.exists() and json.loads(done.read_text()).get('status')=='stopped':continue
+            relay_manifest=work/'runtime/android-controller/dns-relay-process.json'
+            relay_report=work/'artifacts/guest-dns-relay.json'
+            relay_data=json.loads(relay_report.read_text()) if relay_report.exists() else {}
+            relay_done=(not relay_manifest.exists() or
+                        (relay_data.get('process_exit_observed') is True and
+                         relay_data.get('adb_reverse_removed_verified',True) is True))
+            stack_done=done.exists() and json.loads(done.read_text()).get('status')=='stopped'
+            if relay_done and stack_done:continue
             env={**os.environ,'SMARTLIFE_ENTITY_PROFILE':profile['id']}
             with (work/'runtime/final-cleanup-private.log').open('ab') as log:
-                subprocess.run([sys.executable,str(repo/'scripts/android_dns_relay.py'),'stop'],cwd=work,env=env,stdout=log,stderr=log,timeout=30)
+                subprocess.run([sys.executable,str(repo/'scripts/android_dns_relay.py'),'stop'],cwd=work,env=env,stdout=log,stderr=log,timeout=30,check=True)
+                if relay_manifest.exists():
+                    relay_final=json.loads(relay_report.read_text()) if relay_report.exists() else {}
+                    if (relay_final.get('process_exit_observed') is not True or
+                            relay_final.get('adb_reverse_removed_verified',True) is not True):
+                        raise RuntimeError('OwnedRelayCleanupNotVerified')
                 subprocess.run([sys.executable,str(repo/'scripts/matter_stack.py'),'stop'],cwd=work,env=env,stdout=log,stderr=log,timeout=90,check=True)
         return 0
     def interrupted(signum, frame):
@@ -210,6 +229,10 @@ def main():
         case=run_case(repo, profile, batch)
         if not case['cleanup_verified']:
             batch['status']='BLOCKED_PREVIOUS_PROFILE_CLEANUP'
+            (repo/'artifacts/entity-types/batch.json').write_text(json.dumps(batch,indent=2))
+            return 2
+        if case.get('status')=='lab_precondition_failed':
+            batch['status']='BLOCKED_COMMON_LAB_PRECONDITION'
             (repo/'artifacts/entity-types/batch.json').write_text(json.dumps(batch,indent=2))
             return 2
     batch['status'] = 'completed_all_attempts_requires_evidence_review'

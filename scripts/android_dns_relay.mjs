@@ -8,8 +8,10 @@ import {fileURLToPath} from 'node:url';
 import {safeError} from './diagnostic_errors.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const destination=path.join(root,'dns-relay-report.json');
+const sourceUrl=process.argv[2]||'http://10.0.2.2:18888/matter-dns/v1.json';
+if(!['http://10.0.2.2:18888/matter-dns/v1.json','http://127.0.0.1:18887/matter-dns/v1.json'].includes(sourceUrl))throw new Error('UnapprovedLabDnsSource');
 const report={status:'starting',pid:process.pid,role:'guest_relay_of_genuine_lab_dns_records',
-  source_url:'http://10.0.2.2:18888/matter-dns/v1.json',policy_changed:false,
+  source_url:sourceUrl,policy_changed:false,
   frames_sent:0,loopback_frames_received:0,source_packet_sha256:[],interfaces:[],errors:[]};
 const save=()=>{fs.writeFileSync(destination+'.tmp',JSON.stringify(report,null,2),{mode:0o600});fs.renameSync(destination+'.tmp',destination);};
 const sockets=[];let stopped=false;let hashes=new Set();
