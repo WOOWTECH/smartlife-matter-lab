@@ -21,12 +21,12 @@ fi
 python3 scripts/host_probe.py >artifacts/host-probe.log 2>&1 &
 probe_pid=$!
 pids+=("$probe_pid")
-trap 'for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; done; python3 scripts/smartlife_diagnostics.py' EXIT
+trap 'python3 scripts/android_dns_relay.py stop; for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; done; python3 scripts/smartlife_diagnostics.py' EXIT
 for attempt in $(seq 1 20); do
   if curl --fail --silent http://127.0.0.1:18888/ >/dev/null; then break; fi
   sleep 1
 done
 python3 scripts/android_probe.py
-if [[ "${SMARTLIFE_PAIRING_METHOD:-manual}" == "qr_then_android_control" ]]; then
+if [[ "${SMARTLIFE_PAIRING_METHOD:-manual}" == "qr_then_android_control" || "${SMARTLIFE_PAIRING_METHOD:-manual}" == "qr_guest_dns_relay" ]]; then
   python3 scripts/android_matter_control.py
 fi

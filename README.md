@@ -2,9 +2,21 @@
 
 用 GitHub Actions 建立可重跑的 Android 測試環境，目標是實際驗證 **Smart Life → Matter → HA**，以及 HA 狀態回傳 App。
 
-**完整 Smart Life → Matter → HA 控制路徑仍未通過。第十九輪已讓真正 Smart Life 掃描節點原始 QR 並開始搜尋，最後回報 Error 3007；Matter fabric 為 0。** 目前停止點在讀碼後的配對流程，已不是 Google Play 登入或 QR 白畫面。
+**完整 Smart Life → Matter → HA 控制路徑仍未通過。第二十一輪 Smart Life 讀取原始 QR 後仍是 Error 3007、fabric 0；獨立 Android 控制器可新增 fabric 1，但未完成配對。** 兩者分開記錄與驗收。
 
-## 最新實測結果：第二十輪
+## 最新實測結果：第二十一輪
+
+[第二十一輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47489480531)確認 Android 原生 Node 的介面列舉、IPv4／ULA UDP echo、IPv4 multicast bind/join 都通過。Matter.js 自動發現仍找不到節點；補上控制器初始化後，已知 IP 配對實際交換 40 個指定 Matter UDP 封包，節點新增 fabric 1，但 `commissioned=false`，最後被 150 秒 watchdog 結束。這是部分配對進展；HA 開關／反向同步尚未執行。[完整證據](evidence/2026-12-05-smartlife-app/pairing-attempt-21.json)。
+
+| 同一輪的階段 | Fabric | 主機指定 Matter UDP | 結果 |
+|---|---|---|---|
+| Smart Life App | 0 | 0 | QR 後搜尋，Error 3007 |
+| 獨立 Android 控制器 | 1 | 新增 40 | 尚未 commissioned；逾時 |
+| Smart Life 驗收 | 使用 App 階段 0 | 獨立控制器排除 | SL-01 FAIL；完整路徑未通過 |
+
+權限錯誤日誌計數不能解讀為所有 socket 被阻擋：本輪 socket 實測已通過。仍須分開判定原生服務發現與配對完成階段；下一輪會轉播真實節點的即時完整 DNS 記錄到 guest，再測相同 App 與控制器。沒有保留協定 payload trace，因此不把 fabric 狀態說成逐封包驗證 PASE／AddNOC。
+
+## Android 控制器啟動對照：第二十輪
 
 [第二十輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47487766668)保留了 App 與獨立控制器的分開快照。Smart Life 再次讀碼、搜尋後出現 3007；App 階段 fabric=0、指定 Matter UDP=0。Linux Node 22.23.5 已在同一 Android guest 成功執行，Matter.js 也完成建立／啟動；但自動發現與已知 IP 配對兩模式都在配對階段拋錯，未建立 fabric，尚未形成有效的 Matter 配對對照。自動發現日誌有權限拒絕訊號，具體 syscall 尚未確認。[完整證據](evidence/2026-12-05-smartlife-app/pairing-attempt-20.json)。
 
@@ -26,7 +38,7 @@
 
 通訊探針不等於 Smart Life 原生配對堆疊；全程序日誌計數也不能歸因到 App。訪客模式、ARM 原生碼轉譯、模擬網路與 App 行為尚未分離，不能由這些結果推論「一定需要登入」或「實體手機不支援」。真正配對 QR 與輸入內容未公開。
 
-可選 `pairing_method=qr_then_android_control` 會先完成 App 嘗試、保存 `matter-app-final.json`，再停止 App，於**同一 Android guest、同一節點**執行 Matter.js 0.18.0 控制器。先測 mDNS 配對；若 fabric 仍為 0，才測已知 IP 配對。結果另存 `android-matter-control.json`，包含配對、開關與反向同步；驗收始終使用 App 階段快照，不能把獨立控制器建立的 fabric 算給 Smart Life。第二十輪已通過 Android Node 啟動 smoke check；真正配對與控制尚未通過。
+可選 `pairing_method=qr_then_android_control` 會先完成 App 嘗試、保存 `matter-app-final.json`，再停止 App，於**同一 Android guest、同一節點**執行 Matter.js 0.18.0 控制器。先測 mDNS 配對；若 fabric 仍為 0，才測已知 IP 配對。結果另存 `android-matter-control.json`，包含配對、開關與反向同步；驗收始終使用 App 階段快照，不能把獨立控制器建立的 fabric 算給 Smart Life。第二十輪已通過 Android Node 啟動；第二十一輪已知 IP 配對新增 fabric，但完整配對與控制仍未通過。另有 `qr_guest_dns_relay` 實驗模式，會於 App 前啟動真實 DNS 記錄的 guest 轉播，再執行相同獨立控制器對照；目前待實測。此輪關閉 runner DNS-SD proxy，改由 guest 轉播即時原始 DNS 記錄，因此比較的是公告位置與轉播方式的替換。來源僅允許同一真實節點，保留完整 TXT、PTR／subtype、SRV 及位址；每包 SHA256 與欄位 round-trip 核對，來源／封包過期即停止轉播。原始 DNS 封包與配對資料不會上傳。
 
 ## 前期網路對照與相機修正
 

@@ -71,6 +71,9 @@ try:
      if host.get('dns_proxy',{}).get('status') in ('active','error'):break
      time.sleep(1)
     matter_discovery('dns-proxy')
+  if os.environ.get('SMARTLIFE_PAIRING_METHOD')=='qr_guest_dns_relay':
+   from android_dns_relay import start as start_guest_relay
+   start_guest_relay()
   adb('shell','monkey','-p','com.tuya.smartlife','-c','android.intent.category.LAUNCHER','1');time.sleep(15)
   adb('shell','uiautomator','dump','/sdcard/lab-window.xml');adb('pull','/sdcard/lab-window.xml',str(OUT/'smartlife-ui.xml'))
   (OUT/'smartlife.png').write_bytes(adb('exec-out','screencap','-p',binary=True))

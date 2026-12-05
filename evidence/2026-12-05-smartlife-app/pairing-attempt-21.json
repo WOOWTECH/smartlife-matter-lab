@@ -1,0 +1,369 @@
+{
+  "provenance": {
+    "run": 47489480531,
+    "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47489480531",
+    "tested_commit": "e02fd71c0f84e55c72bbb87c73eeb820abdcd0e9",
+    "artifact_id": 15919778473,
+    "artifact_sha256": "3d5f0af13da1fbd8245a9207b0c9585a155786959d14202d3680f2f3c0846448",
+    "artifact_expires_at": "2026-12-12T06:44:39Z"
+  },
+  "conclusion": "Smart Life QR attempt still Error3007/fabric0/no target Matter UDP. Independent native controller network probes pass; mDNS discovers no device; known-address commissioning exchanges 40 Matter UDP packets and creates fabric1 but remains commissionedfalse, then watchdog exits at150s. This is partial independent commissioning, not Smart Life success.",
+  "app": {
+    "app": "com.tuya.smartlife",
+    "mode": "guest_only",
+    "personal_account_login": "not_run",
+    "guest_home_observed": true,
+    "matter_pairing": "failed_app_error_3007",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "status": "pairing_failed",
+    "pairing_method": "real_camera_qr",
+    "app_ui_observed": true,
+    "guest_requested": true,
+    "hms_core_warning_observed": true,
+    "home_plus_menu_requested": true,
+    "scan_requested": true,
+    "matter_snapshot": {
+      "at": 1796452863.2680848,
+      "fabric_count": 0,
+      "bridge_status": "running",
+      "commissioned": false,
+      "ha_state": "off",
+      "brightness": null
+    },
+    "qr_scan_search_observed": true,
+    "discovery_diagnostics_collected": true,
+    "app_error_code": "3007",
+    "acceptance": "NOT_ACCEPTED: no Smart Life Matter pairing or HA control evidence"
+  },
+  "app_snapshot": {
+    "at": 1796452864.5999966,
+    "fabric_count": 0,
+    "bridge_status": "running",
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "independent_control": {
+    "commissioning_source": "independent_android_matterjs_controller",
+    "status": "control_failed",
+    "attempts": [
+      {
+        "commissioning_source": "independent_android_matterjs_controller",
+        "controller": "matter.js 0.18.0",
+        "mode": "mdns",
+        "status": "failed",
+        "commissioning_completed": false,
+        "checks": [],
+        "limitations": [
+          "Android adb shell identity differs from Smart Life app sandbox.",
+          "This controller is native x86_64; the tested Smart Life CHIP library is ARM via native bridge.",
+          "Default development controller attestation policy; this does not test Smart Life certificate acceptance.",
+          "Known-address mode bypasses mDNS discovery only; PASE and commissioning remain real.",
+          "Home Assistant DemoLight is software; physical hardware is not tested."
+        ],
+        "stage": "commission",
+        "network_preflight": {
+          "interface_inventory": {
+            "lo": [
+              {
+                "address": "127.0.0.1",
+                "netmask": "255.0.0.0",
+                "family": "IPv4",
+                "internal": true
+              },
+              {
+                "address": "::1",
+                "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+                "family": "IPv6",
+                "internal": true
+              }
+            ],
+            "eth0": [
+              {
+                "address": "10.0.2.15",
+                "netmask": "255.255.255.0",
+                "family": "IPv4",
+                "internal": false
+              },
+              {
+                "address": "fec0::5054:ff:fe12:3456",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              },
+              {
+                "address": "fe80::5054:ff:fe12:3456",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              }
+            ],
+            "wlan0": [
+              {
+                "address": "10.0.2.16",
+                "netmask": "255.255.255.0",
+                "family": "IPv4",
+                "internal": false
+              },
+              {
+                "address": "fec0::282:4263:4bc3:f47e",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              },
+              {
+                "address": "fec0::706b:ae7b:1741:7cf4",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              },
+              {
+                "address": "fe80::da31:3f14:ca0e:71b5",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              }
+            ],
+            "dummy0": [
+              {
+                "address": "fe80::24f4:cfff:fed7:2a20",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              }
+            ]
+          },
+          "os_network_interfaces": "PASS",
+          "udp_echo": [
+            {
+              "address": "10.1.0.13",
+              "echo": true
+            },
+            {
+              "address": "fd00:574f:4f57::1",
+              "echo": true
+            }
+          ],
+          "multicast": {
+            "bind": true,
+            "join": true
+          }
+        },
+        "error_type": "Error",
+        "error_details": {
+          "name": "Error",
+          "message": "node discovery failed: No commissionable device was discovered"
+        },
+        "controller_closed": true,
+        "process_exit_code": 1,
+        "node_after": {
+          "at": 1796452918.9166224,
+          "fabric_count": 0,
+          "bridge_status": "running",
+          "commissioned": false,
+          "ha_state": "off",
+          "brightness": null
+        },
+        "private_log_signals": {
+          "module_missing": false,
+          "permission_denied": true,
+          "network_unreachable": false,
+          "discovery_timeout": false,
+          "pase_mentioned": false,
+          "add_noc_mentioned": false,
+          "operational_discovery_timeout": false
+        }
+      },
+      {
+        "commissioning_source": "independent_android_matterjs_controller",
+        "controller": "matter.js 0.18.0",
+        "mode": "known_address",
+        "status": "timeout",
+        "commissioning_completed": false,
+        "checks": [],
+        "limitations": [
+          "Android adb shell identity differs from Smart Life app sandbox.",
+          "This controller is native x86_64; the tested Smart Life CHIP library is ARM via native bridge.",
+          "Default development controller attestation policy; this does not test Smart Life certificate acceptance.",
+          "Known-address mode bypasses mDNS discovery only; PASE and commissioning remain real.",
+          "Home Assistant DemoLight is software; physical hardware is not tested."
+        ],
+        "stage": "commission",
+        "network_preflight": {
+          "interface_inventory": {
+            "lo": [
+              {
+                "address": "127.0.0.1",
+                "netmask": "255.0.0.0",
+                "family": "IPv4",
+                "internal": true
+              },
+              {
+                "address": "::1",
+                "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+                "family": "IPv6",
+                "internal": true
+              }
+            ],
+            "eth0": [
+              {
+                "address": "10.0.2.15",
+                "netmask": "255.255.255.0",
+                "family": "IPv4",
+                "internal": false
+              },
+              {
+                "address": "fec0::5054:ff:fe12:3456",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              },
+              {
+                "address": "fe80::5054:ff:fe12:3456",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              }
+            ],
+            "wlan0": [
+              {
+                "address": "10.0.2.16",
+                "netmask": "255.255.255.0",
+                "family": "IPv4",
+                "internal": false
+              },
+              {
+                "address": "fec0::282:4263:4bc3:f47e",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              },
+              {
+                "address": "fec0::706b:ae7b:1741:7cf4",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              },
+              {
+                "address": "fe80::da31:3f14:ca0e:71b5",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              }
+            ],
+            "dummy0": [
+              {
+                "address": "fe80::24f4:cfff:fed7:2a20",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              }
+            ]
+          },
+          "os_network_interfaces": "PASS",
+          "udp_echo": [
+            {
+              "address": "10.1.0.13",
+              "echo": true
+            },
+            {
+              "address": "fd00:574f:4f57::1",
+              "echo": true
+            }
+          ],
+          "multicast": {
+            "bind": true,
+            "join": true
+          }
+        },
+        "process_exit_code": 2,
+        "node_after": {
+          "at": 1796453069.9248517,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": false,
+          "ha_state": "off",
+          "brightness": null
+        },
+        "private_log_signals": {
+          "module_missing": false,
+          "permission_denied": true,
+          "network_unreachable": false,
+          "discovery_timeout": false,
+          "pase_mentioned": false,
+          "add_noc_mentioned": false,
+          "operational_discovery_timeout": false
+        }
+      }
+    ],
+    "smartlife_success_claimed": false,
+    "started_at": 1796452864.5817416,
+    "app_phase_matter_packets": 0,
+    "app_phase_fabric_count": 0,
+    "runtime": {
+      "completed": true,
+      "ok": true,
+      "status": "node_version_smoke_passed",
+      "stage": "guest_node_version",
+      "host_node_version": "v22.23.5",
+      "guest_node_version": "v22.23.5",
+      "dependency_count": 7,
+      "total_bytes": 131032016,
+      "cleanup_required": true,
+      "privateguestroot": "/data/local/tmp/woow-matter-controller",
+      "scope": "node_version_only",
+      "policy_changed": false
+    },
+    "private_input_removed": true,
+    "finished_at": 1796453069.9370303,
+    "all_phase_matter_packets": 40
+  },
+  "final_node": {
+    "at": 1796453072.8774652,
+    "fabric_count": 1,
+    "bridge_status": "running",
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "acceptance": {
+    "SL-01": "FAIL",
+    "app_pairing": "failed_app_error_3007",
+    "app_error": "3007",
+    "fabric_count": 0,
+    "snapshot_source": "matter-app-final.json",
+    "independent_controller_excluded": true,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "cleanup": {
+    "run": "47489480531",
+    "containers": [
+      "woow-smartlife-ha-47489480531",
+      "woow-smartlife-hub-47489480531"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "eth0",
+      "removed": true
+    },
+    "removed_link_local": [
+      {
+        "address": "fe80::6245:bdff:feb1:3264/64",
+        "interface": "eth0",
+        "restored": true
+      }
+    ],
+    "status": "stopped"
+  },
+  "limitations": [
+    "No protocol payload trace was retained; PASE/AddNOC progress is inferred from node fabric state, not decoded packet types.",
+    "Permission-denied log counters coexist with successful socket tests and partial commissioning; they do not establish a blanket network/SELinux denial.",
+    "Native mDNS no-device and later commissioning timeout do not yet prove the same root cause.",
+    "Independent controller fabric1 is excluded from Smart Life acceptance."
+  ],
+  "next_experiment": "Relay original live commissionable and operational DNS records inside guest, preserving all identity/address/SRV/TXT values; compare actual Smart Life and independent commissioner."
+}

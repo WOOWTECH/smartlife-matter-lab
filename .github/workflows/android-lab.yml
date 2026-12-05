@@ -23,9 +23,9 @@ on:
         type: boolean
         default: false
       pairing_method:
-        description: 'Manual/QR App pairing; qr_then_android_control adds a separately attributed Android commissioner afterward'
+        description: 'Manual/QR App pairing; optional independent controller and genuine guest DNS relay diagnostics'
         type: choice
-        options: [manual, qr, qr_then_android_control]
+        options: [manual, qr, qr_then_android_control, qr_guest_dns_relay]
         default: manual
       camera_control:
         description: 'Public non-Matter QR camera diagnostic only; requires qr and matter_pairing=false'
@@ -86,7 +86,7 @@ jobs:
           fi
           echo "$PWD/runtime/tools/bin" >> "$GITHUB_PATH"
       - name: Prepare independent Android controller dependencies
-        if: inputs.pairing_method == 'qr_then_android_control'
+        if: inputs.pairing_method == 'qr_then_android_control' || inputs.pairing_method == 'qr_guest_dns_relay'
         run: |
           test "$SMARTLIFE_MATTER_PAIRING" == "true"
           test "$SMARTLIFE_CAMERA_CONTROL" == "false"

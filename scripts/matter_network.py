@@ -4,18 +4,22 @@ Forward unchanged DNS bytes between the runner NIC and loopback. This does not
 create Matter devices, commission nodes, or modify Smart Life. No payload logs.
 """
 from pathlib import Path
+from concurrent.futures import Future
 import hashlib
 import json
 import os
 import signal
 import socket
 import struct
+import tempfile
 import threading
 import time
 from zeroconf import IPVersion, ServiceBrowser, ServiceInfo, Zeroconf
+from matter_dns_records import MatterDnsRecords, OPERATIONAL
 
 OUT = Path('artifacts/matter-network-host.json')
 TRIGGER = Path('runtime/matter/enable-reflector')
+RELAY = Path('runtime/matter/dns-relay.json')
 STOP = threading.Event()
 LOCK = threading.RLock()
 REPORT = {'services': {}, 'reflector': {'status': 'not_requested', 'forwarded': {}}}
@@ -47,6 +51,78 @@ class Listener:
 
     def remove_service(self, zc, service_type, name):
         pass
+
+
+class OperationalListener:
+    """Resolve into the source cache without publishing operational identity."""
+    def add_service(self, zc, service_type, name):
+        zc.get_service_info(service_type, name, timeout=2000)
+
+    def update_service(self, zc, service_type, name):
+        self.add_service(zc, service_type, name)
+
+    def remove_service(self, zc, service_type, name):
+        pass
+
+
+def write_relay(document):
+    """Publish wire bytes privately; readers see only complete snapshots."""
+    RELAY.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8',
+                                         dir=RELAY.parent, prefix='.dns-relay-',
+                                         suffix='.tmp', delete=False) as stream:
+            temporary = Path(stream.name)
+            os.fchmod(stream.fileno(), 0o600)
+            json.dump(document, stream, separators=(',', ':'))
+            stream.flush()
+        temporary.replace(RELAY)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def relay(source):
+    records = MatterDnsRecords()
+    snapshots = 0
+    max_packets = 0
+    produced = {'commissionable': 0, 'operational': 0}
+    try:
+        while not STOP.is_set():
+            result = Future()
+
+            def snapshot(result=result):
+                try:
+                    result.set_result(records.snapshot(source))
+                except Exception as exc:
+                    result.set_exception(exc)
+
+            started = time.monotonic()
+            try:
+                source.loop.call_soon_threadsafe(snapshot)
+                document, report = result.result(timeout=5)
+            except Exception as exc:
+                # Do not leave a fresh-looking previous packet on an error.
+                document = {'generated_at': time.time(), 'packets': []}
+                report = {'status': 'error', 'error_type': type(exc).__name__,
+                          'packet_count': 0}
+            write_relay(document)
+            snapshots += 1
+            max_packets = max(max_packets, len(document['packets']))
+            for packet in document['packets']:
+                produced[packet['kind']] += 1
+            report.update(snapshot_count=snapshots, max_packet_count=max_packets,
+                          produced_packets_by_kind=dict(produced))
+            with LOCK:
+                REPORT['dns_relay'] = report
+                save()
+            STOP.wait(max(0, 2 - (time.monotonic() - started)))
+    finally:
+        write_relay({'generated_at': time.time(), 'packets': []})
+        with LOCK:
+            REPORT.setdefault('dns_relay', {}).update(status='stopped', current_packet_count=0)
+            save()
 
 
 def reflect():
@@ -181,7 +257,13 @@ def main():
         signal.signal(sig, lambda *_: STOP.set())
     zc = Zeroconf(ip_version=IPVersion.V4Only)
     browser = ServiceBrowser(zc, '_matterc._udp.local.', Listener())
+    operational_browser = None
     workers = []
+    if os.environ.get('SMARTLIFE_PAIRING_METHOD') == 'qr_guest_dns_relay':
+        operational_browser = ServiceBrowser(zc, OPERATIONAL, OperationalListener())
+        relay_worker = threading.Thread(target=relay, args=(zc,), daemon=True)
+        relay_worker.start()
+        workers.append(relay_worker)
     if os.environ.get('SMARTLIFE_MDNS_REFLECTOR', '').lower() == 'true':
         worker = threading.Thread(target=reflect, daemon=True)
         worker.start()
@@ -198,6 +280,8 @@ def main():
         for worker in workers:
             worker.join(timeout=20)
         browser.cancel()
+        if operational_browser is not None:
+            operational_browser.cancel()
         zc.close()
         save()
 

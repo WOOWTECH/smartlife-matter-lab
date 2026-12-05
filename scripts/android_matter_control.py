@@ -49,8 +49,9 @@ def run():
         stopped=adb('shell','am','force-stop','com.tuya.smartlife')
         if stopped.returncode:
             raise RuntimeError('AppStopFailed')
-        from android_node_runtime import prepare, safe_report
-        runtime=prepare()
+        from android_node_runtime import safe_report
+        from android_controller_runtime import get_runtime
+        runtime=get_runtime()
         report['runtime']=safe_report(runtime)
         if not runtime.get('ok'):
             report['status']='android_node_runtime_unavailable'

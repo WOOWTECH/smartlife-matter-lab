@@ -6,6 +6,12 @@ from zeroconf import Zeroconf, ServiceInfo, IPVersion
 OUT=Path('artifacts');OUT.mkdir(exist_ok=True)
 class Handler(BaseHTTPRequestHandler):
  def do_GET(self):
+  if self.path=='/matter-dns/v1.json':
+   path=Path('runtime/matter/dns-relay.json')
+   if not path.exists():self.send_error(503);return
+   body=path.read_bytes()
+   if len(body)>256*1024:self.send_error(503);return
+   self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(body);return
   body=b'WOOW_MATTER_LAB_HOST_OK';self.send_response(200);self.end_headers();self.wfile.write(body)
  def log_message(self,*a):pass
 v4=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);v4.connect(('8.8.8.8',53));addr=v4.getsockname()[0];v4.close()

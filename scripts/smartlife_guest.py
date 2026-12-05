@@ -77,7 +77,7 @@ def run():
     scan_requested = False
     pairing_path = Path('runtime/matter/pairing.json')
     setup_code = json.loads(pairing_path.read_text())['manual_code'] if pairing_path.exists() else None
-    qr_mode = os.environ.get('SMARTLIFE_PAIRING_METHOD') in ('qr', 'qr_then_android_control')
+    qr_mode = os.environ.get('SMARTLIFE_PAIRING_METHOD') in ('qr', 'qr_then_android_control', 'qr_guest_dns_relay')
     camera_control = public_control()
     if camera_control:
         metadata = json.loads(Path('artifacts/qr-camera.json').read_text())
