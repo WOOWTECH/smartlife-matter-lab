@@ -52,14 +52,16 @@ try{
       hashes=new Set(packets.map(p=>p.sha256));
       report.source_packet_sha256=[...hashes];report.source_kinds=[...new Set(packets.map(p=>p.kind))];
       report.source_generated_at=source.generated_at;
+      let sentThisRound=0;
       for(const socket of sockets){
         if(!socket.labRecord.join)continue;
         for(const packet of packets){
           await new Promise(resolve=>socket.send(packet.data,5353,'224.0.0.251',error=>{
-            if(error)socket.labRecord.send_error=safeError(error);else{report.frames_sent++;socket.labRecord.sent++;}resolve();}));
+            if(error)socket.labRecord.send_error=safeError(error);else{sentThisRound++;report.frames_sent++;socket.labRecord.sent++;delete socket.labRecord.send_error;}resolve();}));
         }
       }
-      if(packets.length&&report.frames_sent){report.status='active';delete report.last_error;}else report.status='waiting_for_records';
+      report.last_round_sent=sentThisRound;
+      if(sentThisRound){report.status='active';delete report.last_error;}else report.status=packets.length?'send_failed':'waiting_for_records';
     }catch(error){if(!stopped){report.status='source_unavailable';report.last_error=safeError(error);}}
     if(stopped)return;save();if(!stopped)setTimeout(pump,1500);
   }
