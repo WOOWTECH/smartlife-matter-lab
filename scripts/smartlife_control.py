@@ -12,10 +12,10 @@ APP = 'com.tuya.smartlife'
 NAME = 'WOOW Lab Light'
 
 
-def visible_switch(root):
+def visible_switch(root, device_name=NAME):
     """An unambiguous native switch on the identified device's panel only."""
     labels = {n.get('text') or n.get('content-desc') for n in root.iter('node')}
-    if NAME not in labels or {'Home', 'Smart', 'Me'}.issubset(labels):
+    if device_name not in labels or {'Home', 'Smart', 'Me'}.issubset(labels):
         return None
     switches = [n for n in root.iter('node') if n.get('package') == APP
                 and n.get('class', '').rsplit('.', 1)[-1] in ('Switch', 'SwitchCompat')
@@ -31,6 +31,37 @@ def visible_switch(root):
     if len(bounds) != 4 or bounds[2] <= bounds[0] or bounds[3] <= bounds[1]:
         return None
     return (node, bounds), 'on' if node.get('checked') == 'true' else 'off'
+
+
+
+def completed_device(root, state):
+    """One complete success card from this empty guest session (run24 structure)."""
+    def find(scope, suffix):
+        return [n for n in scope.iter('node') if n.get('package') == APP
+                and n.get('resource-id') == APP + ':id/' + suffix]
+    def text_is(scope, suffix, value):
+        return [n.get('text', '') for n in find(scope, suffix)] == [value]
+    lists = find(root, 'rvDeviceList')
+    names = find(root, 'tv_name')
+    done = find(root, 'btnDone')
+    if (len(lists) != 1 or len(names) != 1 or len(done) != 1
+            or not text_is(root, 'toolbar_title', 'Add Device')
+            or not text_is(lists[0], 'tvContent', '1 device(s) added successfully')
+            or done[0].get('text') != 'Done' or done[0].get('class') != 'android.widget.Button'
+            or done[0].get('enabled') != 'true' or done[0].get('clickable') != 'true'
+            or state.get('fabric_count') != 1 or state.get('commissioned') is not True):
+        return None
+    name = names[0]
+    parents = {c: p for p in root.iter() for c in p}
+    parent = parents.get(name)
+    card = parents.get(parent)
+    value = name.get('text', '')
+    if (name not in list(lists[0].iter('node')) or not value or len(value) > 64
+            or '[redacted' in value or parent is None or card is None
+            or not text_is(parent, 'tv_message', 'Added successfully')
+            or len(find(card, 'successView')) != 1):
+        return None
+    return value
 
 
 def run(report, start_index, secrets, capture, choose, tap, adb):
@@ -66,13 +97,14 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
         # setup input or QR/share screens. Images are reviewed before publication.
         unsafe = any('[redacted' in label or 'qr' in label.casefold() or 'scan' in label.casefold() for label in labels)
         unsafe = unsafe or any(any(c in n.get('class', '') for c in ('EditText', 'SurfaceView', 'TextureView')) for n in root.iter('node'))
-        if report.get('app_completion_ui_observed') and visible_switch(root) and not unsafe:
+        safe_panel = report.get('app_completion_ui_observed') and result.get('device_name') in labels
+        safe_completion = bool(completed_device(root, step['matter_snapshot']))
+        if (safe_panel or safe_completion) and not unsafe:
             (Path('artifacts/smartlife-guest') / (step['capture'] + '.png')).write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
             step['screen_image'] = step['capture'] + '.png'
         return root, labels, step
 
     deadline = time.monotonic() + 180
-    opened = False
     last_action = None
     action_repeats = 0
     while time.monotonic() < deadline and index < start_index + 30:
@@ -90,7 +122,17 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
         if any('password' in s.casefold() for s in labels) or {'log in', 'sign up'}.issubset(folded):
             result['status'] = 'account_login_required'
             return
-        named = NAME in labels
+        state = step['matter_snapshot']
+        added_name = completed_device(root, state)
+        if added_name:
+            result['device_name'] = added_name
+            result['identity_source'] = 'single_success_card_for_actual_lab_qr_in_empty_guest'
+            result['completion_capture'] = step['capture']
+            report['app_completion_ui_observed'] = True
+            report['app_pairing_confirmed'] = True
+            report['matter_pairing'] = 'app_success_card_and_commissioned_node_observed'
+        device_name = result.get('device_name', NAME)
+        named = device_name in labels
         home = {'home', 'smart', 'me'}.issubset(folded)
         completion = any(s in folded for s in ('added successfully', 'device added successfully', 'successfully added'))
         state = step['matter_snapshot']
@@ -99,7 +141,7 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
             report['matter_pairing'] = 'app_completion_and_commissioned_node_observed'
             result['completion_capture'] = step['capture']
         if report.get('app_completion_ui_observed') and named and not home:
-            control = visible_switch(root)
+            control = visible_switch(root, result.get('device_name', NAME))
             if control:
                 report['app_pairing_confirmed'] = True
                 result['panel_capture'] = step['capture']
@@ -110,9 +152,11 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
                 return
         target = None
         if named and home:
-            target = choose(root, [NAME]); opened = bool(target)
-        elif named and completion:
-            target = choose(root, ['Done', 'Finish'])
+            target = choose(root, [device_name])
+        elif added_name and completion:
+            target = choose(root, ['Done'])
+            if target and target[0].get('resource-id') != APP + ':id/btnDone':
+                target = None
         elif not any('Linking device' in s or 'Searching for devices' in s for s in labels):
             result['status'] = 'unknown_post_fabric_ui_requires_review'
             return
@@ -140,12 +184,12 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
     # Until both App transitions complete, HA is read-only.
     for expected in ('on', 'off'):
         root, labels, step = frame()
-        control = visible_switch(root)
+        control = visible_switch(root, result.get('device_name', NAME))
         opposite = 'off' if expected == 'on' else 'on'
         check('app_' + expected + '_precondition', bool(control) and control[1] == opposite
               and step['matter_snapshot']['ha_state'] == opposite, ui_capture=step['capture'])
         step['action'] = 'tap_identified_device_native_switch'
-        step['target'] = tap(control[0]) or 'single native Switch on WOOW Lab Light panel'
+        step['target'] = tap(control[0]) or 'single native Power switch on identified lab device panel'
         until = time.monotonic() + 30
         after = snapshot()
         stable = 0
@@ -155,7 +199,7 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
                 break
             time.sleep(1); after = snapshot()
         root, labels, observed = frame()
-        current = visible_switch(root)
+        current = visible_switch(root, result.get('device_name', NAME))
         check('app_' + expected + '_updates_ha', stable >= 2 and after['ha_state'] == expected
               and observed['matter_snapshot']['ha_state'] == expected,
               before=step['matter_snapshot'], after=after, action_capture=step['capture'],
@@ -166,7 +210,7 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
     token = (ROOT / 'ha-token').read_text().strip()
     for expected in ('on', 'off'):
         root, labels, before = frame()
-        current = visible_switch(root)
+        current = visible_switch(root, result.get('device_name', NAME))
         opposite = 'off' if expected == 'on' else 'on'
         check('ha_' + expected + '_precondition', bool(current) and current[1] == opposite
               and before['matter_snapshot']['ha_state'] == opposite, ui_capture=before['capture'])
@@ -176,7 +220,7 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
         stable = 0
         while True:
             root, labels, observed = frame()
-            current = visible_switch(root)
+            current = visible_switch(root, result.get('device_name', NAME))
             matched = bool(current) and current[1] == expected and observed['matter_snapshot']['ha_state'] == expected
             stable = stable + 1 if matched else 0
             if stable >= 2 or time.monotonic() >= until:

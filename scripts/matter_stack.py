@@ -175,7 +175,8 @@ def snapshot():
     return {'at': time.time(), 'fabric_count': len(bridge.get('commissioning', {}).get('fabrics', [])),
             'bridge_status': bridge.get('status'),
             'commissioned': bridge.get('commissioning', {}).get('isCommissioned', False),
-            'ha_state': state['state'], 'brightness': state.get('attributes', {}).get('brightness')}
+            'ha_state': state['state'], 'brightness': state.get('attributes', {}).get('brightness'),
+            'friendly_name': state.get('attributes', {}).get('friendly_name')}
 
 
 def observe():

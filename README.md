@@ -2,9 +2,18 @@
 
 用 GitHub Actions 建立可重跑的 Android 測試環境，目標是實際驗證 **Smart Life → Matter → HA**，以及 HA 狀態回傳 App。
 
-**完整 Smart Life → Matter → HA 控制路徑仍未通過。第二十三輪已由真正 Smart Life App 建立 fabric，節點 `commissioned=true`；App 當時仍顯示 Linking device，控制測試尚未執行。**
+**Smart Life 已在第二十四輪顯示裝置加入成功；完整 App → Matter → HA 開關與反向同步仍未通過。**
 
-## 最新實測結果：第二十三輪
+## 最新實測結果：第二十四輪
+
+[第二十四輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47495643435)的實際 App XML 顯示 **「1 device(s) added successfully」→「Cyprus」→「Added successfully」→「Done」**。同時節點 fabric 1、`commissioned=true`，App 階段有 88 個指定 Matter UDP 封包；獨立控制器跳過。[完整證據](evidence/2026-12-05-smartlife-app/pairing-attempt-24.json)。
+
+這輪測試工具預設顯示名稱為 WOOW Lab Light，因此在成功頁停止，尚未點 Done 或進入控制頁。CI 的 SL-01／完整路徑仍保留原始 FAIL，沒有改寫歷史判定；人工核對的新 XML 已確認 App 明確顯示加入成功。這次停止原因是工具的名稱假設，**不是 App 配對失敗**。接續會從同一訪客工作階段的單一成功卡片取實際裝置名，只開啟該裝置面板，再驗證 App 開關與 HA 反向同步。
+
+測試仍是國際版 Smart Life 7.2.3 訪客模式、Android 15 模擬器、HA Core DemoLight 與 RiDDiX Standalone；沒有輸入供應商帳號，也尚未測實體設備或 HAOS 部署。兩個容器、轉播程序及臨時網路均完成清理。
+
+## 前一輪：第二十三輪
+
 
 [第二十三輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47494176232)修正過期畫面擷取後，Smart Life 訪客模式讀取真正節點 QR，顯示 **Uncertified Device → Add Anyway**。按下可見按鈕後，節點變為 fabric 1、`commissioned=true`，App 階段觀測到 88 個指定 Matter UDP 封包。獨立控制器因已有 fabric 而跳過，這次節點狀態來自 App。[完整證據與產物雜湊](evidence/2026-12-05-smartlife-app/pairing-attempt-23.json)。
 
