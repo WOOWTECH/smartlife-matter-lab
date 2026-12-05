@@ -27,6 +27,20 @@ def collect(adb):
               'note': 'Counters alone do not establish the cause of pairing failure.',
               'signals': {key: len(re.findall(pattern, raw, re.IGNORECASE))
                           for key, pattern in patterns.items()}}
+    # Attribute only lines carrying a currently observed primary App PID.
+    # Child processes with other names and earlier restarted PIDs are excluded.
+    current_pids = {int(value) for value in pid if value.isdigit()}
+    own_lines = []
+    for line in raw.splitlines():
+        match = re.search(r'\(\s*(\d+)\):', line)
+        if match and int(match.group(1)) in current_pids:
+            own_lines.append(line)
+    own_raw = '\n'.join(own_lines)
+    report['current_app_process'] = {
+        'scope': 'Current com.tuya.smartlife primary PID(s), parsed from logcat brief; other/restarted processes excluded.',
+        'matched_lines': len(own_lines),
+        'signals': {key: len(re.findall(pattern, own_raw, re.IGNORECASE))
+                    for key, pattern in patterns.items()}}
     Path('artifacts/smartlife-diagnostic-counts.json').write_text(json.dumps(report, indent=2))
 
 

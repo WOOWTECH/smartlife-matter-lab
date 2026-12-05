@@ -15,19 +15,59 @@ from camera_input import public_control
 OUT = Path('artifacts/smartlife-guest')
 
 
-def adb(*args, check=True, binary=False):
+def adb(*args, check=True, binary=False, include_stderr=False):
     result = subprocess.run(['adb', *args], capture_output=True,
                             text=not binary, timeout=90)
     if check and result.returncode:
         raise RuntimeError('adb command failed: ' + args[0])
+    if include_stderr:
+        if binary:
+            raise ValueError('Text diagnostics required')
+        return result.stdout + '\n' + result.stderr
     return result.stdout
+
+
+def fresh_hierarchy():
+    """Never accept a previous dump when uiautomator cannot reach global idle."""
+    remote = '/sdcard/guest-window.xml'
+    adb('shell', 'rm', '-f', remote)
+    output = adb('shell', 'uiautomator', 'dump', remote, check=False, include_stderr=True)
+    # A subprocess timeout stops the walk; do not open a second accessibility
+    # connection while the timed-out remote command may still own the first.
+    xml = adb('shell', 'cat', remote, check=False)
+    try:
+        root = ET.fromstring(xml)
+        if root.tag != 'hierarchy' or not list(root.iter('node')):
+            raise ValueError('EmptyHierarchy')
+        return root, {'method': 'fresh_uiautomator_file'}
+    except (ET.ParseError, ValueError):
+        pass
+    # Only our disposable probe is instrumented; the vendor App is unchanged.
+    package = 'io.woowtech.matterlab.probe'
+    adb('shell', 'run-as', package, 'rm', '-f', 'files/ui-dump.xml')
+    result = adb('shell', 'am', 'instrument', '-w', package + '/.UiDump', check=False)
+    xml = adb('shell', 'run-as', package, 'cat', 'files/ui-dump.xml', check=False)
+    try:
+        root = ET.fromstring(xml)
+        if root.tag != 'hierarchy' or not list(root.iter('node')):
+            raise ValueError('EmptyHierarchy')
+    except (ET.ParseError, ValueError):
+        raise RuntimeError('FreshUiHierarchyUnavailable') from None
+    metadata = {'method': 'own_probe_live_accessibility',
+                'uiautomator_idle_error': 'idle' in output.lower(),
+                'instrumentation_finished': 'INSTRUMENTATION_CODE:' in result}
+    for key in ('root_attempts', 'node_count', 'xml_bytes', 'elapsed_ms'):
+        match = re.search(r'INSTRUMENTATION_RESULT: ' + key + r'=(\d+)', result)
+        if match:
+            metadata[key] = int(match.group(1))
+    metadata['cache_cleared'] = 'INSTRUMENTATION_RESULT: cache_cleared=true' in result
+    return root, metadata
 
 
 def capture(index, secret_values=(), screenshot=True):
     name = f'{index:02d}'
-    adb('shell', 'uiautomator', 'dump', '/sdcard/guest-window.xml')
-    xml = adb('shell', 'cat', '/sdcard/guest-window.xml')
-    root = ET.fromstring(xml)
+    root, method = fresh_hierarchy()
+    capture.last_method = method
     sensitive = False
     for node in root.iter('node'):
         for key in ('text', 'content-desc'):
@@ -94,13 +134,16 @@ def run():
     permission_rows_selected = set()
     unchanged = 0
     previous = None
+    previous_action = None
+    repeated_action = 0
     try:
         for index in range(40 if setup_code else 20):
             # Camera preview contains a real pairing credential, so no screenshots
             # are retained after entering Scan in QR mode (including overlays).
             root, labels = capture(index, secrets, screenshot=camera_control or not (qr_mode and scan_requested))
             packages = sorted({n.get('package') for n in root.iter('node') if n.get('package')})
-            step = {'capture': f'{index:02d}', 'labels': labels, 'packages': packages}
+            step = {'capture': f'{index:02d}', 'labels': labels, 'packages': packages,
+                    'hierarchy_capture': capture.last_method}
             report['steps'].append(step)
             if 'com.tuya.smartlife' in packages:
                 report['app_ui_observed'] = True
@@ -144,8 +187,7 @@ def run():
                     adb('shell', 'input', 'keyevent', '4')
                     time.sleep(1)
                     # Inspect in memory; do not retain the populated setup-code screen.
-                    adb('shell', 'uiautomator', 'dump', '/sdcard/guest-window.xml')
-                    populated = ET.fromstring(adb('shell', 'cat', '/sdcard/guest-window.xml'))
+                    populated, _ = fresh_hierarchy()
                     entered = next(n for n in populated.iter('node') if 'EditText' in n.get('class', ''))
                     report['setup_code_input_matches_generated'] = re.sub(r'\D', '', entered.get('text', '')) == setup_code
                     if not report['setup_code_input_matches_generated']:
@@ -229,6 +271,13 @@ def run():
                     report['matter_option_selected'] = True
             if target:
                 step['action'] = 'tap_visible_label'
+                signature = (tuple(labels), target[0].get('text') or target[0].get('content-desc'))
+                repeated_action = repeated_action + 1 if signature == previous_action else 1
+                previous_action = signature
+                if repeated_action > 3:
+                    step['action'] = 'stop_repeated_ineffective_control'
+                    report['status'] = 'repeated_visible_control_requires_review'
+                    break
                 step['target'] = tap(target)
                 unchanged = 0
             else:

@@ -1,0 +1,349 @@
+{
+  "run": 47492050158,
+  "job": 145586776460,
+  "ci_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47492050158",
+  "tested_commit": "0325d416f3a71a1635efeb43eb1141a72ca3f331",
+  "artifact_id": 15921711134,
+  "artifact_sha256": "ac4b42738dcd4fc4cccf5c07befe05ea077fa9707bb66f15264e35b6dd2ccddd",
+  "artifact_expires_at": "2026-12-12T07:12:44Z",
+  "experiment": "Replace host DNS-SD proxy with guest relay of genuine complete live DNS records. Real Smart Life UI first, independent Android controller second.",
+  "conclusion": "Independent Android mDNS commissioning and five bidirectional HA checks PASS. Smart Life pairing NOT RUN: UI hierarchy stayed on notification dialog while actual screenshot showed home AI tour. No App success claimed.",
+  "app": {
+    "app": "com.tuya.smartlife",
+    "mode": "guest_only",
+    "personal_account_login": "not_run",
+    "guest_home_observed": false,
+    "matter_pairing": "not_run",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "status": "bounded_ui_walk_completed",
+    "pairing_method": "real_camera_qr",
+    "app_ui_observed": true,
+    "guest_requested": true,
+    "hms_core_warning_observed": true,
+    "acceptance": "NOT_ACCEPTED: no Smart Life Matter pairing or HA control evidence"
+  },
+  "app_snapshot": {
+    "at": 1796454737.2618046,
+    "fabric_count": 0,
+    "bridge_status": "running",
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "app_ui_diagnosis": {
+    "stale_notification_xml_captures": [
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39"
+    ],
+    "final_screenshot": "app-tour-with-stale-hierarchy-22.png",
+    "final_screenshot_observation": "Home screen with AI tutorial overlay and visible Got It button; no notification dialog.",
+    "exact_dump_failure_reason": "not captured; screenshot/XML mismatch proven, idle timeout versus accessibility cache not yet distinguished",
+    "next_fix": "Delete previous dump before capture; require fresh XML and fall back to own probe UiAutomation; cap repeated ineffective control."
+  },
+  "guest_dns_relay": {
+    "requested": true,
+    "status": "active",
+    "runtime": {
+      "completed": true,
+      "ok": true,
+      "status": "node_version_smoke_passed",
+      "stage": "guest_node_version",
+      "host_node_version": "v22.23.5",
+      "guest_node_version": "v22.23.5",
+      "dependency_count": 7,
+      "total_bytes": 131032016,
+      "cleanup_required": true,
+      "privateguestroot": "/data/local/tmp/woow-matter-controller",
+      "scope": "node_version_only",
+      "policy_changed": false
+    },
+    "guest": {
+      "status": "active",
+      "pid": 5113,
+      "role": "guest_relay_of_genuine_lab_dns_records",
+      "source_url": "http://10.0.2.2:18888/matter-dns/v1.json",
+      "policy_changed": false,
+      "frames_sent": 2,
+      "loopback_frames_received": 0,
+      "source_packet_sha256": [
+        "4f51ab6a3384872fa90a513603714bf20341a2a0a0ed156e233ebcb3e9758135"
+      ],
+      "interfaces": [
+        {
+          "name": "eth0",
+          "address": "10.0.2.15",
+          "bind": true,
+          "join": true,
+          "sent": 1,
+          "loopback": 0
+        },
+        {
+          "name": "wlan0",
+          "address": "10.0.2.16",
+          "bind": true,
+          "join": true,
+          "sent": 1,
+          "loopback": 0
+        }
+      ],
+      "errors": [],
+      "source_age_seconds": 0.8122928142547607,
+      "expired_packets_skipped": 0,
+      "source_kinds": [
+        "commissionable"
+      ],
+      "source_generated_at": 1796454463.2757072,
+      "last_round_sent": 2
+    },
+    "guest_final": {
+      "status": "stopped",
+      "pid": 5113,
+      "role": "guest_relay_of_genuine_lab_dns_records",
+      "source_url": "http://10.0.2.2:18888/matter-dns/v1.json",
+      "policy_changed": false,
+      "frames_sent": 398,
+      "loopback_frames_received": 796,
+      "source_packet_sha256": [
+        "cf3cd9868f432074d76ae0f22921dd3611e6f2da0c42107760fb372aa259d9f4"
+      ],
+      "interfaces": [
+        {
+          "name": "eth0",
+          "address": "10.0.2.15",
+          "bind": true,
+          "join": true,
+          "sent": 199,
+          "loopback": 398
+        },
+        {
+          "name": "wlan0",
+          "address": "10.0.2.16",
+          "bind": true,
+          "join": true,
+          "sent": 199,
+          "loopback": 398
+        }
+      ],
+      "errors": [],
+      "source_age_seconds": 1.2030653953552246,
+      "expired_packets_skipped": 0,
+      "source_kinds": [
+        "operational"
+      ],
+      "source_generated_at": 1796454759.3099346,
+      "last_round_sent": 2
+    },
+    "process_exit_observed": true,
+    "force_killed": false
+  },
+  "host_dns_relay": {
+    "status": "stopped",
+    "packet_count": 1,
+    "service_counts": {
+      "operational": 1
+    },
+    "record_counts": {
+      "PTR": 4,
+      "A": 1,
+      "AAAA": 1,
+      "TXT": 1,
+      "SRV": 1
+    },
+    "packet_sha256": [
+      "ed613d2be1f60442b4e074bd7a68e6a85fd5c880e85b5467e2beb5bf2f094642"
+    ],
+    "server_sha256": "ff4d1113cece444cdd7b13ab569a3d1df819f786e025ed852bb596e721c25b75",
+    "source_fields_match": true,
+    "full_txt_rdata_match": true,
+    "subtype_ptr_values_match": true,
+    "source_ttls_aged": true,
+    "snapshot_count": 201,
+    "max_packet_count": 2,
+    "produced_packets_by_kind": {
+      "commissionable": 194,
+      "operational": 7
+    },
+    "current_packet_count": 0
+  },
+  "independent_control": {
+    "commissioning_source": "independent_android_matterjs_controller",
+    "status": "completed_control",
+    "attempts": [
+      {
+        "commissioning_source": "independent_android_matterjs_controller",
+        "controller": "matter.js 0.18.0",
+        "mode": "mdns",
+        "status": "passed",
+        "commissioning_completed": true,
+        "checks": [
+          {
+            "name": "baseline_ha_off",
+            "status": "PASS"
+          },
+          {
+            "name": "android_matter_on_updates_ha",
+            "status": "PASS"
+          },
+          {
+            "name": "android_matter_off_updates_ha",
+            "status": "PASS"
+          },
+          {
+            "name": "ha_on_reports_to_android_matter",
+            "status": "PASS"
+          },
+          {
+            "name": "ha_off_reports_to_android_matter",
+            "status": "PASS"
+          }
+        ],
+        "limitations": [
+          "Android adb shell identity differs from Smart Life app sandbox.",
+          "This controller is native x86_64; the tested Smart Life CHIP library is ARM via native bridge.",
+          "Default development controller attestation policy; this does not test Smart Life certificate acceptance.",
+          "Known-address mode bypasses mDNS discovery only; PASE and commissioning remain real.",
+          "Home Assistant DemoLight is software; physical hardware is not tested."
+        ],
+        "stage": "ha_off_reports_to_android_matter",
+        "network_preflight": {
+          "os_network_interfaces": "PASS",
+          "udp_echo": [
+            {
+              "address": "10.0.134.113",
+              "echo": true
+            },
+            {
+              "address": "fd00:574f:4f57::1",
+              "echo": true
+            }
+          ],
+          "multicast": {
+            "bind": true,
+            "join": true
+          }
+        },
+        "light_endpoint": 1,
+        "controller_closed": true,
+        "process_exit_code": 0,
+        "node_after": {
+          "at": 1796454761.4240406,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null
+        },
+        "private_log_signals": {
+          "module_missing": false,
+          "permission_denied": true,
+          "network_unreachable": false,
+          "discovery_timeout": false,
+          "pase_mentioned": false,
+          "add_noc_mentioned": false,
+          "operational_discovery_timeout": false
+        }
+      }
+    ],
+    "smartlife_success_claimed": false,
+    "started_at": 1796454737.243858,
+    "app_phase_matter_packets": 0,
+    "app_phase_fabric_count": 0,
+    "runtime": {
+      "completed": true,
+      "ok": true,
+      "status": "node_version_smoke_passed",
+      "stage": "guest_node_version",
+      "host_node_version": "v22.23.5",
+      "guest_node_version": "v22.23.5",
+      "dependency_count": 7,
+      "total_bytes": 131032016,
+      "cleanup_required": true,
+      "privateguestroot": "/data/local/tmp/woow-matter-controller",
+      "scope": "node_version_only",
+      "policy_changed": false
+    },
+    "private_input_removed": true,
+    "finished_at": 1796454761.4369287,
+    "all_phase_matter_packets": 93
+  },
+  "final_node": {
+    "at": 1796454763.3766954,
+    "fabric_count": 1,
+    "bridge_status": "running",
+    "commissioned": true,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "acceptance": {
+    "SL-01": "FAIL",
+    "app_pairing": "not_run",
+    "app_error": null,
+    "fabric_count": 0,
+    "snapshot_source": "matter-app-final.json",
+    "independent_controller_excluded": true,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "cleanup": {
+    "run": "47492050158",
+    "containers": [
+      "woow-smartlife-ha-47492050158",
+      "woow-smartlife-hub-47492050158"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "enp39s0",
+      "removed": true
+    },
+    "removed_link_local": [
+      {
+        "address": "fe80::8ff:ebff:fe7d:98c3/64",
+        "interface": "enp39s0",
+        "restored": true
+      }
+    ],
+    "status": "stopped"
+  },
+  "limitations": [
+    "Independent controller success does not verify Smart Life app UID/native stack, certificate acceptance or cloud activation.",
+    "App pairing was not reached, so this run is not an App Error3007 retest.",
+    "GitHub runner allocation/address changed between runs; this is not a controlled same-machine A/B claim.",
+    "Only software DemoLight, two commanded transitions and two reverse transitions were tested; no physical device, restart or rapid alternation acceptance."
+  ]
+}
