@@ -1,0 +1,189 @@
+"""Continue the actual vendor UI after a fabric appears; require visible evidence.
+
+Only the single disposable WOOW Lab Light is eligible for control. Unknown
+panels stop for review; no vendor internals or independent controller are used.
+"""
+from pathlib import Path
+import re
+import time
+from matter_stack import snapshot, request, ROOT
+
+APP = 'com.tuya.smartlife'
+NAME = 'WOOW Lab Light'
+
+
+def visible_switch(root):
+    """An unambiguous native switch on the identified device's panel only."""
+    labels = {n.get('text') or n.get('content-desc') for n in root.iter('node')}
+    if NAME not in labels or {'Home', 'Smart', 'Me'}.issubset(labels):
+        return None
+    switches = [n for n in root.iter('node') if n.get('package') == APP
+                and n.get('class', '').rsplit('.', 1)[-1] in ('Switch', 'SwitchCompat')
+                and n.get('enabled') == 'true' and n.get('clickable') == 'true'
+                and n.get('checkable') == 'true' and n.get('checked') in ('true', 'false')]
+    if len(switches) != 1:
+        return None
+    node = switches[0]
+    meaning = ' '.join(node.get(k, '') for k in ('text', 'content-desc', 'resource-id')).casefold()
+    if not re.search(r'\bpower\b|(?:^|[_/])power(?:$|_)', meaning):
+        return None
+    bounds = [int(x) for x in re.findall(r'\d+', node.get('bounds', ''))]
+    if len(bounds) != 4 or bounds[2] <= bounds[0] or bounds[3] <= bounds[1]:
+        return None
+    return (node, bounds), 'on' if node.get('checked') == 'true' else 'off'
+
+
+def run(report, start_index, secrets, capture, choose, tap, adb):
+    report['post_fabric'] = {'source': 'actual_smartlife_ui', 'checks': [],
+                             'status': 'waiting_app_completion'}
+    result = report['post_fabric']
+    index = start_index
+
+    def frame():
+        nonlocal index
+        root, labels = capture(index, secrets, screenshot=False)
+        packages = sorted({n.get('package') for n in root.iter('node') if n.get('package')})
+        step = {'capture': f'{index:02d}', 'labels': labels, 'packages': packages,
+                'hierarchy_capture': capture.last_method, 'phase': 'after_app_fabric',
+                'matter_snapshot': snapshot()}
+        report['steps'].append(step)
+        report['matter_snapshot'] = step['matter_snapshot']
+        index += 1
+        error = next((s for s in labels if re.fullmatch(r'Error \d+', s)), None)
+        if error:
+            report['app_error_code'] = error.split()[-1]
+            report['matter_pairing'] = 'failed_app_error_' + report['app_error_code']
+            result['status'] = 'app_error_after_fabric'
+            raise RuntimeError('VisibleAppErrorAfterFabric')
+        if any('password' in s.casefold() for s in labels):
+            result['status'] = 'account_login_required'
+            raise RuntimeError('VisibleAccountForm')
+        # No power operation behind an unknown dialog or another application's UI.
+        if APP not in packages or any(s.casefold() in ('cancel', 'retry', 'try again', 'log in', 'sign up') for s in labels):
+            result['status'] = 'foreground_or_dialog_requires_review'
+            raise RuntimeError('UnexpectedForegroundOrDialog')
+        # Retain pictures only of an identified device power panel, never scanner,
+        # setup input or QR/share screens. Images are reviewed before publication.
+        unsafe = any('[redacted' in label or 'qr' in label.casefold() or 'scan' in label.casefold() for label in labels)
+        unsafe = unsafe or any(any(c in n.get('class', '') for c in ('EditText', 'SurfaceView', 'TextureView')) for n in root.iter('node'))
+        if report.get('app_completion_ui_observed') and visible_switch(root) and not unsafe:
+            (Path('artifacts/smartlife-guest') / (step['capture'] + '.png')).write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
+            step['screen_image'] = step['capture'] + '.png'
+        return root, labels, step
+
+    deadline = time.monotonic() + 180
+    opened = False
+    last_action = None
+    action_repeats = 0
+    while time.monotonic() < deadline and index < start_index + 30:
+        root, labels, step = frame()
+        folded = {s.strip().casefold() for s in labels}
+        if APP not in step['packages']:
+            result['status'] = 'unexpected_foreground_requires_review'
+            return
+        error = next((s for s in labels if re.fullmatch(r'Error \d+', s)), None)
+        if error:
+            report['app_error_code'] = error.split()[-1]
+            report['matter_pairing'] = 'failed_app_error_' + report['app_error_code']
+            result['status'] = 'app_error_after_fabric'
+            return
+        if any('password' in s.casefold() for s in labels) or {'log in', 'sign up'}.issubset(folded):
+            result['status'] = 'account_login_required'
+            return
+        named = NAME in labels
+        home = {'home', 'smart', 'me'}.issubset(folded)
+        completion = any(s in folded for s in ('added successfully', 'device added successfully', 'successfully added'))
+        state = step['matter_snapshot']
+        if named and (home or completion) and state['fabric_count'] > 0 and state['commissioned'] is True:
+            report['app_completion_ui_observed'] = True
+            report['matter_pairing'] = 'app_completion_and_commissioned_node_observed'
+            result['completion_capture'] = step['capture']
+        if report.get('app_completion_ui_observed') and named and not home:
+            control = visible_switch(root)
+            if control:
+                report['app_pairing_confirmed'] = True
+                result['panel_capture'] = step['capture']
+                result['status'] = 'native_power_switch_observed'
+                break
+            if not completion:
+                result['status'] = 'device_panel_requires_review'
+                return
+        target = None
+        if named and home:
+            target = choose(root, [NAME]); opened = bool(target)
+        elif named and completion:
+            target = choose(root, ['Done', 'Finish'])
+        elif not any('Linking device' in s or 'Searching for devices' in s for s in labels):
+            result['status'] = 'unknown_post_fabric_ui_requires_review'
+            return
+        if target:
+            signature = (tuple(labels), target[0].get('text') or target[0].get('content-desc'))
+            action_repeats = action_repeats + 1 if signature == last_action else 1
+            last_action = signature
+            if action_repeats > 2:
+                result['status'] = 'repeated_completion_control_requires_review'
+                return
+            step['action'] = 'tap_visible_label'
+            step['target'] = tap(target)
+        time.sleep(4)
+    else:
+        result['status'] = 'app_completion_not_confirmed_within_bound'
+        return
+
+    def check(name, passed, **evidence):
+        result['checks'].append({'name': name, 'status': 'PASS' if passed else 'FAIL', **evidence})
+        if not passed:
+            raise RuntimeError('SmartLifeControlCheckFailed:' + name)
+
+    check('baseline_ha_and_app_off', state['ha_state'] == 'off' and control[1] == 'off',
+          snapshot=state, ui_capture=step['capture'], app_state=control[1])
+    # Until both App transitions complete, HA is read-only.
+    for expected in ('on', 'off'):
+        root, labels, step = frame()
+        control = visible_switch(root)
+        opposite = 'off' if expected == 'on' else 'on'
+        check('app_' + expected + '_precondition', bool(control) and control[1] == opposite
+              and step['matter_snapshot']['ha_state'] == opposite, ui_capture=step['capture'])
+        step['action'] = 'tap_identified_device_native_switch'
+        step['target'] = tap(control[0]) or 'single native Switch on WOOW Lab Light panel'
+        until = time.monotonic() + 30
+        after = snapshot()
+        stable = 0
+        while time.monotonic() < until:
+            stable = stable + 1 if after['ha_state'] == expected else 0
+            if stable >= 2:
+                break
+            time.sleep(1); after = snapshot()
+        root, labels, observed = frame()
+        current = visible_switch(root)
+        check('app_' + expected + '_updates_ha', stable >= 2 and after['ha_state'] == expected
+              and observed['matter_snapshot']['ha_state'] == expected,
+              before=step['matter_snapshot'], after=after, action_capture=step['capture'],
+              observed_capture=observed['capture'])
+        check('app_' + expected + '_state_visible', bool(current) and current[1] == expected,
+              ui_capture=observed['capture'], app_state=current[1] if current else None)
+    report['ha_control'] = 'PASS'
+    token = (ROOT / 'ha-token').read_text().strip()
+    for expected in ('on', 'off'):
+        root, labels, before = frame()
+        current = visible_switch(root)
+        opposite = 'off' if expected == 'on' else 'on'
+        check('ha_' + expected + '_precondition', bool(current) and current[1] == opposite
+              and before['matter_snapshot']['ha_state'] == opposite, ui_capture=before['capture'])
+        request('http://127.0.0.1:18123/api/services/light/turn_' + expected,
+                {'entity_id': 'light.matter_lab'}, token=token)
+        until = time.monotonic() + 30
+        stable = 0
+        while True:
+            root, labels, observed = frame()
+            current = visible_switch(root)
+            matched = bool(current) and current[1] == expected and observed['matter_snapshot']['ha_state'] == expected
+            stable = stable + 1 if matched else 0
+            if stable >= 2 or time.monotonic() >= until:
+                break
+            time.sleep(2)
+        check('ha_' + expected + '_updates_app', matched and stable >= 2, before=before['matter_snapshot'],
+              after=observed['matter_snapshot'], ui_capture=observed['capture'],
+              app_state=current[1] if current else None, app_input_during_wait=False)
+    report['reverse_sync'] = 'PASS'
+    result['status'] = 'bidirectional_control_passed'

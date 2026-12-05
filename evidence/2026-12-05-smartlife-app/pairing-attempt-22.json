@@ -344,6 +344,91 @@
     "Independent controller success does not verify Smart Life app UID/native stack, certificate acceptance or cloud activation.",
     "App pairing was not reached, so this run is not an App Error3007 retest.",
     "GitHub runner allocation/address changed between runs; this is not a controlled same-machine A/B claim.",
-    "Only software DemoLight, two commanded transitions and two reverse transitions were tested; no physical device, restart or rapid alternation acceptance."
-  ]
+    "Only software DemoLight, two commanded transitions and two reverse transitions were tested; no physical device, restart or rapid alternation acceptance.",
+    "Initial Java HTTP probe failed, despite later UDP and independent Node controller success. Probe identities/timing differ; all App networking was not proven."
+  ],
+  "capture": {
+    "capture_started": true,
+    "packets_captured": 1912,
+    "packets_dropped_by_kernel": 0
+  },
+  "qr_source": {
+    "source": "Actual RiDDiX commissioning.qrPairingCode, unchanged",
+    "public_camera_control": false,
+    "camera": "Android Emulator imagefile back camera",
+    "resolution": [
+      640,
+      480
+    ],
+    "source_orientation": "landscape",
+    "qr_center": [
+      110,
+      240
+    ],
+    "qr_square_pixels": 165,
+    "placement_note": "Emulator rotation-crop compensation; public camera control must verify actual App visibility",
+    "source_image_decodes_to_expected_payload": true,
+    "qr_image_uploaded": false,
+    "scan_result": "Must be observed in the real Smart Life UI"
+  },
+  "initial_java_network_probe": {
+    "host_tcp": false,
+    "mdns_discovered": true,
+    "mdns_resolved": true,
+    "completed": true,
+    "started_elapsed_ms": 51595,
+    "smart_life_pairing": "not_run",
+    "addresses": [
+      {
+        "interface": "dummy0",
+        "address": "fe80::cc26:30ff:fea1:811e%dummy0",
+        "ipv6": true,
+        "link_local": true
+      },
+      {
+        "interface": "wlan0",
+        "address": "fe80::82b2:d7ea:57c9:f421%wlan0",
+        "ipv6": true,
+        "link_local": true
+      },
+      {
+        "interface": "wlan0",
+        "address": "fec0::ef0a:7490:8f1e:d5cf",
+        "ipv6": true,
+        "link_local": false
+      },
+      {
+        "interface": "wlan0",
+        "address": "fec0::93e9:93bd:aa31:3c0a",
+        "ipv6": true,
+        "link_local": false
+      },
+      {
+        "interface": "wlan0",
+        "address": "10.0.2.16",
+        "ipv6": false,
+        "link_local": false
+      },
+      {
+        "interface": "lo",
+        "address": "::1",
+        "ipv6": true,
+        "link_local": false
+      },
+      {
+        "interface": "lo",
+        "address": "127.0.0.1",
+        "ipv6": false,
+        "link_local": false
+      }
+    ],
+    "ipv6_udp_host_alias": true,
+    "host_tcp_error": "java.net.ConnectException: Failed to connect to /10.0.2.2:18888",
+    "discovery_started": true,
+    "resolved_host": "10.0.134.113",
+    "resolved_port": 18888,
+    "resolved_service_tcp": false,
+    "resolved_service_error": "java.net.ConnectException: Failed to connect to /10.0.134.113:18888",
+    "completed_elapsed_ms": 76613
+  }
 }

@@ -83,6 +83,7 @@ try:
   collect(adb)
   report['smart_life_guest']={k:v for k,v in guest.items() if k!='steps'}
   report['smart_life_matter_pairing']=guest.get('matter_pairing','not_run')
+  report['ha_control']=guest.get('ha_control','not_run');report['reverse_sync']=guest.get('reverse_sync','not_run')
   if guest.get('app_ui_observed'):report['smart_life_app']='launched_ui_visible'
   else:raise RuntimeError('Smart Life UI was not observed after handling visible system prompts')
  else:
@@ -92,7 +93,7 @@ try:
   report['smart_life_app']='requires_google_play_sign_in_or_verified_apk'
  report['status']='failed' if report.get('probe_failure') else 'android_environment_verified';
  if report.get('probe_failure'):sys.exitcode=1
- report['acceptance']='NOT_ACCEPTED: Smart Life pairing and controls have not been exercised'
+ report['acceptance']=report.get('smart_life_guest',{}).get('acceptance','NOT_ACCEPTED: App checks not completed')
 except Exception as e:report['status']='failed';report['error']=str(e);sys.exitcode=1
 finally:
  (OUT/'android-report.json').write_text(json.dumps(report,indent=2))

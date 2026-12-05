@@ -211,7 +211,10 @@ def run():
                 report['matter_snapshot'] = snapshot()
                 if report['matter_snapshot']['fabric_count'] > 0:
                     report['matter_pairing'] = 'fabric_observed_after_app_submission'
-                    report['status'] = 'fabric_observed_app_result_requires_review'
+                    report['status'] = 'fabric_observed_continuing_app_ui'
+                    from smartlife_control import run as continue_app
+                    continue_app(report, index + 1, secrets, capture, choose, tap, adb)
+                    report['status'] = report['post_fabric']['status']
                     break
             error_label = next((label for label in labels if re.fullmatch(r'Error \d+', label)), None)
             if pairing_active and error_label:
@@ -293,7 +296,10 @@ def run():
         report['status'] = 'ui_probe_error'
         report['error'] = type(exc).__name__ + ': ' + str(exc)
     finally:
-        report['acceptance'] = 'NOT_ACCEPTED: no Smart Life Matter pairing or HA control evidence'
+        report['acceptance'] = ('APP_CHECKS_PASSED_PENDING_FINAL_ACCEPTANCE' if
+                                report.get('app_pairing_confirmed') and report['ha_control'] == 'PASS'
+                                and report['reverse_sync'] == 'PASS' else
+                                'NOT_ACCEPTED: App completion and bidirectional control not all verified')
         (OUT / 'report.json').write_text(json.dumps(report, indent=2))
     return report
 

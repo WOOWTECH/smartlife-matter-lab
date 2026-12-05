@@ -2,9 +2,18 @@
 
 用 GitHub Actions 建立可重跑的 Android 測試環境，目標是實際驗證 **Smart Life → Matter → HA**，以及 HA 狀態回傳 App。
 
-**完整 Smart Life → Matter → HA 控制路徑仍未通過。第二十二輪獨立 Android 控制器已完成配對與雙向開關驗證；Smart Life 的 UI 擷取卻讀到舊畫面結構，未進行配對。** 兩者分開記錄與驗收。
+**完整 Smart Life → Matter → HA 控制路徑仍未通過。第二十三輪已由真正 Smart Life App 建立 fabric，節點 `commissioned=true`；App 當時仍顯示 Linking device，控制測試尚未執行。**
 
-## 最新實測結果：第二十二輪
+## 最新實測結果：第二十三輪
+
+[第二十三輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47494176232)修正過期畫面擷取後，Smart Life 訪客模式讀取真正節點 QR，顯示 **Uncertified Device → Add Anyway**。按下可見按鈕後，節點變為 fabric 1、`commissioned=true`，App 階段觀測到 88 個指定 Matter UDP 封包。獨立控制器因已有 fabric 而跳過，這次節點狀態來自 App。[完整證據與產物雜湊](evidence/2026-12-05-smartlife-app/pairing-attempt-23.json)。
+
+但最後 UI 仍為「Linking device … / Keep the network stable.」，測試程式在發現 fabric 時停止。**這只證明節點端 commissioning 完成，尚未證明 App 完成加入裝置、開關 HA 或反向同步。** SL-01 與完整路徑仍未通過；兩個測試容器停止，網路還原，轉播程序正常退出。
+
+自己的 UiDump 探針已在 HMS 提醒畫面實際成功擷取一次，其餘 11 次使用新建 UIAutomator XML。下一輪保留相同 DNS 轉播，延長 fabric 出現後的 UI 觀察；只有明確辨識實驗燈與原生開關才操作。App 開／關期間只讀 HA；反向同步期間只由 HA 寫入、不觸碰 App。每個方向都要求兩次狀態變化，未知 UI 留待檢查，不能僅因 fabric 或無錯誤讓驗收通過。
+
+## 前一輪：第二十二輪
+
 
 [第二十二輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47492050158)將真實節點的完整 DNS 記錄轉播到 Android；獨立 Matter.js 控制器透過 **mDNS 發現並完成配對**，`fabric=1`、`commissioned=true`，開／關 HA 與 HA 反向回報五項檢查全部通過，共觀測到 93 個指定 Matter UDP 封包。[完整證據與產物雜湊](evidence/2026-12-05-smartlife-app/pairing-attempt-22.json)。
 
@@ -15,6 +24,8 @@
 | Smart Life App | 未進行配對；App 階段 fabric 0、指定 Matter UDP 0 |
 | Smart Life 驗收 | SL-01 FAIL，獨立控制器結果排除 |
 | 清理 | 轉播程序正常退出，兩個測試容器停止，臨時網路設定還原 |
+
+第二十二輪初始 Java HTTP 探針未通過；稍後 UDP 與獨立 Node 控制器成功。身分與時序不同，不能把後者推論為所有 App 網路已驗證。
 
 App 截圖實際顯示首頁的 AI 導覽，但第 05–39 張 XML 都仍是通知權限畫面，導致測試工具反覆點擊舊座標。這輪**不能當成 Error 3007 的重測結果**。下一輪先修正自己的畫面擷取：刪除舊檔、確認新結構；必要時以自有探針即時讀取可見 UI，並限制無效重複操作。 Android [UIAutomator 原始碼](https://android.googlesource.com/platform/frameworks/testing/+/master/uiautomator/cmds/uiautomator/src/com/android/commands/uiautomator/DumpCommand.java)顯示，等待閒置逾時會直接返回、不寫新 XML；這是需要防範的機制，但本輪沒有保留該錯誤輸出，尚不能斷定就是這個分支。
 
@@ -44,7 +55,7 @@ Tuya [Android SDK 的 Matter 配對文件](https://developer.tuya.com/en/docs/ap
 | 節點 fabric 從 0 增為 1 | 節點新增 fabric 資料 | commissioned=true、App 顯示成功或可以控制 HA |
 | 獨立控制器配對／控制通過 | 同環境下獨立控制器的對照成立 | Smart Life App 也通過 |
 
-每輪先鎖定 App 階段的快照，再執行獨立控制器；因此後者即使建立 fabric，也不會使 Smart Life 驗收轉綠。登入與實體手機對照尚未執行；如需進行，手機解鎖及供應商登入仍由持有人處理。
+每輪先鎖定 App 階段的快照；僅當 App fabric 為 0 時才執行獨立控制器；因此後者即使建立 fabric，也不會使 Smart Life 驗收轉綠。登入與實體手機對照尚未執行；如需進行，手機解鎖及供應商登入仍由持有人處理。
 
 ```mermaid
 flowchart LR
@@ -89,7 +100,7 @@ flowchart LR
 
 通訊探針不等於 Smart Life 原生配對堆疊；全程序日誌計數也不能歸因到 App。訪客模式、ARM 原生碼轉譯、模擬網路與 App 行為尚未分離，不能由這些結果推論「一定需要登入」或「實體手機不支援」。真正配對 QR 與輸入內容未公開。
 
-可選 `pairing_method=qr_then_android_control` 會先完成 App 嘗試、保存 `matter-app-final.json`，再停止 App，於**同一 Android guest、同一節點**執行 Matter.js 0.18.0 控制器。先測 mDNS 配對；若 fabric 仍為 0，才測已知 IP 配對。結果另存 `android-matter-control.json`，包含配對、開關與反向同步；驗收始終使用 App 階段快照，不能把獨立控制器建立的 fabric 算給 Smart Life。第二十輪已通過 Android Node 啟動；第二十一輪已知 IP 配對新增 fabric，但完整配對與控制仍未通過。另有 `qr_guest_dns_relay` 實驗模式，會於 App 前啟動真實 DNS 記錄的 guest 轉播，再執行相同獨立控制器對照；第二十二輪已驗證獨立控制器完成配對及雙向開關，App 配對仍待 UI 修正後實測。此輪關閉 runner DNS-SD proxy，改由 guest 轉播即時原始 DNS 記錄，因此比較的是公告位置與轉播方式的替換。來源僅允許同一真實節點，保留完整 TXT、PTR／subtype、SRV 及位址；每包 SHA256 與欄位 round-trip 核對，來源／封包過期即停止轉播。原始 DNS 封包與配對資料不會上傳。
+可選 `pairing_method=qr_then_android_control` 會先完成 App 嘗試、保存 `matter-app-final.json`，再停止 App，於**同一 Android guest、同一節點**執行 Matter.js 0.18.0 控制器。先測 mDNS 配對；若 fabric 仍為 0，才測已知 IP 配對。結果另存 `android-matter-control.json`，包含配對、開關與反向同步；驗收始終使用 App 階段快照，不能把獨立控制器建立的 fabric 算給 Smart Life。第二十輪已通過 Android Node 啟動；第二十一輪已知 IP 配對新增 fabric，但完整配對與控制仍未通過。另有 `qr_guest_dns_relay` 實驗模式，會於 App 前啟動真實 DNS 記錄的 guest 轉播，再執行相同獨立控制器對照；第二十二輪已驗證獨立控制器完成配對及雙向開關，第二十三輪 App 已建立 fabric 且節點 commissioned，App 完成畫面與控制仍待驗證。此輪關閉 runner DNS-SD proxy，改由 guest 轉播即時原始 DNS 記錄，因此比較的是公告位置與轉播方式的替換。來源僅允許同一真實節點，保留完整 TXT、PTR／subtype、SRV 及位址；每包 SHA256 與欄位 round-trip 核對，來源／封包過期即停止轉播。原始 DNS 封包與配對資料不會上傳。
 
 ## 前期網路對照與相機修正
 

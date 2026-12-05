@@ -1,0 +1,502 @@
+{
+  "run": 47494176232,
+  "job": 145593434549,
+  "ci_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47494176232",
+  "tested_commit": "4ec5f4d957ec9def569e3035a476fc818a29f2cd",
+  "artifact_id": 15921114670,
+  "artifact_sha256": "67cd451840c15cf7d59f11eca6c0b5037da1e0b10a3eee0cfb9faeaebb617769",
+  "artifact_expires_at": "2026-12-12T07:34:24Z",
+  "experiment": "Fresh UI captures with own probe fallback; same genuine guest DNS relay. Observe real Smart Life first; independent controller skips any existing App fabric.",
+  "conclusion": "Real App scanned QR, accepted visible Uncertified Device/Add Anyway prompt; node fabric1 commissionedtrue and 88 target Matter UDP packets. App UI still Linking device when automation stopped on fabric. No App completion or HA control claim.",
+  "app": {
+    "app": "com.tuya.smartlife",
+    "mode": "guest_only",
+    "personal_account_login": "not_run",
+    "guest_home_observed": true,
+    "matter_pairing": "fabric_observed_after_app_submission",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "status": "fabric_observed_app_result_requires_review",
+    "pairing_method": "real_camera_qr",
+    "app_ui_observed": true,
+    "guest_requested": true,
+    "hms_core_warning_observed": true,
+    "home_plus_menu_requested": true,
+    "scan_requested": true,
+    "matter_snapshot": {
+      "at": 1796456059.2281306,
+      "fabric_count": 1,
+      "bridge_status": "running",
+      "commissioned": true,
+      "ha_state": "off",
+      "brightness": null
+    },
+    "development_attestation_warning_accepted": true,
+    "acceptance": "NOT_ACCEPTED: no Smart Life Matter pairing or HA control evidence"
+  },
+  "app_steps": [
+    {
+      "capture": "00",
+      "labels": [
+        "Viewing full screen",
+        "To exit, swipe down from the top of your screen",
+        "Got it"
+      ],
+      "packages": [
+        "android"
+      ],
+      "hierarchy_capture": {
+        "method": "fresh_uiautomator_file"
+      },
+      "action": "tap_visible_label",
+      "target": "Got it"
+    },
+    {
+      "capture": "01",
+      "labels": [
+        "User Agreement and Privacy Policy",
+        "We understand the importance of your privacy protection. To fully present the way of collection and use of your personal information, we have revised our \"Privacy Policy\", \"User Agreement\" in detail in accordance with the latest laws and regulations. \nIf you are a child, please make your guardian or parent to fully comprehend our \"Children's Privacy Protection Statement\" and seek their consent and guidance before you use our products. \nWhen you tap [Agree], it means that you have fully read, understand, and accept the updated content. \nIf you have any questions, please feel free to contact us. \nThank you for your support and understanding!",
+        "Privacy Policy\u00a0\u00a0User Agreement and Children's Privacy Statement",
+        "Agree",
+        "Disagree"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "hierarchy_capture": {
+        "method": "fresh_uiautomator_file"
+      },
+      "action": "tap_visible_label",
+      "target": "Agree"
+    },
+    {
+      "capture": "02",
+      "labels": [
+        "Log In",
+        "Sign Up",
+        "Try as Guest"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "hierarchy_capture": {
+        "method": "fresh_uiautomator_file"
+      },
+      "action": "tap_visible_label",
+      "target": "Try as Guest"
+    },
+    {
+      "capture": "03",
+      "labels": [
+        "Canada",
+        "Some app features may not be available without login",
+        "Continue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "hierarchy_capture": {
+        "method": "fresh_uiautomator_file"
+      },
+      "action": "tap_visible_label",
+      "target": "Continue"
+    },
+    {
+      "capture": "04",
+      "labels": [
+        "Some features in SmartLife may not work properly without HMS Core, which is not installed on your device.",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "hierarchy_capture": {
+        "method": "own_probe_live_accessibility",
+        "uiautomator_idle_error": false,
+        "instrumentation_finished": true,
+        "root_attempts": 2,
+        "node_count": 10,
+        "xml_bytes": 3916,
+        "elapsed_ms": 151,
+        "cache_cleared": true
+      },
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "05",
+      "labels": [
+        "Allow SmartLife to send you notifications?",
+        "Allow",
+        "Don\u2019t allow"
+      ],
+      "packages": [
+        "com.google.android.permissioncontroller"
+      ],
+      "hierarchy_capture": {
+        "method": "fresh_uiautomator_file"
+      },
+      "action": "tap_visible_label",
+      "target": "Allow"
+    },
+    {
+      "capture": "06",
+      "labels": [
+        "AI Assistant",
+        "More manipulate menu",
+        "Favorites",
+        "How can I help?",
+        "\ud83d\udcdd Try out AI notes on the go!",
+        "AI Protect",
+        "24/7 Smart Security Diagnosis, Accurate Potential Risk Identification",
+        "Today",
+        "0.00",
+        "kWh",
+        "Edit",
+        "Home",
+        "Smart",
+        "Explore",
+        "Me",
+        "Hey Tuya, your AI assistant",
+        "Can operate devices, answer questions, take notes for reminders, and much more. Feel free to ask anything at any time.",
+        "Got It"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "hierarchy_capture": {
+        "method": "fresh_uiautomator_file"
+      },
+      "action": "tap_visible_label",
+      "target": "Got It"
+    },
+    {
+      "capture": "07",
+      "labels": [
+        "AI Assistant",
+        "More manipulate menu",
+        "Favorites",
+        "How can I help?",
+        "\ud83d\udcdd Try out AI notes on the go!",
+        "AI Protect",
+        "24/7 Smart Security Diagnosis, Accurate Potential Risk Identification",
+        "Today",
+        "0.00",
+        "kWh",
+        "Edit",
+        "Home",
+        "Smart",
+        "Explore",
+        "Me"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "hierarchy_capture": {
+        "method": "fresh_uiautomator_file"
+      },
+      "action": "tap_visible_label",
+      "target": "More manipulate menu"
+    },
+    {
+      "capture": "08",
+      "labels": [
+        "Add Device",
+        "Create Scene",
+        "Add Card",
+        "Scan"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "hierarchy_capture": {
+        "method": "fresh_uiautomator_file"
+      },
+      "action": "tap_visible_label",
+      "target": "Scan"
+    },
+    {
+      "capture": "09",
+      "labels": [
+        "Allow SmartLife to take pictures and record video?",
+        "While using the app",
+        "Only this time",
+        "Don\u2019t allow"
+      ],
+      "packages": [
+        "com.google.android.permissioncontroller"
+      ],
+      "hierarchy_capture": {
+        "method": "fresh_uiautomator_file"
+      },
+      "action": "tap_visible_label",
+      "target": "While using the app"
+    },
+    {
+      "capture": "10",
+      "labels": [
+        "Uncertified Device",
+        "This device is uncertified and might cause security and stability problems.",
+        "Add Anyway",
+        "Cancel"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "hierarchy_capture": {
+        "method": "fresh_uiautomator_file"
+      },
+      "action": "tap_visible_label",
+      "target": "Add Anyway"
+    },
+    {
+      "capture": "11",
+      "labels": [
+        "Close",
+        "Linking device \u2026",
+        "Keep the network stable."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "hierarchy_capture": {
+        "method": "fresh_uiautomator_file"
+      }
+    }
+  ],
+  "app_snapshot": {
+    "at": 1796456060.602422,
+    "fabric_count": 1,
+    "bridge_status": "running",
+    "commissioned": true,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "independent_control": {
+    "commissioning_source": "independent_android_matterjs_controller",
+    "status": "skipped_existing_fabric_requires_review",
+    "attempts": [],
+    "smartlife_success_claimed": false,
+    "started_at": 1796456060.584483,
+    "app_phase_matter_packets": 88,
+    "app_phase_fabric_count": 1,
+    "finished_at": 1796456060.603346,
+    "all_phase_matter_packets": 88
+  },
+  "guest_dns_relay": {
+    "requested": true,
+    "status": "active",
+    "runtime": {
+      "completed": true,
+      "ok": true,
+      "status": "node_version_smoke_passed",
+      "stage": "guest_node_version",
+      "host_node_version": "v22.23.5",
+      "guest_node_version": "v22.23.5",
+      "dependency_count": 7,
+      "total_bytes": 131032016,
+      "cleanup_required": true,
+      "privateguestroot": "/data/local/tmp/woow-matter-controller",
+      "scope": "node_version_only",
+      "policy_changed": false
+    },
+    "guest": {
+      "status": "active",
+      "pid": 6542,
+      "role": "guest_relay_of_genuine_lab_dns_records",
+      "source_url": "http://10.0.2.2:18888/matter-dns/v1.json",
+      "policy_changed": false,
+      "frames_sent": 2,
+      "loopback_frames_received": 0,
+      "source_packet_sha256": [
+        "a2b002fa3bda18375d5366556c723d1a7a26ddfcdcf588571e0869aa18a98dd8"
+      ],
+      "interfaces": [
+        {
+          "name": "eth0",
+          "address": "10.0.2.15",
+          "bind": true,
+          "join": true,
+          "sent": 1,
+          "loopback": 0
+        },
+        {
+          "name": "wlan0",
+          "address": "10.0.2.16",
+          "bind": true,
+          "join": true,
+          "sent": 1,
+          "loopback": 0
+        }
+      ],
+      "errors": [],
+      "source_age_seconds": 1.5579638481140137,
+      "expired_packets_skipped": 0,
+      "source_kinds": [
+        "commissionable"
+      ],
+      "source_generated_at": 1796455963.200036,
+      "last_round_sent": 2
+    },
+    "guest_final": {
+      "status": "stopped",
+      "pid": 6542,
+      "role": "guest_relay_of_genuine_lab_dns_records",
+      "source_url": "http://10.0.2.2:18888/matter-dns/v1.json",
+      "policy_changed": false,
+      "frames_sent": 104,
+      "loopback_frames_received": 208,
+      "source_packet_sha256": [
+        "edf8bbc7e40488c3df7a995cbceee7ffc673065e78b3d2dbfe35add5b1697839"
+      ],
+      "interfaces": [
+        {
+          "name": "eth0",
+          "address": "10.0.2.15",
+          "bind": true,
+          "join": true,
+          "sent": 52,
+          "loopback": 104
+        },
+        {
+          "name": "wlan0",
+          "address": "10.0.2.16",
+          "bind": true,
+          "join": true,
+          "sent": 52,
+          "loopback": 104
+        }
+      ],
+      "errors": [],
+      "source_age_seconds": 1.4355175495147705,
+      "expired_packets_skipped": 0,
+      "source_kinds": [
+        "operational"
+      ],
+      "source_generated_at": 1796456057.2144825,
+      "last_round_sent": 2
+    },
+    "process_exit_observed": true,
+    "force_killed": false
+  },
+  "qr_source": {
+    "source": "Actual RiDDiX commissioning.qrPairingCode, unchanged",
+    "public_camera_control": false,
+    "camera": "Android Emulator imagefile back camera",
+    "resolution": [
+      640,
+      480
+    ],
+    "source_orientation": "landscape",
+    "qr_center": [
+      110,
+      240
+    ],
+    "qr_square_pixels": 165,
+    "placement_note": "Emulator rotation-crop compensation; public camera control must verify actual App visibility",
+    "source_image_decodes_to_expected_payload": true,
+    "qr_image_uploaded": false,
+    "scan_result": "Must be observed in the real Smart Life UI"
+  },
+  "capture": {
+    "capture_started": true,
+    "packets_captured": 1039,
+    "packets_dropped_by_kernel": 0
+  },
+  "diagnostics": {
+    "raw_log_uploaded": false,
+    "scope": "Disposable emulator, all processes; counters cannot be attributed to Smart Life alone.",
+    "note": "Counters alone do not establish the cause of pairing failure.",
+    "signals": {
+      "network_unreachable": 1,
+      "no_route_to_host": 0,
+      "pase_mentions": 0,
+      "mdns_mentions": 3,
+      "attestation_mentions": 70,
+      "ble_connection_failure": 108,
+      "error_3007": 0,
+      "error_3004": 0
+    },
+    "current_app_process": {
+      "scope": "Current com.tuya.smartlife primary PID(s), parsed from logcat brief; other/restarted processes excluded.",
+      "matched_lines": 6369,
+      "signals": {
+        "network_unreachable": 0,
+        "no_route_to_host": 0,
+        "pase_mentions": 0,
+        "mdns_mentions": 0,
+        "attestation_mentions": 30,
+        "ble_connection_failure": 0,
+        "error_3007": 0,
+        "error_3004": 0
+      }
+    }
+  },
+  "acceptance": {
+    "SL-01": "FAIL",
+    "app_pairing": "fabric_observed_after_app_submission",
+    "app_error": null,
+    "fabric_count": 1,
+    "snapshot_source": "matter-app-final.json",
+    "independent_controller_excluded": true,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "cleanup": {
+    "run": "47494176232",
+    "containers": [
+      "woow-smartlife-ha-47494176232",
+      "woow-smartlife-hub-47494176232"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "enp39s0",
+      "removed": true
+    },
+    "removed_link_local": [
+      {
+        "address": "fe80::ff:d6ff:fed0:d04b/64",
+        "interface": "enp39s0",
+        "restored": true
+      }
+    ],
+    "status": "stopped"
+  },
+  "host_dns_relay": {
+    "status": "stopped",
+    "packet_count": 1,
+    "service_counts": {
+      "operational": 1
+    },
+    "record_counts": {
+      "PTR": 4,
+      "A": 1,
+      "AAAA": 1,
+      "TXT": 1,
+      "SRV": 1
+    },
+    "packet_sha256": [
+      "3da73bc81fe7d9dc8ccac8d41bde49e9d8a8bdad3b2f5b1a78b2e3e2881ef57c"
+    ],
+    "server_sha256": "c9080acb2789515b6520d3669fe2e347ed66ca81117f9b3b5202776e130594a9",
+    "source_fields_match": true,
+    "full_txt_rdata_match": true,
+    "subtype_ptr_values_match": true,
+    "source_ttls_aged": true,
+    "snapshot_count": 109,
+    "max_packet_count": 2,
+    "produced_packets_by_kind": {
+      "commissionable": 105,
+      "operational": 4
+    },
+    "current_packet_count": 0
+  },
+  "limitations": [
+    "App final UI says Linking device, not success; must continue visible UI and verify bidirectional controls.",
+    "Independent controller skipped because App fabric existed; no contamination of App evidence.",
+    "Own UiDump fallback worked once at HMS warning; exact prior stale XML cause still unproven.",
+    "Signed older Smart Life7.2.3, guest mode, Android15 emulator and software DemoLight only; no physical phone or device acceptance."
+  ]
+}
