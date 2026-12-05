@@ -8,7 +8,8 @@ def collect(adb):
     pid = adb('shell', 'pidof', 'com.tuya.smartlife', check=False).strip().split()
     if not pid or not pid[0].isdigit():
         return
-    raw = adb('logcat', '-d', '-v', 'brief', check=False)
+    raw_bytes = adb('logcat', '-d', '-v', 'brief', check=False, binary=True)
+    raw = raw_bytes.decode('utf-8', errors='replace')
     private = Path('runtime/smartlife-logcat.txt')
     private.write_text(raw)
     private.chmod(0o600)
@@ -22,7 +23,7 @@ def collect(adb):
         'error_3007': r'\b3007\b',
         'error_3004': r'\b3004\b',
     }
-    report = {'raw_log_uploaded': False,
+    report = {'raw_log_uploaded': False, 'decode_replacements': raw.count('\ufffd'),
               'scope': 'Disposable emulator, all processes; counters cannot be attributed to Smart Life alone.',
               'note': 'Counters alone do not establish the cause of pairing failure.',
               'signals': {key: len(re.findall(pattern, raw, re.IGNORECASE))

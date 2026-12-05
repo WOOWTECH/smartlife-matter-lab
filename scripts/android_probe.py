@@ -83,7 +83,10 @@ try:
   from smartlife_guest import run as run_guest
   guest=run_guest()
   from smartlife_diagnostics import collect
-  collect(adb)
+  try:
+   collect(adb)
+  except Exception as diagnostic_error:
+   report['diagnostics_error_type']=type(diagnostic_error).__name__
   report['smart_life_guest']={k:v for k,v in guest.items() if k!='steps'}
   report['smart_life_matter_pairing']=guest.get('matter_pairing','not_run')
   report['ha_control']=guest.get('ha_control','not_run');report['reverse_sync']=guest.get('reverse_sync','not_run')

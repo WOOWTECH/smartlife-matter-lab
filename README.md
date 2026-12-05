@@ -4,7 +4,17 @@
 
 **Smart Life 的實際配對驗收 SL-01 已通過；完整 App → Matter → HA 開關與反向同步仍未通過。**
 
-## 最新實測結果：第二十六輪
+## 最新實測結果：第二十七輪
+
+[第二十七輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47499540113)再次完成真正 App 配對，SL-01 PASS。本輪沒有 Wi-Fi 提示；自有探針確認 Wi-Fi 已開啟且存在通過網路驗證的 Wi-Fi 連線，但預設連線布林值全為 false，不能據此推論 Smart Life 自己的連線選擇。[完整證據、畫面雜湊及限制](evidence/2026-12-05-smartlife-app/pairing-attempt-27.json)。
+
+Done 後觀察 90.35 秒並核對實際截圖，面板已顯示 Cyprus、月亮圖案與底部藍色電源按鈕；不是白屏。問題是 accessibility 只有頁面名稱與裝置名稱，沒有提供 WebView 內的電源按鈕。原生開關選擇器因此沒有動作。**App 開關與反向同步仍未測，完整路徑 NOT_ACCEPTED。**
+
+下一輪以這張已審閱的實際畫面辨識電源符號，對應單一實驗燈，再記錄 App 點擊造成的 HA 狀態變化及 HA 反向變化時的 App 畫面。圖片變化本身不會被當成開關語意；新畫面須逐一核對。
+
+本輪結束後的診斷 logcat 含有無法以 UTF-8 解碼的位元組，使後續獨立控制器階段未執行；驗收使用 `matter-final.json`，並非獨立控制器結果。已修正收集器以替代字元解碼並計數，診斷錯誤不再阻斷 App 快照。兩個測試容器、轉播程序及臨時網路均完成清理。
+
+## 前一輪：第二十六輪
 
 [第二十六輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47497702274)停在 App 的「Turn on Wi-Fi / Wi-Fi is required to search for devices」前置提示。App 階段 fabric 0、指定 Matter UDP 0，尚未進入配對或 Done 後的面板，因此這輪沒有驗證面板等待修正。[完整證據與雜湊](evidence/2026-12-05-smartlife-app/pairing-attempt-26.json)。
 

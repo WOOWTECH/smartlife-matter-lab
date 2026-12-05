@@ -26,7 +26,10 @@ for attempt in $(seq 1 20); do
   if curl --fail --silent http://127.0.0.1:18888/ >/dev/null; then break; fi
   sleep 1
 done
-python3 scripts/android_probe.py
+app_probe_exit=0
+python3 scripts/android_probe.py || app_probe_exit=$?
 if [[ "${SMARTLIFE_PAIRING_METHOD:-manual}" == "qr_then_android_control" || "${SMARTLIFE_PAIRING_METHOD:-manual}" == "qr_guest_dns_relay" ]]; then
   python3 scripts/android_matter_control.py
 fi
+
+exit "$app_probe_exit"

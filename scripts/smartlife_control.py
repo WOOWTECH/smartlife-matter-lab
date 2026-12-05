@@ -156,6 +156,13 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
         # The observed run25 transition was an empty miniapp WebView six seconds
         # after Done. Let that identified destination load; never tap empty content.
         miniapp = any(n.get('resource-id') == APP + ':id/miniapp_container' for n in root.iter('node'))
+        if miniapp and named and report.get('app_pairing_confirmed') and step.get('screen_image'):
+            from smartlife_visual import locate_power
+            raw_image = (Path('artifacts/smartlife-guest') / step['screen_image']).read_bytes()
+            if locate_power(raw_image):
+                from smartlife_visual_control import run as run_visual_control
+                run_visual_control(report, result, frame, adb)
+                return
         if miniapp and report.get('app_completion_ui_observed'):
             if panel_deadline is None:
                 panel_deadline = time.monotonic() + 90
