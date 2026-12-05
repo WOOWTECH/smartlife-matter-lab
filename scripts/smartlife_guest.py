@@ -10,6 +10,7 @@ import re
 import subprocess
 import time
 import xml.etree.ElementTree as ET
+from camera_input import public_control
 
 OUT = Path('artifacts/smartlife-guest')
 
@@ -77,6 +78,12 @@ def run():
     pairing_path = Path('runtime/matter/pairing.json')
     setup_code = json.loads(pairing_path.read_text())['manual_code'] if pairing_path.exists() else None
     qr_mode = os.environ.get('SMARTLIFE_PAIRING_METHOD') == 'qr'
+    camera_control = public_control()
+    if camera_control:
+        metadata = json.loads(Path('artifacts/qr-camera.json').read_text())
+        if not metadata.get('public_camera_control') or setup_code:
+            raise ValueError('Public camera screenshots require a public fixture and no Matter node')
+        report['experiment'] = 'public_camera_control_only_not_a_pairing_attempt'
     secrets = [setup_code] if setup_code else []
     if qr_mode and pairing_path.exists():
         secrets.append(json.loads(pairing_path.read_text())['qr_code'])
@@ -91,20 +98,25 @@ def run():
         for index in range(40 if setup_code else 20):
             # Camera preview contains a real pairing credential, so no screenshots
             # are retained after entering Scan in QR mode (including overlays).
-            root, labels = capture(index, secrets, screenshot=not (qr_mode and scan_requested))
+            root, labels = capture(index, secrets, screenshot=camera_control or not (qr_mode and scan_requested))
             packages = sorted({n.get('package') for n in root.iter('node') if n.get('package')})
             step = {'capture': f'{index:02d}', 'labels': labels, 'packages': packages}
             report['steps'].append(step)
             if 'com.tuya.smartlife' in packages:
                 report['app_ui_observed'] = True
             folded = {s.casefold() for s in labels}
-            if (qr_mode and scan_requested and not report.get('camera_preview_checked') and
+            if (qr_mode and scan_requested and not report.get('camera_preview_matches_expected_payload') and
+                    report.get('camera_preview_attempts', 0) < 3 and
                     any('Align the QR code/barcode' in label for label in labels)):
-                from camera_probe import inspect
-                preview = inspect(adb)
+                report['camera_preview_attempts'] = report.get('camera_preview_attempts', 0) + 1
+                try:
+                    from camera_probe import inspect
+                    preview = inspect(adb)
+                    report['camera_preview_matches_expected_payload'] = preview.get('matches_expected_payload', False)
+                except Exception as exc:
+                    report.setdefault('camera_diagnostic_errors', []).append(type(exc).__name__)
                 report['camera_preview_checked'] = True
-                report['camera_preview_matches_original_payload'] = preview.get('matches_original_node_payload', False)
-            if qr_mode and scan_requested and not code_submitted and any('Searching for devices' in label for label in labels):
+            if qr_mode and not camera_control and scan_requested and not code_submitted and any('Searching for devices' in label for label in labels):
                 code_submitted = True
                 report['qr_scan_search_observed'] = True
                 report['matter_pairing'] = 'real_camera_qr_search_observed_not_confirmed'
@@ -141,7 +153,7 @@ def run():
                     time.sleep(5)
                     continue
             pairing_active = code_submitted or (qr_mode and scan_requested)
-            if pairing_active:
+            if pairing_active and setup_code:
                 if any('Searching for devices' in label for label in labels) and not report.get('discovery_diagnostics_collected'):
                     from smartlife_diagnostics import discovery
                     discovery(adb)

@@ -4,10 +4,12 @@ import json
 import png
 import qrcode
 import cv2
+from camera_input import expected_payload, public_control
 
 root = Path('runtime/matter')
-payload = json.loads((root / 'pairing.json').read_text())['qr_code']
-if not payload.startswith('MT:'):
+root.mkdir(parents=True, exist_ok=True)
+payload = expected_payload()
+if not public_control() and not payload.startswith('MT:'):
     raise ValueError('Expected original Matter QR payload')
 qr = qrcode.QRCode(border=4, error_correction=qrcode.constants.ERROR_CORRECT_M)
 qr.add_data(payload)
@@ -32,9 +34,10 @@ decoded, _, _ = cv2.QRCodeDetector().detectAndDecode(cv2.imread(str(image)))
 if decoded != payload:
     raise RuntimeError('Rendered source QR does not decode to original node payload')
 Path('artifacts/qr-camera.json').write_text(json.dumps({
-    'source': 'Actual RiDDiX commissioning.qrPairingCode, unchanged',
+    'source': 'Public non-Matter camera control' if public_control() else 'Actual RiDDiX commissioning.qrPairingCode, unchanged',
+    'public_camera_control': public_control(),
     'camera': 'Android Emulator imagefile back camera',
     'resolution': [width, height], 'qr_square_pixels': size,
-    'source_image_decodes_to_original_payload': True, 'qr_image_uploaded': False,
+    'source_image_decodes_to_expected_payload': True, 'qr_image_uploaded': False,
     'scan_result': 'Must be observed in the real Smart Life UI'}, indent=2))
-print('Prepared private real-node QR image for emulator camera.')
+print('Prepared and decoded camera input; source type is recorded in qr-camera.json.')

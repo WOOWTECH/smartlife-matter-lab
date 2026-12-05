@@ -27,6 +27,10 @@ on:
         type: choice
         options: [manual, qr]
         default: manual
+      camera_control:
+        description: 'Public non-Matter QR camera diagnostic only; requires qr and matter_pairing=false'
+        type: boolean
+        default: false
       apk_url:
         description: 'Optional HTTPS URL for international com.tuya.smartlife APK; leave empty for Google Play setup'
         type: string
@@ -58,6 +62,7 @@ jobs:
       SMARTLIFE_DNS_PROXY: ${{ inputs.matter_dns_proxy }}
       SMARTLIFE_ROUTABLE_ONLY: ${{ inputs.matter_routable_only }}
       SMARTLIFE_PAIRING_METHOD: ${{ inputs.pairing_method }}
+      SMARTLIFE_CAMERA_CONTROL: ${{ inputs.camera_control }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,6 +72,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts runtime
+          if [[ "$SMARTLIFE_CAMERA_CONTROL" == "true" ]]; then
+            test "$SMARTLIFE_MATTER_PAIRING" == "false"
+            test "$SMARTLIFE_PAIRING_METHOD" == "qr"
+          fi
           df -h .
           test -e /dev/kvm
           sudo chmod a+rw /dev/kvm
@@ -83,7 +92,7 @@ jobs:
       - name: Prepare isolated HA and Matter images when requested
         run: python3 scripts/matter_stack.py prepare
       - name: Prepare real Matter node and private QR before camera boot
-        if: inputs.matter_pairing && inputs.pairing_method == 'qr'
+        if: (inputs.matter_pairing || inputs.camera_control) && inputs.pairing_method == 'qr'
         run: |
           python3 scripts/matter_stack.py start
           python3 scripts/prepare_qr.py
@@ -109,6 +118,9 @@ jobs:
       - name: Assert real Smart Life pairing evidence when requested
         if: always() && inputs.matter_pairing
         run: python3 scripts/acceptance.py
+      - name: Assert public camera control when requested
+        if: always() && inputs.camera_control
+        run: python3 scripts/camera_acceptance.py
       - name: Upload task evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

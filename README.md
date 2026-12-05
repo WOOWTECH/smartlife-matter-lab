@@ -10,6 +10,8 @@
 
 第十三輪改用原始 QR 相機輸入，Smart Life 一直停在掃碼頁，沒有開始配對；fabric 0。日誌確認相機已初始化，但這輪未量測預覽能否解碼，因此不能判定 QR 配對本身失敗。[第十三輪證據](evidence/2026-12-05-smartlife-app/pairing-attempt-13.json)。後續縮小 QR 留白，並增加來源圖片與實際相機預覽的獨立解碼檢查，只保存布林結果與座標，不保存預覽影像或配對內容。
 
+第十四輪已獨立解碼來源圖片，內容與節點原始 QR 相同；但首次相機預覽沒有偵測到 QR，App 仍停在 scanner、fabric 0。這定位到尚未驗證的相機呈現環節，不足以判定 QR 配對或 Smart Life 支援性。[第十四輪證據](evidence/2026-12-05-smartlife-app/pairing-attempt-14.json)。
+
 ## 較早的 App 配對紀錄
 
 [第八輪實測](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47470434605)已啟動 HA Core 2026.9.1 + RiDDiX 2.1.0，匯出一個測試燈，授予 App 必要藍牙／位置權限，並輸入節點實際產生的配對碼。Smart Life 開始搜尋，最後顯示 **Error 3007 / Device Pairing Timeout**；Matter fabric 仍為 0、HA 燈仍為 off。這輪未遇到帳號登入或裝置憑證警告。
@@ -126,3 +128,5 @@ IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節�
 `matter_routable_only` 必須搭配 ULA，在這台拋棄式 runner 的 Hub 啟動前暫移 link-local 位址，使真實節點只廣播可路由位址；結束時先停容器，再恢復原 link-local、移除新增 ULA。此選項僅供 CI 診斷，未對任何個人手機或正式網路執行。
 
 `pairing_method=qr` 使用節點原始 QR payload，預先產生只存於 runtime 的圖片，以 Android 官方 `-camera-back imagefile:...` 餵給真正相機，讓 Smart Life 自己掃碼。這與手動碼對照發現方式資訊的差異，不注入或偽造 App 配對回應。進入 Scan 後不保存任何截圖，避免相機預覽洩漏 QR；文字仍做輸入遮蔽，配對結果以 App UI XML、fabric 及 HA 狀態判定。
+
+`camera_control=true` 需搭配 `pairing_method=qr`、`matter_pairing=false`，只把公開文字 `WOOW CAMERA PROBE 20261205` 送入相機。此模式不啟動 HA／Matter，允許保留公開圖的預覽截圖；其 `camera-acceptance.json` 只驗收相機呈現，Smart Life 配對始終為 NOT_RUN。一般真實 QR 模式仍不保存掃碼後截圖。預覽檢查最多三次，診斷例外不會中止 App 操作。
