@@ -12,7 +12,7 @@ import socket
 import struct
 import threading
 import time
-from zeroconf import IPVersion, ServiceBrowser, Zeroconf
+from zeroconf import IPVersion, ServiceBrowser, ServiceInfo, Zeroconf
 
 OUT = Path('artifacts/matter-network-host.json')
 TRIGGER = Path('runtime/matter/enable-reflector')
@@ -120,22 +120,83 @@ def reflect():
             save()
 
 
+def proxy(source):
+    """Re-announce a discovered real node, retaining SRV/TXT/addresses/subtypes."""
+    responders = []
+    with LOCK:
+        REPORT['dns_proxy'] = {'status': 'waiting_for_android_baseline'}
+        save()
+    try:
+        while not STOP.wait(0.2):
+            if Path('runtime/matter/enable-dns-proxy').exists():
+                break
+        if STOP.is_set():
+            return
+        with LOCK:
+            names = [name for name, info in REPORT['services'].items() if info['port'] == 15540]
+        if len(names) != 1:
+            raise RuntimeError('Expected exactly one real lab node before DNS-SD proxy')
+        info = source.get_service_info('_matterc._udp.local.', names[0], timeout=5000)
+        if info is None:
+            raise RuntimeError('Real lab node no longer resolves')
+        discriminator = int(info.properties[b'D'])
+        vendor = int(info.properties[b'VP'].split(b'+')[0])
+        types = ['_matterc._udp.local.',
+                 f'_S{discriminator >> 8}._sub._matterc._udp.local.',
+                 f'_L{discriminator}._sub._matterc._udp.local.',
+                 f'_V{vendor}._sub._matterc._udp.local.',
+                 '_CM._sub._matterc._udp.local.']
+        addresses = info.addresses_by_version(IPVersion.All)
+        for service_type in types:
+            responder = Zeroconf(ip_version=IPVersion.V4Only)
+            copy = ServiceInfo(service_type, info.name, addresses=addresses,
+                               port=info.port, weight=info.weight, priority=info.priority,
+                               properties=info.properties, server=info.server)
+            responders.append((responder, copy))
+            responder.register_service(copy, cooperating_responders=True)
+        with LOCK:
+            REPORT['dns_proxy'].update(status='active', service_name=info.name,
+                                      service_types=types, srv_txt_addresses_unchanged=True)
+            save()
+        while not STOP.wait(1):
+            pass
+    except Exception as exc:
+        with LOCK:
+            REPORT['dns_proxy'].update(status='error', error_type=type(exc).__name__)
+            save()
+    finally:
+        for responder, info in responders:
+            try:
+                responder.unregister_service(info)
+            finally:
+                responder.close()
+        with LOCK:
+            if REPORT['dns_proxy']['status'] != 'error':
+                REPORT['dns_proxy']['status'] = 'stopped'
+            save()
+
+
 def main():
     for sig in (signal.SIGTERM, signal.SIGINT):
         signal.signal(sig, lambda *_: STOP.set())
     zc = Zeroconf(ip_version=IPVersion.V4Only)
     browser = ServiceBrowser(zc, '_matterc._udp.local.', Listener())
-    worker = None
+    workers = []
     if os.environ.get('SMARTLIFE_MDNS_REFLECTOR', '').lower() == 'true':
         worker = threading.Thread(target=reflect, daemon=True)
         worker.start()
+        workers.append(worker)
+    if os.environ.get('SMARTLIFE_DNS_PROXY', '').lower() == 'true':
+        worker = threading.Thread(target=proxy, args=(zc,), daemon=True)
+        worker.start()
+        workers.append(worker)
     save()
     try:
         while not STOP.wait(1):
             pass
     finally:
-        if worker:
-            worker.join(timeout=5)
+        for worker in workers:
+            worker.join(timeout=20)
         browser.cancel()
         zc.close()
         save()

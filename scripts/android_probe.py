@@ -5,10 +5,10 @@ def adb(*args,check=True,binary=False):
  r=subprocess.run(['adb',*args],capture_output=True,text=not binary,timeout=180)
  if check and r.returncode:raise RuntimeError('adb '+args[0]+': '+str(r.stdout)[-1200:]+str(r.stderr)[-1200:])
  return r.stdout
-def matter_discovery(stage):
+def matter_discovery(stage, service_type='_matterc._udp.'):
  adb('shell','am','force-stop','io.woowtech.matterlab.probe')
  adb('shell','run-as','io.woowtech.matterlab.probe','rm','-f','files/matter-probe.json')
- adb('shell','am','start','-n','io.woowtech.matterlab.probe/.MatterProbe')
+ adb('shell','am','start','-n','io.woowtech.matterlab.probe/.MatterProbe','--es','service_type',service_type)
  result={}; deadline=time.monotonic()+60
  while time.monotonic()<deadline:
   try:result=json.loads(adb('shell','run-as','io.woowtech.matterlab.probe','cat','files/matter-probe.json',check=False))
@@ -54,11 +54,20 @@ try:
    report['pregranted_lab_permissions']={permission:bool(re.search(re.escape(permission)+r': granted=true',package_state)) for permission in required}
    report['location_setting']=adb('shell','cmd','location','is-location-enabled',check=False).strip()
   if os.environ.get('SMARTLIFE_MATTER_PAIRING','').lower()=='true':
+   matter_discovery('udp-control', '_matterlab._udp.')
    matter_discovery('baseline')
    if os.environ.get('SMARTLIFE_MDNS_REFLECTOR','').lower()=='true':
     Path('runtime/matter/enable-reflector').touch()
     time.sleep(2)
     matter_discovery('reflected')
+   if os.environ.get('SMARTLIFE_DNS_PROXY','').lower()=='true':
+    Path('runtime/matter/enable-dns-proxy').touch()
+    deadline=time.monotonic()+30
+    while time.monotonic()<deadline:
+     host=json.loads((OUT/'matter-network-host.json').read_text())
+     if host.get('dns_proxy',{}).get('status') in ('active','error'):break
+     time.sleep(1)
+    matter_discovery('dns-proxy')
   adb('shell','monkey','-p','com.tuya.smartlife','-c','android.intent.category.LAUNCHER','1');time.sleep(15)
   adb('shell','uiautomator','dump','/sdcard/lab-window.xml');adb('pull','/sdcard/lab-window.xml',str(OUT/'smartlife-ui.xml'))
   (OUT/'smartlife.png').write_bytes(adb('exec-out','screencap','-p',binary=True))

@@ -10,9 +10,11 @@
 
 <img src="evidence/2026-12-05-smartlife-app/pairing-timeout-3007.png" width="250" alt="實際 Smart Life Error 3007 配對逾時畫面">
 
-[完整操作與結果證據](evidence/2026-12-05-smartlife-app/pairing-attempt-8.json)。[Tuya SDK 文件](https://developer.tuya.com/en/docs/app-development/matter_device_pair?id=Kcr7qt6rp3hi6)將 3007 定義為建立 PASE session 逾時，不能單憑它認定是帳號、憑證或橋接器不支援。runner 僅有 IPv6 link-local 位址；正在驗證模擬器到節點廣播位址的路由，以及加入測試 ULA 後是否改善。
+[完整操作與結果證據](evidence/2026-12-05-smartlife-app/pairing-attempt-8.json)。[Tuya SDK 文件](https://developer.tuya.com/en/docs/app-development/matter_device_pair?id=Kcr7qt6rp3hi6)將 3007 定義為建立 PASE session 逾時，不能單憑它認定是帳號、憑證或橋接器不支援。該輪 runner 僅有 IPv6 link-local 位址；後續已測試增加 ULA，結果見下方。
 
 第九輪加入 runner IPv6 ULA 後，結果仍是 3007。Android 的實際 `_matterc._udp` 探針沒有發現服務；tcpdump 已確認啟動、156 個封包、核心丟包 0，沒有 Matter UDP 15540 / 5540 封包。[第九輪證據](evidence/2026-12-05-smartlife-app/pairing-attempt-9.json)。此結果尚不足以區分 Hub 廣播與模擬器轉送問題，不能據此判定 Smart Life 不支援這個節點。
+
+[第十輪](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47474119580)確認節點 **running、IPv4 / IPv6 UDP 15540 均在監聽**，主機解析到真正 Matter 服務、CM=1、測試 ULA 與 port。轉送器原封轉送 36 個 mDNS 封包後，Android 仍無服務，App 仍是 3007、fabric 0。[前後對照證據](evidence/2026-12-05-smartlife-app/pairing-attempt-10.json)。新驗收步驟因此正確將這輪 CI 標為失敗；不表示 App 安裝或證據收集失敗。
 
 ## 真正 Smart Life App 的進展
 
@@ -112,3 +114,5 @@ IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節�
 `matter_ipv6_ula` 是隔離 runner 的可選路由實驗：在 Hub 啟動前加入 `fd00:574f:4f57::1/128`，讓節點真的廣播該位址；結束時移除。Android 額外探針直接發現 `_matterc._udp`，對解析出的每個位址量測同主機專用 UDP echo，結果保存為 `matter-discovery-android.json`。這不會修改 Smart Life 或代替它配對。
 
 `matter_mdns_reflector` 是下一個可選隔離實驗：先用 Android 探針量測原始 Matter DNS-SD，再在 runner 實體介面與 loopback 之間原封轉送 IPv4 mDNS，重測後才由 Smart Life 配對。它不修改 App、配對碼或 Matter 認證。主機只保存標準 DNS-SD 公開欄位及封包計數；所有程序隨這輪結束。`acceptance.json` 將 SL-01 配對結果與控制／反向同步分開，後兩項在沒有證據時保持未執行。
+
+`matter_dns_proxy` 使用不同的 DNS-SD 回應器重新發布主機已發現的**同一真實節點**；保留服務名稱、SRV port、TXT 與 IPv4/IPv6 位址，並由真實 discriminator 產生標準 discovery subtype。它只改廣播回應方式，沒有替換 Matter 裝置或完成任何配對。在此前另測 `_matterlab._udp` 作為一般 UDP 服務對照。

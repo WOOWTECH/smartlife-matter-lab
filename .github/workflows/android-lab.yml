@@ -14,6 +14,10 @@ on:
         description: 'Compare real Matter discovery before/after runner mDNS reflection, then retry Smart Life'
         type: boolean
         default: false
+      matter_dns_proxy:
+        description: 'Compare UDP control and real Matter discovery before/after DNS-SD proxy, then retry Smart Life'
+        type: boolean
+        default: false
       apk_url:
         description: 'Optional HTTPS URL for international com.tuya.smartlife APK; leave empty for Google Play setup'
         type: string
@@ -42,6 +46,7 @@ jobs:
       SMARTLIFE_MATTER_PAIRING: ${{ inputs.matter_pairing }}
       SMARTLIFE_IPV6_ULA: ${{ inputs.matter_ipv6_ula }}
       SMARTLIFE_MDNS_REFLECTOR: ${{ inputs.matter_mdns_reflector }}
+      SMARTLIFE_DNS_PROXY: ${{ inputs.matter_dns_proxy }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

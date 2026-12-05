@@ -73,7 +73,9 @@ public class MatterProbe extends Activity {
         view.setText("Discovering actual Matter commissionable nodes.\nThis probe does not pair devices.");
         setContentView(view);
         set("completed", false);
-        set("service_type", "_matterc._udp.");
+        String serviceType = getIntent().getStringExtra("service_type");
+        if (serviceType == null) serviceType = "_matterc._udp.";
+        set("service_type", serviceType);
         set("services", services);
         try {
             WifiManager wifi = (WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
@@ -95,7 +97,7 @@ public class MatterProbe extends Activity {
                     });
                 }
             };
-            manager.discoverServices("_matterc._udp.", NsdManager.PROTOCOL_DNS_SD, listener);
+            manager.discoverServices(serviceType, NsdManager.PROTOCOL_DNS_SD, listener);
         } catch (Exception e) { set("error", e.getClass().getSimpleName()); }
         new Handler(getMainLooper()).postDelayed(() -> {
             try { manager.stopServiceDiscovery(listener); } catch (Exception ignored) {}

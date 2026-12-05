@@ -1,0 +1,123 @@
+{
+  "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47474119580",
+  "tested_commit": "bfa85e59fb35ba61950893601dd6d16614353ff4",
+  "artifact_id": 15913780726,
+  "artifact_sha256": "c2e3a733312369ababa24f4cadc8a0f9111316df6aedf29e213880ef2f64dc02",
+  "experiment": "Real Matter DNS-SD before/after unchanged IPv4 mDNS reflection",
+  "matter_udp_packets": 0,
+  "matter-startup-check": {
+    "bridge_status": "running",
+    "status_reason": "",
+    "configured_port": 15540,
+    "device_count": 1,
+    "udp_listeners": [
+      "UNCONN 0      0                                 0.0.0.0:15540 0.0.0.0:*",
+      "UNCONN 0      0                                    [::]:15540    [::]:*"
+    ]
+  },
+  "matter-host-baseline": {
+    "services": {
+      "E53680F47F821137._matterc._udp.local.": {
+        "server": "06FFD92C5DDB0000.local.",
+        "port": 15540,
+        "addresses": [
+          "10.0.130.127",
+          "fd00:574f:4f57::1",
+          "fe80::4ff:d9ff:fe2c:5ddb"
+        ],
+        "public_discovery_txt": {
+          "DT": "269",
+          "D": "3315",
+          "CM": "1",
+          "VP": "65521+32768"
+        }
+      }
+    },
+    "reflector": {
+      "status": "waiting_for_android_baseline",
+      "forwarded": {}
+    }
+  },
+  "matter-discovery-baseline": {
+    "completed": true,
+    "service_type": "_matterc._udp.",
+    "services": [],
+    "discovery_started": true,
+    "stage": "baseline"
+  },
+  "matter-discovery-reflected": {
+    "completed": true,
+    "service_type": "_matterc._udp.",
+    "services": [],
+    "discovery_started": true,
+    "stage": "reflected"
+  },
+  "matter-network-host": {
+    "services": {
+      "E53680F47F821137._matterc._udp.local.": {
+        "server": "06FFD92C5DDB0000.local.",
+        "port": 15540,
+        "addresses": [
+          "10.0.130.127",
+          "fd00:574f:4f57::1",
+          "fe80::4ff:d9ff:fe2c:5ddb"
+        ],
+        "public_discovery_txt": {
+          "DT": "269",
+          "D": "3315",
+          "CM": "1",
+          "VP": "65521+32768"
+        }
+      }
+    },
+    "reflector": {
+      "status": "stopped",
+      "forwarded": {
+        "physical_to_loopback": 36
+      },
+      "interfaces": [
+        "10.0.130.127",
+        "127.0.0.1"
+      ],
+      "packet_bytes_modified": false
+    }
+  },
+  "matter-final": {
+    "at": 1796442276.8181257,
+    "fabric_count": 0,
+    "bridge_status": "running",
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "matter-cleanup": {
+    "run": "47474119580",
+    "containers": [
+      "woow-smartlife-ha-47474119580",
+      "woow-smartlife-hub-47474119580"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "enp39s0",
+      "removed": true
+    },
+    "status": "stopped"
+  },
+  "acceptance": {
+    "SL-01": "FAIL",
+    "app_pairing": "failed_app_error_3007",
+    "app_error": "3007",
+    "fabric_count": 0,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "app": {
+    "matter_pairing": "failed_app_error_3007",
+    "app_error_code": "3007",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "status": "pairing_failed"
+  }
+}
