@@ -24,7 +24,7 @@ IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節�
 
 ## 啟動環境
 
-在 **Actions → Android Smart Life lab readiness → Run workflow** 手動啟動。沒有排程或 push 自動啟動；同時最多一輪，25 分鐘上限，產物保留 7 天。私有 repo 的 GitHub runner 會使用帳號的 Actions 額度。
+在 **Actions → Android Smart Life lab readiness → Run workflow** 手動啟動。沒有排程或 push 自動啟動；同時最多一輪，25 分鐘上限，產物保留 7 天。此 repo 已依擁有者指示改為公開；僅執行沒有個人帳號的隔離測試。
 
 預設使用 Ubuntu 24.04、KVM、Android API 35 x86_64、Google Play Store 系統映像。所有 action 固定到已查核的 commit。GitHub Token 只有讀取程式碼的權限，不交給 Android；提供給設定工作的個人 Token 未加入 repo 或 Secrets。
 
@@ -37,6 +37,8 @@ IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節�
 - `apk_certificate_sha256`：從可信來源獨立核對的發行者憑證 SHA-256。
 
 程式會檢查檔案雜湊、Android 簽章和 package name，才安裝及啟動。僅支援單一 APK；split APK / APK bundle 需另做安裝流程。不要把密碼填入 workflow input。沒有 APK 時，Google Play 登入需要帳號持有人操作；此流程不建立帳號或猜測登入資訊。
+
+提供 APK 後會進一步執行 `scripts/smartlife_guest.py`，依畫面上可見的按鈕操作訪客模式與新增裝置，保存逐步 UI XML 和截圖。遇到帳號表單或未識別的畫面時停止並記錄；這個公開 workflow 不接收個人帳號或密碼。[Tuya 官方文件列有訪客模式](https://developer.tuya.com/en/docs/iot/user-manual-for-tuya-smart-v3177?id=K9obrofrfk4sk)，但是否能操作 Matter 必須由實測判定。
 
 ## 會真正量測什麼
 

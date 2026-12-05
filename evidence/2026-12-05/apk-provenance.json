@@ -1,0 +1,15 @@
+{
+  "source_url": "https://pool.apk.aptoide.com/apk413/com-tuya-smartlife-798-73574641-fcffc92a057854a1a66bca89c2201db1.apk",
+  "version_name": "7.2.3",
+  "version_code": 798,
+  "package": "com.tuya.smartlife",
+  "size": 157176681,
+  "sha256": "acafbecae5621d27db421d03ba3bcf10749b3591951ba4eeda793c6228a26a6d",
+  "md5": "fcffc92a057854a1a66bca89c2201db1",
+  "expected_certificate_sha256": "0fc361999cc0c35ba8aca57daa5593a20cf55727702ea85ad7b3228949f888fe",
+  "distribution": "Aptoide mirror, not an official Tuya direct download",
+  "certificate_reference": "https://www.apkmirror.com/apk/volcano-technology-limited/smart-life-smart-living/smart-life-smart-living-3-5-1-release/smart-life-smart-living-3-5-1-android-apk-download/",
+  "signature_entries": [
+    "META-INF/BNDLTOOL.RSA"
+  ]
+}

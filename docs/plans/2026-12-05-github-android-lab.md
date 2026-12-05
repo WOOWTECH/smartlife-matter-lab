@@ -14,3 +14,5 @@
 6. Correct observed implementation failures, record actual limitations and keep Smart Life login/pairing as not_run until proven.
 
 Execution: continue in the current authorized session. No new runtime or dependency tree is installed on pi1.
+
+Follow-up authorized by owner: review history, make the repository public, obtain a publisher-signed international APK, execute visible guest-mode UI actions on disposable Android, and inspect where real Matter pairing becomes available or blocked. Keep personal credentials out of this public workflow. Add HA/Matter services only when the actual app flow can use them.
