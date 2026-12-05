@@ -242,6 +242,14 @@ def run():
                     time.sleep(5)
                     continue
             pairing_active = code_submitted or (qr_mode and scan_requested)
+            if pairing_active:
+                from smartlife_control import pairing_failure
+                failure = pairing_failure(labels)
+                if failure:
+                    report.update(failure)
+                    report['status'] = 'pairing_failed'
+                    step['action'] = 'stop_visible_pairing_failure_without_input'
+                    break
             if pairing_active and setup_code:
                 if any('Searching for devices' in label for label in labels) and not report.get('discovery_diagnostics_collected'):
                     from smartlife_diagnostics import discovery
@@ -256,12 +264,6 @@ def run():
                     continue_app(report, index + 1, secrets, capture, choose, tap, adb)
                     report['status'] = report['post_fabric']['status']
                     break
-            error_label = next((label for label in labels if re.fullmatch(r'Error \d+', label)), None)
-            if pairing_active and error_label:
-                report['app_error_code'] = error_label.split()[-1]
-                report['matter_pairing'] = 'failed_app_error_' + report['app_error_code']
-                report['status'] = 'pairing_failed'
-                break
             if add_requested and any('matter' in s.casefold() for s in labels):
                 report['matter_option_observed'] = True
             # Stop on account forms; this public job never handles passwords/OTP.

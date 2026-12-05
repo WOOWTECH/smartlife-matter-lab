@@ -21,7 +21,7 @@ for bad in ['unknown','light_ct,light_ct','../light_ct']:
     else:raise AssertionError('Untrusted profile selection accepted')
 
 
-def case(*,lost=False,foreign=False,missing=False,sensor=False,humidifier=False,reverse_already=False):
+def case(*,lost=False,foreign=False,missing=False,sensor=False,humidifier=False,reverse_already=False,dimmable=False):
     initial=Path.cwd();clock=[0.0];trace=[];frames=[]
     state={'state':'21.5' if sensor else 'off'}
     attributes={'humidity':40} if humidifier else {}
@@ -30,6 +30,8 @@ def case(*,lost=False,foreign=False,missing=False,sensor=False,humidifier=False,
              'kind':'sensor' if sensor else 'light_onoff','values':[23.5,18.5]}
     if humidifier:
         profile.update(id='humidifier',entity_id='humidifier.lab_humidifier',kind='humidifier')
+    if dimmable:
+        profile.update(id='light_dimmable',entity_id='light.lab_dimmable',kind='light_dimmable')
     if reverse_already:
         assert sensor
         profile['values']=[21.5,18.5]
@@ -111,4 +113,10 @@ _,data,trace,_=case(humidifier=True)
 writes=[t for t in trace if isinstance(t,tuple)]
 assert [t[1].rsplit('/',1)[-1] for t in writes]==['turn_on','set_humidity','turn_off'],writes
 assert writes[0][3]=='off' and writes[-1][3]=='on','Reverse power test did not change state'
+_,data,trace,_=case(dimmable=True)
+assert trace[:2]==['tap','tap'] and len(trace)==4
+assert [c['status'] for c in data['checks'][:3]]==[
+    'PASS_HA_TRANSITION','NOT_TESTED_CONTROL_NOT_IDENTIFIED','PASS_HA_TRANSITION']
+assert data['status']=='PARTIAL_CONTROLS_REQUIRE_REVIEW'
+assert all(not c.get('ha_api_write') for c in data['checks'] if c.get('direction')!='ha_to_app')
 print('PASS: profile allowlist, command timeout/no retry/no HA write, fresh failure frame, foreground and missing-control rejection, phase ordering, sensor-only updates')

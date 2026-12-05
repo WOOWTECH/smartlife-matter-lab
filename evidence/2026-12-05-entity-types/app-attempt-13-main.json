@@ -1,0 +1,1880 @@
+{
+  "schema_version": 1,
+  "status": "REVIEWED_FOUR_OF_13_ONE_NEW_BASIC_FUNCTIONAL_PASS",
+  "scope": "Real Smart Life software-lab evidence review; original red CI and NOT_ACCEPTED remain unchanged. These four profiles only; nine others have a separate report.",
+  "run": {
+    "id": 47530710193,
+    "head": "f72e4b9201fceb475d7d9b49aff68e0f461746e3"
+  },
+  "artifact": {
+    "id": 15939376491,
+    "zip_sha256": "ad6e1cfefc8e942e7371157a330796dda960723e6a810e0097f8f73e6db8e0e4",
+    "zip_bytes": 36574709
+  },
+  "batch_source_sha256": "c0e87601775433120c981af4ffd2a31bf80b8d94f355a4ed55ddbacc8435c86d",
+  "all_13_declared_case_file_hashes_verified": 691,
+  "topology": "standalone",
+  "environment": "Smart Life7.2.3 Android35 guest USA, actual HA fixture/RiDDiX2.1.0; no personal account, physical device, HAOS or independent-controller substitution.",
+  "profiles": [
+    {
+      "profile": "light_onoff",
+      "reviewed_status": "PASS_SINGLE_ONOFF_FUNCTIONAL_FEASIBILITY",
+      "interpretation": "App grey rocker→turquoise→grey accompanies causal HA off→on→off. HA-only on→off produces the same corresponding coloured/grey rocker in two fresh frames per phase. No App input during reverse.",
+      "app_pairing_confirmed": true,
+      "manual_input_matched_generated_code": true,
+      "personal_account_login": "not_run",
+      "raw_app_status": "FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "checks": [
+        {
+          "name": "app_power_on",
+          "status": "PASS_HA_TRANSITION",
+          "before_capture": "15",
+          "after_capture": "16",
+          "target": {
+            "point": [
+              540,
+              1254
+            ],
+            "method": "reviewed_native_HomeScene_switch",
+            "label": "HomeScene_SwitchView_Switch",
+            "bounds": [
+              367,
+              894,
+              713,
+              1614
+            ],
+            "accessibility_clickable": "false"
+          },
+          "ha_api_write": false,
+          "tap_at": 1796482168.8484094,
+          "tap_returned_at": 1796482168.8715289,
+          "after_image_sha256": "b5b0523bfe2a8206eed40e1534e34fe4364fce7482c1fe571d3a1e897cfea25b",
+          "before": {
+            "at": 1796482168.6177008,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "off",
+            "brightness": null,
+            "entity_id": "light.lab_onoff",
+            "ha_attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": null,
+              "supported_features": 0
+            }
+          },
+          "after": {
+            "at": 1796482173.3776007,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "on",
+            "brightness": null,
+            "entity_id": "light.lab_onoff",
+            "ha_attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": "onoff",
+              "supported_features": 0
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796482168.8750796,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "off",
+              "brightness": null,
+              "entity_id": "light.lab_onoff",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "onoff"
+                ],
+                "color_mode": null,
+                "supported_features": 0
+              }
+            },
+            {
+              "at": 1796482169.8789256,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "light.lab_onoff",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "onoff"
+                ],
+                "color_mode": "onoff",
+                "supported_features": 0
+              }
+            },
+            {
+              "at": 1796482170.8833892,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "light.lab_onoff",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "onoff"
+                ],
+                "color_mode": "onoff",
+                "supported_features": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "app_power_off",
+          "status": "PASS_HA_TRANSITION",
+          "before_capture": "17",
+          "after_capture": "18",
+          "target": {
+            "point": [
+              540,
+              1254
+            ],
+            "method": "reviewed_native_HomeScene_switch",
+            "label": "HomeScene_SwitchView_Switch",
+            "bounds": [
+              367,
+              894,
+              713,
+              1614
+            ],
+            "accessibility_clickable": "false"
+          },
+          "ha_api_write": false,
+          "tap_at": 1796482174.3743038,
+          "tap_returned_at": 1796482174.3975344,
+          "after_image_sha256": "ea16c70dc65b710c7b065ee347c3affd2bf6d3083d1742f71be5c536f6f71993",
+          "before": {
+            "at": 1796482174.12504,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "on",
+            "brightness": null,
+            "entity_id": "light.lab_onoff",
+            "ha_attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": "onoff",
+              "supported_features": 0
+            }
+          },
+          "after": {
+            "at": 1796482178.829932,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "off",
+            "brightness": null,
+            "entity_id": "light.lab_onoff",
+            "ha_attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": null,
+              "supported_features": 0
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796482174.4011142,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "light.lab_onoff",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "onoff"
+                ],
+                "color_mode": "onoff",
+                "supported_features": 0
+              }
+            },
+            {
+              "at": 1796482175.404931,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "off",
+              "brightness": null,
+              "entity_id": "light.lab_onoff",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "onoff"
+                ],
+                "color_mode": null,
+                "supported_features": 0
+              }
+            },
+            {
+              "at": 1796482176.409064,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "off",
+              "brightness": null,
+              "entity_id": "light.lab_onoff",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "onoff"
+                ],
+                "color_mode": null,
+                "supported_features": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "ha_to_app_light.turn_on",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "light.turn_on",
+          "body": {},
+          "started_at": 1796482179.0567698,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "before": {
+            "at": 1796482179.060422,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "off",
+            "brightness": null,
+            "entity_id": "light.lab_onoff",
+            "ha_attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": null,
+              "supported_features": 0
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796482179.0654836,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "light.lab_onoff",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "onoff"
+                ],
+                "color_mode": "onoff",
+                "supported_features": 0
+              }
+            },
+            {
+              "at": 1796482180.0694306,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "light.lab_onoff",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "onoff"
+                ],
+                "color_mode": "onoff",
+                "supported_features": 0
+              }
+            }
+          ],
+          "captures": [
+            {
+              "capture": "19",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "Light123",
+                "HomeScene_TipView",
+                "Long press to edit switch name",
+                "HomeScene_TipView_CloseIcon",
+                "HomeScene_SwitchView_Switch",
+                "Switch"
+              ],
+              "snapshot": {
+                "at": 1796482183.5516145,
+                "fabric_count": 1,
+                "commissioned": true,
+                "bridge_status": "running",
+                "ha_state": "on",
+                "brightness": null,
+                "entity_id": "light.lab_onoff",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "onoff"
+                  ],
+                  "color_mode": "onoff",
+                  "supported_features": 0
+                }
+              },
+              "image_sha256": "b5b0523bfe2a8206eed40e1534e34fe4364fce7482c1fe571d3a1e897cfea25b",
+              "seconds_after_ha_command": 4.494845
+            },
+            {
+              "capture": "20",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "Light123",
+                "HomeScene_TipView",
+                "Long press to edit switch name",
+                "HomeScene_TipView_CloseIcon",
+                "HomeScene_SwitchView_Switch",
+                "Switch"
+              ],
+              "snapshot": {
+                "at": 1796482186.327735,
+                "fabric_count": 1,
+                "commissioned": true,
+                "bridge_status": "running",
+                "ha_state": "on",
+                "brightness": null,
+                "entity_id": "light.lab_onoff",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "onoff"
+                  ],
+                  "color_mode": "onoff",
+                  "supported_features": 0
+                }
+              },
+              "image_sha256": "b5b0523bfe2a8206eed40e1534e34fe4364fce7482c1fe571d3a1e897cfea25b",
+              "seconds_after_ha_command": 7.270965
+            }
+          ],
+          "target_udp_headers_in_capture_window": 3,
+          "packet_scope_note": "Headers only; do not infer command contents, a subscription absence, or root cause."
+        },
+        {
+          "name": "ha_to_app_light.turn_off",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "light.turn_off",
+          "body": {},
+          "started_at": 1796482188.5740566,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "before": {
+            "at": 1796482188.577518,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "on",
+            "brightness": null,
+            "entity_id": "light.lab_onoff",
+            "ha_attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": "onoff",
+              "supported_features": 0
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796482188.5815244,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "off",
+              "brightness": null,
+              "entity_id": "light.lab_onoff",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "onoff"
+                ],
+                "color_mode": null,
+                "supported_features": 0
+              }
+            },
+            {
+              "at": 1796482189.5851536,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "off",
+              "brightness": null,
+              "entity_id": "light.lab_onoff",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "onoff"
+                ],
+                "color_mode": null,
+                "supported_features": 0
+              }
+            }
+          ],
+          "captures": [
+            {
+              "capture": "21",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "Light123",
+                "HomeScene_TipView",
+                "Long press to edit switch name",
+                "HomeScene_TipView_CloseIcon",
+                "HomeScene_SwitchView_Switch",
+                "Switch"
+              ],
+              "snapshot": {
+                "at": 1796482193.1063175,
+                "fabric_count": 1,
+                "commissioned": true,
+                "bridge_status": "running",
+                "ha_state": "off",
+                "brightness": null,
+                "entity_id": "light.lab_onoff",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "onoff"
+                  ],
+                  "color_mode": null,
+                  "supported_features": 0
+                }
+              },
+              "image_sha256": "f9b60817e4807537793e23b07a95084e09475954f073c5d98b914b824a38398b",
+              "seconds_after_ha_command": 4.532261
+            },
+            {
+              "capture": "22",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "Light123",
+                "HomeScene_TipView",
+                "Long press to edit switch name",
+                "HomeScene_TipView_CloseIcon",
+                "HomeScene_SwitchView_Switch",
+                "Switch"
+              ],
+              "snapshot": {
+                "at": 1796482195.8593783,
+                "fabric_count": 1,
+                "commissioned": true,
+                "bridge_status": "running",
+                "ha_state": "off",
+                "brightness": null,
+                "entity_id": "light.lab_onoff",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "onoff"
+                  ],
+                  "color_mode": null,
+                  "supported_features": 0
+                }
+              },
+              "image_sha256": "f9b60817e4807537793e23b07a95084e09475954f073c5d98b914b824a38398b",
+              "seconds_after_ha_command": 7.285322
+            }
+          ],
+          "target_udp_headers_in_capture_window": 3,
+          "packet_scope_note": "Headers only; do not infer command contents, a subscription absence, or root cause."
+        }
+      ],
+      "final_before_cleanup": {
+        "at": 1796482200.2689967,
+        "fabric_count": 1,
+        "commissioned": true,
+        "bridge_status": "running",
+        "ha_state": "off",
+        "brightness": null,
+        "entity_id": "light.lab_onoff",
+        "ha_attributes": {
+          "supported_color_modes": [
+            "onoff"
+          ],
+          "color_mode": null,
+          "supported_features": 0
+        }
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "relay_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 111,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_declared_case_file_hashes_verified": 63,
+      "source_sha256": {
+        "entity-functional.json": "e3df455c72e415e230692f115942dc2b9e6bb727279b0cba156c143740962dde",
+        "android-report.json": "e88e41869d1621da5560b04fc1e98d67412e3b386d43dfa18f2a866a1ac3e528",
+        "matter-final.json": "6dd1093f3c70d4b93d276de9c4d0c89381388420db88872372bb77a9bb78fdab",
+        "matter-cleanup.json": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+        "guest-dns-relay.json": "27dd4ca3834837a8f92e083927832f25c4d8c11145e6989594ffe2bf2cf97389",
+        "matter-capture-status.json": "618f458846dfa56a7550191d161da091ad7d1d4dee496787ea68658ee288df24",
+        "smartlife-guest/15.png": "ea16c70dc65b710c7b065ee347c3affd2bf6d3083d1742f71be5c536f6f71993",
+        "smartlife-guest/15.xml": "b5e0b3855f4e51ce763fe962c806a4e29d236f353fb6b689a73cfd0aedea3bb6",
+        "smartlife-guest/16.png": "b5b0523bfe2a8206eed40e1534e34fe4364fce7482c1fe571d3a1e897cfea25b",
+        "smartlife-guest/16.xml": "aefbb3aba804ef2ccb735a5b0585faaa3ee2db5c4cb6c9ae13d081f7b619a982",
+        "smartlife-guest/18.png": "ea16c70dc65b710c7b065ee347c3affd2bf6d3083d1742f71be5c536f6f71993",
+        "smartlife-guest/18.xml": "622856e94a14d2fe396541b713838654fc6594f93df2d26c58cd37ef722a2df8",
+        "smartlife-guest/19.png": "b5b0523bfe2a8206eed40e1534e34fe4364fce7482c1fe571d3a1e897cfea25b",
+        "smartlife-guest/19.xml": "1b60c5c0ddaf667ce598183ea7c36d2679517ad99c7e7fe1fea7eb8f6b100e72",
+        "smartlife-guest/20.png": "b5b0523bfe2a8206eed40e1534e34fe4364fce7482c1fe571d3a1e897cfea25b",
+        "smartlife-guest/20.xml": "1cd06aa55ae5020e7435cdecd4efaf9cc3793f7c9ceeaa5b6d5d65f5ae67cfef",
+        "smartlife-guest/21.png": "f9b60817e4807537793e23b07a95084e09475954f073c5d98b914b824a38398b",
+        "smartlife-guest/21.xml": "57ff88c98afc56178e7ecf3426c2d335f738336355a9580f76f772efb6095506",
+        "smartlife-guest/22.png": "f9b60817e4807537793e23b07a95084e09475954f073c5d98b914b824a38398b",
+        "smartlife-guest/22.xml": "708d230bb6cb171f38de65f9b2d62a4afecf5beae8cc17a0fe3f824e47bba591"
+      },
+      "directly_reviewed_png_frames": [
+        "15",
+        "16",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ]
+    },
+    {
+      "profile": "fan",
+      "reviewed_status": "APP_COMMANDS_PASS_REVERSE_NOT_OBSERVED",
+      "interpretation": "App Low→Middle→Off changes HA percentage 0→33→66→0 with zero HA writes. The corresponding native buttons visibly select Low/Middle/Off. HA-only 75%→0 changes HA but all four reverse frames remain Off, Speed Setting 0 and Current Speed 0. Do not label bidirectional pass.",
+      "app_pairing_confirmed": true,
+      "manual_input_matched_generated_code": true,
+      "personal_account_login": "not_run",
+      "raw_app_status": "FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "checks": [
+        {
+          "name": "app_power_on",
+          "status": "PASS_HA_TRANSITION",
+          "before_capture": "14",
+          "after_capture": "15",
+          "target": {
+            "point": [
+              537,
+              750
+            ],
+            "method": "reviewed_native_Fan_Mode_Low",
+            "label": "Low",
+            "bounds": [
+              393,
+              704,
+              681,
+              796
+            ],
+            "accessibility_clickable": "false"
+          },
+          "ha_api_write": false,
+          "tap_at": 1796482323.0462978,
+          "tap_returned_at": 1796482323.069067,
+          "after_image_sha256": "b65f6e03295c36e50d379ea9564f07ab7ad3f18ae9b92ac443b61d12fd01b01d",
+          "before": {
+            "at": 1796482322.827181,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "off",
+            "brightness": null,
+            "entity_id": "fan.lab_speed",
+            "ha_attributes": {
+              "preset_modes": [
+                "auto",
+                "smart",
+                "whoosh"
+              ],
+              "direction": "forward",
+              "oscillating": false,
+              "percentage": 0,
+              "percentage_step": 33.333333333333336,
+              "preset_mode": null,
+              "friendly_name": "Lab Fan",
+              "supported_features": 63
+            }
+          },
+          "after": {
+            "at": 1796482327.569503,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "on",
+            "brightness": null,
+            "entity_id": "fan.lab_speed",
+            "ha_attributes": {
+              "preset_modes": [
+                "auto",
+                "smart",
+                "whoosh"
+              ],
+              "direction": "forward",
+              "oscillating": false,
+              "percentage": 33,
+              "percentage_step": 33.333333333333336,
+              "preset_mode": null,
+              "friendly_name": "Lab Fan",
+              "supported_features": 63
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796482323.072621,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "off",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 0,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            },
+            {
+              "at": 1796482324.076458,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 33,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            },
+            {
+              "at": 1796482325.0802245,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 33,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            }
+          ]
+        },
+        {
+          "name": "app_fan_speed_medium",
+          "status": "PASS_HA_TRANSITION",
+          "before_capture": "16",
+          "after_capture": "17",
+          "target": {
+            "point": [
+              858,
+              750
+            ],
+            "method": "reviewed_native_Fan_Mode_Middle",
+            "label": "Middle",
+            "bounds": [
+              715,
+              704,
+              1002,
+              796
+            ],
+            "accessibility_clickable": "false"
+          },
+          "ha_api_write": false,
+          "tap_at": 1796482328.437577,
+          "tap_returned_at": 1796482328.4608092,
+          "after_image_sha256": "4c55c40682be01fd47b5dadcd62360703cbebb6c1a8732b6cba76ce74e98a0c9",
+          "before": {
+            "at": 1796482328.2190075,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "on",
+            "brightness": null,
+            "entity_id": "fan.lab_speed",
+            "ha_attributes": {
+              "preset_modes": [
+                "auto",
+                "smart",
+                "whoosh"
+              ],
+              "direction": "forward",
+              "oscillating": false,
+              "percentage": 33,
+              "percentage_step": 33.333333333333336,
+              "preset_mode": null,
+              "friendly_name": "Lab Fan",
+              "supported_features": 63
+            }
+          },
+          "after": {
+            "at": 1796482332.9600139,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "on",
+            "brightness": null,
+            "entity_id": "fan.lab_speed",
+            "ha_attributes": {
+              "preset_modes": [
+                "auto",
+                "smart",
+                "whoosh"
+              ],
+              "direction": "forward",
+              "oscillating": false,
+              "percentage": 66,
+              "percentage_step": 33.333333333333336,
+              "preset_mode": null,
+              "friendly_name": "Lab Fan",
+              "supported_features": 63
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796482328.4639223,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 33,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            },
+            {
+              "at": 1796482329.4676342,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 66,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            },
+            {
+              "at": 1796482330.47155,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 66,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            }
+          ]
+        },
+        {
+          "name": "app_power_off",
+          "status": "PASS_HA_TRANSITION",
+          "before_capture": "18",
+          "after_capture": "19",
+          "target": {
+            "point": [
+              213,
+              750
+            ],
+            "method": "reviewed_native_Fan_Mode_Off",
+            "label": "Off",
+            "bounds": [
+              70,
+              704,
+              357,
+              796
+            ],
+            "accessibility_clickable": "false"
+          },
+          "ha_api_write": false,
+          "tap_at": 1796482333.9206522,
+          "tap_returned_at": 1796482333.942315,
+          "after_image_sha256": "4144c138bf3b64162efcd7c4b499c187d2db7a44f8ff1353deef931b0d135643",
+          "before": {
+            "at": 1796482333.6866815,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "on",
+            "brightness": null,
+            "entity_id": "fan.lab_speed",
+            "ha_attributes": {
+              "preset_modes": [
+                "auto",
+                "smart",
+                "whoosh"
+              ],
+              "direction": "forward",
+              "oscillating": false,
+              "percentage": 66,
+              "percentage_step": 33.333333333333336,
+              "preset_mode": null,
+              "friendly_name": "Lab Fan",
+              "supported_features": 63
+            }
+          },
+          "after": {
+            "at": 1796482338.4508774,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "off",
+            "brightness": null,
+            "entity_id": "fan.lab_speed",
+            "ha_attributes": {
+              "preset_modes": [
+                "auto",
+                "smart",
+                "whoosh"
+              ],
+              "direction": "forward",
+              "oscillating": false,
+              "percentage": 0,
+              "percentage_step": 33.333333333333336,
+              "preset_mode": null,
+              "friendly_name": "Lab Fan",
+              "supported_features": 63
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796482333.9459898,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 66,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            },
+            {
+              "at": 1796482334.9501061,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "off",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 0,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            },
+            {
+              "at": 1796482335.9541774,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "off",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 0,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            }
+          ]
+        },
+        {
+          "name": "ha_to_app_fan.turn_on",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "fan.turn_on",
+          "body": {
+            "percentage": 75
+          },
+          "started_at": 1796482338.672386,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "before": {
+            "at": 1796482338.674739,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "off",
+            "brightness": null,
+            "entity_id": "fan.lab_speed",
+            "ha_attributes": {
+              "preset_modes": [
+                "auto",
+                "smart",
+                "whoosh"
+              ],
+              "direction": "forward",
+              "oscillating": false,
+              "percentage": 0,
+              "percentage_step": 33.333333333333336,
+              "preset_mode": null,
+              "friendly_name": "Lab Fan",
+              "supported_features": 63
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796482338.6793606,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 75,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            },
+            {
+              "at": 1796482339.6823838,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 75,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            }
+          ],
+          "captures": [
+            {
+              "capture": "20",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "TEST_PRODUCT",
+                "TopBar_Btn_RightItem",
+                "",
+                "Fan Mode",
+                "Off",
+                "Low",
+                "Middle",
+                "High",
+                "Automatic",
+                "Speed Setting",
+                "0",
+                "Current Speed"
+              ],
+              "snapshot": {
+                "at": 1796482343.1663804,
+                "fabric_count": 1,
+                "commissioned": true,
+                "bridge_status": "running",
+                "ha_state": "on",
+                "brightness": null,
+                "entity_id": "fan.lab_speed",
+                "ha_attributes": {
+                  "preset_modes": [
+                    "auto",
+                    "smart",
+                    "whoosh"
+                  ],
+                  "direction": "forward",
+                  "oscillating": false,
+                  "percentage": 75,
+                  "percentage_step": 33.333333333333336,
+                  "preset_mode": null,
+                  "friendly_name": "Lab Fan",
+                  "supported_features": 63
+                }
+              },
+              "image_sha256": "4144c138bf3b64162efcd7c4b499c187d2db7a44f8ff1353deef931b0d135643",
+              "seconds_after_ha_command": 4.493994
+            },
+            {
+              "capture": "21",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "TEST_PRODUCT",
+                "TopBar_Btn_RightItem",
+                "",
+                "Fan Mode",
+                "Off",
+                "Low",
+                "Middle",
+                "High",
+                "Automatic",
+                "Speed Setting",
+                "0",
+                "Current Speed"
+              ],
+              "snapshot": {
+                "at": 1796482345.8691306,
+                "fabric_count": 1,
+                "commissioned": true,
+                "bridge_status": "running",
+                "ha_state": "on",
+                "brightness": null,
+                "entity_id": "fan.lab_speed",
+                "ha_attributes": {
+                  "preset_modes": [
+                    "auto",
+                    "smart",
+                    "whoosh"
+                  ],
+                  "direction": "forward",
+                  "oscillating": false,
+                  "percentage": 75,
+                  "percentage_step": 33.333333333333336,
+                  "preset_mode": null,
+                  "friendly_name": "Lab Fan",
+                  "supported_features": 63
+                }
+              },
+              "image_sha256": "4144c138bf3b64162efcd7c4b499c187d2db7a44f8ff1353deef931b0d135643",
+              "seconds_after_ha_command": 7.196745
+            }
+          ],
+          "target_udp_headers_in_capture_window": 0,
+          "packet_scope_note": "Headers only; do not infer command contents, a subscription absence, or root cause."
+        },
+        {
+          "name": "ha_to_app_fan.turn_off",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "fan.turn_off",
+          "body": {},
+          "started_at": 1796482348.103177,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "before": {
+            "at": 1796482348.106924,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "on",
+            "brightness": null,
+            "entity_id": "fan.lab_speed",
+            "ha_attributes": {
+              "preset_modes": [
+                "auto",
+                "smart",
+                "whoosh"
+              ],
+              "direction": "forward",
+              "oscillating": false,
+              "percentage": 75,
+              "percentage_step": 33.333333333333336,
+              "preset_mode": null,
+              "friendly_name": "Lab Fan",
+              "supported_features": 63
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796482348.111772,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "off",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 0,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            },
+            {
+              "at": 1796482349.1160326,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "off",
+              "brightness": null,
+              "entity_id": "fan.lab_speed",
+              "ha_attributes": {
+                "preset_modes": [
+                  "auto",
+                  "smart",
+                  "whoosh"
+                ],
+                "direction": "forward",
+                "oscillating": false,
+                "percentage": 0,
+                "percentage_step": 33.333333333333336,
+                "preset_mode": null,
+                "friendly_name": "Lab Fan",
+                "supported_features": 63
+              }
+            }
+          ],
+          "captures": [
+            {
+              "capture": "22",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "TEST_PRODUCT",
+                "TopBar_Btn_RightItem",
+                "",
+                "Fan Mode",
+                "Off",
+                "Low",
+                "Middle",
+                "High",
+                "Automatic",
+                "Speed Setting",
+                "0",
+                "Current Speed"
+              ],
+              "snapshot": {
+                "at": 1796482352.620452,
+                "fabric_count": 1,
+                "commissioned": true,
+                "bridge_status": "running",
+                "ha_state": "off",
+                "brightness": null,
+                "entity_id": "fan.lab_speed",
+                "ha_attributes": {
+                  "preset_modes": [
+                    "auto",
+                    "smart",
+                    "whoosh"
+                  ],
+                  "direction": "forward",
+                  "oscillating": false,
+                  "percentage": 0,
+                  "percentage_step": 33.333333333333336,
+                  "preset_mode": null,
+                  "friendly_name": "Lab Fan",
+                  "supported_features": 63
+                }
+              },
+              "image_sha256": "4144c138bf3b64162efcd7c4b499c187d2db7a44f8ff1353deef931b0d135643",
+              "seconds_after_ha_command": 4.517275
+            },
+            {
+              "capture": "23",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "TEST_PRODUCT",
+                "TopBar_Btn_RightItem",
+                "",
+                "Fan Mode",
+                "Off",
+                "Low",
+                "Middle",
+                "High",
+                "Automatic",
+                "Speed Setting",
+                "0",
+                "Current Speed"
+              ],
+              "snapshot": {
+                "at": 1796482355.346612,
+                "fabric_count": 1,
+                "commissioned": true,
+                "bridge_status": "running",
+                "ha_state": "off",
+                "brightness": null,
+                "entity_id": "fan.lab_speed",
+                "ha_attributes": {
+                  "preset_modes": [
+                    "auto",
+                    "smart",
+                    "whoosh"
+                  ],
+                  "direction": "forward",
+                  "oscillating": false,
+                  "percentage": 0,
+                  "percentage_step": 33.333333333333336,
+                  "preset_mode": null,
+                  "friendly_name": "Lab Fan",
+                  "supported_features": 63
+                }
+              },
+              "image_sha256": "4144c138bf3b64162efcd7c4b499c187d2db7a44f8ff1353deef931b0d135643",
+              "seconds_after_ha_command": 7.243435
+            }
+          ],
+          "target_udp_headers_in_capture_window": 0,
+          "packet_scope_note": "Headers only; do not infer command contents, a subscription absence, or root cause."
+        }
+      ],
+      "final_before_cleanup": {
+        "at": 1796482359.760475,
+        "fabric_count": 1,
+        "commissioned": true,
+        "bridge_status": "running",
+        "ha_state": "off",
+        "brightness": null,
+        "entity_id": "fan.lab_speed",
+        "ha_attributes": {
+          "preset_modes": [
+            "auto",
+            "smart",
+            "whoosh"
+          ],
+          "direction": "forward",
+          "oscillating": false,
+          "percentage": 0,
+          "percentage_step": 33.333333333333336,
+          "preset_mode": null,
+          "friendly_name": "Lab Fan",
+          "supported_features": 63
+        }
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "relay_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 98,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_declared_case_file_hashes_verified": 65,
+      "source_sha256": {
+        "entity-functional.json": "0aa3a3d23c29ef6d220c7812ca1fdb3422dc3a4c8ed8c73ee4d9b060c84de267",
+        "android-report.json": "a9c44a77e5b60e65987874a8696b17daab636829921ad441b83796da62c044e7",
+        "matter-final.json": "e1b4efe627ba07598a4f7c8ca14174718dfe3d1c3a70c32d465e70d7f8ff25e0",
+        "matter-cleanup.json": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+        "guest-dns-relay.json": "7298a611ce450df772a74470f47b6ffc19ecdfec010d305ee2b7cf43fe910135",
+        "matter-capture-status.json": "2661356f77a8e962ad880d071bd1119d22b157b33666b18e42897737c669c11f",
+        "smartlife-guest/14.png": "4144c138bf3b64162efcd7c4b499c187d2db7a44f8ff1353deef931b0d135643",
+        "smartlife-guest/14.xml": "2065a0f15cc9bec2830506fcd9413eba32684536d5d2965c92412647e618d41b",
+        "smartlife-guest/15.png": "b65f6e03295c36e50d379ea9564f07ab7ad3f18ae9b92ac443b61d12fd01b01d",
+        "smartlife-guest/15.xml": "a36c14930201a324360dd008d0299dd81ad1dddcba1aef364e6d7eb98be087ef",
+        "smartlife-guest/17.png": "4c55c40682be01fd47b5dadcd62360703cbebb6c1a8732b6cba76ce74e98a0c9",
+        "smartlife-guest/17.xml": "740d67d3e7ecd28303fa575a6fcb60bb972b6e3ea3c3a2d15b3d6e3258dfd5ce",
+        "smartlife-guest/19.png": "4144c138bf3b64162efcd7c4b499c187d2db7a44f8ff1353deef931b0d135643",
+        "smartlife-guest/19.xml": "053e5a41e65fe006c5c2478c36189220d6148f0bdbccebf1a13d0a0ff4da57b7",
+        "smartlife-guest/20.png": "4144c138bf3b64162efcd7c4b499c187d2db7a44f8ff1353deef931b0d135643",
+        "smartlife-guest/20.xml": "a70726bf16f6286cb4c9ab4c9459e904e49493f2480c906766501f3f07d54619",
+        "smartlife-guest/22.png": "4144c138bf3b64162efcd7c4b499c187d2db7a44f8ff1353deef931b0d135643",
+        "smartlife-guest/22.xml": "9bb6e91bd6eff4cf77609614772bba6191b3e90860a93165497a2ea2d4849014"
+      },
+      "directly_reviewed_png_frames": [
+        "14",
+        "15",
+        "17",
+        "19",
+        "20",
+        "22"
+      ]
+    },
+    {
+      "profile": "light_dimmable",
+      "reviewed_status": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED",
+      "interpretation": "App rocker changes HA off→on (brightness180) and becomes turquoise. No brightness control was identified on the rocker panel. Collector stops before App off or any reverse test. Setting is visible but was not opened; no claim of absent brightness feature.",
+      "app_pairing_confirmed": true,
+      "manual_input_matched_generated_code": true,
+      "personal_account_login": "not_run",
+      "raw_app_status": "FAIL_OR_REVIEW_REQUIRED",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "checks": [
+        {
+          "name": "app_power_on",
+          "status": "PASS_HA_TRANSITION",
+          "before_capture": "14",
+          "after_capture": "15",
+          "target": {
+            "point": [
+              540,
+              1254
+            ],
+            "method": "reviewed_native_HomeScene_switch",
+            "label": "HomeScene_SwitchView_Switch",
+            "bounds": [
+              367,
+              894,
+              713,
+              1614
+            ],
+            "accessibility_clickable": "false"
+          },
+          "ha_api_write": false,
+          "tap_at": 1796482621.3760674,
+          "tap_returned_at": 1796482621.399793,
+          "after_image_sha256": "31d56174f815bb9a090c6a07aa8ebe1bb862d07f9aff418682270e96b153c619",
+          "before": {
+            "at": 1796482621.1476696,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "off",
+            "brightness": null,
+            "entity_id": "light.lab_dimmable",
+            "ha_attributes": {
+              "supported_color_modes": [
+                "brightness"
+              ],
+              "color_mode": null,
+              "brightness": null,
+              "supported_features": 0
+            }
+          },
+          "after": {
+            "at": 1796482625.8796825,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "on",
+            "brightness": 180,
+            "entity_id": "light.lab_dimmable",
+            "ha_attributes": {
+              "supported_color_modes": [
+                "brightness"
+              ],
+              "color_mode": "brightness",
+              "brightness": 180,
+              "supported_features": 0
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796482621.4033391,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "off",
+              "brightness": null,
+              "entity_id": "light.lab_dimmable",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "brightness"
+                ],
+                "color_mode": null,
+                "brightness": null,
+                "supported_features": 0
+              }
+            },
+            {
+              "at": 1796482622.407259,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": 180,
+              "entity_id": "light.lab_dimmable",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "brightness"
+                ],
+                "color_mode": "brightness",
+                "brightness": 180,
+                "supported_features": 0
+              }
+            },
+            {
+              "at": 1796482623.4112318,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "on",
+              "brightness": 180,
+              "entity_id": "light.lab_dimmable",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "brightness"
+                ],
+                "color_mode": "brightness",
+                "brightness": 180,
+                "supported_features": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "app_brightness_midpoint",
+          "status": "NOT_TESTED_CONTROL_NOT_IDENTIFIED",
+          "before_capture": "16",
+          "ha_api_write": false,
+          "before": {
+            "at": 1796482626.6254058,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "on",
+            "brightness": 180,
+            "entity_id": "light.lab_dimmable",
+            "ha_attributes": {
+              "supported_color_modes": [
+                "brightness"
+              ],
+              "color_mode": "brightness",
+              "brightness": 180,
+              "supported_features": 0
+            }
+          }
+        }
+      ],
+      "final_before_cleanup": {
+        "at": 1796482629.1135366,
+        "fabric_count": 1,
+        "commissioned": true,
+        "bridge_status": "running",
+        "ha_state": "on",
+        "brightness": 180,
+        "entity_id": "light.lab_dimmable",
+        "ha_attributes": {
+          "supported_color_modes": [
+            "brightness"
+          ],
+          "color_mode": "brightness",
+          "brightness": 180,
+          "supported_features": 0
+        }
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "relay_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 100,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_declared_case_file_hashes_verified": 51,
+      "source_sha256": {
+        "entity-functional.json": "be37f2f47b7b508a33ac2e59ce95fb4e909d31ff5276f7e465c1d85bbe6540c5",
+        "android-report.json": "022807bca40c359604ea6ca8628ad8d45833c90d91a711cd690d8230fed63358",
+        "matter-final.json": "ef97c67a035ef671945a23397e3a04443fc8ea650b695a7bdb6c207e89ab8e55",
+        "matter-cleanup.json": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+        "guest-dns-relay.json": "b80d4fc368a2e1af0bc3fc089a1805720813dccd933a9fb8cf3d17db46a1c8ba",
+        "matter-capture-status.json": "b6ed7829ec76b9c98407628647335ab829fe2200e0ff6d754496416ff517565a",
+        "smartlife-guest/14.png": "f3748c7bd359dc35dfc66e27852657f5b881840cddd13fb85da434690cfc65fe",
+        "smartlife-guest/14.xml": "35457ce65eb520357a6ca92a08ad87d264a58198e50875c46472da06f5a0f096",
+        "smartlife-guest/16.png": "31d56174f815bb9a090c6a07aa8ebe1bb862d07f9aff418682270e96b153c619",
+        "smartlife-guest/16.xml": "50a6ba9adcbc9959e971f2e3fc22f58cbc85ea3389495b243d247e1dc91b7f1f"
+      },
+      "directly_reviewed_png_frames": [
+        "14",
+        "16"
+      ]
+    },
+    {
+      "profile": "temperature",
+      "reviewed_status": "SENSOR_REVERSE_NOT_OBSERVED",
+      "interpretation": "Visible panel initially21.50 and remains21.50 for both HA fixture values23.5 and18.5. All four reverse image hashes are identical. Labels do not expose the numeric reading, so direct image review was necessary. Short windows do not establish subscription root cause.",
+      "app_pairing_confirmed": true,
+      "manual_input_matched_generated_code": true,
+      "personal_account_login": "not_run",
+      "raw_app_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "checks": [
+        {
+          "name": "ha_to_app_matter_lab.set_fixture",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "matter_lab.set_fixture",
+          "body": {
+            "value": 23.5
+          },
+          "started_at": 1796482480.3316183,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "before": {
+            "at": 1796482480.3348572,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "21.5",
+            "brightness": null,
+            "entity_id": "sensor.lab_temperature",
+            "ha_attributes": {
+              "state_class": "measurement",
+              "unit_of_measurement": "°C",
+              "device_class": "temperature"
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796482480.3396978,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "23.5",
+              "brightness": null,
+              "entity_id": "sensor.lab_temperature",
+              "ha_attributes": {
+                "state_class": "measurement",
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+              }
+            },
+            {
+              "at": 1796482481.3437564,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "23.5",
+              "brightness": null,
+              "entity_id": "sensor.lab_temperature",
+              "ha_attributes": {
+                "state_class": "measurement",
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+              }
+            }
+          ],
+          "captures": [
+            {
+              "capture": "15",
+              "labels": [
+                "Temperature",
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "ioBroker temperature"
+              ],
+              "snapshot": {
+                "at": 1796482484.770167,
+                "fabric_count": 1,
+                "commissioned": true,
+                "bridge_status": "running",
+                "ha_state": "23.5",
+                "brightness": null,
+                "entity_id": "sensor.lab_temperature",
+                "ha_attributes": {
+                  "state_class": "measurement",
+                  "unit_of_measurement": "°C",
+                  "device_class": "temperature"
+                }
+              },
+              "image_sha256": "9a46e945739e129212c40cd83649fa85ee27383029f246780eda555e7e981fb6",
+              "seconds_after_ha_command": 4.438549
+            },
+            {
+              "capture": "16",
+              "labels": [
+                "Temperature",
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "ioBroker temperature"
+              ],
+              "snapshot": {
+                "at": 1796482487.8212156,
+                "fabric_count": 1,
+                "commissioned": true,
+                "bridge_status": "running",
+                "ha_state": "23.5",
+                "brightness": null,
+                "entity_id": "sensor.lab_temperature",
+                "ha_attributes": {
+                  "state_class": "measurement",
+                  "unit_of_measurement": "°C",
+                  "device_class": "temperature"
+                }
+              },
+              "image_sha256": "9a46e945739e129212c40cd83649fa85ee27383029f246780eda555e7e981fb6",
+              "seconds_after_ha_command": 7.489597
+            }
+          ],
+          "target_udp_headers_in_capture_window": 0,
+          "packet_scope_note": "Headers only; do not infer command contents, a subscription absence, or root cause."
+        },
+        {
+          "name": "ha_to_app_matter_lab.set_fixture",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "matter_lab.set_fixture",
+          "body": {
+            "value": 18.5
+          },
+          "started_at": 1796482490.3663168,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "before": {
+            "at": 1796482490.3699002,
+            "fabric_count": 1,
+            "commissioned": true,
+            "bridge_status": "running",
+            "ha_state": "23.5",
+            "brightness": null,
+            "entity_id": "sensor.lab_temperature",
+            "ha_attributes": {
+              "state_class": "measurement",
+              "unit_of_measurement": "°C",
+              "device_class": "temperature"
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796482490.3738568,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "18.5",
+              "brightness": null,
+              "entity_id": "sensor.lab_temperature",
+              "ha_attributes": {
+                "state_class": "measurement",
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+              }
+            },
+            {
+              "at": 1796482491.378045,
+              "fabric_count": 1,
+              "commissioned": true,
+              "bridge_status": "running",
+              "ha_state": "18.5",
+              "brightness": null,
+              "entity_id": "sensor.lab_temperature",
+              "ha_attributes": {
+                "state_class": "measurement",
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+              }
+            }
+          ],
+          "captures": [
+            {
+              "capture": "17",
+              "labels": [
+                "Temperature",
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "ioBroker temperature"
+              ],
+              "snapshot": {
+                "at": 1796482494.8678234,
+                "fabric_count": 1,
+                "commissioned": true,
+                "bridge_status": "running",
+                "ha_state": "18.5",
+                "brightness": null,
+                "entity_id": "sensor.lab_temperature",
+                "ha_attributes": {
+                  "state_class": "measurement",
+                  "unit_of_measurement": "°C",
+                  "device_class": "temperature"
+                }
+              },
+              "image_sha256": "9a46e945739e129212c40cd83649fa85ee27383029f246780eda555e7e981fb6",
+              "seconds_after_ha_command": 4.501507
+            },
+            {
+              "capture": "18",
+              "labels": [
+                "Temperature",
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "ioBroker temperature"
+              ],
+              "snapshot": {
+                "at": 1796482497.8292608,
+                "fabric_count": 1,
+                "commissioned": true,
+                "bridge_status": "running",
+                "ha_state": "18.5",
+                "brightness": null,
+                "entity_id": "sensor.lab_temperature",
+                "ha_attributes": {
+                  "state_class": "measurement",
+                  "unit_of_measurement": "°C",
+                  "device_class": "temperature"
+                }
+              },
+              "image_sha256": "9a46e945739e129212c40cd83649fa85ee27383029f246780eda555e7e981fb6",
+              "seconds_after_ha_command": 7.462944
+            }
+          ],
+          "target_udp_headers_in_capture_window": 0,
+          "packet_scope_note": "Headers only; do not infer command contents, a subscription absence, or root cause."
+        }
+      ],
+      "final_before_cleanup": {
+        "at": 1796482502.627781,
+        "fabric_count": 1,
+        "commissioned": true,
+        "bridge_status": "running",
+        "ha_state": "18.5",
+        "brightness": null,
+        "entity_id": "sensor.lab_temperature",
+        "ha_attributes": {
+          "state_class": "measurement",
+          "unit_of_measurement": "°C",
+          "device_class": "temperature"
+        }
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "relay_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 89,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_declared_case_file_hashes_verified": 54,
+      "source_sha256": {
+        "entity-functional.json": "8060b03749f63ee1ca8b930adde9baf811d06fc7d0b9e149b157bb832a98ac42",
+        "android-report.json": "f1310e298e855c4a735ea04102a53b9ed36e0ced0ad8174529b0f2b79127c9c3",
+        "matter-final.json": "859549aa7eba8365dc71641918ee79550c0c03f3bba4483a6dbc22516faa6719",
+        "matter-cleanup.json": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+        "guest-dns-relay.json": "1412712de0520a2e39028c361aac3570574e6bad3acd7cdcdd302e06282bd7d1",
+        "matter-capture-status.json": "f59c29a4c25456e2ac465e60e6e48b5a3c4d7f63fa9148ff6a43a36ffba65d18",
+        "smartlife-guest/13.png": "9a46e945739e129212c40cd83649fa85ee27383029f246780eda555e7e981fb6",
+        "smartlife-guest/13.xml": "0e4f954f36ef15ed452603da8bfa862ed103c64ee8d752eccb413bf8ef9b1371",
+        "smartlife-guest/15.png": "9a46e945739e129212c40cd83649fa85ee27383029f246780eda555e7e981fb6",
+        "smartlife-guest/15.xml": "e1f47b9bfd456218197bbb69902124c3f1347fc7a97460b2a93f1ed2ffad4044",
+        "smartlife-guest/17.png": "9a46e945739e129212c40cd83649fa85ee27383029f246780eda555e7e981fb6",
+        "smartlife-guest/17.xml": "0544e81d44b5e4fe47fe2a7fd4d2fe081d698daaee0b7368f8c98e886dcac47a"
+      },
+      "directly_reviewed_png_frames": [
+        "13",
+        "15",
+        "17"
+      ]
+    }
+  ],
+  "limitations": [
+    "Basic on/off feasibility only; no ten-cycle reliability, restart, races, multi-admin or physical HAOS validation.",
+    "Short reverse snapshot windows in this run are about7 seconds; pending longer-window bridge tests are separate.",
+    "Unidentified controls are collector coverage gaps, not a declaration that the device type is unsupported."
+  ]
+}

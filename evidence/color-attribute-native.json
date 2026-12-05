@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "scope": "Two fresh single-entity standalone nodes: independent Matter attribute inspection with official HA Demo fixtures initially off. No Smart Life App or actuator test.",
+  "status": "COMPLETED_ATTRIBUTE_INSPECTION_ONLY",
+  "created_at_utc": "2026-12-05T15:16:00.540564+00:00",
+  "profiles": [
+    "light_ct",
+    "light_rgb"
+  ],
+  "versions": {
+    "ha": "2026.9.1",
+    "hub": "2.1.0",
+    "matter_js": "0.18.0",
+    "hub_cli_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82"
+  },
+  "capacity_gate": {
+    "expected_gib": 0.5,
+    "passed_immediately_before_qa_creation": true,
+    "passed_again_immediately_before_runtime_batch": true,
+    "free_bytes_at_runtime_gate": 45433159680,
+    "reserved_free_bytes": 32212254720
+  },
+  "runtime_reuse": {
+    "existing_ha_python": true,
+    "existing_node_modules": true,
+    "node_version": "v22.23.5",
+    "dependencies_installed": false,
+    "runtime_copied": false,
+    "network_or_android_policy_changed": false
+  },
+  "method": {
+    "sequential_nodes": true,
+    "fresh_matter_reads": true,
+    "auto_subscription_default_unchanged": true,
+    "functional_endpoint_device_type": 269,
+    "functional_endpoint_revision": 5,
+    "original_26_profiles_registered": 26,
+    "ha_initial_and_final_state": "off",
+    "actuator_commands_sent": 0,
+    "ha_service_writes": 0,
+    "vid_pid_overridden": false,
+    "observed_vendor_id": 65521,
+    "observed_product_id": 32768,
+    "read_api": "Endpoint.getStateOf issues fresh Matter Read on ClientNode; schema attributes retain decoded bitfields.",
+    "execution_command_relative_to_lab_root": "PYTHONDONTWRITEBYTECODE=1 <existing-ha-python> qa/color-attributes-20261205/run_color_probe.py"
+  },
+  "source_hashes": {
+    "run_color_probe.py": "fbc71e7c06140eb44b28bdc13772448276e9d1489d8458ac833d93d42cd55338",
+    "color-attributes.mjs": "45d76646b1657aca78cf52606e4e2b05d8ec31f4831965c82845b10a1bd506e0",
+    "entity_lab_ha.py": "d2be8683d9baad27dd821edd47073611da024d85303c9a6e4b502c935c3d1ead",
+    "entity-types.json": "2ef34e86f2615008807fc683f8305161c8bdaab35ba795318a0aa20547e1a456",
+    "home-assistant-matter-hub/dist/backend/cli.js": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "@matter/node/src/behaviors/color-control/ColorControlServer.ts": "eecb5acb59c05870fdf7e3e3654d9b351c1d260ed9af23128715f5020f5e4152",
+    "qa_summary": "251ba69b878a996fbcc7ad7ee5b893e328aa43198c3a7f72886d5d583e2ccec3",
+    "qa_verification": "8435af02a5434e2d13b6180ef2a94d9c22bbf463475bf92b6b48b74eacfc66b9"
+  },
+  "comparison": [
+    {
+      "profile": "light_ct",
+      "source_prediction_matches_fresh_reads": true,
+      "predicted_and_observed": {
+        "colorTemperatureMireds": 250,
+        "colorTempPhysicalMinMireds": 153,
+        "colorTempPhysicalMaxMireds": 500,
+        "colorMode": 2,
+        "enhancedColorMode": 2,
+        "startUpColorTemperatureMireds": 153
+      },
+      "features_match_capabilities": true,
+      "requested_required_read_count": 9,
+      "all_reads_count": 19,
+      "successful_reads_count": 17
+    },
+    {
+      "profile": "light_rgb",
+      "source_prediction_matches_fresh_reads": true,
+      "predicted_and_observed": {
+        "colorTemperatureMireds": 250,
+        "colorTempPhysicalMinMireds": 125,
+        "colorTempPhysicalMaxMireds": 667,
+        "colorMode": 0,
+        "enhancedColorMode": 0,
+        "startUpColorTemperatureMireds": 125
+      },
+      "features_match_capabilities": true,
+      "requested_required_read_count": 9,
+      "all_reads_count": 19,
+      "successful_reads_count": 19
+    }
+  ],
+  "cases": [
+    {
+      "source_result": "runs/20261205T151349806289Z/light_ct/result.json",
+      "source_sha256": "718338bb0cfdc88945f3d5d23a601bd22e6c43529b8c3e21dd8e725af0f91fa6",
+      "result": {
+        "profile": "light_ct",
+        "entity_id": "light.matter_lab",
+        "status": "PASS",
+        "scope": "independent_standalone_attribute_inspection_only",
+        "smartlife_app_tested": false,
+        "physical_device_tested": false,
+        "topology": "standalone_single_entity",
+        "actuator_commands_sent": 0,
+        "ha_service_writes": 0,
+        "started_at": "2026-12-05T15:14:01.691Z",
+        "checks": [
+          {
+            "name": "requested_required_attributes_read",
+            "status": "PASS"
+          },
+          {
+            "name": "initial_off_preserved_no_actuator_write",
+            "status": "PASS"
+          }
+        ],
+        "initial_ha": {
+          "state": "off",
+          "attributes": {
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "color_mode": null,
+            "brightness": null,
+            "color_temp_kelvin": null,
+            "min_color_temp_kelvin": 2000,
+            "max_color_temp_kelvin": 6535,
+            "hs_color": null,
+            "rgb_color": null,
+            "xy_color": null
+          }
+        },
+        "commissioning_completed": true,
+        "commissioning_ms": 846,
+        "identity": {
+          "vendorId": 65521,
+          "productId": 32768,
+          "vendorName": "riddix",
+          "productName": "MatterHub",
+          "nodeLabel": "light.matter_lab"
+        },
+        "descriptor": [
+          {
+            "endpoint": 0,
+            "device_types": [
+              {
+                "deviceType": 22,
+                "revision": 5
+              }
+            ],
+            "server_list": [
+              31,
+              40,
+              48,
+              51,
+              60,
+              62,
+              63,
+              101,
+              29
+            ],
+            "parts_list": [
+              1
+            ]
+          },
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 269,
+                "revision": 5
+              }
+            ],
+            "server_list": [
+              3,
+              4,
+              6,
+              8,
+              98,
+              768,
+              29
+            ],
+            "parts_list": []
+          }
+        ],
+        "matter_on_off": {
+          "onOff": false
+        },
+        "read_method": "Endpoint.getStateOf: fresh batched Matter Read per requested attribute, not stateOf cache",
+        "color_control": {
+          "featureMap": {
+            "status": "READ",
+            "value": {
+              "hueSaturation": false,
+              "enhancedHue": false,
+              "colorLoop": false,
+              "xy": true,
+              "colorTemperature": true
+            }
+          },
+          "colorCapabilities": {
+            "status": "READ",
+            "value": {
+              "hueSaturation": false,
+              "enhancedHue": false,
+              "colorLoop": false,
+              "xy": true,
+              "colorTemperature": true
+            }
+          },
+          "colorTemperatureMireds": {
+            "status": "READ",
+            "value": 250
+          },
+          "colorTempPhysicalMinMireds": {
+            "status": "READ",
+            "value": 153
+          },
+          "colorTempPhysicalMaxMireds": {
+            "status": "READ",
+            "value": 500
+          },
+          "colorMode": {
+            "status": "READ",
+            "value": 2
+          },
+          "enhancedColorMode": {
+            "status": "READ",
+            "value": 2
+          },
+          "attributeList": {
+            "status": "READ",
+            "value": [
+              2,
+              3,
+              4,
+              7,
+              8,
+              15,
+              16,
+              16385,
+              16394,
+              16395,
+              16396,
+              16397,
+              16400,
+              65528,
+              65529,
+              65531,
+              65532,
+              65533
+            ]
+          },
+          "clusterRevision": {
+            "status": "READ",
+            "value": 9
+          },
+          "currentHue": {
+            "status": "READ_ERROR",
+            "error": {
+              "name": "Error",
+              "code": "UNCLASSIFIED"
+            }
+          },
+          "currentSaturation": {
+            "status": "READ_ERROR",
+            "error": {
+              "name": "Error",
+              "code": "UNCLASSIFIED"
+            }
+          },
+          "currentX": {
+            "status": "READ",
+            "value": 24939
+          },
+          "currentY": {
+            "status": "READ",
+            "value": 24701
+          },
+          "coupleColorTempToLevelMinMireds": {
+            "status": "READ",
+            "value": 153
+          },
+          "startUpColorTemperatureMireds": {
+            "status": "READ",
+            "value": 153
+          },
+          "remainingTime": {
+            "status": "READ",
+            "value": 0
+          },
+          "options": {
+            "status": "READ",
+            "value": {
+              "executeIfOff": true
+            }
+          },
+          "acceptedCommandList": {
+            "status": "READ",
+            "value": [
+              7,
+              8,
+              9,
+              10,
+              71,
+              75,
+              76
+            ]
+          },
+          "generatedCommandList": {
+            "status": "READ",
+            "value": []
+          }
+        },
+        "final_ha": {
+          "state": "off",
+          "attributes": {
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "color_mode": null,
+            "brightness": null,
+            "color_temp_kelvin": null,
+            "min_color_temp_kelvin": 2000,
+            "max_color_temp_kelvin": 6535,
+            "hs_color": null,
+            "rgb_color": null,
+            "xy_color": null
+          }
+        },
+        "controller_closed": true,
+        "finished_at": "2026-12-05T15:14:03.207Z",
+        "hub_after": {
+          "status": "running",
+          "device_count": 1,
+          "commissioned": true,
+          "fabric_count": 1
+        },
+        "owned_bridge_deleted": true
+      }
+    },
+    {
+      "source_result": "runs/20261205T151349806289Z/light_rgb/result.json",
+      "source_sha256": "280149f85a46a286d24f49033e7b6aa1545d9777a5912fcaa71f8eeb85456505",
+      "result": {
+        "profile": "light_rgb",
+        "entity_id": "light.lab_rgb",
+        "status": "PASS",
+        "scope": "independent_standalone_attribute_inspection_only",
+        "smartlife_app_tested": false,
+        "physical_device_tested": false,
+        "topology": "standalone_single_entity",
+        "actuator_commands_sent": 0,
+        "ha_service_writes": 0,
+        "started_at": "2026-12-05T15:14:05.221Z",
+        "checks": [
+          {
+            "name": "requested_required_attributes_read",
+            "status": "PASS"
+          },
+          {
+            "name": "initial_off_preserved_no_actuator_write",
+            "status": "PASS"
+          }
+        ],
+        "initial_ha": {
+          "state": "off",
+          "attributes": {
+            "supported_color_modes": [
+              "hs"
+            ],
+            "color_mode": null,
+            "brightness": null,
+            "hs_color": null,
+            "rgb_color": null,
+            "xy_color": null
+          }
+        },
+        "commissioning_completed": true,
+        "commissioning_ms": 752,
+        "identity": {
+          "vendorId": 65521,
+          "productId": 32768,
+          "vendorName": "riddix",
+          "productName": "MatterHub",
+          "nodeLabel": "light.lab_rgb"
+        },
+        "descriptor": [
+          {
+            "endpoint": 0,
+            "device_types": [
+              {
+                "deviceType": 22,
+                "revision": 5
+              }
+            ],
+            "server_list": [
+              31,
+              40,
+              48,
+              51,
+              60,
+              62,
+              63,
+              101,
+              29
+            ],
+            "parts_list": [
+              1
+            ]
+          },
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 269,
+                "revision": 5
+              }
+            ],
+            "server_list": [
+              3,
+              4,
+              6,
+              8,
+              98,
+              768,
+              29
+            ],
+            "parts_list": []
+          }
+        ],
+        "matter_on_off": {
+          "onOff": false
+        },
+        "read_method": "Endpoint.getStateOf: fresh batched Matter Read per requested attribute, not stateOf cache",
+        "color_control": {
+          "featureMap": {
+            "status": "READ",
+            "value": {
+              "hueSaturation": true,
+              "enhancedHue": false,
+              "colorLoop": false,
+              "xy": true,
+              "colorTemperature": true
+            }
+          },
+          "colorCapabilities": {
+            "status": "READ",
+            "value": {
+              "hueSaturation": true,
+              "enhancedHue": false,
+              "colorLoop": false,
+              "xy": true,
+              "colorTemperature": true
+            }
+          },
+          "colorTemperatureMireds": {
+            "status": "READ",
+            "value": 250
+          },
+          "colorTempPhysicalMinMireds": {
+            "status": "READ",
+            "value": 125
+          },
+          "colorTempPhysicalMaxMireds": {
+            "status": "READ",
+            "value": 667
+          },
+          "colorMode": {
+            "status": "READ",
+            "value": 0
+          },
+          "enhancedColorMode": {
+            "status": "READ",
+            "value": 0
+          },
+          "attributeList": {
+            "status": "READ",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              7,
+              8,
+              15,
+              16,
+              16385,
+              16394,
+              16395,
+              16396,
+              16397,
+              16400,
+              65528,
+              65529,
+              65531,
+              65532,
+              65533
+            ]
+          },
+          "clusterRevision": {
+            "status": "READ",
+            "value": 9
+          },
+          "currentHue": {
+            "status": "READ",
+            "value": 0
+          },
+          "currentSaturation": {
+            "status": "READ",
+            "value": 0
+          },
+          "currentX": {
+            "status": "READ",
+            "value": 24939
+          },
+          "currentY": {
+            "status": "READ",
+            "value": 24701
+          },
+          "coupleColorTempToLevelMinMireds": {
+            "status": "READ",
+            "value": 125
+          },
+          "startUpColorTemperatureMireds": {
+            "status": "READ",
+            "value": 125
+          },
+          "remainingTime": {
+            "status": "READ",
+            "value": 0
+          },
+          "options": {
+            "status": "READ",
+            "value": {
+              "executeIfOff": true
+            }
+          },
+          "acceptedCommandList": {
+            "status": "READ",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              71,
+              75,
+              76
+            ]
+          },
+          "generatedCommandList": {
+            "status": "READ",
+            "value": []
+          }
+        },
+        "final_ha": {
+          "state": "off",
+          "attributes": {
+            "supported_color_modes": [
+              "hs"
+            ],
+            "color_mode": null,
+            "brightness": null,
+            "hs_color": null,
+            "rgb_color": null,
+            "xy_color": null
+          }
+        },
+        "controller_closed": true,
+        "finished_at": "2026-12-05T15:14:06.715Z",
+        "hub_after": {
+          "status": "running",
+          "device_count": 1,
+          "commissioned": true,
+          "fabric_count": 1
+        },
+        "owned_bridge_deleted": true
+      }
+    }
+  ],
+  "cleanup_and_integrity": {
+    "checked_at_utc": "2026-12-05T15:16:00.540564+00:00",
+    "owned_processes_stopped_and_absent": 4,
+    "owned_nodes_deleted": 2,
+    "owned_listener_sockets_remaining": [],
+    "checked_ports": [
+      17544,
+      17545,
+      17546,
+      17547,
+      20123,
+      20482
+    ],
+    "original_files_hash_unchanged_count": 36,
+    "original_native_public_files_unchanged": 30,
+    "qa_regular_file_bytes_at_check": 172485,
+    "capacity_bound_bytes": 536870912
+  },
+  "interpretation": [
+    "The actual initially-off CT and HS-only RGB nodes both returned all nine requested required/global inspection fields. ColorTemperatureMireds was 250, with nonzero physical limits enclosing it. FeatureMap matched colorCapabilities. These observations match the prior source inference.",
+    "The extra CT-only currentHue/currentSaturation reads returned READ_ERROR. They are preserved in the raw result; attributeList excludes IDs 0 and 1 and HueSaturation=false. This does not indicate failure of the requested CT fields. No equivalent RGB read failed.",
+    "Both endpoint server lists were identical. RGB added HS attributes 0 and 1 plus HS commands 0 through 6; CT-only omitted them. Both reported ColorControl clusterRevision 9.",
+    "This weakens the specific explanation that this HS-only RGB initial node exposes absent/zero/uninitialized CT fields. It does not establish overall Matter conformance or identify the cause of Smart Life Error 3062.",
+    "RGBW/RGBWW and a combined RGBWW+COLOR_TEMP variant were not run in this additional inspection. Only CT and the original HS-only light_rgb fixture were inspected.",
+    "No on-state/color transition, command behavior, App UI, physical device, vendor account, multi-admin or certification test is included. The original 26 results and 155-check scope remain unchanged."
+  ],
+  "publication": {
+    "safe_whitelist_only": true,
+    "images_included": false,
+    "credentials_or_pairing_values_included": false,
+    "raw_logs_private": true,
+    "private_qa_retained": true
+  }
+}

@@ -14,7 +14,7 @@ APP = 'com.tuya.smartlife'
 
 
 def reviewed_native_control(root, kind, purpose, names=()):
-    """9a's visible native controls omit clickable even on their ancestors.
+    """Reviewed 9a/13 native controls omit clickable even on their ancestors.
 
     Require the reviewed semantic layout and live measured bounds. The caller
     separately verifies the identified device, foreground, image and HA baseline.
@@ -33,7 +33,8 @@ def reviewed_native_control(root, kind, purpose, names=()):
         method = 'reviewed_native_HomeScene_switch'
         geometry = lambda b: (250 <= b[0] < b[2] <= 830 and 700 <= b[1] < b[3] <= 1800
                               and 300 <= b[2]-b[0] <= 420 and 600 <= b[3]-b[1] <= 800)
-    elif kind == 'fan' and purpose in ('power', 'speed'):
+    elif ((kind == 'fan' and purpose in ('power', 'speed'))
+          or (kind == 'humidifier' and purpose == 'power')):
         visible = {label(n) for n in nodes}
         if not {'Fan Mode', 'Off', 'Low', 'Middle', 'High', 'Automatic',
                 'Speed Setting', 'Current Speed'}.issubset(visible):
@@ -43,6 +44,35 @@ def reviewed_native_control(root, kind, purpose, names=()):
         method = 'reviewed_native_Fan_Mode_' + wanted
         geometry = lambda b: (0 <= b[0] < b[2] <= 1080 and 600 <= b[1] < b[3] <= 1000
                               and 100 <= b[2]-b[0] <= 400 and 50 <= b[3]-b[1] <= 130)
+    elif kind == 'lock' and purpose in ('unlock', 'lock'):
+        visible = {label(n) for n in nodes}
+        if not {'TEST_PRODUCT', 'TopBar_Btn_Title', 'Lock Status', 'Lock', 'Unlock'}.issubset(visible):
+            return None
+        wanted = 'Unlock' if purpose == 'unlock' else 'Lock'
+        choices = [n for n in nodes if label(n) == wanted and n.get('class') == 'android.widget.TextView']
+        method = 'reviewed_native_Lock_Status_' + wanted
+        geometry = lambda b: (0 <= b[0] < b[2] <= 1080 and 650 <= b[1] < b[3] <= 900
+                              and 300 <= b[2]-b[0] <= 550 and 50 <= b[3]-b[1] <= 130
+                              and (b[0] >= 540 if wanted == 'Unlock' else b[2] <= 540))
+    elif kind == 'switch' and purpose == 'power':
+        visible = {label(n) for n in nodes}
+        if (not {'pages/home/index', 'TEST_PRODUCT', 'Power'}.issubset(visible)
+                or len(visible & {'Power On', 'Power Off'}) != 1):
+            return None
+        captions = [n for n in nodes if label(n) == 'Power' and n.get('class') == 'android.widget.TextView']
+        if len(captions) != 1:
+            return None
+        caption = [int(n) for n in re.findall(r'\d+', captions[0].get('bounds', ''))]
+        if (len(caption) != 4 or not (400 <= caption[0] < caption[2] <= 700
+                and 2240 <= caption[1] < caption[3] <= 2340
+                and 40 <= caption[2]-caption[0] <= 120)):
+            return None
+        choices = [n for n in nodes if label(n) == '\ue63b' and n.get('class') == 'android.widget.TextView']
+        method = 'reviewed_visible_switch_Power_glyph'
+        geometry = lambda b: (400 <= b[0] < b[2] <= 700 and 2050 <= b[1] < b[3] <= caption[1]
+                              and 40 <= b[2]-b[0] <= 120 and 40 <= b[3]-b[1] <= 140
+                              and abs((b[0]+b[2])-(caption[0]+caption[2])) <= 40
+                              and 0 <= caption[1]-b[3] <= 70)
     else:
         return None
     if len(choices) != 1:
@@ -218,7 +248,7 @@ def run(report, result, frame, adb):
             return point_for_light(image, purpose)
         return None
 
-    def command(name, purpose, predicate, names=()):
+    def command(name, purpose, predicate, names=(), *, optional=False):
         root, labels, before, image = observe()
         target = control(root, labels, image, purpose, names)
         check = {'name': name, 'before_capture': before['capture'],
@@ -226,9 +256,13 @@ def run(report, result, frame, adb):
         data['checks'].append(check)
         if predicate(before['matter_snapshot'], before['matter_snapshot']):
             check['status'] = 'NOT_TESTED_PRECONDITION_ALREADY_MATCHES'; save()
+            if optional:
+                return False
             raise RuntimeError('CommandPreconditionAlreadyMatches')
         if target is None:
             check['status'] = 'NOT_TESTED_CONTROL_NOT_IDENTIFIED'; save()
+            if optional:
+                return False
             raise RuntimeError('VisibleControlNotIdentified')
         check.update(target=target, tap_at=time.time(), ha_observations=[])
         save()
@@ -313,7 +347,7 @@ def run(report, result, frame, adb):
             on = command('app_power_on', 'power', lambda s,b: s['ha_state']=='on', ('Turn on','On','Power'))
             if on:
                 if kind.startswith('light_') and kind != 'light_onoff':
-                    command('app_brightness_midpoint', 'brightness', lambda s,b: abs(s['ha_attributes'].get('brightness', -1000)-128)<=5)
+                    command('app_brightness_midpoint', 'brightness', lambda s,b: abs(s['ha_attributes'].get('brightness', -1000)-128)<=5, optional=True)
                 if kind == 'light_ct':
                     command('app_warm_color_temperature', 'warm', lambda s,b: s['ha_attributes'].get('color_temp_kelvin', 10000) < b['ha_attributes'].get('color_temp_kelvin', 0)-200)
                     command('app_cool_color_temperature', 'cool', lambda s,b: s['ha_attributes'].get('color_temp_kelvin', 0) > b['ha_attributes'].get('color_temp_kelvin', 10000)+300)
@@ -339,7 +373,7 @@ def run(report, result, frame, adb):
                 if kind == 'fan':
                     command('app_fan_speed_medium', 'speed', lambda s,b: s['ha_attributes'].get('percentage') in (66,67), ('Medium','Middle','Mid','50%'))
                 if kind == 'humidifier':
-                    command('app_humidity_increase', 'humidity', lambda s,b: s['ha_attributes'].get('humidity',0)>b['ha_attributes'].get('humidity',100), ('+','Increase'))
+                    command('app_humidity_increase', 'humidity', lambda s,b: s['ha_attributes'].get('humidity',0)>b['ha_attributes'].get('humidity',100), ('+','Increase'), optional=True)
                 command('app_power_off', 'power', lambda s,b: s['ha_state']=='off', ('Turn off','Off','Power'))
                 domain = profile['entity_id'].split('.')[0]
                 if kind == 'light_ct':

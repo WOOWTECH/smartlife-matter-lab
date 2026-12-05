@@ -63,3 +63,16 @@ AQI 的 pinned 分類門檻為 ≤50／≤100／≤150／≤200／≤300／其�
 Bundle SHA256：`ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82`。
 
 後續 [三類單實體 bridge 原生對照](../evidence/2026-12-05-entity-types/bridge-topology-native.json) 是另一組拓撲證據，保留原 26 項 standalone 結果；它同樣不是 Smart Life 成功證據。
+
+**訂閱回報間隔與 native 證據範圍（2026-12-05 唯讀來源核對）。** RiDDiX 的共用 `matterSubscriptionOptions()` 設定為 `minInterval=2s`、`maxInterval=60s`、`randomizationWindow=0`（pinned bundle 第 180654–180659 行，使用處 180757、180855）。這是伺服器設定，不是已觀察到的 Smart Life 協商值；沒有找到這四種二態感測器專用的「至少等待 60 秒」限制。
+
+Matter.js 收到屬性變更就安排 dirty report；實際最早時間為 `lastUpdateTime + SubscribeRequest.minIntervalFloor`，並考慮 deferral，再合併等待約 50ms。來源為 `@matter/node/src/node/server/ServerSubscription.ts` 第 241–246、359–382、450–477 行。因此 `maxInterval=60s` 不代表變更一律等 60 秒；Smart Life 實際請求的 floor、訂閱路徑與是否建立訂閱仍未知，**30 秒不能當成已保證足夠的觀察上界**。僅憑 7c 短窗零 UDP，不能斷言沒有訂閱或確定延遲根因。
+
+[native harness](../scripts/entity_protocol_matrix.mjs) 第 81 行使用 `endpoint.stateOf()` 本地快取，第 335–339 行在 HA 寫入後每約 150ms 檢查快取；不是每次發送 fresh ReadRequest。第 99 行的 `getStateOf()` 用於 Descriptor。Matter.js `CommissioningClient.ts` 第 342–345 行預設啟用 `autoSubscribe`，`NetworkClient.ts` 第 169–211 行建立 sustained subscription；但初始化 read／訂閱初始報告也能更新快取，既有結果未逐筆記錄更新來源。這支持獨立 controller 路徑可觀察 HA 變更，**不代表 Smart Life push 已通過，也不代表全部 155 項都是 push 測試**。
+
+本段來源指紋：
+
+| 固定來源 | SHA256 |
+|---|---|
+| RiDDiX 2.1.0 `home-assistant-matter-hub/dist/backend/cli.js` | `ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82` |
+| Matter.js 0.18.0 `@matter/node/src/node/server/ServerSubscription.ts` | `aa717c968018150e2a80662fa3c9a05a24800ee6ece2ab66df86c59aa225470b` |

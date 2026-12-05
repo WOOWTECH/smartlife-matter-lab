@@ -18,6 +18,12 @@
 
 溫度成功卡後曾只出現 `panel_status_layout`／`panel_loading_back`。新增約 90 秒、完全不送輸入的觀察；未知畫面仍停止。亮度控件在第一批調光燈畫面尚未出現，不能提前假設完整調光可用。
 
+[13 類補測的四類覆核](../evidence/2026-12-05-entity-types/app-attempt-13-main.json)已取得真正操作結果：一般燈 App 開／關與 HA 反向開／關均有對應畫面；風扇 App Low／Middle／Off 使 HA 百分比變為 33／66／0，但 HA 反向 75／0 時面板仍為 Off。調光燈只完成 App 開啟，亮度尚未辨識；溫度面板維持初始 21.50，未反映 HA 的 23.5／18.5。不能把這四種結果合稱全套通過。
+
+採證器後續僅允許「未找到控件且未送輸入」的亮度／濕度附加測項保留 `NOT_TESTED` 後繼續已辨識的開關與反向測試。未知主電源仍停止；任何已送出的命令若超時也停止，不重試或用 HA 寫入補成成功。
+
+同一批原始面板也確認：開關是底部 `Power` 字樣正上方的可見電源符號，門鎖是 `Lock Status` 下唯一的 `Lock`／`Unlock`，加濕器則被映射成 `Fan Mode` 面板。新選點要求相應型別、完整語意配置、唯一節點和當次量測邊界。加濕器的 Low／Off 僅作電源測試，不能稱為原生濕度設定介面。一般「Failed to add the device」和明確 `Error 3062` 均保留為停止終態，不會點 Add again；原因未知時不補造錯誤碼。
+
 ## 3062 的來源與對照限制
 
 涂鴉的 [Supported Matter Device Types](https://developer.tuya.com/en/docs/iot-device-dev/Matter_Product_Feature_List?id=Kd2wjfpuhgmrw) 列有 Extended Color Light 與 Window Covering 的 App 映射，但頁面更新日期為 2024-08-19。文件列表不能替代固定 App 版本的結果。[互通文件](https://developer.tuya.com/en/docs/iot/interoperability?id=Kd5alaz2qujgj)另說明第三方產品可透過 QR 或手動設定碼加入；本實驗使用當次真正節點的手動碼。
@@ -25,6 +31,8 @@
 涂鴉公開的 [iOS Matter SDK error enum](https://tuya.github.io/tuyasmart_home_ios_sdk_api_reference/ios-arm64_2_thing_smart_matter_kit_8framework_2_headers_2_thing_smart_matter_kit_errors_8h_source.html) 將 `3062` 命名為 `kThingSmartMatterPidNotExist`，註解是 matter pid not exist。這是產品識別／分類映射值得檢查的線索；來源是 iOS SDK，不能直接證明 Android 7.2.3 使用相同路徑，也不能單憑名稱定位本次拒絕原因。實驗保留原開發 VID/PID，不以其他廠商身分繞過。
 
 原團隊檢查實際安裝的 [RiDDiX 2.1.0](https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v2.1.0) bundle：有色彩能力時會同時加入 XY、ColorTemperature 與 HueSaturation。改用 XY fixture 仍會加入 HS，因此不是移除 HS 的有效對照。這也排除「建構程式漏加 CT」這個特定猜測；尚未證明全部實際屬性回應正確或定位 3062。
+
+另以兩個新建、初始關閉的 CT／RGB 節點[實際讀取 ColorControl 屬性](../evidence/color-attribute-native.json)：兩者 current mireds 均為 250，CT 有效範圍 153–500，RGB 為 125–667，FeatureMap 與 colorCapabilities 相符。18 個指定欄位皆可讀，額外讀取 CT 不支援的兩個 HS 欄位所產生的錯誤原樣保留。這排除了本次「RGB 初始 CT 缺值或零值」假設；完整規範符合性、其他屬性與 3062 根因仍未證明。這項探針沒有 App 操作、HA 寫入或致動命令。
 
 來源檔 `dist/backend/cli.js` SHA256：`ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82`。相關 bundle 行為位於 190044–190050、190101–190109；standalone／bridge 分派位於 204307 起。
 

@@ -12,6 +12,23 @@ APP = 'com.tuya.smartlife'
 NAME = 'WOOW Lab Light'
 
 
+def pairing_failure(labels):
+    error = next((s for s in labels if re.fullmatch(r'Error \d+', s)), None)
+    if error:
+        return {'app_error_code': error.split()[-1], 'matter_pairing': 'failed_app_error_' + error.split()[-1]}
+    if any(s.strip().casefold() == 'failed to add the device' for s in labels):
+        return {'matter_pairing': 'failed_app_pairing_reason_unknown'}
+    return None
+
+
+def safe_failure_picture(root, labels, packages, meta):
+    """Preserve an identified terminal failure, never setup/camera/account screens."""
+    return (bool(pairing_failure(labels)) and set(packages) == {APP}
+            and meta.get('focus_package') == APP and meta.get('focus_stable') is True
+            and not any(any(s in label.casefold() for s in ('[redacted', 'qr', 'scan', 'password')) for label in labels)
+            and not any(any(c in n.get('class', '') for c in ('EditText', 'SurfaceView', 'TextureView')) for n in root.iter('node')))
+
+
 def identified_panel_loading(root, labels):
     """Observed empty/native loading destinations; this authorizes observation only."""
     return not labels or any(n.get('package') == APP and n.get('resource-id') in {
@@ -87,12 +104,15 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
         report['steps'].append(step)
         report['matter_snapshot'] = step['matter_snapshot']
         index += 1
-        error = next((s for s in labels if re.fullmatch(r'Error \d+', s)), None)
-        if error:
-            report['app_error_code'] = error.split()[-1]
-            report['matter_pairing'] = 'failed_app_error_' + report['app_error_code']
-            result['status'] = 'app_error_after_fabric'
-            raise RuntimeError('VisibleAppErrorAfterFabric')
+        failure = pairing_failure(labels)
+        if failure:
+            report.update(failure)
+            if safe_failure_picture(root, labels, packages, step['hierarchy_capture']):
+                (Path('artifacts/smartlife-guest') / (step['capture'] + '.png')).write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
+                step['screen_image'] = step['capture'] + '.png'
+            step['action'] = 'stop_visible_pairing_failure_without_input'
+            result['status'] = 'app_error_after_fabric' if 'app_error_code' in failure else 'app_pairing_failed_after_fabric'
+            raise RuntimeError('VisibleAppPairingFailureAfterFabric')
         if any('password' in s.casefold() for s in labels):
             result['status'] = 'account_login_required'
             raise RuntimeError('VisibleAccountForm')
