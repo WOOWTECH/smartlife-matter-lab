@@ -1,0 +1,545 @@
+{
+  "run": 47496589420,
+  "job": 145600984739,
+  "ci_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47496589420",
+  "tested_commit": "827aa90a601f61eb772e3ee52cc2c5344afff3fa",
+  "artifact_id": 15923226113,
+  "artifact_sha256": "00025963162dd2e1680c04af065762dea3c9568b4d6e60db9de5f787f82d2cb0",
+  "artifact_expires_at": "2026-12-12T08:05:09Z",
+  "conclusion": "App pairing SL01PASS; real successful-add screenshot saved and Done tapped. First post-Done XML is unlabeled miniapp WebView; collector stopped before controls. Full path NOT_ACCEPTED.",
+  "reviewed_success_screenshot": "pairing-success-25.png",
+  "app": {
+    "app": "com.tuya.smartlife",
+    "mode": "guest_only",
+    "personal_account_login": "not_run",
+    "guest_home_observed": true,
+    "matter_pairing": "app_completion_and_commissioned_node_observed",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "steps": [
+      {
+        "capture": "00",
+        "labels": [
+          "Viewing full screen",
+          "To exit, swipe down from the top of your screen",
+          "Got it"
+        ],
+        "packages": [
+          "android"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Got it"
+      },
+      {
+        "capture": "01",
+        "labels": [
+          "User Agreement and Privacy Policy",
+          "We understand the importance of your privacy protection. To fully present the way of collection and use of your personal information, we have revised our \"Privacy Policy\", \"User Agreement\" in detail in accordance with the latest laws and regulations. \nIf you are a child, please make your guardian or parent to fully comprehend our \"Children's Privacy Protection Statement\" and seek their consent and guidance before you use our products. \nWhen you tap [Agree], it means that you have fully read, understand, and accept the updated content. \nIf you have any questions, please feel free to contact us. \nThank you for your support and understanding!",
+          "Privacy Policy\u00a0\u00a0User Agreement and Children's Privacy Statement",
+          "Agree",
+          "Disagree"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Agree"
+      },
+      {
+        "capture": "02",
+        "labels": [
+          "Log In",
+          "Sign Up",
+          "Try as Guest"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Try as Guest"
+      },
+      {
+        "capture": "03",
+        "labels": [
+          "Canada",
+          "Some app features may not be available without login",
+          "Continue"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Continue"
+      },
+      {
+        "capture": "04",
+        "labels": [
+          "Some features in SmartLife may not work properly without HMS Core, which is not installed on your device.",
+          "OK"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "OK"
+      },
+      {
+        "capture": "05",
+        "labels": [
+          "Allow SmartLife to send you notifications?",
+          "Allow",
+          "Don\u2019t allow"
+        ],
+        "packages": [
+          "com.google.android.permissioncontroller"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Allow"
+      },
+      {
+        "capture": "06",
+        "labels": [
+          "AI Assistant",
+          "More manipulate menu",
+          "Favorites",
+          "How can I help?",
+          "\ud83d\udcdd Try out AI notes on the go!",
+          "AI Protect",
+          "24/7 Smart Security Diagnosis, Accurate Potential Risk Identification",
+          "Today",
+          "0.00",
+          "kWh",
+          "Edit",
+          "Home",
+          "Smart",
+          "Explore",
+          "Me",
+          "Hey Tuya, your AI assistant",
+          "Can operate devices, answer questions, take notes for reminders, and much more. Feel free to ask anything at any time.",
+          "Got It"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Got It"
+      },
+      {
+        "capture": "07",
+        "labels": [
+          "AI Assistant",
+          "More manipulate menu",
+          "Favorites",
+          "How can I help?",
+          "\ud83d\udcdd Try out AI notes on the go!",
+          "AI Protect",
+          "24/7 Smart Security Diagnosis, Accurate Potential Risk Identification",
+          "Today",
+          "0.00",
+          "kWh",
+          "Edit",
+          "Home",
+          "Smart",
+          "Explore",
+          "Me"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "More manipulate menu"
+      },
+      {
+        "capture": "08",
+        "labels": [
+          "Add Device",
+          "Create Scene",
+          "Add Card",
+          "Scan"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Scan"
+      },
+      {
+        "capture": "09",
+        "labels": [
+          "Allow SmartLife to take pictures and record video?",
+          "While using the app",
+          "Only this time",
+          "Don\u2019t allow"
+        ],
+        "packages": [
+          "com.google.android.permissioncontroller"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "While using the app"
+      },
+      {
+        "capture": "10",
+        "labels": [
+          "Connecting to device \u2026",
+          "Check if the device is powered on and nearby."
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "11",
+        "labels": [
+          "Uncertified Device",
+          "This device is uncertified and might cause security and stability problems.",
+          "Add Anyway",
+          "Cancel"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Add Anyway"
+      },
+      {
+        "capture": "12",
+        "labels": [
+          "Close",
+          "Add Device",
+          "1 device(s) added successfully",
+          "Cyprus",
+          "Added successfully",
+          "Edit Device Information",
+          "Done"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "13",
+        "labels": [
+          "Close",
+          "Add Device",
+          "1 device(s) added successfully",
+          "Cyprus",
+          "Added successfully",
+          "Edit Device Information",
+          "Done"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "phase": "after_app_fabric",
+        "matter_snapshot": {
+          "at": 1796457897.5107853,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "friendly_name": null
+        },
+        "screen_image": "13.png",
+        "action": "tap_visible_label",
+        "target": "Done"
+      },
+      {
+        "capture": "14",
+        "labels": [],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "phase": "after_app_fabric",
+        "matter_snapshot": {
+          "at": 1796457903.967845,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "friendly_name": null
+        }
+      }
+    ],
+    "status": "unknown_post_fabric_ui_requires_review",
+    "pairing_method": "real_camera_qr",
+    "app_ui_observed": true,
+    "guest_requested": true,
+    "hms_core_warning_observed": true,
+    "home_plus_menu_requested": true,
+    "scan_requested": true,
+    "matter_snapshot": {
+      "at": 1796457903.967845,
+      "fabric_count": 1,
+      "bridge_status": "running",
+      "commissioned": true,
+      "ha_state": "off",
+      "brightness": null,
+      "friendly_name": null
+    },
+    "development_attestation_warning_accepted": true,
+    "post_fabric": {
+      "source": "actual_smartlife_ui",
+      "checks": [],
+      "status": "unknown_post_fabric_ui_requires_review",
+      "device_name": "Cyprus",
+      "identity_source": "single_success_card_for_actual_lab_qr_in_empty_guest",
+      "completion_capture": "13"
+    },
+    "app_completion_ui_observed": true,
+    "app_pairing_confirmed": true,
+    "acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified"
+  },
+  "app_snapshot": {
+    "at": 1796457905.3790789,
+    "fabric_count": 1,
+    "bridge_status": "running",
+    "commissioned": true,
+    "ha_state": "off",
+    "brightness": null,
+    "friendly_name": null
+  },
+  "independent_control": {
+    "commissioning_source": "independent_android_matterjs_controller",
+    "status": "skipped_existing_fabric_requires_review",
+    "attempts": [],
+    "smartlife_success_claimed": false,
+    "started_at": 1796457905.3610778,
+    "app_phase_matter_packets": 91,
+    "app_phase_fabric_count": 1,
+    "finished_at": 1796457905.380146,
+    "all_phase_matter_packets": 91
+  },
+  "guest_dns_relay": {
+    "requested": true,
+    "status": "active",
+    "runtime": {
+      "completed": true,
+      "ok": true,
+      "status": "node_version_smoke_passed",
+      "stage": "guest_node_version",
+      "host_node_version": "v22.23.5",
+      "guest_node_version": "v22.23.5",
+      "dependency_count": 7,
+      "total_bytes": 131032016,
+      "cleanup_required": true,
+      "privateguestroot": "/data/local/tmp/woow-matter-controller",
+      "scope": "node_version_only",
+      "policy_changed": false
+    },
+    "guest": {
+      "status": "active",
+      "pid": 5876,
+      "role": "guest_relay_of_genuine_lab_dns_records",
+      "source_url": "http://10.0.2.2:18888/matter-dns/v1.json",
+      "policy_changed": false,
+      "frames_sent": 2,
+      "loopback_frames_received": 0,
+      "source_packet_sha256": [
+        "27f157035c00f618ff3d6182879f234f62fff278ec8fc9a9909752757c84eab5"
+      ],
+      "interfaces": [
+        {
+          "name": "eth0",
+          "address": "10.0.2.15",
+          "bind": true,
+          "join": true,
+          "sent": 1,
+          "loopback": 0
+        },
+        {
+          "name": "wlan0",
+          "address": "10.0.2.16",
+          "bind": true,
+          "join": true,
+          "sent": 1,
+          "loopback": 0
+        }
+      ],
+      "errors": [],
+      "source_age_seconds": 2.248845338821411,
+      "expired_packets_skipped": 0,
+      "source_kinds": [
+        "commissionable"
+      ],
+      "source_generated_at": 1796457793.0701547,
+      "last_round_sent": 2
+    },
+    "guest_final": {
+      "status": "stopped",
+      "pid": 5876,
+      "role": "guest_relay_of_genuine_lab_dns_records",
+      "source_url": "http://10.0.2.2:18888/matter-dns/v1.json",
+      "policy_changed": false,
+      "frames_sent": 124,
+      "loopback_frames_received": 248,
+      "source_packet_sha256": [
+        "fab9d8428ef5129987b4e86e6b78d8975d009f3524038d62c9e801a81c12b8a9"
+      ],
+      "interfaces": [
+        {
+          "name": "eth0",
+          "address": "10.0.2.15",
+          "bind": true,
+          "join": true,
+          "sent": 62,
+          "loopback": 124
+        },
+        {
+          "name": "wlan0",
+          "address": "10.0.2.16",
+          "bind": true,
+          "join": true,
+          "sent": 62,
+          "loopback": 124
+        }
+      ],
+      "errors": [],
+      "source_age_seconds": 1.315601110458374,
+      "expired_packets_skipped": 0,
+      "source_kinds": [
+        "operational"
+      ],
+      "source_generated_at": 1796457903.095399,
+      "last_round_sent": 2
+    },
+    "process_exit_observed": true,
+    "force_killed": false
+  },
+  "qr_source": {
+    "source": "Actual RiDDiX commissioning.qrPairingCode, unchanged",
+    "public_camera_control": false,
+    "camera": "Android Emulator imagefile back camera",
+    "resolution": [
+      640,
+      480
+    ],
+    "source_orientation": "landscape",
+    "qr_center": [
+      110,
+      240
+    ],
+    "qr_square_pixels": 165,
+    "placement_note": "Emulator rotation-crop compensation; public camera control must verify actual App visibility",
+    "source_image_decodes_to_expected_payload": true,
+    "qr_image_uploaded": false,
+    "scan_result": "Must be observed in the real Smart Life UI"
+  },
+  "capture": {
+    "capture_started": true,
+    "packets_captured": 1129,
+    "packets_dropped_by_kernel": 0
+  },
+  "diagnostics": {
+    "raw_log_uploaded": false,
+    "scope": "Disposable emulator, all processes; counters cannot be attributed to Smart Life alone.",
+    "note": "Counters alone do not establish the cause of pairing failure.",
+    "signals": {
+      "network_unreachable": 1,
+      "no_route_to_host": 0,
+      "pase_mentions": 0,
+      "mdns_mentions": 3,
+      "attestation_mentions": 56,
+      "ble_connection_failure": 96,
+      "error_3007": 0,
+      "error_3004": 0
+    },
+    "current_app_process": {
+      "scope": "Current com.tuya.smartlife primary PID(s), parsed from logcat brief; other/restarted processes excluded.",
+      "matched_lines": 6677,
+      "signals": {
+        "network_unreachable": 0,
+        "no_route_to_host": 0,
+        "pase_mentions": 0,
+        "mdns_mentions": 0,
+        "attestation_mentions": 30,
+        "ble_connection_failure": 0,
+        "error_3007": 0,
+        "error_3004": 0
+      }
+    }
+  },
+  "acceptance": {
+    "SL-01": "PASS",
+    "app_pairing": "app_completion_and_commissioned_node_observed",
+    "app_error": null,
+    "fabric_count": 1,
+    "snapshot_source": "matter-app-final.json",
+    "independent_controller_excluded": true,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "cleanup": {
+    "run": "47496589420",
+    "containers": [
+      "woow-smartlife-ha-47496589420",
+      "woow-smartlife-hub-47496589420"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "enp39s0",
+      "removed": true
+    },
+    "removed_link_local": [
+      {
+        "address": "fe80::ff:dbff:fed2:11fd/64",
+        "interface": "enp39s0",
+        "restored": true
+      }
+    ],
+    "status": "stopped"
+  },
+  "limitations": [
+    "First panel hierarchy had 21 nodes, no labels; actual post-Done screenshot was not retained, so loading delay versus accessibility gap is not yet known.",
+    "Cyprus is the observed App device name; actual HA friendly_name is null, and source of the App name remains unproven.",
+    "App controls and reverse sync not run; software lab only."
+  ]
+}

@@ -69,6 +69,7 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
                              'status': 'waiting_app_completion'}
     result = report['post_fabric']
     index = start_index
+    panel_deadline = None
 
     def frame():
         nonlocal index
@@ -99,7 +100,8 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
         unsafe = unsafe or any(any(c in n.get('class', '') for c in ('EditText', 'SurfaceView', 'TextureView')) for n in root.iter('node'))
         safe_panel = report.get('app_completion_ui_observed') and result.get('device_name') in labels
         safe_completion = bool(completed_device(root, step['matter_snapshot']))
-        if (safe_panel or safe_completion) and not unsafe:
+        miniapp_panel = report.get('app_completion_ui_observed') and any(n.get('resource-id') == APP + ':id/miniapp_container' for n in root.iter('node'))
+        if (safe_panel or safe_completion or miniapp_panel) and not unsafe:
             (Path('artifacts/smartlife-guest') / (step['capture'] + '.png')).write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
             step['screen_image'] = step['capture'] + '.png'
         return root, labels, step
@@ -140,6 +142,7 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
             report['app_completion_ui_observed'] = True
             report['matter_pairing'] = 'app_completion_and_commissioned_node_observed'
             result['completion_capture'] = step['capture']
+        miniapp = any(n.get('resource-id') == APP + ':id/miniapp_container' for n in root.iter('node'))
         if report.get('app_completion_ui_observed') and named and not home:
             control = visible_switch(root, result.get('device_name', NAME))
             if control:
@@ -147,9 +150,21 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
                 result['panel_capture'] = step['capture']
                 result['status'] = 'native_power_switch_observed'
                 break
-            if not completion:
+            if not completion and not miniapp:
                 result['status'] = 'device_panel_requires_review'
                 return
+        # The observed run25 transition was an empty miniapp WebView six seconds
+        # after Done. Let that identified destination load; never tap empty content.
+        miniapp = any(n.get('resource-id') == APP + ':id/miniapp_container' for n in root.iter('node'))
+        if miniapp and report.get('app_completion_ui_observed'):
+            if panel_deadline is None:
+                panel_deadline = time.monotonic() + 90
+            step['action'] = 'observe_miniapp_loading_only'
+            if time.monotonic() < panel_deadline:
+                time.sleep(4)
+                continue
+            result['status'] = 'miniapp_panel_not_identified_within_90s'
+            return
         target = None
         if named and home:
             target = choose(root, [device_name])

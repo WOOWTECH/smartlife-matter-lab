@@ -2,13 +2,26 @@
 
 用 GitHub Actions 建立可重跑的 Android 測試環境，目標是實際驗證 **Smart Life → Matter → HA**，以及 HA 狀態回傳 App。
 
-**Smart Life 已在第二十四輪顯示裝置加入成功；完整 App → Matter → HA 開關與反向同步仍未通過。**
+**Smart Life 的實際配對驗收 SL-01 已通過；完整 App → Matter → HA 開關與反向同步仍未通過。**
 
-## 最新實測結果：第二十四輪
+## 最新實測結果：第二十五輪
+
+[第二十五輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47496589420)已辨識單一成功卡片，保存真正 App 的「Cyprus / Added successfully」畫面並點下 Done。節點 fabric 1、`commissioned=true`，App 階段有 91 個指定 Matter UDP 封包；獨立控制器跳過。**SL-01 PASS，完整路徑 NOT_ACCEPTED。** [完整證據與雜湊](evidence/2026-12-05-smartlife-app/pairing-attempt-25.json)。
+
+<img src="evidence/2026-12-05-smartlife-app/pairing-success-25.png" width="260" alt="真正 Smart Life 成功加入 Cyprus 燈泡的畫面">
+
+Done 後約 6 秒，第一次 XML 擷取是包含 21 個節點的 miniapp WebView 外框，但沒有文字標籤，工具停止於未知 UI。該畫面尚未保留截圖，因此不能斷定實際白屏、尚在載入或 accessibility 沒有提供內容。下一輪針對這個具體檢查點設定 90 秒面板觀察期限（單次 adb 擷取另有逾時，整體可能稍長），空白 WebView 改用自己的即時 accessibility 探針交叉檢查，並保留已離開掃碼流程的面板畫面。仍只操作可明確辨識的電源控制。
+
+實際 HA `friendly_name=null`，所以目前不能把 Cyprus 說成 HA 設定的名稱；名稱以本輪 App 成功卡片為準，最後仍須靠操作造成 `light.matter_lab` 的狀態變化確認對應。測試容器與臨時網路已清理。
+
+## 前一輪：第二十四輪
+
 
 [第二十四輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47495643435)的實際 App XML 顯示 **「1 device(s) added successfully」→「Cyprus」→「Added successfully」→「Done」**。同時節點 fabric 1、`commissioned=true`，App 階段有 88 個指定 Matter UDP 封包；獨立控制器跳過。[完整證據](evidence/2026-12-05-smartlife-app/pairing-attempt-24.json)。
 
 這輪測試工具預設顯示名稱為 WOOW Lab Light，因此在成功頁停止，尚未點 Done 或進入控制頁。CI 的 SL-01／完整路徑仍保留原始 FAIL，沒有改寫歷史判定；人工核對的新 XML 已確認 App 明確顯示加入成功。這次停止原因是工具的名稱假設，**不是 App 配對失敗**。接續會從同一訪客工作階段的單一成功卡片取實際裝置名，只開啟該裝置面板，再驗證 App 開關與 HA 反向同步。
+
+第二十四輪的全程序 logcat 摘要還出現 3 次 `error_3004`，但 Smart Life 當時主要 PID 的同項計數為 0，App 明確顯示加入成功。這說明跨程序的錯誤字串計數不能直接當成 App 配對失敗或根因；驗收仍須同時核對來源程序、可見 UI 與節點狀態。
 
 測試仍是國際版 Smart Life 7.2.3 訪客模式、Android 15 模擬器、HA Core DemoLight 與 RiDDiX Standalone；沒有輸入供應商帳號，也尚未測實體設備或 HAOS 部署。兩個容器、轉播程序及臨時網路均完成清理。
 
@@ -62,6 +75,7 @@ Tuya [Android SDK 的 Matter 配對文件](https://developer.tuya.com/en/docs/ap
 | Android 探針發現服務、UDP echo 成功 | 該探針身分的服務發現與該位址可達 | Smart Life 自己的解析與 PASE 成功 |
 | 指定 Matter UDP 有封包 | 主機看到該連接埠的實際通訊 | 封包已通過認證或是哪個協定階段 |
 | 節點 fabric 從 0 增為 1 | 節點新增 fabric 資料 | commissioned=true、App 顯示成功或可以控制 HA |
+| App 成功卡片＋同輪節點 commissioned | App 明確顯示裝置加入成功 | App 開關能否改變 HA、HA 是否會回傳 App |
 | 獨立控制器配對／控制通過 | 同環境下獨立控制器的對照成立 | Smart Life App 也通過 |
 
 每輪先鎖定 App 階段的快照；僅當 App fabric 為 0 時才執行獨立控制器；因此後者即使建立 fabric，也不會使 Smart Life 驗收轉綠。登入與實體手機對照尚未執行；如需進行，手機解鎖及供應商登入仍由持有人處理。

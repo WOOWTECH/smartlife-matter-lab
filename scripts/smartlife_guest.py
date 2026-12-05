@@ -35,10 +35,15 @@ def fresh_hierarchy():
     # A subprocess timeout stops the walk; do not open a second accessibility
     # connection while the timed-out remote command may still own the first.
     xml = adb('shell', 'cat', remote, check=False)
+    empty_webview = False
     try:
         root = ET.fromstring(xml)
         if root.tag != 'hierarchy' or not list(root.iter('node')):
             raise ValueError('EmptyHierarchy')
+        empty_webview = (any(n.get('class') == 'android.webkit.WebView' for n in root.iter('node'))
+                         and not any(n.get('text') or n.get('content-desc') for n in root.iter('node')))
+        if empty_webview:
+            raise ValueError('EmptyWebViewHierarchy')
         return root, {'method': 'fresh_uiautomator_file'}
     except (ET.ParseError, ValueError):
         pass
@@ -55,6 +60,7 @@ def fresh_hierarchy():
         raise RuntimeError('FreshUiHierarchyUnavailable') from None
     metadata = {'method': 'own_probe_live_accessibility',
                 'uiautomator_idle_error': 'idle' in output.lower(),
+                'legacy_empty_webview': empty_webview,
                 'instrumentation_finished': 'INSTRUMENTATION_CODE:' in result}
     for key in ('root_attempts', 'node_count', 'xml_bytes', 'elapsed_ms'):
         match = re.search(r'INSTRUMENTATION_RESULT: ' + key + r'=(\d+)', result)
