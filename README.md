@@ -16,6 +16,12 @@
 
 <img src="evidence/2026-12-05-smartlife-app/camera-white-preview.png" width="200" alt="公開文字 QR 相機對照：Smart Life 掃碼預覽只有白底，沒有 QR">
 
+第十六輪增加獨立 Android Camera API 對照，實際取得 18 個 NV21 影格。來源 QR 完整置中，但相機影格內的圖案旋轉 90 度後移到頂端，部分遭裁切；Smart Life 仍是白底。這排除了「完全沒有送入 QR 像素」的假設，下一步僅把來源畫布由橫向 640×480 改為直向 480×640，保留 QR 內容、大小與圖形後端。[第十六輪證據與像素配準](evidence/2026-12-05-smartlife-app/camera-control-16.json)。
+
+| 公開來源圖 | Android 相機實際取得的影格 |
+|---|---|
+| <img src="evidence/2026-12-05-smartlife-app/camera-source-16.png" width="320" alt="來源圖片中完整置中的公開 QR"> | <img src="evidence/2026-12-05-smartlife-app/camera-frame-clipped-16.png" width="320" alt="相機原始影格中 QR 移至頂端並遭裁切"> |
+
 ## 較早的 App 配對紀錄
 
 [第八輪實測](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47470434605)已啟動 HA Core 2026.9.1 + RiDDiX 2.1.0，匯出一個測試燈，授予 App 必要藍牙／位置權限，並輸入節點實際產生的配對碼。Smart Life 開始搜尋，最後顯示 **Error 3007 / Device Pairing Timeout**；Matter fabric 仍為 0、HA 燈仍為 off。這輪未遇到帳號登入或裝置憑證警告。

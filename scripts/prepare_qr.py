@@ -16,8 +16,9 @@ qr = qrcode.QRCode(border=4, error_correction=qrcode.constants.ERROR_CORRECT_M)
 qr.add_data(payload)
 qr.make(fit=True)
 matrix = qr.get_matrix()
-width, height = 640, 480
-# Leave room for the portrait camera's center crop and Smart Life viewfinder.
+width, height = 480, 640
+# Run16 measured a 90-degree rotation and clipping from a landscape source.
+# Use a portrait source; keep the original QR payload, modules and scale.
 scale = min(5, 180 // len(matrix))
 size = len(matrix) * scale
 left, top = (width-size)//2, (height-size)//2
@@ -40,7 +41,7 @@ Path('artifacts/qr-camera.json').write_text(json.dumps({
     'source': 'Public non-Matter camera control' if public_control() else 'Actual RiDDiX commissioning.qrPairingCode, unchanged',
     'public_camera_control': public_control(),
     'camera': 'Android Emulator imagefile back camera',
-    'resolution': [width, height], 'qr_square_pixels': size,
+    'resolution': [width, height], 'source_orientation': 'portrait', 'qr_square_pixels': size,
     'source_image_decodes_to_expected_payload': True, 'qr_image_uploaded': public_control(),
     'scan_result': 'Must be observed in the real Smart Life UI'}, indent=2))
 print('Prepared and decoded camera input; source type is recorded in qr-camera.json.')
