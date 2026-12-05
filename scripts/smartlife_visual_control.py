@@ -39,10 +39,11 @@ def run(report, result, frame, adb):
         step['reviewed_panel'] = reviewed_state(raw)
         return root, labels, step, locate_power(raw)
 
-    def stable_ha(expected):
+    def stable_ha(expected, observations=None):
         deadline = time.monotonic() + 30
         count = 0
-        observations = []
+        if observations is None:
+            observations = []
         while time.monotonic() < deadline:
             state = snapshot()
             observations.append(state)
@@ -69,7 +70,26 @@ def run(report, result, frame, adb):
         before['tap_point'] = [(left + right) // 2, (top + bottom) // 2]
         op['tap_at'] = time.time()
         adb('shell', 'input', 'tap', str(before['tap_point'][0]), str(before['tap_point'][1]))
-        op['ha_observations'] = stable_ha(expected)
+        op['tap_returned_at'] = time.time()
+        op['ha_observations'] = []
+        try:
+            stable_ha(expected, op['ha_observations'])
+        except RuntimeError:
+            op['ha_transition'] = 'FAIL_TIMEOUT_30S'
+            # Observe once after the failed command, without another tap or HA
+            # write. Preserve unknown UI/error metadata if the fresh panel fails.
+            try:
+                _, _, timed_out, _ = observe()
+                op['timeout_capture'] = timed_out['capture']
+                op['timeout_snapshot'] = timed_out['matter_snapshot']
+                op['timeout_panel_state'] = timed_out['reviewed_panel']
+            except Exception as capture_error:
+                op['timeout_capture_error_type'] = type(capture_error).__name__
+                if report.get('steps'):
+                    op['last_capture'] = report['steps'][-1]['capture']
+            report['ha_control'] = 'FAIL'
+            result['status'] = 'app_command_ha_transition_timeout'
+            return
         time.sleep(3)
         _, _, after, _ = observe()
         op['after_capture'] = after['capture']
