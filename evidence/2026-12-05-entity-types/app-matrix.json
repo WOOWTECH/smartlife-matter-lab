@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "snapshot_at_utc": "2026-12-05T14:55:31Z",
-  "snapshot_kind": "curated_completed_evidence_before_13_and_bridge7",
+  "snapshot_at_utc": "2026-12-05T15:39:19Z",
+  "snapshot_kind": "curated_completed_evidence_including_reviewed_13_before_bridge7_target7",
   "scope_zh_tw": "26 類軟體實驗室實體的已完成證據快照；native 協議檢查與真正 App 配對／功能審閱分開，沒有實體裝置或整套端到端驗收宣告。",
-  "source_publication_commit": "59fb741213cc42565ea07f03452f82f20f94fcfb",
+  "source_publication_commit": "236778a",
   "environment": {
     "versions": {
       "home_assistant": "2026.9.1",
@@ -25,28 +25,46 @@
     "independent_controller_is_app_substitute": false
   },
   "count_definitions": {
-    "ui_attempted": "Unique profiles for which genuine App UI was reached, including the 9 welcome-screen network blocks; not 26 completed pairing or control tests.",
+    "ui_attempted": "All 26 unique profiles have now reached actual App pairing flow across selected completed attempts. Earlier 9b welcome-screen network blocks remain historical, not device rejection evidence.",
     "paired": "App completion UI plus commissioned final fabric; transient fabric before Error 3062 is excluded.",
-    "functional_status": "Exactly one current evidence category per profile; prior attempts remain linked."
+    "functional_status": "Exactly one current evidence category per profile; prior attempts remain linked.",
+    "basic_verified": "CT and onoff each passed only the explicitly reviewed basic commands/reverse scope; not all functions, ten-cycle reliability, restart or race acceptance."
   },
   "counts": {
     "unique_profiles": 26,
     "native_profiles_passed": 26,
     "native_checks_passed": 155,
     "genuine_app_ui_attempted": 26,
-    "app_pairing_flow_reached": 17,
-    "app_pairing_completed": 10,
-    "app_rejected_3062": 7,
-    "app_pre_pairing_network_blocked": 9,
+    "app_pairing_flow_reached": 26,
+    "app_pairing_completed": 17,
+    "app_rejected_3062": 8,
+    "app_generic_pairing_failed": 1,
+    "app_pre_pairing_network_blocked": 0,
     "functional": {
-      "UI_COLLECTOR_UNFINISHED": 4,
-      "CT_BASIC_VERIFIED": 1,
-      "REJECTED_3062": 7,
-      "PREPAIR_NETWORK_BLOCKED": 9,
+      "APP_COMMANDS_PASS_REVERSE_UNPROVEN": 1,
       "AQI_PANEL_UNSUPPORTED": 1,
-      "BINARY_REVERSE_UNPROVEN": 4
+      "BINARY_REVERSE_UNPROVEN": 4,
+      "CT_BASIC_VERIFIED": 1,
+      "ONOFF_BASIC_VERIFIED": 1,
+      "PAIRED_PANEL_UNSUPPORTED": 4,
+      "PAIRING_FAILED_GENERIC": 1,
+      "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED": 1,
+      "REJECTED_3062": 8,
+      "SENSOR_REVERSE_UNPROVEN": 1,
+      "UI_CONTROLS_NOT_TESTED": 3
     },
-    "selected_app_cleanup_verified": 26
+    "functional_grouped": {
+      "basic_bidirectional_verified_in_limited_scope": 2,
+      "app_direction_commands_verified_reverse_unproven": 1,
+      "partial_app_on_only": 1,
+      "visible_controls_not_exercised": 3,
+      "sensor_reverse_unproven": 5,
+      "paired_explicit_unsupported_panel": 5,
+      "rejected_3062": 8,
+      "generic_pairing_failed": 1
+    },
+    "selected_app_cleanup_verified": 26,
+    "historical_9b_pre_pairing_network_blocked": 9
   },
   "sources": {
     "native": {
@@ -145,6 +163,36 @@
         "zip_bytes": 20593617,
         "sha256_verified": true
       }
+    },
+    "13_main": {
+      "path": "app-attempt-13-main.json",
+      "sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+      "run": {
+        "id": "47530710193",
+        "head": "f72e4b9201fceb475d7d9b49aff68e0f461746e3",
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47530710193"
+      },
+      "artifact": {
+        "id": "15939376491",
+        "archive_sha256": "ad6e1cfefc8e942e7371157a330796dda960723e6a810e0097f8f73e6db8e0e4",
+        "archive_bytes": 36574709,
+        "archive_hash_verified_locally": true
+      }
+    },
+    "13_additional": {
+      "path": "app-attempt-13-additional.json",
+      "sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+      "run": {
+        "id": "47530710193",
+        "head": "f72e4b9201fceb475d7d9b49aff68e0f461746e3",
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47530710193"
+      },
+      "artifact": {
+        "id": "15939376491",
+        "archive_sha256": "ad6e1cfefc8e942e7371157a330796dda960723e6a810e0097f8f73e6db8e0e4",
+        "archive_bytes": 36574709,
+        "archive_hash_verified_locally": true
+      }
     }
   },
   "profiles": [
@@ -172,14 +220,17 @@
       "app": {
         "ui_attempted": true,
         "pairing": "COMPLETED",
-        "functional_status": "UI_COLLECTOR_UNFINISHED",
-        "functional_label_zh_tw": "UI 採集未完成，功能未驗證",
-        "functional_verified_in_stated_scope": false,
-        "source": "9a",
-        "run_id": "47526543971",
-        "evidence": "app-attempt-9a.json",
+        "functional_status": "ONOFF_BASIC_VERIFIED",
+        "functional_label_zh_tw": "本次單次 on/off 與反向已審閱",
+        "functional_verified_in_stated_scope": true,
+        "source": "13_main",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-main.json",
+        "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
         "cleanup_verified": true,
-        "note_zh_tw": "已配對 Light123；原採集器未完成原生開關控件識別，沒有已驗證操作。"
+        "note_zh_tw": "App on/off→HA off/on/off；HA-only on/off 各兩張畫面與搖桿狀態一致。只限單次雙向基本可行性。",
+        "raw_reviewed_status": "PASS_SINGLE_ONOFF_FUNCTIONAL_FEASIBILITY",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
@@ -192,7 +243,28 @@
           "source": "9a",
           "run_id": "47526543971",
           "outcome": "UI_COLLECTOR_UNFINISHED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "COMPLETED",
+            "functional_status": "UI_COLLECTOR_UNFINISHED",
+            "functional_label_zh_tw": "UI 採集未完成，功能未驗證",
+            "functional_verified_in_stated_scope": false,
+            "source": "9a",
+            "run_id": "47526543971",
+            "evidence": "app-attempt-9a.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "已配對 Light123；原採集器未完成原生開關控件識別，沒有已驗證操作。"
+          },
+          "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53"
+        },
+        {
+          "source": "13_main",
+          "run_id": "47530710193",
+          "outcome": "ONOFF_BASIC_VERIFIED",
+          "included_in_current_app_result": true,
+          "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+          "raw_reviewed_status": "PASS_SINGLE_ONOFF_FUNCTIONAL_FEASIBILITY"
         }
       ]
     },
@@ -220,14 +292,17 @@
       "app": {
         "ui_attempted": true,
         "pairing": "COMPLETED",
-        "functional_status": "UI_COLLECTOR_UNFINISHED",
-        "functional_label_zh_tw": "UI 採集未完成，功能未驗證",
+        "functional_status": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED",
+        "functional_label_zh_tw": "App on 通過；亮度未辨識，off／反向未測",
         "functional_verified_in_stated_scope": false,
-        "source": "9a",
-        "run_id": "47526543971",
-        "evidence": "app-attempt-9a.json",
+        "source": "13_main",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-main.json",
+        "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
         "cleanup_verified": true,
-        "note_zh_tw": "已配對 Light123；原採集器未完成原生面板識別，沒有已驗證調光操作。"
+        "note_zh_tw": "App on→HA on/brightness180；原面板未識別亮度控件，collector 在 off 與反向前停止。Setting 未開啟，不能宣稱 App 沒有亮度功能。",
+        "raw_reviewed_status": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
@@ -240,7 +315,28 @@
           "source": "9a",
           "run_id": "47526543971",
           "outcome": "UI_COLLECTOR_UNFINISHED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "COMPLETED",
+            "functional_status": "UI_COLLECTOR_UNFINISHED",
+            "functional_label_zh_tw": "UI 採集未完成，功能未驗證",
+            "functional_verified_in_stated_scope": false,
+            "source": "9a",
+            "run_id": "47526543971",
+            "evidence": "app-attempt-9a.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "已配對 Light123；原採集器未完成原生面板識別，沒有已驗證調光操作。"
+          },
+          "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53"
+        },
+        {
+          "source": "13_main",
+          "run_id": "47530710193",
+          "outcome": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED",
+          "included_in_current_app_result": true,
+          "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+          "raw_reviewed_status": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED"
         }
       ]
     },
@@ -568,14 +664,17 @@
       "app": {
         "ui_attempted": true,
         "pairing": "COMPLETED",
-        "functional_status": "UI_COLLECTOR_UNFINISHED",
-        "functional_label_zh_tw": "UI 採集未完成，功能未驗證",
+        "functional_status": "APP_COMMANDS_PASS_REVERSE_UNPROVEN",
+        "functional_label_zh_tw": "App Low/Middle/Off 通過；反向未觀察到",
         "functional_verified_in_stated_scope": false,
-        "source": "9a",
-        "run_id": "47526543971",
-        "evidence": "app-attempt-9a.json",
+        "source": "13_main",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-main.json",
+        "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
         "cleanup_verified": true,
-        "note_zh_tw": "已配對 TEST_PRODUCT；FanMode 與 SpeedSetting 可見，原採集器未完成操作。"
+        "note_zh_tw": "App Low/Middle/Off→HA percentage 0/33/66/0，無 HA 補寫。HA-only 75/0 的四張反向畫面仍為 Off、Speed Setting0/Current Speed0；約7秒短窗，非雙向通過。",
+        "raw_reviewed_status": "APP_COMMANDS_PASS_REVERSE_NOT_OBSERVED",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
@@ -588,7 +687,28 @@
           "source": "9a",
           "run_id": "47526543971",
           "outcome": "UI_COLLECTOR_UNFINISHED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "COMPLETED",
+            "functional_status": "UI_COLLECTOR_UNFINISHED",
+            "functional_label_zh_tw": "UI 採集未完成，功能未驗證",
+            "functional_verified_in_stated_scope": false,
+            "source": "9a",
+            "run_id": "47526543971",
+            "evidence": "app-attempt-9a.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "已配對 TEST_PRODUCT；FanMode 與 SpeedSetting 可見，原採集器未完成操作。"
+          },
+          "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53"
+        },
+        {
+          "source": "13_main",
+          "run_id": "47530710193",
+          "outcome": "APP_COMMANDS_PASS_REVERSE_UNPROVEN",
+          "included_in_current_app_result": true,
+          "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+          "raw_reviewed_status": "APP_COMMANDS_PASS_REVERSE_NOT_OBSERVED"
         }
       ]
     },
@@ -615,22 +735,46 @@
       },
       "app": {
         "ui_attempted": true,
-        "pairing": "NOT_REACHED_NETWORK",
-        "functional_status": "PREPAIR_NETWORK_BLOCKED",
-        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "pairing": "COMPLETED",
+        "functional_status": "UI_CONTROLS_NOT_TESTED",
+        "functional_label_zh_tw": "已辨識 Power 候選，實際控制未測",
         "functional_verified_in_stated_scope": false,
-        "source": "9b",
-        "run_id": "47526630657",
-        "evidence": "app-attempt-9b.json",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
         "cleanup_verified": true,
-        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+        "note_zh_tw": "完成配對；Power Off／Power＋底部電源圖示有據。原 collector 未送輸入，後續 selector 修正未納入本輪結果。",
+        "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
           "source": "9b",
           "run_id": "47526630657",
           "outcome": "PREPAIR_NETWORK_BLOCKED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "NOT_REACHED_NETWORK",
+            "functional_status": "PREPAIR_NETWORK_BLOCKED",
+            "functional_label_zh_tw": "App 網路阻擋，未配對",
+            "functional_verified_in_stated_scope": false,
+            "source": "9b",
+            "run_id": "47526630657",
+            "evidence": "app-attempt-9b.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+          },
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+        },
+        {
+          "source": "13_additional",
+          "run_id": "47530710193",
+          "outcome": "UI_CONTROLS_NOT_TESTED",
+          "included_in_current_app_result": true,
+          "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+          "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED"
         }
       ]
     },
@@ -658,14 +802,17 @@
       "app": {
         "ui_attempted": true,
         "pairing": "COMPLETED",
-        "functional_status": "UI_COLLECTOR_UNFINISHED",
-        "functional_label_zh_tw": "UI 採集未完成，功能未驗證",
+        "functional_status": "SENSOR_REVERSE_UNPROVEN",
+        "functional_label_zh_tw": "HA 兩值後仍顯示 21.50，反向未證明",
         "functional_verified_in_stated_scope": false,
-        "source": "9a",
-        "run_id": "47526543971",
-        "evidence": "app-attempt-9a.json",
+        "source": "13_main",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-main.json",
+        "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
         "cleanup_verified": true,
-        "note_zh_tw": "已配對；Done 後空標籤／未知面板使原採集流程停止，數值同步未驗證。"
+        "note_zh_tw": "HA fixture 23.5/18.5 皆已轉態，但四張 App 圖仍顯示初始21.50、hash一致；約7秒短窗不能判定訂閱根因。",
+        "raw_reviewed_status": "SENSOR_REVERSE_NOT_OBSERVED",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
@@ -684,7 +831,28 @@
           "source": "9a",
           "run_id": "47526543971",
           "outcome": "UI_COLLECTOR_UNFINISHED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "COMPLETED",
+            "functional_status": "UI_COLLECTOR_UNFINISHED",
+            "functional_label_zh_tw": "UI 採集未完成，功能未驗證",
+            "functional_verified_in_stated_scope": false,
+            "source": "9a",
+            "run_id": "47526543971",
+            "evidence": "app-attempt-9a.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "已配對；Done 後空標籤／未知面板使原採集流程停止，數值同步未驗證。"
+          },
+          "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53"
+        },
+        {
+          "source": "13_main",
+          "run_id": "47530710193",
+          "outcome": "SENSOR_REVERSE_UNPROVEN",
+          "included_in_current_app_result": true,
+          "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+          "raw_reviewed_status": "SENSOR_REVERSE_NOT_OBSERVED"
         }
       ]
     },
@@ -711,22 +879,46 @@
       },
       "app": {
         "ui_attempted": true,
-        "pairing": "NOT_REACHED_NETWORK",
-        "functional_status": "PREPAIR_NETWORK_BLOCKED",
-        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "pairing": "REJECTED_3062",
+        "functional_status": "REJECTED_3062",
+        "functional_label_zh_tw": "App 3062，功能未執行",
         "functional_verified_in_stated_scope": false,
-        "source": "9b",
-        "run_id": "47526630657",
-        "evidence": "app-attempt-9b.json",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
         "cleanup_verified": true,
-        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+        "note_zh_tw": "曾fabric1/commissionedtrue，14.xml明示3062後fabric0；錯誤PNG未保存。未到functional collector，非sensor功能漏測。",
+        "raw_reviewed_status": "PAIRING_REJECTED_ERROR_3062",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
           "source": "9b",
           "run_id": "47526630657",
           "outcome": "PREPAIR_NETWORK_BLOCKED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "NOT_REACHED_NETWORK",
+            "functional_status": "PREPAIR_NETWORK_BLOCKED",
+            "functional_label_zh_tw": "App 網路阻擋，未配對",
+            "functional_verified_in_stated_scope": false,
+            "source": "9b",
+            "run_id": "47526630657",
+            "evidence": "app-attempt-9b.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+          },
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+        },
+        {
+          "source": "13_additional",
+          "run_id": "47530710193",
+          "outcome": "REJECTED_3062",
+          "included_in_current_app_result": true,
+          "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+          "raw_reviewed_status": "PAIRING_REJECTED_ERROR_3062"
         }
       ]
     },
@@ -753,22 +945,46 @@
       },
       "app": {
         "ui_attempted": true,
-        "pairing": "NOT_REACHED_NETWORK",
-        "functional_status": "PREPAIR_NETWORK_BLOCKED",
-        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "pairing": "FAILED_GENERIC_NO_CODE",
+        "functional_status": "PAIRING_FAILED_GENERIC",
+        "functional_label_zh_tw": "一般配對失敗，無數字碼，功能未測",
         "functional_verified_in_stated_scope": false,
-        "source": "9b",
-        "run_id": "47526630657",
-        "evidence": "app-attempt-9b.json",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
         "cleanup_verified": true,
-        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+        "note_zh_tw": "10–22.xml與22.png為 Failed to add the device。曾fabric1但未觀察到commissionedtrue，最終fabric0；71UDP，不能當作無Matter交握或猜測根因。",
+        "raw_reviewed_status": "PAIRING_FAILED_GENERIC_UI_NO_CODE",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
           "source": "9b",
           "run_id": "47526630657",
           "outcome": "PREPAIR_NETWORK_BLOCKED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "NOT_REACHED_NETWORK",
+            "functional_status": "PREPAIR_NETWORK_BLOCKED",
+            "functional_label_zh_tw": "App 網路阻擋，未配對",
+            "functional_verified_in_stated_scope": false,
+            "source": "9b",
+            "run_id": "47526630657",
+            "evidence": "app-attempt-9b.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+          },
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+        },
+        {
+          "source": "13_additional",
+          "run_id": "47530710193",
+          "outcome": "PAIRING_FAILED_GENERIC",
+          "included_in_current_app_result": true,
+          "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+          "raw_reviewed_status": "PAIRING_FAILED_GENERIC_UI_NO_CODE"
         }
       ]
     },
@@ -795,22 +1011,46 @@
       },
       "app": {
         "ui_attempted": true,
-        "pairing": "NOT_REACHED_NETWORK",
-        "functional_status": "PREPAIR_NETWORK_BLOCKED",
-        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "pairing": "COMPLETED",
+        "functional_status": "PAIRED_PANEL_UNSUPPORTED",
+        "functional_label_zh_tw": "面板明示暫不支援，未顯示量測值",
         "functional_verified_in_stated_scope": false,
-        "source": "9b",
-        "run_id": "47526630657",
-        "evidence": "app-attempt-9b.json",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
         "cleanup_verified": true,
-        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+        "note_zh_tw": "完成配對；HA1020/990各兩張圖均為暫不支援面板。跨值hash差異只有狀態列分鐘，App面板相同。",
+        "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
           "source": "9b",
           "run_id": "47526630657",
           "outcome": "PREPAIR_NETWORK_BLOCKED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "NOT_REACHED_NETWORK",
+            "functional_status": "PREPAIR_NETWORK_BLOCKED",
+            "functional_label_zh_tw": "App 網路阻擋，未配對",
+            "functional_verified_in_stated_scope": false,
+            "source": "9b",
+            "run_id": "47526630657",
+            "evidence": "app-attempt-9b.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+          },
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+        },
+        {
+          "source": "13_additional",
+          "run_id": "47530710193",
+          "outcome": "PAIRED_PANEL_UNSUPPORTED",
+          "included_in_current_app_result": true,
+          "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+          "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED"
         }
       ]
     },
@@ -837,22 +1077,46 @@
       },
       "app": {
         "ui_attempted": true,
-        "pairing": "NOT_REACHED_NETWORK",
-        "functional_status": "PREPAIR_NETWORK_BLOCKED",
-        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "pairing": "COMPLETED",
+        "functional_status": "PAIRED_PANEL_UNSUPPORTED",
+        "functional_label_zh_tw": "面板明示暫不支援，未顯示量測值",
         "functional_verified_in_stated_scope": false,
-        "source": "9b",
-        "run_id": "47526630657",
-        "evidence": "app-attempt-9b.json",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
         "cleanup_verified": true,
-        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+        "note_zh_tw": "完成配對；HA800/500各兩張圖均為暫不支援面板，4張PNG相同。",
+        "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
           "source": "9b",
           "run_id": "47526630657",
           "outcome": "PREPAIR_NETWORK_BLOCKED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "NOT_REACHED_NETWORK",
+            "functional_status": "PREPAIR_NETWORK_BLOCKED",
+            "functional_label_zh_tw": "App 網路阻擋，未配對",
+            "functional_verified_in_stated_scope": false,
+            "source": "9b",
+            "run_id": "47526630657",
+            "evidence": "app-attempt-9b.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+          },
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+        },
+        {
+          "source": "13_additional",
+          "run_id": "47530710193",
+          "outcome": "PAIRED_PANEL_UNSUPPORTED",
+          "included_in_current_app_result": true,
+          "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+          "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED"
         }
       ]
     },
@@ -879,22 +1143,46 @@
       },
       "app": {
         "ui_attempted": true,
-        "pairing": "NOT_REACHED_NETWORK",
-        "functional_status": "PREPAIR_NETWORK_BLOCKED",
-        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "pairing": "COMPLETED",
+        "functional_status": "PAIRED_PANEL_UNSUPPORTED",
+        "functional_label_zh_tw": "面板明示暫不支援，未顯示量測值",
         "functional_verified_in_stated_scope": false,
-        "source": "9b",
-        "run_id": "47526630657",
-        "evidence": "app-attempt-9b.json",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
         "cleanup_verified": true,
-        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+        "note_zh_tw": "完成配對；HA35/10各兩張圖均為暫不支援面板，4張PNG相同。",
+        "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
           "source": "9b",
           "run_id": "47526630657",
           "outcome": "PREPAIR_NETWORK_BLOCKED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "NOT_REACHED_NETWORK",
+            "functional_status": "PREPAIR_NETWORK_BLOCKED",
+            "functional_label_zh_tw": "App 網路阻擋，未配對",
+            "functional_verified_in_stated_scope": false,
+            "source": "9b",
+            "run_id": "47526630657",
+            "evidence": "app-attempt-9b.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+          },
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+        },
+        {
+          "source": "13_additional",
+          "run_id": "47530710193",
+          "outcome": "PAIRED_PANEL_UNSUPPORTED",
+          "included_in_current_app_result": true,
+          "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+          "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED"
         }
       ]
     },
@@ -1223,22 +1511,46 @@
       },
       "app": {
         "ui_attempted": true,
-        "pairing": "NOT_REACHED_NETWORK",
-        "functional_status": "PREPAIR_NETWORK_BLOCKED",
-        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "pairing": "COMPLETED",
+        "functional_status": "UI_CONTROLS_NOT_TESTED",
+        "functional_label_zh_tw": "已辨識 Lock/Unlock 候選，控制未測",
         "functional_verified_in_stated_scope": false,
-        "source": "9b",
-        "run_id": "47526630657",
-        "evidence": "app-attempt-9b.json",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
         "cleanup_verified": true,
-        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+        "note_zh_tw": "完成配對；Lock Status 下可見 Lock/Unlock，HA初始locked。原collector未送輸入；保留 open/unlocked 語義差異。",
+        "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
           "source": "9b",
           "run_id": "47526630657",
           "outcome": "PREPAIR_NETWORK_BLOCKED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "NOT_REACHED_NETWORK",
+            "functional_status": "PREPAIR_NETWORK_BLOCKED",
+            "functional_label_zh_tw": "App 網路阻擋，未配對",
+            "functional_verified_in_stated_scope": false,
+            "source": "9b",
+            "run_id": "47526630657",
+            "evidence": "app-attempt-9b.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+          },
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+        },
+        {
+          "source": "13_additional",
+          "run_id": "47530710193",
+          "outcome": "UI_CONTROLS_NOT_TESTED",
+          "included_in_current_app_result": true,
+          "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+          "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED"
         }
       ]
     },
@@ -1265,22 +1577,46 @@
       },
       "app": {
         "ui_attempted": true,
-        "pairing": "NOT_REACHED_NETWORK",
-        "functional_status": "PREPAIR_NETWORK_BLOCKED",
-        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "pairing": "COMPLETED",
+        "functional_status": "PAIRED_PANEL_UNSUPPORTED",
+        "functional_label_zh_tw": "面板明示暫不支援",
         "functional_verified_in_stated_scope": false,
-        "source": "9b",
-        "run_id": "47526630657",
-        "evidence": "app-attempt-9b.json",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
         "cleanup_verified": true,
-        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+        "note_zh_tw": "完成配對後 matter accessory 面板明示 The device type is not supported temporarily，沒有Open/Close控制。",
+        "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
           "source": "9b",
           "run_id": "47526630657",
           "outcome": "PREPAIR_NETWORK_BLOCKED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "NOT_REACHED_NETWORK",
+            "functional_status": "PREPAIR_NETWORK_BLOCKED",
+            "functional_label_zh_tw": "App 網路阻擋，未配對",
+            "functional_verified_in_stated_scope": false,
+            "source": "9b",
+            "run_id": "47526630657",
+            "evidence": "app-attempt-9b.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+          },
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+        },
+        {
+          "source": "13_additional",
+          "run_id": "47530710193",
+          "outcome": "PAIRED_PANEL_UNSUPPORTED",
+          "included_in_current_app_result": true,
+          "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+          "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED"
         }
       ]
     },
@@ -1307,40 +1643,56 @@
       },
       "app": {
         "ui_attempted": true,
-        "pairing": "NOT_REACHED_NETWORK",
-        "functional_status": "PREPAIR_NETWORK_BLOCKED",
-        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "pairing": "COMPLETED",
+        "functional_status": "UI_CONTROLS_NOT_TESTED",
+        "functional_label_zh_tw": "Fan Mode 面板可見，控制未測",
         "functional_verified_in_stated_scope": false,
-        "source": "9b",
-        "run_id": "47526630657",
-        "evidence": "app-attempt-9b.json",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
         "cleanup_verified": true,
-        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+        "note_zh_tw": "完成配對；顯示Fan Mode的Off/Low/Middle等，符合Matter Fan映射。原collector未送輸入，沒有已證明的原生濕度設定UI。",
+        "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
+        "raw_ci_acceptance_unchanged": true
       },
       "attempt_history": [
         {
           "source": "9b",
           "run_id": "47526630657",
           "outcome": "PREPAIR_NETWORK_BLOCKED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": false,
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "NOT_REACHED_NETWORK",
+            "functional_status": "PREPAIR_NETWORK_BLOCKED",
+            "functional_label_zh_tw": "App 網路阻擋，未配對",
+            "functional_verified_in_stated_scope": false,
+            "source": "9b",
+            "run_id": "47526630657",
+            "evidence": "app-attempt-9b.json",
+            "cleanup_verified": true,
+            "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+          },
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+        },
+        {
+          "source": "13_additional",
+          "run_id": "47530710193",
+          "outcome": "UI_CONTROLS_NOT_TESTED",
+          "included_in_current_app_result": true,
+          "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+          "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED"
         }
       ]
     }
   ],
   "pending_not_evaluated": [
     {
-      "label": "13",
-      "run_id": "47530710193",
-      "head_prefix": "f72",
-      "status_at_cutoff": "running_reported_by_main",
-      "included_in_results": false,
-      "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47530710193"
-    },
-    {
       "label": "bridge7",
       "run_id": "47533095696",
       "head": "59fb741213cc42565ea07f03452f82f20f94fcfb",
-      "status_at_cutoff": "pending_reported_by_main",
+      "status_at_cutoff": "active_reported_by_main",
       "included_in_results": false,
       "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47533095696",
       "profiles": [
@@ -1357,16 +1709,72 @@
         "longer_10_and_30_second_reverse_observation"
       ],
       "root_cause_isolation": false
+    },
+    {
+      "label": "target7",
+      "run_id": "47536864807",
+      "head_prefix": "236778a",
+      "status_at_cutoff": "pending_reported_by_main",
+      "included_in_results": false,
+      "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47536864807",
+      "profiles": [
+        "switch",
+        "lock",
+        "humidifier",
+        "light_dimmable",
+        "fan",
+        "temperature",
+        "illuminance"
+      ],
+      "topology": "standalone",
+      "changes": [
+        "reviewed_visible_control_selectors",
+        "optional_brightness_and_humidity_coverage_gaps",
+        "longer_10_and_30_second_reverse_observation",
+        "safe_terminal_pairing_error_capture"
+      ],
+      "root_cause_isolation": false
     }
   ],
   "limitations_zh_tw": [
-    "native 的 26／155 通過僅代表所選真實 Matter 協議檢查，不代表 Smart Life 已全部支援。",
-    "CT 的已審閱結果只涵蓋本次 5 個 App 指令與 2 個 HA 反向轉態；不代表 legacy 10 次重複性、SL04 重啟或 SL05 交錯通過。",
-    "7c 二態感測器最後一張相關 snapshot 距 HA write started_at 僅 7.15–7.45 秒；沒有 30 秒觀察。零目標 UDP 與靜止畫面不能單獨判定訂閱／網路／App 根因。",
-    "3062 與 AQI 面板文字只描述固定版本、guest 地區與本輪 mapping；不能概括所有同類 HA 或實體裝置。",
-    "9b 的 9 類是配對前 App 網路阻擋，不是裝置不支援。",
-    "原始 CI NOT_ACCEPTED／failure 與各輪報告不被這份審閱矩陣改寫。",
-    "完整映射限制另見 docs/entity-mapping-limitations.md；contact 極性、leak ContactSensor、humidifier Fan、白光通道與數值單位不可只按 HA 名稱推論。",
-    "待 13 與 bridge7 證據完成審閱後，新增歷史引用再更新目前分類；目前排程狀態只是截止時間的主線回報。"
-  ]
+    "native 26／155 通過僅代表所選 Matter 協議檢查，不能視為 App 全功能通過。",
+    "CT 限本次5個App指令與2個HA反向轉態；onoff限單次App on/off及HA-only on/off各兩圖。不代表10次可靠度、SL04重啟、SL05交錯、multi-admin或實體HAOS。",
+    "13的fan僅App→HA通過，reverse75/0仍Off；temperature兩值仍21.50。dimmable只有App on，亮度缺口使原collector在off/reverse前停止。",
+    "7c四二態與13數值／fan反向末幀約HA寫值開始後7秒；不是新10/30秒窗。零目標UDP與靜止畫面不能單獨證明無訂閱或判定根因。",
+    "8類3062與5類暫不支援面板只描述固定App/guest地區/本輪mapping；不概括全部同類HA或實體裝置。illuminance一般失敗未顯示數字碼，不能當3062。",
+    "9b舊9類配對前網路阻擋與校準01/02仍保留；13更新後不再用舊阻擋當目前結果。",
+    "原始CI NOT_ACCEPTED／failure與各輪報告不被審閱矩陣改寫；selector修正與排程不是新的實測結果。",
+    "映射、極性與單位見docs/entity-mapping-limitations.md：contact inversion、leak ContactSensor、humidifier Fan、白通道及數值意義不可只看HA名稱。",
+    "bridge7 active與target7 pending是主線截至快照的回報，未主動查CI；兩者未計入結果。"
+  ],
+  "snapshot_history": [
+    {
+      "snapshot_at_utc": "2026-12-05T14:55:31Z",
+      "snapshot_kind": "curated_completed_evidence_before_13_and_bridge7",
+      "source_publication_commit": "59fb741213cc42565ea07f03452f82f20f94fcfb",
+      "counts": {
+        "unique_profiles": 26,
+        "native_profiles_passed": 26,
+        "native_checks_passed": 155,
+        "genuine_app_ui_attempted": 26,
+        "app_pairing_flow_reached": 17,
+        "app_pairing_completed": 10,
+        "app_rejected_3062": 7,
+        "app_pre_pairing_network_blocked": 9,
+        "functional": {
+          "UI_COLLECTOR_UNFINISHED": 4,
+          "CT_BASIC_VERIFIED": 1,
+          "REJECTED_3062": 7,
+          "PREPAIR_NETWORK_BLOCKED": 9,
+          "AQI_PANEL_UNSUPPORTED": 1,
+          "BINARY_REVERSE_UNPROVEN": 4
+        },
+        "selected_app_cleanup_verified": 26
+      },
+      "matrix_sha256": "e5b0649e2f19aacd32300461822331f05463cb8d3a727eec2ede3c1e367d0fba",
+      "documentation_sha256": "8dec73d30f847e9e45458ee5cda8aaf58f74d77572590eecdb962ab831a99e56",
+      "note": "Earlier per-profile attempts and evidence sources remain in this matrix."
+    }
+  ],
+  "source_publication_commit_form": "prefix_reported_by_main; main collector publication, not a claim this matrix has been published"
 }

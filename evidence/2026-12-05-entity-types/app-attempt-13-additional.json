@@ -1,0 +1,1864 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_ADDITIONAL_9_PROFILE_REVIEW_COMPLETE_NO_FUNCTIONAL_PASS",
+  "reviewed_at_utc": "2026-12-05T15:36:23.738949+00:00",
+  "scope": {
+    "profiles": [
+      "switch",
+      "lock",
+      "valve",
+      "humidifier",
+      "humidity",
+      "illuminance",
+      "pressure",
+      "co2",
+      "pm25"
+    ],
+    "main_profiles_not_visually_reviewed_here": [
+      "light_onoff",
+      "fan",
+      "temperature",
+      "light_dimmable"
+    ],
+    "main_review": "app-attempt-13-main.json",
+    "physical_devices_tested": false,
+    "actual_app": "Smart Life 7.2.3",
+    "android_api": 35,
+    "guest_mode": true,
+    "app_guest_region": "United States of America",
+    "region_basis": "observed campaign onboarding; HA fixture country TW does not define App region",
+    "topology": "standalone",
+    "pinned_hub": "RiDDiX home-assistant-matter-hub 2.1.0"
+  },
+  "run": {
+    "id": "47530710193",
+    "head": "f72e4b9201fceb475d7d9b49aff68e0f461746e3"
+  },
+  "artifact": {
+    "id": "15939376491",
+    "zip_sha256": "ad6e1cfefc8e942e7371157a330796dda960723e6a810e0097f8f73e6db8e0e4",
+    "zip_bytes": 36574709,
+    "verified": true
+  },
+  "integrity": {
+    "batch_sha256": "c0e87601775433120c981af4ffd2a31bf80b8d94f355a4ed55ddbacc8435c86d",
+    "all_13_declared_file_hashes_verified": 691,
+    "all_13_cleanup_verified": true,
+    "reviewed_9_file_hashes_verified": 458,
+    "canonical_verified_manifest_sha256": "cbcaad1a2e35a9a26799277cc6f72fb76b6c4b91e537e0967f0903eb5162a6af",
+    "original_native_sha256sums_sha256": "17f80be6226700f8164bde04e903098e4296ecac5c0a1264d3b0fa5375ab9d8f",
+    "native_files_unchanged": 30
+  },
+  "counts": {
+    "profiles_reviewed": 9,
+    "paired_with_app_completion": 7,
+    "visible_controls_not_tested": 3,
+    "paired_explicit_unsupported_panel": 4,
+    "pairing_rejected_3062": 1,
+    "generic_pairing_failed_no_numeric_code": 1,
+    "app_to_ha_reviewed_pass": 0,
+    "ha_to_app_reviewed_pass": 0,
+    "cleanup_verified": 9
+  },
+  "profiles": [
+    {
+      "profile": "switch",
+      "reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
+      "raw_status": "FAIL_OR_REVIEW_REQUIRED",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "visual_finding": "已完成配對，TEST_PRODUCT 插座 WebView 的 Power Off 狀態與底部青色 power 圖示／Power 標籤明確；collector 未送出輸入，不能宣稱可控制。",
+      "manual_input_matches_generated": true,
+      "pairing": {
+        "raw": "app_completion_and_commissioned_node_observed",
+        "app_completion_ui_observed": true,
+        "app_pairing_confirmed": true,
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true
+      },
+      "functional_file_present": true,
+      "app_to_ha_reviewed_pass": false,
+      "ha_to_app_reviewed_pass": false,
+      "independent_controller_substitution": false,
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 89,
+        "target_port_15540_udp_headers": 89,
+        "kernel_dropped": 0,
+        "scope": "whole case; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "batch_verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_file_hashes_verified": 49,
+      "visual_review": {
+        "original_png_captures_reviewed": [
+          "15"
+        ],
+        "resolution": [
+          1080,
+          2400
+        ],
+        "final_capture": "15",
+        "final_hierarchy": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "node_count": 46
+        },
+        "labels": [
+          "pages/home/index",
+          "TEST_PRODUCT",
+          "Power Off",
+          "",
+          "Power"
+        ]
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/switch/smartlife-guest/report.json",
+          "sha256": "107c4965774eb517495db6e8a5f81aba02be896b3ea59aa4b0f7eac40d85aa02",
+          "bytes": 16874
+        },
+        {
+          "artifact_path": "entity-types/switch/android-report.json",
+          "sha256": "99bc6519b5af2b67034d29b02196341fa54ebfc013f4a3882a7cafe1a4f0fe22",
+          "bytes": 9630
+        },
+        {
+          "artifact_path": "entity-types/switch/matter-final.json",
+          "sha256": "b1cbe3c60228dea7d9e3c61d67d558653df2c3d39f0267ba496576b9680ec7f9",
+          "bytes": 230
+        },
+        {
+          "artifact_path": "entity-types/switch/matter-observations.jsonl",
+          "sha256": "1240f89d11a83a2f63d36076c84bdb1270daa2343088b2cc3c8e954ea312cba3",
+          "bytes": 635
+        },
+        {
+          "artifact_path": "entity-types/switch/matter-capture-status.json",
+          "sha256": "f59c29a4c25456e2ac465e60e6e48b5a3c4d7f63fa9148ff6a43a36ffba65d18",
+          "bytes": 89
+        },
+        {
+          "artifact_path": "entity-types/switch/matter-udp.txt",
+          "sha256": "95243a4c9accb9a220c306d4a7f62ff8bffcde100b4d0e47f5ebaf8fee0d243c",
+          "bytes": 7770
+        },
+        {
+          "artifact_path": "entity-types/switch/matter-cleanup.json",
+          "sha256": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+          "bytes": 399
+        },
+        {
+          "artifact_path": "entity-types/switch/guest-dns-relay.json",
+          "sha256": "7edf43c5b77624228f30371b1f697bf5bdd7f68fd717b60898786fa0b26937d1",
+          "bytes": 2288
+        },
+        {
+          "artifact_path": "entity-types/switch/entity-functional.json",
+          "sha256": "a2e1087026764cc46e24795793b744a27b07b7e5a68b640cf34f68299bcf287d",
+          "bytes": 831
+        },
+        {
+          "artifact_path": "entity-types/switch/smartlife-guest/11.xml",
+          "sha256": "5c8aa72110bdb23f6f2a3e296834844817e4377613ed27ce7380fb56d4c9dbe3",
+          "bytes": 11651
+        },
+        {
+          "artifact_path": "entity-types/switch/smartlife-guest/11.png",
+          "sha256": "813bb8f2a499530236a62c6ad09fbf3e0ec91bf231c9c80a965b51f78363a70b",
+          "bytes": 57143
+        },
+        {
+          "artifact_path": "entity-types/switch/smartlife-guest/15.xml",
+          "sha256": "778d3f6108d03da3cc955b2651f4a5087c8ece375e1aff6504ab39a3e07402ae",
+          "bytes": 16740
+        },
+        {
+          "artifact_path": "entity-types/switch/smartlife-guest/15.png",
+          "sha256": "84f3142d2ab92f6b14b368f34479145086885371db32ff6dfc6c95459808fc47",
+          "bytes": 115379
+        }
+      ],
+      "raw_functional_status": "FAIL_OR_REVIEW_REQUIRED",
+      "app_checks": [
+        {
+          "name": "app_power_on",
+          "status": "NOT_TESTED_CONTROL_NOT_IDENTIFIED",
+          "before_capture": "15",
+          "ha_before": "off",
+          "input_sent": false,
+          "ha_api_write": false
+        }
+      ],
+      "selector_candidate": {
+        "required_profile": "switch",
+        "required_labels": [
+          "pages/home/index",
+          "TEST_PRODUCT",
+          "Power Off",
+          "Power"
+        ],
+        "power_label": {
+          "text": "Power",
+          "bounds": [
+            504,
+            2270,
+            580,
+            2304
+          ],
+          "center": [
+            542,
+            2287
+          ],
+          "class": "android.widget.TextView",
+          "enabled": true,
+          "visible_to_user": true,
+          "clickable": false
+        },
+        "power_glyph": {
+          "text": "",
+          "bounds": [
+            504,
+            2168,
+            580,
+            2244
+          ],
+          "center": [
+            542,
+            2206
+          ],
+          "class": "android.widget.TextView",
+          "enabled": true,
+          "visible_to_user": true,
+          "clickable": false
+        },
+        "target": "glyph center (542,2206) with unique adjacent Power label and reviewed bottom layout; not central outlet picture",
+        "actual_command_verified": false
+      },
+      "selector_limits": [
+        "Only the selected paired device, stable current focus/root package com.tuya.smartlife, unique enabled visible labels and the reviewed 1080x2400 layout.",
+        "clickable=false is observed; this narrow screenshot-backed exception cannot be generalized to arbitrary labels.",
+        "A visible selector is not an actual command success. Require post-input opposite HA transition; stop on unexpected dialog or timeout."
+      ]
+    },
+    {
+      "profile": "lock",
+      "reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
+      "raw_status": "FAIL_OR_REVIEW_REQUIRED",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "visual_finding": "已完成配對，TEST_PRODUCT / Lock Status 下 Lock、Unlock 可見，HA 初始 locked。collector 未送出輸入。後續須保留 HA open 與 unlocked 的實際語義。",
+      "manual_input_matches_generated": true,
+      "pairing": {
+        "raw": "app_completion_and_commissioned_node_observed",
+        "app_completion_ui_observed": true,
+        "app_pairing_confirmed": true,
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true
+      },
+      "functional_file_present": true,
+      "app_to_ha_reviewed_pass": false,
+      "ha_to_app_reviewed_pass": false,
+      "independent_controller_substitution": false,
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 89,
+        "target_port_15540_udp_headers": 89,
+        "kernel_dropped": 0,
+        "scope": "whole case; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "batch_verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_file_hashes_verified": 47,
+      "visual_review": {
+        "original_png_captures_reviewed": [
+          "14"
+        ],
+        "resolution": [
+          1080,
+          2400
+        ],
+        "final_capture": "14",
+        "final_hierarchy": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "node_count": 48
+        },
+        "labels": [
+          "TopBar_Btn_Back",
+          "TopBar_Btn_Title",
+          "TEST_PRODUCT",
+          "TopBar_Btn_RightItem",
+          "",
+          "Lock Status",
+          "Lock",
+          "Unlock"
+        ]
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/lock/smartlife-guest/report.json",
+          "sha256": "20907d74ada49c0422f500ebba38db5bd6ba39c3fe2eb6d4db381e178847fe71",
+          "bytes": 16668
+        },
+        {
+          "artifact_path": "entity-types/lock/android-report.json",
+          "sha256": "23271c8dc70b0c8c78dd4b2587b16cd998eb650965ba9f4f56da6af911cbf979",
+          "bytes": 9814
+        },
+        {
+          "artifact_path": "entity-types/lock/matter-final.json",
+          "sha256": "aa5436a9f0f52adf63dfc6e5ddc1d31f8eb189ff4940815337e3ef8096d755e5",
+          "bytes": 300
+        },
+        {
+          "artifact_path": "entity-types/lock/matter-observations.jsonl",
+          "sha256": "67eac29ece3fc1247dbe032e12a0c68a0ab2477567f267455cf0a743cc43d271",
+          "bytes": 812
+        },
+        {
+          "artifact_path": "entity-types/lock/matter-capture-status.json",
+          "sha256": "f59c29a4c25456e2ac465e60e6e48b5a3c4d7f63fa9148ff6a43a36ffba65d18",
+          "bytes": 89
+        },
+        {
+          "artifact_path": "entity-types/lock/matter-udp.txt",
+          "sha256": "e37b8046ec0be35e13a95ff0e9b337298b11afa6f90a0979d270bafdb75cb407",
+          "bytes": 7770
+        },
+        {
+          "artifact_path": "entity-types/lock/matter-cleanup.json",
+          "sha256": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+          "bytes": 399
+        },
+        {
+          "artifact_path": "entity-types/lock/guest-dns-relay.json",
+          "sha256": "1a0c177a345f07d992074a310e2fd15776654b71f967bd5999f5a1b2eece57c7",
+          "bytes": 2384
+        },
+        {
+          "artifact_path": "entity-types/lock/entity-functional.json",
+          "sha256": "12dcbdccbf022127f4d69f458573ae306ade3b0b52f1d3379e9b98e4f285a2df",
+          "bytes": 921
+        },
+        {
+          "artifact_path": "entity-types/lock/smartlife-guest/11.xml",
+          "sha256": "d5dd0ed6d289b555a2fbe48ba60eb9918707bb481c515a67e0d0c86d5798ceab",
+          "bytes": 11651
+        },
+        {
+          "artifact_path": "entity-types/lock/smartlife-guest/11.png",
+          "sha256": "225501f57f56d64b3fc6b63a9a2fabb0869f4e6b99315779030ae05ae019e822",
+          "bytes": 58213
+        },
+        {
+          "artifact_path": "entity-types/lock/smartlife-guest/14.xml",
+          "sha256": "da9524c0ea4abece45064fdd5be009487ea6cda270835190e35794dd291651a7",
+          "bytes": 17360
+        },
+        {
+          "artifact_path": "entity-types/lock/smartlife-guest/14.png",
+          "sha256": "9cb181a66bd2bcce12546a1f378545d3aaecc2f3396ecb9f7f80975b71e825a8",
+          "bytes": 57471
+        }
+      ],
+      "raw_functional_status": "FAIL_OR_REVIEW_REQUIRED",
+      "app_checks": [
+        {
+          "name": "app_unlock_or_unlatch",
+          "status": "NOT_TESTED_CONTROL_NOT_IDENTIFIED",
+          "before_capture": "14",
+          "ha_before": "locked",
+          "input_sent": false,
+          "ha_api_write": false
+        }
+      ],
+      "selector_candidate": {
+        "required_profile": "lock",
+        "required_labels": [
+          "TEST_PRODUCT",
+          "Lock Status",
+          "Lock",
+          "Unlock"
+        ],
+        "unlock": {
+          "text": "Unlock",
+          "bounds": [
+            553,
+            721,
+            1000,
+            794
+          ],
+          "center": [
+            776,
+            757
+          ],
+          "class": "android.widget.TextView",
+          "enabled": true,
+          "visible_to_user": true,
+          "clickable": false
+        },
+        "lock": {
+          "text": "Lock",
+          "bounds": [
+            88,
+            721,
+            535,
+            794
+          ],
+          "center": [
+            311,
+            757
+          ],
+          "class": "android.widget.TextView",
+          "enabled": true,
+          "visible_to_user": true,
+          "clickable": false
+        },
+        "actual_command_verified": false,
+        "semantic_limit": "First Unlock then Lock, preserving observed open versus unlocked."
+      },
+      "selector_limits": [
+        "Only the selected paired device, stable current focus/root package com.tuya.smartlife, unique enabled visible labels and the reviewed 1080x2400 layout.",
+        "clickable=false is observed; this narrow screenshot-backed exception cannot be generalized to arbitrary labels.",
+        "A visible selector is not an actual command success. Require post-input opposite HA transition; stop on unexpected dialog or timeout."
+      ]
+    },
+    {
+      "profile": "valve",
+      "reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
+      "raw_status": "FAIL_OR_REVIEW_REQUIRED",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "visual_finding": "已完成配對，但 matter accessory 面板明示 The device type is not supported temporarily；沒有 Open/Close 控件，不猜座標。",
+      "manual_input_matches_generated": true,
+      "pairing": {
+        "raw": "app_completion_and_commissioned_node_observed",
+        "app_completion_ui_observed": true,
+        "app_pairing_confirmed": true,
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true
+      },
+      "functional_file_present": true,
+      "app_to_ha_reviewed_pass": false,
+      "ha_to_app_reviewed_pass": false,
+      "independent_controller_substitution": false,
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 80,
+        "target_port_15540_udp_headers": 80,
+        "kernel_dropped": 0,
+        "scope": "whole case; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "batch_verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_file_hashes_verified": 47,
+      "visual_review": {
+        "original_png_captures_reviewed": [
+          "14"
+        ],
+        "resolution": [
+          1080,
+          2400
+        ],
+        "final_capture": "14",
+        "final_hierarchy": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "node_count": 35
+        },
+        "labels": [
+          "Home",
+          "matter accessory",
+          "The device type is not supported temporarily"
+        ]
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/valve/smartlife-guest/report.json",
+          "sha256": "aa0f68b731525b683af0932307b1cb17b503865437403c7f37409f145f8416f8",
+          "bytes": 16339
+        },
+        {
+          "artifact_path": "entity-types/valve/android-report.json",
+          "sha256": "94bb087416989fd63481c501687e26fff9a17e583c6efd4179646e67c8bff7b2",
+          "bytes": 9793
+        },
+        {
+          "artifact_path": "entity-types/valve/matter-final.json",
+          "sha256": "08870bc9b402e2de75a7dc036097812ad704fd48dbcb8986196f69eca19c28bd",
+          "bytes": 287
+        },
+        {
+          "artifact_path": "entity-types/valve/matter-observations.jsonl",
+          "sha256": "1c35342db2b71d2a83e29531682e9270f53aed6d3df101faaba4f6d4f4491fc9",
+          "bytes": 768
+        },
+        {
+          "artifact_path": "entity-types/valve/matter-capture-status.json",
+          "sha256": "cb33a743c6980776a6432a90f02fb19a1f52a1d6059e6031acbf4d0318b63e9b",
+          "bytes": 89
+        },
+        {
+          "artifact_path": "entity-types/valve/matter-udp.txt",
+          "sha256": "bd71b690f49c28e2b5b0a37859ec644dad4791ec87d60e43bbb3cd28d1c83107",
+          "bytes": 6987
+        },
+        {
+          "artifact_path": "entity-types/valve/matter-cleanup.json",
+          "sha256": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+          "bytes": 399
+        },
+        {
+          "artifact_path": "entity-types/valve/guest-dns-relay.json",
+          "sha256": "b9e7976800bbd30bf7adaaa63ee8e0628a4be000ea42d4f63c748bed75450c1f",
+          "bytes": 2385
+        },
+        {
+          "artifact_path": "entity-types/valve/entity-functional.json",
+          "sha256": "d5ac1be2d7f292a852d258eafc275869ac937d7206e82a212f579b6d1eafbfa6",
+          "bytes": 906
+        },
+        {
+          "artifact_path": "entity-types/valve/smartlife-guest/11.xml",
+          "sha256": "b00e2c519b591715eae3e45880111b1381f72758fecb9fa4245f61f73748b036",
+          "bytes": 11656
+        },
+        {
+          "artifact_path": "entity-types/valve/smartlife-guest/11.png",
+          "sha256": "14c63db88f6129afad529d481adca569b146ed38d2bfb745f1ddbbc2be2d60dd",
+          "bytes": 57546
+        },
+        {
+          "artifact_path": "entity-types/valve/smartlife-guest/14.xml",
+          "sha256": "2e6048abce87b7da27058c1365cb84862517c8774e30228b088464719f133e10",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/valve/smartlife-guest/14.png",
+          "sha256": "25e51802b115e9176162eb2f63b0a83b9f896df3ec9a144787922fadb802204b",
+          "bytes": 56277
+        }
+      ],
+      "raw_functional_status": "FAIL_OR_REVIEW_REQUIRED",
+      "app_checks": [
+        {
+          "name": "app_valve_open",
+          "status": "NOT_TESTED_CONTROL_NOT_IDENTIFIED",
+          "before_capture": "14",
+          "ha_before": "closed",
+          "input_sent": false,
+          "ha_api_write": false
+        }
+      ],
+      "collector_recommendation": "Classify paired explicit unsupported panel, preserve screenshots and do not guess controls or count HA writes as rendered App measurements."
+    },
+    {
+      "profile": "humidifier",
+      "reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
+      "raw_status": "FAIL_OR_REVIEW_REQUIRED",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "visual_finding": "已完成配對，實際呈現 Fan Mode 與 Off/Low/Middle/High/Automatic、Speed Setting/Current Speed。這符合 pinned Fan 映射，沒有濕度設定加減 UI；原 collector 未送出輸入。",
+      "manual_input_matches_generated": true,
+      "pairing": {
+        "raw": "app_completion_and_commissioned_node_observed",
+        "app_completion_ui_observed": true,
+        "app_pairing_confirmed": true,
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true
+      },
+      "functional_file_present": true,
+      "app_to_ha_reviewed_pass": false,
+      "ha_to_app_reviewed_pass": false,
+      "independent_controller_substitution": false,
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 89,
+        "target_port_15540_udp_headers": 89,
+        "kernel_dropped": 0,
+        "scope": "whole case; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "batch_verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_file_hashes_verified": 47,
+      "visual_review": {
+        "original_png_captures_reviewed": [
+          "14"
+        ],
+        "resolution": [
+          1080,
+          2400
+        ],
+        "final_capture": "14",
+        "final_hierarchy": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "node_count": 64
+        },
+        "labels": [
+          "TopBar_Btn_Back",
+          "TopBar_Btn_Title",
+          "TEST_PRODUCT",
+          "TopBar_Btn_RightItem",
+          "",
+          "Fan Mode",
+          "Off",
+          "Low",
+          "Middle",
+          "High",
+          "Automatic",
+          "Speed Setting",
+          "0",
+          "Current Speed"
+        ]
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/humidifier/smartlife-guest/report.json",
+          "sha256": "7d1e6cfb3888261fd9d27a5ee974bd6eab9626e014ff06a5fd018e1573585214",
+          "bytes": 18769
+        },
+        {
+          "artifact_path": "entity-types/humidifier/android-report.json",
+          "sha256": "745ebe30972bc9f80ef94d78290b08c4b2cb8565d5de69a0cdb15ab92bc33626",
+          "bytes": 10448
+        },
+        {
+          "artifact_path": "entity-types/humidifier/matter-final.json",
+          "sha256": "64d76e22ad029ebbb365012aa954e5d43942da4a73b5f3b5c66238ad681aa1ef",
+          "bytes": 535
+        },
+        {
+          "artifact_path": "entity-types/humidifier/matter-observations.jsonl",
+          "sha256": "66d23c3888645aa6d3898750fae59d0d0d38d2ed942be5b82f4f17e3d5ad494e",
+          "bytes": 1376
+        },
+        {
+          "artifact_path": "entity-types/humidifier/matter-capture-status.json",
+          "sha256": "f59c29a4c25456e2ac465e60e6e48b5a3c4d7f63fa9148ff6a43a36ffba65d18",
+          "bytes": 89
+        },
+        {
+          "artifact_path": "entity-types/humidifier/matter-udp.txt",
+          "sha256": "93952a50630cd56c524c9bde9d1a8f56aa9b8a8b572c63d6e24884140bc66636",
+          "bytes": 7774
+        },
+        {
+          "artifact_path": "entity-types/humidifier/matter-cleanup.json",
+          "sha256": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+          "bytes": 399
+        },
+        {
+          "artifact_path": "entity-types/humidifier/guest-dns-relay.json",
+          "sha256": "0e5eaaf7014b5a4cdbbd13769a645da7dfe5d9793cfad01add4bb84a538c3a02",
+          "bytes": 2288
+        },
+        {
+          "artifact_path": "entity-types/humidifier/entity-functional.json",
+          "sha256": "70e7e50e6331382bdf5c8fe24f0541ce196e22cc0b3eb94f2b13154da82d1912",
+          "bytes": 1237
+        },
+        {
+          "artifact_path": "entity-types/humidifier/smartlife-guest/11.xml",
+          "sha256": "a146e36865177046bdbb102475a0848a27c7f75555877ae6121d1b295ca27a04",
+          "bytes": 11652
+        },
+        {
+          "artifact_path": "entity-types/humidifier/smartlife-guest/11.png",
+          "sha256": "a26b4f03fd0125b75ebb1f5b9104a7bacbcc0d7755cb88790fbcdb57683a3661",
+          "bytes": 67969
+        },
+        {
+          "artifact_path": "entity-types/humidifier/smartlife-guest/14.xml",
+          "sha256": "ff5532d08403f07ad2ed505a837c3803b3a130d7c3b9b5563c502ea1b7e255d4",
+          "bytes": 22982
+        },
+        {
+          "artifact_path": "entity-types/humidifier/smartlife-guest/14.png",
+          "sha256": "e590fe22464592832c4011f42fee554e4cb74102bede6746722153d00b5585a5",
+          "bytes": 73570
+        }
+      ],
+      "raw_functional_status": "FAIL_OR_REVIEW_REQUIRED",
+      "app_checks": [
+        {
+          "name": "app_power_on",
+          "status": "NOT_TESTED_CONTROL_NOT_IDENTIFIED",
+          "before_capture": "14",
+          "ha_before": "off",
+          "input_sent": false,
+          "ha_api_write": false
+        }
+      ],
+      "selector_candidate": {
+        "required_profile": "humidifier",
+        "required_labels": [
+          "TEST_PRODUCT",
+          "Fan Mode",
+          "Off",
+          "Low",
+          "Middle",
+          "High",
+          "Automatic",
+          "Speed Setting",
+          "Current Speed"
+        ],
+        "low_for_power_on": {
+          "text": "Low",
+          "bounds": [
+            393,
+            704,
+            681,
+            796
+          ],
+          "center": [
+            537,
+            750
+          ],
+          "class": "android.widget.TextView",
+          "enabled": true,
+          "visible_to_user": true,
+          "clickable": false
+        },
+        "off_for_power_off": {
+          "text": "Off",
+          "bounds": [
+            70,
+            704,
+            357,
+            796
+          ],
+          "center": [
+            213,
+            750
+          ],
+          "class": "android.widget.TextView",
+          "enabled": true,
+          "visible_to_user": true,
+          "clickable": false
+        },
+        "middle_visible": {
+          "text": "Middle",
+          "bounds": [
+            715,
+            704,
+            1002,
+            796
+          ],
+          "center": [
+            858,
+            750
+          ],
+          "class": "android.widget.TextView",
+          "enabled": true,
+          "visible_to_user": true,
+          "clickable": false
+        },
+        "actual_command_verified": false,
+        "semantic_limit": "No evidenced humidity Increase control. Optional gap must remain NOT_TESTED, not App PASS."
+      },
+      "selector_limits": [
+        "Only the selected paired device, stable current focus/root package com.tuya.smartlife, unique enabled visible labels and the reviewed 1080x2400 layout.",
+        "clickable=false is observed; this narrow screenshot-backed exception cannot be generalized to arbitrary labels.",
+        "A visible selector is not an actual command success. Require post-input opposite HA transition; stop on unexpected dialog or timeout."
+      ]
+    },
+    {
+      "profile": "humidity",
+      "reviewed_status": "PAIRING_REJECTED_ERROR_3062",
+      "raw_status": "ui_probe_error",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "visual_finding": "14.xml 明示 Error 3062 / This Matter device is not supported.；14.png 未保存。曾 commissioned=true，之後 fabric0。配對錯誤分支在 functional collector 前停止，不是漏掉已到面板的 sensor 測試。",
+      "manual_input_matches_generated": true,
+      "pairing": {
+        "raw": "failed_app_error_3062",
+        "app_completion_ui_observed": false,
+        "app_pairing_confirmed": false,
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned": true,
+        "final_fabric_count": 0,
+        "final_commissioned": false
+      },
+      "functional_file_present": false,
+      "app_to_ha_reviewed_pass": false,
+      "ha_to_app_reviewed_pass": false,
+      "independent_controller_substitution": false,
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 71,
+        "target_port_15540_udp_headers": 71,
+        "kernel_dropped": 0,
+        "scope": "whole case; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "batch_verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_file_hashes_verified": 42,
+      "visual_review": {
+        "original_png_captures_reviewed": [],
+        "resolution": null,
+        "final_capture": "14",
+        "final_hierarchy": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "node_count": 18
+        },
+        "labels": [
+          "Close",
+          "Error 3062",
+          "This Matter device is not supported.",
+          "Add again",
+          "Report Issue"
+        ]
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/humidity/smartlife-guest/report.json",
+          "sha256": "c7f0a095313c252829029ccdb6567aa23171f7fe660a589d2b95279cfdca0b3e",
+          "bytes": 14946
+        },
+        {
+          "artifact_path": "entity-types/humidity/android-report.json",
+          "sha256": "98d6d33ceb60daaaa7d271015011bbbf4a7ba9ff079216907f95d1126826911e",
+          "bytes": 8550
+        },
+        {
+          "artifact_path": "entity-types/humidity/matter-final.json",
+          "sha256": "427ae6c7218db00dd470ea31201a891fe091a071ffa486c558671b5b2da73658",
+          "bytes": 334
+        },
+        {
+          "artifact_path": "entity-types/humidity/matter-observations.jsonl",
+          "sha256": "28f5cf0e17aab0ec24872919fd503d4a9f36debb562579510f482110ca76f283",
+          "bytes": 1193
+        },
+        {
+          "artifact_path": "entity-types/humidity/matter-capture-status.json",
+          "sha256": "78257186dd88852d8bc6064d57e507db45e399019a03f4ae3f06d1310c081cc4",
+          "bytes": 89
+        },
+        {
+          "artifact_path": "entity-types/humidity/matter-udp.txt",
+          "sha256": "408b25a49cb1b763b9a860807e8d01420537b765cc346a41eb9b4619e6999652",
+          "bytes": 6201
+        },
+        {
+          "artifact_path": "entity-types/humidity/matter-cleanup.json",
+          "sha256": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+          "bytes": 399
+        },
+        {
+          "artifact_path": "entity-types/humidity/guest-dns-relay.json",
+          "sha256": "d08dfd4575486d8554d177fbaf9539c76087c66d93d979a56a958e6be4e7d18c",
+          "bytes": 2459
+        },
+        {
+          "artifact_path": "entity-types/humidity/smartlife-guest/14.xml",
+          "sha256": "ebedb24bd63a72ecee7fbf676e8ccd30dbaa7e1d4cbccfa673626f80c844290a",
+          "bytes": 6888
+        }
+      ],
+      "missing_functional_reason": "Pairing did not complete in the App, so the functional collector was not entered.",
+      "error_code": "3062",
+      "terminal_png_available": false,
+      "first_error_capture": "14",
+      "collector_recommendation": "Preserve safe terminal PNG and exact visible error/unknown code; stop without Add again. Do not reinterpret this as a sensor control test."
+    },
+    {
+      "profile": "illuminance",
+      "reviewed_status": "PAIRING_FAILED_GENERIC_UI_NO_CODE",
+      "raw_status": "ui_checkpoint_requires_review",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "visual_finding": "10–22.xml 顯示 Failed to add the device，22.png 確認一般失敗頁，沒有數字錯誤碼。曾 fabric1，但未觀察到 commissioned=true，最終 fabric0；原因不明，不能從通用路由器提示推定根因。",
+      "manual_input_matches_generated": true,
+      "pairing": {
+        "raw": "real_setup_code_submitted_not_confirmed",
+        "app_completion_ui_observed": false,
+        "app_pairing_confirmed": false,
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned": false,
+        "final_fabric_count": 0,
+        "final_commissioned": false
+      },
+      "functional_file_present": false,
+      "app_to_ha_reviewed_pass": false,
+      "ha_to_app_reviewed_pass": false,
+      "independent_controller_substitution": false,
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 71,
+        "target_port_15540_udp_headers": 71,
+        "kernel_dropped": 0,
+        "scope": "whole case; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "batch_verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_file_hashes_verified": 62,
+      "visual_review": {
+        "original_png_captures_reviewed": [
+          "22"
+        ],
+        "resolution": [
+          1080,
+          2400
+        ],
+        "final_capture": "22",
+        "final_hierarchy": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "node_count": 30
+        },
+        "labels": [
+          "Close",
+          "Failed to add the device",
+          "Perform the following steps and try again:",
+          "Check if the device is reset and ready for pairing.",
+          "Check if a router is close to the device.",
+          "Check Wi-Fi settings of the router. If your Wi-Fi band is 5 GHz, select 2.4 GHz.",
+          "For a Thread sub-device, restart the Thread gateway.",
+          "Add again",
+          "Report Issue"
+        ]
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/illuminance/smartlife-guest/report.json",
+          "sha256": "8666f458d19f079356c216dfe0bcb38160666fa0c833b336eed5bce2e0acc359",
+          "bytes": 22147
+        },
+        {
+          "artifact_path": "entity-types/illuminance/android-report.json",
+          "sha256": "cbcb5fa81a6965c265c81ac463ef6ea6ccf03281bd50661e7fbad0780a3e1bf3",
+          "bytes": 8395
+        },
+        {
+          "artifact_path": "entity-types/illuminance/matter-final.json",
+          "sha256": "a2f5d75acee22206af92676cd7dba17b8039573137c7a5689c6c40587f6b16cd",
+          "bytes": 342
+        },
+        {
+          "artifact_path": "entity-types/illuminance/matter-observations.jsonl",
+          "sha256": "f80cb0c72dd35af275dca555d8d84e098d2359bcf9909d9441feadb8ea6f1e36",
+          "bytes": 948
+        },
+        {
+          "artifact_path": "entity-types/illuminance/matter-capture-status.json",
+          "sha256": "78257186dd88852d8bc6064d57e507db45e399019a03f4ae3f06d1310c081cc4",
+          "bytes": 89
+        },
+        {
+          "artifact_path": "entity-types/illuminance/matter-udp.txt",
+          "sha256": "e30054bdec2025751f8c463e1980099a9d3aefc97625a52b556e5150fff20cdd",
+          "bytes": 6201
+        },
+        {
+          "artifact_path": "entity-types/illuminance/matter-cleanup.json",
+          "sha256": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+          "bytes": 399
+        },
+        {
+          "artifact_path": "entity-types/illuminance/guest-dns-relay.json",
+          "sha256": "12889b4b1ac977aa48002318f5ceb856cef72b0cf6808c4b6989935059ff5f0c",
+          "bytes": 2289
+        },
+        {
+          "artifact_path": "entity-types/illuminance/smartlife-guest/10.xml",
+          "sha256": "fb3a10af3685fbcdde0729bcd33ecd1c84cf6ec149e4bbe8c1e60d1c12915dff",
+          "bytes": 11568
+        },
+        {
+          "artifact_path": "entity-types/illuminance/smartlife-guest/10.png",
+          "sha256": "5e8e14afb5c49472672c659585b363a30fae1481bd73529d1ee5b6e808455433",
+          "bytes": 129682
+        },
+        {
+          "artifact_path": "entity-types/illuminance/smartlife-guest/22.xml",
+          "sha256": "7c4aa3c0ae2f833899cce27d4f97fd0d7dc27c5b4543ab4f11c04d092b1834a4",
+          "bytes": 11568
+        },
+        {
+          "artifact_path": "entity-types/illuminance/smartlife-guest/22.png",
+          "sha256": "023109b46c8141d08bec87b0cb445d2abea4de95d433e5d243a652bb0749bd93",
+          "bytes": 129647
+        }
+      ],
+      "missing_functional_reason": "Pairing did not complete in the App, so the functional collector was not entered.",
+      "error_code": null,
+      "terminal_png_available": true,
+      "first_error_capture": "10",
+      "collector_recommendation": "Preserve safe terminal PNG and exact visible error/unknown code; stop without Add again. Do not reinterpret this as a sensor control test."
+    },
+    {
+      "profile": "pressure",
+      "reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
+      "raw_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "visual_finding": "兩個 HA 值各兩張原始 PNG 均明示暫不支援，沒有量測數值。15 與 17 差異只有狀態列分鐘字元。",
+      "manual_input_matches_generated": true,
+      "pairing": {
+        "raw": "app_completion_and_commissioned_node_observed",
+        "app_completion_ui_observed": true,
+        "app_pairing_confirmed": true,
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true
+      },
+      "functional_file_present": true,
+      "app_to_ha_reviewed_pass": false,
+      "ha_to_app_reviewed_pass": false,
+      "independent_controller_substitution": false,
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 80,
+        "target_port_15540_udp_headers": 80,
+        "kernel_dropped": 0,
+        "scope": "whole case; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "batch_verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_file_hashes_verified": 55,
+      "visual_review": {
+        "original_png_captures_reviewed": [
+          "15",
+          "16",
+          "17",
+          "18"
+        ],
+        "resolution": [
+          1080,
+          2400
+        ],
+        "final_capture": "18",
+        "final_hierarchy": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "node_count": 35
+        },
+        "labels": [
+          "Home",
+          "matter accessory",
+          "The device type is not supported temporarily"
+        ]
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/report.json",
+          "sha256": "c0ad9c30d9be013d4207c7fde5eeae6b4297e97acaa35f361578b6e130aa382c",
+          "bytes": 28168
+        },
+        {
+          "artifact_path": "entity-types/pressure/android-report.json",
+          "sha256": "030ff3192f17b67b549fd897f0aa4310e4a09e11b64ca44172be4673943a76d5",
+          "bytes": 16918
+        },
+        {
+          "artifact_path": "entity-types/pressure/matter-final.json",
+          "sha256": "b8337c63a12e771943bf2ec15e45a64f0d911c7a2101ab9996a54f921a937390",
+          "bytes": 336
+        },
+        {
+          "artifact_path": "entity-types/pressure/matter-observations.jsonl",
+          "sha256": "5b0b57eacf6f2437552a014cee1988b93aada464a6ae519f1e2f2341bda5c795",
+          "bytes": 1509
+        },
+        {
+          "artifact_path": "entity-types/pressure/matter-capture-status.json",
+          "sha256": "cb33a743c6980776a6432a90f02fb19a1f52a1d6059e6031acbf4d0318b63e9b",
+          "bytes": 89
+        },
+        {
+          "artifact_path": "entity-types/pressure/matter-udp.txt",
+          "sha256": "8d8abbe2734a116fcbaccd89da36a02a35820def47070958bd71811c1521315a",
+          "bytes": 6987
+        },
+        {
+          "artifact_path": "entity-types/pressure/matter-cleanup.json",
+          "sha256": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+          "bytes": 399
+        },
+        {
+          "artifact_path": "entity-types/pressure/guest-dns-relay.json",
+          "sha256": "54b637359bbb978d1337ca95a5f85e1d7c3785386f163e514741b6579c3471bb",
+          "bytes": 2384
+        },
+        {
+          "artifact_path": "entity-types/pressure/entity-functional.json",
+          "sha256": "72900e15cf5c59f26fac9aedfe200aa6244b290ffd7d541956789e531bf3e965",
+          "bytes": 7090
+        },
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/11.xml",
+          "sha256": "c46bb17e966b6be838329445a8fb688bfee5094b7ecfa7c061b85b4cd8748f07",
+          "bytes": 11656
+        },
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/11.png",
+          "sha256": "267d99601ee89f757d02b5558c49975617fae485ac72720a0bdd9616e77de1c0",
+          "bytes": 56282
+        },
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/15.xml",
+          "sha256": "7d285b2634de0995041936bdcb97db8cc450d0985a67ffca10d909e9e2f267b6",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/15.png",
+          "sha256": "c827e2728dcce19db831cbd9ba5c9199ac5007c4d2a440e54a4f96c15df4299c",
+          "bytes": 55086
+        },
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/16.xml",
+          "sha256": "435561e9a74b31372679e17386df6300edd28a39b57f4e790e20af3da8721abb",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/16.png",
+          "sha256": "c827e2728dcce19db831cbd9ba5c9199ac5007c4d2a440e54a4f96c15df4299c",
+          "bytes": 55086
+        },
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/17.xml",
+          "sha256": "e4de595fabc8831d0815563ba93f2d865bc8e11ee9dc1bbf1d31d432f9569f72",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/17.png",
+          "sha256": "f757c7d6c44107fde4a370b813a31aa0ea5c4c810c6f7824e7755347ed519994",
+          "bytes": 55738
+        },
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/18.xml",
+          "sha256": "fd62c9a3a25976fb08653250f81f7eb1cda9db71772be30c6b15105b1efd75ec",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/18.png",
+          "sha256": "f757c7d6c44107fde4a370b813a31aa0ea5c4c810c6f7824e7755347ed519994",
+          "bytes": 55738
+        }
+      ],
+      "raw_functional_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "app_checks": [],
+      "collector_recommendation": "Classify paired explicit unsupported panel, preserve screenshots and do not guess controls or count HA writes as rendered App measurements.",
+      "reverse_checks": [
+        {
+          "ha_fixture_value": 1020,
+          "ha_before": "1010",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "raw_status": "VISUAL_REVIEW_REQUIRED",
+          "reviewed_status": "NOT_VERIFIED_EXPLICIT_UNSUPPORTED_PANEL",
+          "captures": [
+            {
+              "capture": "15",
+              "ha_state": "1020",
+              "seconds_after_ha_write_started": 4.531159,
+              "seconds_after_second_stable_ha_read": 3.518553,
+              "png_sha256": "c827e2728dcce19db831cbd9ba5c9199ac5007c4d2a440e54a4f96c15df4299c",
+              "displayed_measurement": null,
+              "displayed_message": "The device type is not supported temporarily",
+              "hierarchy": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true,
+                "node_count": 35
+              }
+            },
+            {
+              "capture": "16",
+              "ha_state": "1020",
+              "seconds_after_ha_write_started": 7.176949,
+              "seconds_after_second_stable_ha_read": 6.164343,
+              "png_sha256": "c827e2728dcce19db831cbd9ba5c9199ac5007c4d2a440e54a4f96c15df4299c",
+              "displayed_measurement": null,
+              "displayed_message": "The device type is not supported temporarily",
+              "hierarchy": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true,
+                "node_count": 35
+              }
+            }
+          ],
+          "window_seconds": 7.176949,
+          "target_udp_headers_within_window": 0
+        },
+        {
+          "ha_fixture_value": 990,
+          "ha_before": "1020",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "raw_status": "VISUAL_REVIEW_REQUIRED",
+          "reviewed_status": "NOT_VERIFIED_EXPLICIT_UNSUPPORTED_PANEL",
+          "captures": [
+            {
+              "capture": "17",
+              "ha_state": "990",
+              "seconds_after_ha_write_started": 4.441391,
+              "seconds_after_second_stable_ha_read": 3.429525,
+              "png_sha256": "f757c7d6c44107fde4a370b813a31aa0ea5c4c810c6f7824e7755347ed519994",
+              "displayed_measurement": null,
+              "displayed_message": "The device type is not supported temporarily",
+              "hierarchy": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true,
+                "node_count": 35
+              }
+            },
+            {
+              "capture": "18",
+              "ha_state": "990",
+              "seconds_after_ha_write_started": 7.14548,
+              "seconds_after_second_stable_ha_read": 6.133614,
+              "png_sha256": "f757c7d6c44107fde4a370b813a31aa0ea5c4c810c6f7824e7755347ed519994",
+              "displayed_measurement": null,
+              "displayed_message": "The device type is not supported temporarily",
+              "hierarchy": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true,
+                "node_count": 35
+              }
+            }
+          ],
+          "window_seconds": 7.14548,
+          "target_udp_headers_within_window": 0
+        }
+      ],
+      "cross_value_image_comparison": {
+        "captures": [
+          "15",
+          "17"
+        ],
+        "difference_bbox": [
+          131,
+          54,
+          150,
+          81
+        ],
+        "app_pixels_identical_excluding_status_bar_y0_to135": true
+      }
+    },
+    {
+      "profile": "co2",
+      "reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
+      "raw_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "visual_finding": "兩個 HA 值各兩張原始 PNG 均明示暫不支援，沒有量測數值；4 張 PNG 完全相同。",
+      "manual_input_matches_generated": true,
+      "pairing": {
+        "raw": "app_completion_and_commissioned_node_observed",
+        "app_completion_ui_observed": true,
+        "app_pairing_confirmed": true,
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true
+      },
+      "functional_file_present": true,
+      "app_to_ha_reviewed_pass": false,
+      "ha_to_app_reviewed_pass": false,
+      "independent_controller_substitution": false,
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 80,
+        "target_port_15540_udp_headers": 80,
+        "kernel_dropped": 0,
+        "scope": "whole case; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "batch_verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_file_hashes_verified": 54,
+      "visual_review": {
+        "original_png_captures_reviewed": [
+          "15",
+          "16",
+          "17",
+          "18"
+        ],
+        "resolution": [
+          1080,
+          2400
+        ],
+        "final_capture": "18",
+        "final_hierarchy": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "node_count": 35
+        },
+        "labels": [
+          "Home",
+          "matter accessory",
+          "The device type is not supported temporarily"
+        ]
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/report.json",
+          "sha256": "b2c71893f09745a16debd5c18003cfcbdc34b3e57bf4bef00f14ca4fb77135da",
+          "bytes": 27960
+        },
+        {
+          "artifact_path": "entity-types/co2/android-report.json",
+          "sha256": "eb733c7ec2bc3906144e8ab87e6709fe64bce95bba8939cd7d3d7c65cbb2d52b",
+          "bytes": 16913
+        },
+        {
+          "artifact_path": "entity-types/co2/matter-final.json",
+          "sha256": "42275822dce3c4acd481b1345c0b47a748a746969b8df7914385ce5105f0fd5b",
+          "bytes": 336
+        },
+        {
+          "artifact_path": "entity-types/co2/matter-observations.jsonl",
+          "sha256": "23b4dcebbc571b35c7195498e21058d27785ba5a6dc619642129a2701dc13c97",
+          "bytes": 1512
+        },
+        {
+          "artifact_path": "entity-types/co2/matter-capture-status.json",
+          "sha256": "cb33a743c6980776a6432a90f02fb19a1f52a1d6059e6031acbf4d0318b63e9b",
+          "bytes": 89
+        },
+        {
+          "artifact_path": "entity-types/co2/matter-udp.txt",
+          "sha256": "f1a94e58cc0e1c149ac3e09418060c94a5200a1b7441a682c03c10564c0a6723",
+          "bytes": 6987
+        },
+        {
+          "artifact_path": "entity-types/co2/matter-cleanup.json",
+          "sha256": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+          "bytes": 399
+        },
+        {
+          "artifact_path": "entity-types/co2/guest-dns-relay.json",
+          "sha256": "2b2015128f2dd06446847b932c606b1720653b8f09c3d646e3c678f9c3e443f7",
+          "bytes": 2288
+        },
+        {
+          "artifact_path": "entity-types/co2/entity-functional.json",
+          "sha256": "509749eb078b849fff0178e2c8322e11c23e715f779263b34346d03645b950c4",
+          "bytes": 7085
+        },
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/11.xml",
+          "sha256": "8c91aa9b231b19111ca62152a869d15f3c8626e39c5d7ddd49a05fda68545b13",
+          "bytes": 10081
+        },
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/15.xml",
+          "sha256": "a4fae8af8265067b3918f2195ba8fd909a5028983d550ab671a71f3ce1972b86",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/15.png",
+          "sha256": "b4a31ebd1aa2c7d64a576214ca36f61153d9a7c3e2d8c251e7ab646f6b4213b4",
+          "bytes": 55446
+        },
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/16.xml",
+          "sha256": "8913361cd091dfb570f1a4b292248ea6205e4e217841a44ad53c46720ce31891",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/16.png",
+          "sha256": "b4a31ebd1aa2c7d64a576214ca36f61153d9a7c3e2d8c251e7ab646f6b4213b4",
+          "bytes": 55446
+        },
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/17.xml",
+          "sha256": "8b19b309d678bcee011be56ae5fa72b89ec8e9311ee486dc6d6c585378b53765",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/17.png",
+          "sha256": "b4a31ebd1aa2c7d64a576214ca36f61153d9a7c3e2d8c251e7ab646f6b4213b4",
+          "bytes": 55446
+        },
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/18.xml",
+          "sha256": "21acb2f5451d9f10e68a8d2b7647ef80ebbf7e67d97e4fb380d23254cc7a2f0f",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/18.png",
+          "sha256": "b4a31ebd1aa2c7d64a576214ca36f61153d9a7c3e2d8c251e7ab646f6b4213b4",
+          "bytes": 55446
+        }
+      ],
+      "raw_functional_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "app_checks": [],
+      "collector_recommendation": "Classify paired explicit unsupported panel, preserve screenshots and do not guess controls or count HA writes as rendered App measurements.",
+      "reverse_checks": [
+        {
+          "ha_fixture_value": 800,
+          "ha_before": "450",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "raw_status": "VISUAL_REVIEW_REQUIRED",
+          "reviewed_status": "NOT_VERIFIED_EXPLICIT_UNSUPPORTED_PANEL",
+          "captures": [
+            {
+              "capture": "15",
+              "ha_state": "800",
+              "seconds_after_ha_write_started": 4.447551,
+              "seconds_after_second_stable_ha_read": 3.435706,
+              "png_sha256": "b4a31ebd1aa2c7d64a576214ca36f61153d9a7c3e2d8c251e7ab646f6b4213b4",
+              "displayed_measurement": null,
+              "displayed_message": "The device type is not supported temporarily",
+              "hierarchy": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true,
+                "node_count": 35
+              }
+            },
+            {
+              "capture": "16",
+              "ha_state": "800",
+              "seconds_after_ha_write_started": 7.176924,
+              "seconds_after_second_stable_ha_read": 6.16508,
+              "png_sha256": "b4a31ebd1aa2c7d64a576214ca36f61153d9a7c3e2d8c251e7ab646f6b4213b4",
+              "displayed_measurement": null,
+              "displayed_message": "The device type is not supported temporarily",
+              "hierarchy": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true,
+                "node_count": 35
+              }
+            }
+          ],
+          "window_seconds": 7.176924,
+          "target_udp_headers_within_window": 0
+        },
+        {
+          "ha_fixture_value": 500,
+          "ha_before": "800",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "raw_status": "VISUAL_REVIEW_REQUIRED",
+          "reviewed_status": "NOT_VERIFIED_EXPLICIT_UNSUPPORTED_PANEL",
+          "captures": [
+            {
+              "capture": "17",
+              "ha_state": "500",
+              "seconds_after_ha_write_started": 4.447463,
+              "seconds_after_second_stable_ha_read": 3.435972,
+              "png_sha256": "b4a31ebd1aa2c7d64a576214ca36f61153d9a7c3e2d8c251e7ab646f6b4213b4",
+              "displayed_measurement": null,
+              "displayed_message": "The device type is not supported temporarily",
+              "hierarchy": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true,
+                "node_count": 35
+              }
+            },
+            {
+              "capture": "18",
+              "ha_state": "500",
+              "seconds_after_ha_write_started": 7.16721,
+              "seconds_after_second_stable_ha_read": 6.155719,
+              "png_sha256": "b4a31ebd1aa2c7d64a576214ca36f61153d9a7c3e2d8c251e7ab646f6b4213b4",
+              "displayed_measurement": null,
+              "displayed_message": "The device type is not supported temporarily",
+              "hierarchy": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true,
+                "node_count": 35
+              }
+            }
+          ],
+          "window_seconds": 7.16721,
+          "target_udp_headers_within_window": 0
+        }
+      ],
+      "cross_value_image_comparison": {
+        "captures": [
+          "15",
+          "17"
+        ],
+        "difference_bbox": null,
+        "app_pixels_identical_excluding_status_bar_y0_to135": true
+      }
+    },
+    {
+      "profile": "pm25",
+      "reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
+      "raw_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "visual_finding": "兩個 HA 值各兩張原始 PNG 均明示暫不支援，沒有量測數值；4 張 PNG 完全相同。",
+      "manual_input_matches_generated": true,
+      "pairing": {
+        "raw": "app_completion_and_commissioned_node_observed",
+        "app_completion_ui_observed": true,
+        "app_pairing_confirmed": true,
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true
+      },
+      "functional_file_present": true,
+      "app_to_ha_reviewed_pass": false,
+      "ha_to_app_reviewed_pass": false,
+      "independent_controller_substitution": false,
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 80,
+        "target_port_15540_udp_headers": 80,
+        "kernel_dropped": 0,
+        "scope": "whole case; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "batch_verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_file_hashes_verified": 55,
+      "visual_review": {
+        "original_png_captures_reviewed": [
+          "15",
+          "16",
+          "17",
+          "18"
+        ],
+        "resolution": [
+          1080,
+          2400
+        ],
+        "final_capture": "18",
+        "final_hierarchy": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "node_count": 35
+        },
+        "labels": [
+          "Home",
+          "matter accessory",
+          "The device type is not supported temporarily"
+        ]
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/report.json",
+          "sha256": "6f2bf02715e0c4dab87990c607d60c2a043b6c39a53a582f856932eb736968a2",
+          "bytes": 28198
+        },
+        {
+          "artifact_path": "entity-types/pm25/android-report.json",
+          "sha256": "08e8c774e16c28a1d35ccd80a3b8e5cc2f6af1b88955342b5d37955e053758c0",
+          "bytes": 16933
+        },
+        {
+          "artifact_path": "entity-types/pm25/matter-final.json",
+          "sha256": "edbcdcb483770b250eff83c8d238533182a658d68b86f1c4067fdd1436640297",
+          "bytes": 339
+        },
+        {
+          "artifact_path": "entity-types/pm25/matter-observations.jsonl",
+          "sha256": "1ef05679c399b0aa4dc13f5f4a205de6f9deef859f817c7db6b278ebd61c3358",
+          "bytes": 1518
+        },
+        {
+          "artifact_path": "entity-types/pm25/matter-capture-status.json",
+          "sha256": "cb33a743c6980776a6432a90f02fb19a1f52a1d6059e6031acbf4d0318b63e9b",
+          "bytes": 89
+        },
+        {
+          "artifact_path": "entity-types/pm25/matter-udp.txt",
+          "sha256": "7fd46261e73499ea5c16eafe4fadc8af31316f3ca6156ad4259c91859015cb03",
+          "bytes": 6987
+        },
+        {
+          "artifact_path": "entity-types/pm25/matter-cleanup.json",
+          "sha256": "a57d48de1a3fdd0a762afb1a0711cc3ead90a39b2aba9e1a3aeae0a0fa05ff8d",
+          "bytes": 399
+        },
+        {
+          "artifact_path": "entity-types/pm25/guest-dns-relay.json",
+          "sha256": "cb233c4f515c7dd0267e9bf8ed3c77113c23d8aea561e2f9ef01cca2b7e42c34",
+          "bytes": 2384
+        },
+        {
+          "artifact_path": "entity-types/pm25/entity-functional.json",
+          "sha256": "4e34f2ab49f27a6b15890fe6445057054f6ba3a26347123b9ac003515e01280d",
+          "bytes": 7102
+        },
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/11.xml",
+          "sha256": "1c57ff839534bdd5eb7ebbdc7e7c0ee777eeecc95923a8aae8652e5438348645",
+          "bytes": 11656
+        },
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/11.png",
+          "sha256": "599de201b96e9ec8145640d1d2f94b651a968c2789e32b08e2e38d5cd5718065",
+          "bytes": 57092
+        },
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/15.xml",
+          "sha256": "53caca2211502d4f241c667bbedd48459b2c08ef03bddd4f426102ededabf93d",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/15.png",
+          "sha256": "800844f48975f014f85ffff1b9bd9601fe7086c6aefcd8f0d04f0131d7e42205",
+          "bytes": 55908
+        },
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/16.xml",
+          "sha256": "05a5e8b9d8ffdfb2e8214858b9ce7e6f02e9439be59f856ced990014a68d52fa",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/16.png",
+          "sha256": "800844f48975f014f85ffff1b9bd9601fe7086c6aefcd8f0d04f0131d7e42205",
+          "bytes": 55908
+        },
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/17.xml",
+          "sha256": "6a770740fe0104789c3df02d0c060a46560db9bade1f39bd75b171fe052df7d4",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/17.png",
+          "sha256": "800844f48975f014f85ffff1b9bd9601fe7086c6aefcd8f0d04f0131d7e42205",
+          "bytes": 55908
+        },
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/18.xml",
+          "sha256": "baf8ade2bea20ab6d58faee74915575869cd8c63828138f3ab48c0a545efe65d",
+          "bytes": 12964
+        },
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/18.png",
+          "sha256": "800844f48975f014f85ffff1b9bd9601fe7086c6aefcd8f0d04f0131d7e42205",
+          "bytes": 55908
+        }
+      ],
+      "raw_functional_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "app_checks": [],
+      "collector_recommendation": "Classify paired explicit unsupported panel, preserve screenshots and do not guess controls or count HA writes as rendered App measurements.",
+      "reverse_checks": [
+        {
+          "ha_fixture_value": 35,
+          "ha_before": "5",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "raw_status": "VISUAL_REVIEW_REQUIRED",
+          "reviewed_status": "NOT_VERIFIED_EXPLICIT_UNSUPPORTED_PANEL",
+          "captures": [
+            {
+              "capture": "15",
+              "ha_state": "35",
+              "seconds_after_ha_write_started": 4.527184,
+              "seconds_after_second_stable_ha_read": 3.514239,
+              "png_sha256": "800844f48975f014f85ffff1b9bd9601fe7086c6aefcd8f0d04f0131d7e42205",
+              "displayed_measurement": null,
+              "displayed_message": "The device type is not supported temporarily",
+              "hierarchy": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true,
+                "node_count": 35
+              }
+            },
+            {
+              "capture": "16",
+              "ha_state": "35",
+              "seconds_after_ha_write_started": 7.239192,
+              "seconds_after_second_stable_ha_read": 6.226248,
+              "png_sha256": "800844f48975f014f85ffff1b9bd9601fe7086c6aefcd8f0d04f0131d7e42205",
+              "displayed_measurement": null,
+              "displayed_message": "The device type is not supported temporarily",
+              "hierarchy": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true,
+                "node_count": 35
+              }
+            }
+          ],
+          "window_seconds": 7.239192,
+          "target_udp_headers_within_window": 0
+        },
+        {
+          "ha_fixture_value": 10,
+          "ha_before": "35",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "raw_status": "VISUAL_REVIEW_REQUIRED",
+          "reviewed_status": "NOT_VERIFIED_EXPLICIT_UNSUPPORTED_PANEL",
+          "captures": [
+            {
+              "capture": "17",
+              "ha_state": "10",
+              "seconds_after_ha_write_started": 4.574073,
+              "seconds_after_second_stable_ha_read": 3.562571,
+              "png_sha256": "800844f48975f014f85ffff1b9bd9601fe7086c6aefcd8f0d04f0131d7e42205",
+              "displayed_measurement": null,
+              "displayed_message": "The device type is not supported temporarily",
+              "hierarchy": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true,
+                "node_count": 35
+              }
+            },
+            {
+              "capture": "18",
+              "ha_state": "10",
+              "seconds_after_ha_write_started": 7.243191,
+              "seconds_after_second_stable_ha_read": 6.231689,
+              "png_sha256": "800844f48975f014f85ffff1b9bd9601fe7086c6aefcd8f0d04f0131d7e42205",
+              "displayed_measurement": null,
+              "displayed_message": "The device type is not supported temporarily",
+              "hierarchy": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true,
+                "node_count": 35
+              }
+            }
+          ],
+          "window_seconds": 7.243191,
+          "target_udp_headers_within_window": 0
+        }
+      ],
+      "cross_value_image_comparison": {
+        "captures": [
+          "15",
+          "17"
+        ],
+        "difference_bbox": null,
+        "app_pixels_identical_excluding_status_bar_y0_to135": true
+      }
+    }
+  ],
+  "limitations": [
+    "僅本輪 pinned mapping、Smart Life guest 美國區與軟體實驗結果；未測實體設備或其他 App/地區/帳號。",
+    "原始 CI NOT_ACCEPTED、functional 檔與 native 報告不變；可見 selector 不代表命令成功，HA fixture 寫值不代表 App 反向同步。",
+    "暫時 fabric1、配對完成、控制與反向同步是不同觀測。3062 或面板暫不支援不得泛化為全部 HA domain/Matter DeviceType 不支援。",
+    "Sensor 末幀約 HA 寫入開始後 7 秒；這不是新 10/30 秒長窗。target UDP=0 不證明沒有訂閱或確定根因。",
+    "未啟動 CI、服務、App 輸入或 HA 寫值；僅既有資料審查。圖片只引用相對路徑及雜湊，未複製；無私有執行路徑、配對碼、QR 內容或原始私有 log。"
+  ]
+}
