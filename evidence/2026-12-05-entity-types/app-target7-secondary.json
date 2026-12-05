@@ -1,0 +1,1913 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_VISUAL_REVIEW_COMPLETE_RAW_RESULTS_UNCHANGED",
+  "reviewed_at_utc": "2026-12-05T16:32:45.458423+00:00",
+  "scope": {
+    "profiles": [
+      "light_dimmable",
+      "fan",
+      "temperature",
+      "illuminance"
+    ],
+    "topology": "standalone",
+    "genuine_smartlife_app": true,
+    "app_version": "7.2.3",
+    "android_api": 35,
+    "guest_region_observed": "Canada",
+    "personal_login": false,
+    "physical_device_claim": false,
+    "full_26_suite_pass_claim": false,
+    "legacy_10_command_repeatability_claim": false,
+    "raw_ci_rewritten": false
+  },
+  "run": {
+    "id": 47539317439,
+    "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65"
+  },
+  "artifact": {
+    "id": 15941623021,
+    "zip_sha256": "5a89e5be665b139fb31ee20eb008f84de7ac3f5e17aaf1b7fdabe13cb94958a1",
+    "zip_bytes": 23188566,
+    "archive_hash_provenance": "main artifact extraction/audit; assigned extracted case hashes independently rechecked here"
+  },
+  "integrity": {
+    "batch_source_sha256": "caaf8623985f74ac084dc57de6151fca96e2a8b0a54e2af80f7af0fe79a09006",
+    "main_integrity_audit_sha256": "329ced0bb3bbdbd7f4e67fd1b928e64e032bb2777e142fb2fd910886e5ba7034",
+    "assigned_declared_file_hashes_verified": 219,
+    "assigned_cleanup_verified_count": 4,
+    "all_assigned_hashes_match": true,
+    "actual_current_pngs_viewed_count": 25,
+    "prior_fan_pngs_viewed_count": 1,
+    "new_pngs_created": 0
+  },
+  "counts": {
+    "assigned_profiles": 4,
+    "stable_app_pairing_confirmed": 3,
+    "generic_pairing_failure": 1,
+    "basic_on_off_both_directions_reviewed": 1,
+    "fan_app_commands_and_reverse_numbers_mode_inconsistent": 1,
+    "temperature_updates_not_observed": 1,
+    "functional_not_run": 1
+  },
+  "profiles": [
+    {
+      "profile": "light_dimmable",
+      "topology": "standalone",
+      "raw_app_status": "PARTIAL_CONTROLS_REQUIRE_REVIEW",
+      "reviewed_result": {
+        "status": "BASIC_ON_OFF_BIDIRECTIONAL_REVIEWED_PASS_BRIGHTNESS_NOT_TESTED",
+        "app_to_ha": "Real App on/off changed HA off to on to off, with no HA writes during App commands.",
+        "ha_to_app": "On/off matched reviewed switch visuals in both 10/30-second captures.",
+        "gap": "Brightness midpoint remains NOT_TESTED_CONTROL_NOT_IDENTIFIED. No brightness tap was sent; this is on/off feasibility only."
+      },
+      "pairing": {
+        "app_completion_confirmed": true,
+        "setup_input_matches_generated": true,
+        "final": {
+          "at": 1796487325.8546634,
+          "fabric_count": 1,
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "ha_attributes": {
+            "color_mode": null,
+            "brightness": null
+          }
+        },
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned_true": true
+      },
+      "guest_region": {
+        "value": "Canada",
+        "source": "actual onboarding PNG and selected country node in XML",
+        "node": {
+          "text": "Canada",
+          "resource-id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]",
+          "package": "com.tuya.smartlife"
+        },
+        "capture": {
+          "capture": "02",
+          "png_sha256": "f5292a0268853f11a27bb10c66891a50355ced65d1ba8516c09f86da9f0ccde0",
+          "xml_sha256": "069f5209a366279f5f5882216a74fe8ab30cb487596db3c067fb9d32d739e2d9",
+          "image_size": [
+            1080,
+            2400
+          ]
+        }
+      },
+      "integrity": {
+        "declared_hashes_verified": 63,
+        "all_match": true,
+        "cleanup_verified": true,
+        "stack_cleanup_exit_code": 0,
+        "cleanup_status": "stopped"
+      },
+      "capture_diagnostics": {
+        "capture_started": true,
+        "packets_captured": 117,
+        "packets_dropped_by_kernel": 0
+      },
+      "foreground_and_hierarchy": {
+        "instrumentation_finished": true,
+        "cache_cleared": true,
+        "focus_stable": true,
+        "focus_matches_root": true,
+        "all_focus_packages_smartlife": true,
+        "method": "own_probe_live_accessibility"
+      },
+      "actual_pngs_viewed": [
+        {
+          "capture": "02",
+          "png_sha256": "f5292a0268853f11a27bb10c66891a50355ced65d1ba8516c09f86da9f0ccde0",
+          "xml_sha256": "069f5209a366279f5f5882216a74fe8ab30cb487596db3c067fb9d32d739e2d9",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "14",
+          "png_sha256": "25577cad2ef2108dbc545f2d54f034a29537815a65ae1d84af1b55ce8d2d1612",
+          "xml_sha256": "59f835ea53ac3596ed7aed0fc1e91ec9598ba432af037d29822135d70df0ddc1",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "15",
+          "png_sha256": "8b98643716368194cdacdfef4ea79a3bdfc706c34512a675feb81ec33faa03b6",
+          "xml_sha256": "50e22f302e3b2187539a1547abfdc229c3b0f6478bdd74fa62accb7e7b984c3d",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "18",
+          "png_sha256": "25577cad2ef2108dbc545f2d54f034a29537815a65ae1d84af1b55ce8d2d1612",
+          "xml_sha256": "38d1414c4b96f9cbd1ad7e9fdea99276bbaf7b516c33ef9631192300d07eb38f",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "19",
+          "png_sha256": "8b98643716368194cdacdfef4ea79a3bdfc706c34512a675feb81ec33faa03b6",
+          "xml_sha256": "c2982f27f2d5affaadc00164c1ccb18ee72dd16af9f2114fe1420b9d50af7f4c",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "20",
+          "png_sha256": "8b98643716368194cdacdfef4ea79a3bdfc706c34512a675feb81ec33faa03b6",
+          "xml_sha256": "a976823c5df6ac2e0d703dc5148404f5250fb695cd4339498e6c0acc307fb15e",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "21",
+          "png_sha256": "ebea853aad2a41efe2866178d115685d40367aba3e669886f09a7ad24c44cd6f",
+          "xml_sha256": "313f660337a3f6aea396e70c69ed76bf9f0489e2a867262e91280b87b16d824c",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "22",
+          "png_sha256": "55fac9db0fd4ede9c4f85bc9b7d8dfe64c579f0cfa0f66a6fa033d2fc3e13b43",
+          "xml_sha256": "0b41d0352101847c21727d0b26ffac4a84ec1156d0f0266d7de394b422657b75",
+          "image_size": [
+            1080,
+            2400
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "name": "app_power_on",
+          "status": "PASS_HA_TRANSITION",
+          "ha_api_write": false,
+          "target": {
+            "point": [
+              540,
+              1254
+            ],
+            "method": "reviewed_native_HomeScene_switch",
+            "label": "HomeScene_SwitchView_Switch",
+            "bounds": [
+              367,
+              894,
+              713,
+              1614
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796487249.372696,
+          "tap_returned_at": 1796487249.3937206,
+          "before": {
+            "at": 1796487249.143973,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "ha_attributes": {
+              "color_mode": null,
+              "brightness": null
+            }
+          },
+          "after": {
+            "at": 1796487253.8064592,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "ha_attributes": {
+              "color_mode": "brightness",
+              "brightness": 180
+            }
+          },
+          "before_capture": {
+            "capture": "14",
+            "png_sha256": "25577cad2ef2108dbc545f2d54f034a29537815a65ae1d84af1b55ce8d2d1612",
+            "xml_sha256": "59f835ea53ac3596ed7aed0fc1e91ec9598ba432af037d29822135d70df0ddc1",
+            "image_size": [
+              1080,
+              2400
+            ]
+          },
+          "after_capture": {
+            "capture": "15",
+            "png_sha256": "8b98643716368194cdacdfef4ea79a3bdfc706c34512a675feb81ec33faa03b6",
+            "xml_sha256": "50e22f302e3b2187539a1547abfdc229c3b0f6478bdd74fa62accb7e7b984c3d",
+            "image_size": [
+              1080,
+              2400
+            ]
+          },
+          "ha_observations": [
+            {
+              "at": 1796487249.3966255,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "ha_attributes": {
+                "color_mode": null,
+                "brightness": null
+              }
+            },
+            {
+              "at": 1796487250.4005554,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": 180,
+              "ha_attributes": {
+                "color_mode": "brightness",
+                "brightness": 180
+              }
+            },
+            {
+              "at": 1796487251.404052,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": 180,
+              "ha_attributes": {
+                "color_mode": "brightness",
+                "brightness": 180
+              }
+            }
+          ],
+          "first_matching_ha_seconds_after_tap": 1.028
+        },
+        {
+          "name": "app_brightness_midpoint",
+          "status": "NOT_TESTED_CONTROL_NOT_IDENTIFIED",
+          "ha_api_write": false,
+          "before": {
+            "at": 1796487254.5124354,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "ha_attributes": {
+              "color_mode": "brightness",
+              "brightness": 180
+            }
+          },
+          "before_capture": {
+            "capture": "16",
+            "png_sha256": "8b98643716368194cdacdfef4ea79a3bdfc706c34512a675feb81ec33faa03b6",
+            "xml_sha256": "1232f6d327ad1bd27ee609ee8b457483edb4d7e69dd2de59346217ece74bf1d8",
+            "image_size": [
+              1080,
+              2400
+            ]
+          },
+          "ha_observations": []
+        },
+        {
+          "name": "app_power_off",
+          "status": "PASS_HA_TRANSITION",
+          "ha_api_write": false,
+          "target": {
+            "point": [
+              540,
+              1254
+            ],
+            "method": "reviewed_native_HomeScene_switch",
+            "label": "HomeScene_SwitchView_Switch",
+            "bounds": [
+              367,
+              894,
+              713,
+              1614
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796487255.4762897,
+          "tap_returned_at": 1796487255.4953458,
+          "before": {
+            "at": 1796487255.233135,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "ha_attributes": {
+              "color_mode": "brightness",
+              "brightness": 180
+            }
+          },
+          "after": {
+            "at": 1796487259.9650228,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "ha_attributes": {
+              "color_mode": null,
+              "brightness": null
+            }
+          },
+          "before_capture": {
+            "capture": "17",
+            "png_sha256": "8b98643716368194cdacdfef4ea79a3bdfc706c34512a675feb81ec33faa03b6",
+            "xml_sha256": "21c8f1765857b0efb741da0998540f4563a8f175decb09c8dde03b52926c6bca",
+            "image_size": [
+              1080,
+              2400
+            ]
+          },
+          "after_capture": {
+            "capture": "18",
+            "png_sha256": "25577cad2ef2108dbc545f2d54f034a29537815a65ae1d84af1b55ce8d2d1612",
+            "xml_sha256": "38d1414c4b96f9cbd1ad7e9fdea99276bbaf7b516c33ef9631192300d07eb38f",
+            "image_size": [
+              1080,
+              2400
+            ]
+          },
+          "ha_observations": [
+            {
+              "at": 1796487255.4985073,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": 180,
+              "ha_attributes": {
+                "color_mode": "brightness",
+                "brightness": 180
+              }
+            },
+            {
+              "at": 1796487256.5018156,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "ha_attributes": {
+                "color_mode": null,
+                "brightness": null
+              }
+            },
+            {
+              "at": 1796487257.5059702,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "ha_attributes": {
+                "color_mode": null,
+                "brightness": null
+              }
+            }
+          ],
+          "first_matching_ha_seconds_after_tap": 1.026
+        },
+        {
+          "name": "ha_to_app_light.turn_on",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "light.turn_on",
+          "body": {},
+          "started_at": 1796487260.1878467,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "before": {
+            "at": 1796487260.1904829,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "ha_attributes": {
+              "color_mode": null,
+              "brightness": null
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796487260.1949341,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": 180,
+              "ha_attributes": {
+                "color_mode": "brightness",
+                "brightness": 180
+              }
+            },
+            {
+              "at": 1796487261.198283,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": 180,
+              "ha_attributes": {
+                "color_mode": "brightness",
+                "brightness": 180
+              }
+            }
+          ],
+          "captures": [
+            {
+              "capture": "19",
+              "png_sha256": "8b98643716368194cdacdfef4ea79a3bdfc706c34512a675feb81ec33faa03b6",
+              "xml_sha256": "c2982f27f2d5affaadc00164c1ccb18ee72dd16af9f2114fe1420b9d50af7f4c",
+              "image_size": [
+                1080,
+                2400
+              ],
+              "snapshot": {
+                "at": 1796487271.6536963,
+                "fabric_count": 1,
+                "commissioned": true,
+                "ha_state": "on",
+                "brightness": 180,
+                "ha_attributes": {
+                  "color_mode": "brightness",
+                  "brightness": 180
+                }
+              },
+              "seconds_after_ha_stable": 10.687,
+              "observed_power_visual": "turquoise switch and yellow indicator"
+            },
+            {
+              "capture": "20",
+              "png_sha256": "8b98643716368194cdacdfef4ea79a3bdfc706c34512a675feb81ec33faa03b6",
+              "xml_sha256": "a976823c5df6ac2e0d703dc5148404f5250fb695cd4339498e6c0acc307fb15e",
+              "image_size": [
+                1080,
+                2400
+              ],
+              "snapshot": {
+                "at": 1796487291.6710885,
+                "fabric_count": 1,
+                "commissioned": true,
+                "ha_state": "on",
+                "brightness": 180,
+                "ha_attributes": {
+                  "color_mode": "brightness",
+                  "brightness": 180
+                }
+              },
+              "seconds_after_ha_stable": 30.712,
+              "observed_power_visual": "turquoise switch and yellow indicator"
+            }
+          ],
+          "target_udp_header_observation": {
+            "start": 1796487260.1878467,
+            "end": 1796487291.6710885,
+            "header_count": 3,
+            "filter": "numeric timestamp header with source/destination UDP15540; encrypted payload not decoded"
+          }
+        },
+        {
+          "name": "ha_to_app_light.turn_off",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "light.turn_off",
+          "body": {},
+          "started_at": 1796487291.9108968,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "before": {
+            "at": 1796487291.914279,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "ha_attributes": {
+              "color_mode": "brightness",
+              "brightness": 180
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796487291.9188344,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "ha_attributes": {
+                "color_mode": null,
+                "brightness": null
+              }
+            },
+            {
+              "at": 1796487292.9224281,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "ha_attributes": {
+                "color_mode": null,
+                "brightness": null
+              }
+            }
+          ],
+          "captures": [
+            {
+              "capture": "21",
+              "png_sha256": "ebea853aad2a41efe2866178d115685d40367aba3e669886f09a7ad24c44cd6f",
+              "xml_sha256": "313f660337a3f6aea396e70c69ed76bf9f0489e2a867262e91280b87b16d824c",
+              "image_size": [
+                1080,
+                2400
+              ],
+              "snapshot": {
+                "at": 1796487303.334322,
+                "fabric_count": 1,
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "ha_attributes": {
+                  "color_mode": null,
+                  "brightness": null
+                }
+              },
+              "seconds_after_ha_stable": 10.635,
+              "observed_power_visual": "gray switch and gray indicator"
+            },
+            {
+              "capture": "22",
+              "png_sha256": "55fac9db0fd4ede9c4f85bc9b7d8dfe64c579f0cfa0f66a6fa033d2fc3e13b43",
+              "xml_sha256": "0b41d0352101847c21727d0b26ffac4a84ec1156d0f0266d7de394b422657b75",
+              "image_size": [
+                1080,
+                2400
+              ],
+              "snapshot": {
+                "at": 1796487323.329107,
+                "fabric_count": 1,
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "ha_attributes": {
+                  "color_mode": null,
+                  "brightness": null
+                }
+              },
+              "seconds_after_ha_stable": 30.621,
+              "observed_power_visual": "gray switch and gray indicator"
+            }
+          ],
+          "target_udp_header_observation": {
+            "start": 1796487291.9108968,
+            "end": 1796487323.329107,
+            "header_count": 6,
+            "filter": "numeric timestamp header with source/destination UDP15540; encrypted payload not decoded"
+          }
+        }
+      ],
+      "raw_functional_status": "PARTIAL_CONTROLS_REQUIRE_REVIEW",
+      "ha_writes_during_app_commands": 0,
+      "independent_controller_used": false,
+      "pixel_verification": [
+        {
+          "baseline": "15",
+          "capture": "19",
+          "whole_image_difference_bbox": null,
+          "app_content_crop": [
+            0,
+            136,
+            1080,
+            2400
+          ],
+          "app_content_pixel_identical": true
+        },
+        {
+          "baseline": "15",
+          "capture": "20",
+          "whole_image_difference_bbox": null,
+          "app_content_crop": [
+            0,
+            136,
+            1080,
+            2400
+          ],
+          "app_content_pixel_identical": true
+        },
+        {
+          "baseline": "14",
+          "capture": "21",
+          "whole_image_difference_bbox": [
+            130,
+            54,
+            150,
+            82
+          ],
+          "app_content_crop": [
+            0,
+            136,
+            1080,
+            2400
+          ],
+          "app_content_pixel_identical": true
+        },
+        {
+          "baseline": "14",
+          "capture": "22",
+          "whole_image_difference_bbox": [
+            130,
+            51,
+            966,
+            84
+          ],
+          "app_content_crop": [
+            0,
+            136,
+            1080,
+            2400
+          ],
+          "app_content_pixel_identical": true
+        }
+      ],
+      "historical_comparison": {
+        "source": "app-attempt-13-main.json",
+        "prior": "Only App on was completed; unidentified brightness stopped old collector.",
+        "current": "Brightness still not tested; current optional path permits real off and reverse on/off evidence."
+      },
+      "source_files_sha256": {
+        "smartlife-guest/report.json": "fededaf0ef6a47b668cd82685b314beaa5f1a64a6d14140dcbb7fbce1c4da2c7",
+        "android-report.json": "1624f66920aa4152c0b84cafaa50353356ad0262baadd1e1d5e0f5edcc8c416a",
+        "matter-final.json": "4717a5e916c164bbc5c2b66fc0a0623d936f40a915894da8c451c615182be496",
+        "matter-observations.jsonl": "14ecf149d879b9c61cf1e06db0cafd8d6ef76dd30724dd70d0058fef96f7df3c",
+        "matter-capture-status.json": "8ed05765771abaa1bb9744578ddf3fe3aa17cd362f3a05ffff34ff57f7551dd4",
+        "matter-cleanup.json": "73e6585feb62091c32864b3d17d73624dfae09963c8b3b1ff3ee91a4a368334e",
+        "guest-dns-relay.json": "5dcce10e8ed81f28914a34985c81040c06316b8ac15158e6a6cd353e7ce3219e",
+        "matter-udp.txt": "69fff9a64fe008989368f234a546dd155a315bb70384c52146e4638f0f0fb057",
+        "entity-functional.json": "64710dfba03d23592c56784683cffc235fa4a421964223ac5af1cde97edfec2d"
+      }
+    },
+    {
+      "profile": "fan",
+      "topology": "standalone",
+      "raw_app_status": "FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW",
+      "reviewed_result": {
+        "status": "APP_COMMANDS_PASS_REVERSE_NUMERIC_PASS_MODE_INCONSISTENT",
+        "app_to_ha": "Low/Middle/Off changed HA percentage 0 to 33 to 66 to 0.",
+        "ha_to_app": "Both Speed Setting and Current Speed show HA75 then HA0 at both 10/30-second captures.",
+        "gap": "Mode remains highlighted Off while HA is on75. Numeric synchronization is verified, but mode/on-state display is inconsistent; do not mark full bidirectional fan PASS."
+      },
+      "pairing": {
+        "app_completion_confirmed": true,
+        "setup_input_matches_generated": true,
+        "final": {
+          "at": 1796487520.0261,
+          "fabric_count": 1,
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "ha_attributes": {
+            "percentage": 0
+          }
+        },
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned_true": true
+      },
+      "guest_region": {
+        "value": "Canada",
+        "source": "actual onboarding PNG and selected country node in XML",
+        "node": {
+          "text": "Canada",
+          "resource-id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]",
+          "package": "com.tuya.smartlife"
+        },
+        "capture": {
+          "capture": "02",
+          "png_sha256": "944e2f335ba315efab84648795953b81c48f4d078d1b44415498bbda7c080fab",
+          "xml_sha256": "b1fcba2e471087ca96953ef3240f1af90b8c3c4bbf39e8d4df6363537b8f5109",
+          "image_size": [
+            1080,
+            2400
+          ]
+        }
+      },
+      "integrity": {
+        "declared_hashes_verified": 65,
+        "all_match": true,
+        "cleanup_verified": true,
+        "stack_cleanup_exit_code": 0,
+        "cleanup_status": "stopped"
+      },
+      "capture_diagnostics": {
+        "capture_started": true,
+        "packets_captured": 141,
+        "packets_dropped_by_kernel": 0
+      },
+      "foreground_and_hierarchy": {
+        "instrumentation_finished": true,
+        "cache_cleared": true,
+        "focus_stable": true,
+        "focus_matches_root": true,
+        "all_focus_packages_smartlife": true,
+        "method": "own_probe_live_accessibility"
+      },
+      "actual_pngs_viewed": [
+        {
+          "capture": "02",
+          "png_sha256": "944e2f335ba315efab84648795953b81c48f4d078d1b44415498bbda7c080fab",
+          "xml_sha256": "b1fcba2e471087ca96953ef3240f1af90b8c3c4bbf39e8d4df6363537b8f5109",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "14",
+          "png_sha256": "20b54c2930c8b85937e42f8984102846933c35a468c801ab12f2eeee7e9ec84e",
+          "xml_sha256": "4e3c001b14085c7630dcba759a7ae23fa2d021d3fe1df765b4504e2d87e290f6",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "15",
+          "png_sha256": "5700b95ca82826cee9ee6959f2df89c6c2ffacd0f69b8b79d05a087ab9afb7d4",
+          "xml_sha256": "c162a5d45506599780819b3188568186401f0886970f127e3415dd29f9342e53",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "17",
+          "png_sha256": "9e64e2c9d1ece201ead952becf4c026df7a9ef49771ec7b1b8f1ac35092b6d48",
+          "xml_sha256": "a756f5d3b483584a622d00b3afc447ee505cf75129376a507bf30b32333ba0f5",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "19",
+          "png_sha256": "abbfac7224497933d1e140ab00e38bdbdf580d804e27f2f80b375105ca244fcb",
+          "xml_sha256": "73b39fc206e317df07f5f393d638e8441e55448e3339c8062017777cc9dedcc0",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "20",
+          "png_sha256": "c9a1ccc83d6a4d516824c170cc4f51ea57bd221d00ccface112281b6ba9918f7",
+          "xml_sha256": "030a53c095fac2d92bf59b0a312f0b40758608848949760446d7de15d0dd151c",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "21",
+          "png_sha256": "37675d9ab6db3a7faf9c3e0fe78d4189b3e143bb6a183d28d78960463a725f83",
+          "xml_sha256": "be556f9f5547da185321ef6232e06df18585fe2a1eab6a404a2afc6471e6f250",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "22",
+          "png_sha256": "3103973e1d64b4bb316adbd8a661f16a9d3add48ae6435eaa440ec207d86d58e",
+          "xml_sha256": "f1f3f5a3861b652f736ad9e367178178cfb660feac3472a4eb1f439d33dd12ac",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "23",
+          "png_sha256": "3103973e1d64b4bb316adbd8a661f16a9d3add48ae6435eaa440ec207d86d58e",
+          "xml_sha256": "a470e17d2df0783b78249edea304f9543bead36a3024856b81f256245415a1bc",
+          "image_size": [
+            1080,
+            2400
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "name": "app_power_on",
+          "status": "PASS_HA_TRANSITION",
+          "ha_api_write": false,
+          "target": {
+            "point": [
+              537,
+              750
+            ],
+            "method": "reviewed_native_Fan_Mode_Low",
+            "label": "Low",
+            "bounds": [
+              393,
+              704,
+              681,
+              796
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796487438.8903043,
+          "tap_returned_at": 1796487438.9161782,
+          "before": {
+            "at": 1796487438.6759717,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "ha_attributes": {
+              "percentage": 0
+            }
+          },
+          "after": {
+            "at": 1796487443.343319,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "ha_attributes": {
+              "percentage": 33
+            }
+          },
+          "before_capture": {
+            "capture": "14",
+            "png_sha256": "20b54c2930c8b85937e42f8984102846933c35a468c801ab12f2eeee7e9ec84e",
+            "xml_sha256": "4e3c001b14085c7630dcba759a7ae23fa2d021d3fe1df765b4504e2d87e290f6",
+            "image_size": [
+              1080,
+              2400
+            ]
+          },
+          "after_capture": {
+            "capture": "15",
+            "png_sha256": "5700b95ca82826cee9ee6959f2df89c6c2ffacd0f69b8b79d05a087ab9afb7d4",
+            "xml_sha256": "c162a5d45506599780819b3188568186401f0886970f127e3415dd29f9342e53",
+            "image_size": [
+              1080,
+              2400
+            ]
+          },
+          "ha_observations": [
+            {
+              "at": 1796487438.919731,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 0
+              }
+            },
+            {
+              "at": 1796487439.9251125,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 33
+              }
+            },
+            {
+              "at": 1796487440.929423,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 33
+              }
+            }
+          ],
+          "first_matching_ha_seconds_after_tap": 1.035
+        },
+        {
+          "name": "app_fan_speed_medium",
+          "status": "PASS_HA_TRANSITION",
+          "ha_api_write": false,
+          "target": {
+            "point": [
+              858,
+              750
+            ],
+            "method": "reviewed_native_Fan_Mode_Middle",
+            "label": "Middle",
+            "bounds": [
+              715,
+              704,
+              1002,
+              796
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796487444.2764041,
+          "tap_returned_at": 1796487444.2993627,
+          "before": {
+            "at": 1796487444.0646448,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "ha_attributes": {
+              "percentage": 33
+            }
+          },
+          "after": {
+            "at": 1796487448.8077977,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "ha_attributes": {
+              "percentage": 66
+            }
+          },
+          "before_capture": {
+            "capture": "16",
+            "png_sha256": "5700b95ca82826cee9ee6959f2df89c6c2ffacd0f69b8b79d05a087ab9afb7d4",
+            "xml_sha256": "32fd75b5789eb39c4415ae4bd0fbfb048f8046aa75ff6e5a29c5844d27bee6b8",
+            "image_size": [
+              1080,
+              2400
+            ]
+          },
+          "after_capture": {
+            "capture": "17",
+            "png_sha256": "9e64e2c9d1ece201ead952becf4c026df7a9ef49771ec7b1b8f1ac35092b6d48",
+            "xml_sha256": "a756f5d3b483584a622d00b3afc447ee505cf75129376a507bf30b32333ba0f5",
+            "image_size": [
+              1080,
+              2400
+            ]
+          },
+          "ha_observations": [
+            {
+              "at": 1796487444.3028598,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 33
+              }
+            },
+            {
+              "at": 1796487445.3069804,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 66
+              }
+            },
+            {
+              "at": 1796487446.3111062,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 66
+              }
+            }
+          ],
+          "first_matching_ha_seconds_after_tap": 1.031
+        },
+        {
+          "name": "app_power_off",
+          "status": "PASS_HA_TRANSITION",
+          "ha_api_write": false,
+          "target": {
+            "point": [
+              213,
+              750
+            ],
+            "method": "reviewed_native_Fan_Mode_Off",
+            "label": "Off",
+            "bounds": [
+              70,
+              704,
+              357,
+              796
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796487449.7435129,
+          "tap_returned_at": 1796487449.7663424,
+          "before": {
+            "at": 1796487449.5257363,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "ha_attributes": {
+              "percentage": 66
+            }
+          },
+          "after": {
+            "at": 1796487454.1869686,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "ha_attributes": {
+              "percentage": 0
+            }
+          },
+          "before_capture": {
+            "capture": "18",
+            "png_sha256": "9e64e2c9d1ece201ead952becf4c026df7a9ef49771ec7b1b8f1ac35092b6d48",
+            "xml_sha256": "d12fd15ded3b584b00bcd2a1f1ae22c308b416d45189cf6396b1edb393d37901",
+            "image_size": [
+              1080,
+              2400
+            ]
+          },
+          "after_capture": {
+            "capture": "19",
+            "png_sha256": "abbfac7224497933d1e140ab00e38bdbdf580d804e27f2f80b375105ca244fcb",
+            "xml_sha256": "73b39fc206e317df07f5f393d638e8441e55448e3339c8062017777cc9dedcc0",
+            "image_size": [
+              1080,
+              2400
+            ]
+          },
+          "ha_observations": [
+            {
+              "at": 1796487449.7697377,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 66
+              }
+            },
+            {
+              "at": 1796487450.7737925,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 0
+              }
+            },
+            {
+              "at": 1796487451.7777412,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 0
+              }
+            }
+          ],
+          "first_matching_ha_seconds_after_tap": 1.03
+        },
+        {
+          "name": "ha_to_app_fan.turn_on",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "fan.turn_on",
+          "body": {
+            "percentage": 75
+          },
+          "started_at": 1796487454.400794,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "before": {
+            "at": 1796487454.4045215,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "ha_attributes": {
+              "percentage": 0
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796487454.4096549,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 75
+              }
+            },
+            {
+              "at": 1796487455.4137902,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 75
+              }
+            }
+          ],
+          "captures": [
+            {
+              "capture": "20",
+              "png_sha256": "c9a1ccc83d6a4d516824c170cc4f51ea57bd221d00ccface112281b6ba9918f7",
+              "xml_sha256": "030a53c095fac2d92bf59b0a312f0b40758608848949760446d7de15d0dd151c",
+              "image_size": [
+                1080,
+                2400
+              ],
+              "snapshot": {
+                "at": 1796487465.8921535,
+                "fabric_count": 1,
+                "commissioned": true,
+                "ha_state": "on",
+                "brightness": null,
+                "ha_attributes": {
+                  "percentage": 75
+                }
+              },
+              "seconds_after_ha_stable": 10.693,
+              "observed_speed_setting": 75,
+              "observed_current_speed": 75,
+              "observed_highlighted_fan_mode": "Off"
+            },
+            {
+              "capture": "21",
+              "png_sha256": "37675d9ab6db3a7faf9c3e0fe78d4189b3e143bb6a183d28d78960463a725f83",
+              "xml_sha256": "be556f9f5547da185321ef6232e06df18585fe2a1eab6a404a2afc6471e6f250",
+              "image_size": [
+                1080,
+                2400
+              ],
+              "snapshot": {
+                "at": 1796487485.9122539,
+                "fabric_count": 1,
+                "commissioned": true,
+                "ha_state": "on",
+                "brightness": null,
+                "ha_attributes": {
+                  "percentage": 75
+                }
+              },
+              "seconds_after_ha_stable": 30.716,
+              "observed_speed_setting": 75,
+              "observed_current_speed": 75,
+              "observed_highlighted_fan_mode": "Off"
+            }
+          ],
+          "target_udp_header_observation": {
+            "start": 1796487454.400794,
+            "end": 1796487485.9122539,
+            "header_count": 3,
+            "filter": "numeric timestamp header with source/destination UDP15540; encrypted payload not decoded"
+          }
+        },
+        {
+          "name": "ha_to_app_fan.turn_off",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "fan.turn_off",
+          "body": {},
+          "started_at": 1796487486.1302688,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "before": {
+            "at": 1796487486.133511,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "ha_attributes": {
+              "percentage": 75
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796487486.1378546,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 0
+              }
+            },
+            {
+              "at": 1796487487.1432064,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "ha_attributes": {
+                "percentage": 0
+              }
+            }
+          ],
+          "captures": [
+            {
+              "capture": "22",
+              "png_sha256": "3103973e1d64b4bb316adbd8a661f16a9d3add48ae6435eaa440ec207d86d58e",
+              "xml_sha256": "f1f3f5a3861b652f736ad9e367178178cfb660feac3472a4eb1f439d33dd12ac",
+              "image_size": [
+                1080,
+                2400
+              ],
+              "snapshot": {
+                "at": 1796487497.5546882,
+                "fabric_count": 1,
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "ha_attributes": {
+                  "percentage": 0
+                }
+              },
+              "seconds_after_ha_stable": 10.625,
+              "observed_speed_setting": 0,
+              "observed_current_speed": 0,
+              "observed_highlighted_fan_mode": "Off"
+            },
+            {
+              "capture": "23",
+              "png_sha256": "3103973e1d64b4bb316adbd8a661f16a9d3add48ae6435eaa440ec207d86d58e",
+              "xml_sha256": "a470e17d2df0783b78249edea304f9543bead36a3024856b81f256245415a1bc",
+              "image_size": [
+                1080,
+                2400
+              ],
+              "snapshot": {
+                "at": 1796487517.5404124,
+                "fabric_count": 1,
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "ha_attributes": {
+                  "percentage": 0
+                }
+              },
+              "seconds_after_ha_stable": 30.611,
+              "observed_speed_setting": 0,
+              "observed_current_speed": 0,
+              "observed_highlighted_fan_mode": "Off"
+            }
+          ],
+          "target_udp_header_observation": {
+            "start": 1796487486.1302688,
+            "end": 1796487517.5404124,
+            "header_count": 6,
+            "filter": "numeric timestamp header with source/destination UDP15540; encrypted payload not decoded"
+          }
+        }
+      ],
+      "raw_functional_status": "FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW",
+      "ha_writes_during_app_commands": 0,
+      "independent_controller_used": false,
+      "historical_comparison": {
+        "run": 47530710193,
+        "source": "app-attempt-13-main.json",
+        "actual_prior_png_viewed": {
+          "capture": "20",
+          "sha256": "4144c138bf3b64162efcd7c4b499c187d2db7a44f8ff1353deef931b0d135643"
+        },
+        "prior": "Prior short-window HA75 image shows both numeric fields0 and modeOff.",
+        "current": "New10/30-second captures show both numeric fields75, modeOff persists.",
+        "causal_limit": "Fresh runner and observation duration differ; no isolated timing/root-cause claim."
+      },
+      "source_files_sha256": {
+        "smartlife-guest/report.json": "c03029ca1d5a2ffaa1fcc916aee6713c87b89f2d84e5c4beba2baac39a9e1390",
+        "android-report.json": "2d92a3df8a39bcc223d3b3c698644a9e2f4945d9592bed3c8ed47143df4d9fcf",
+        "matter-final.json": "43d73d91aa15f539889c98db88eebd6fee0052fafffa211b6bada4a8677ceef1",
+        "matter-observations.jsonl": "2292e27a280d2ed311915e28dfe2c78133cbec2ea1b24f57e3e2fca17eef5e25",
+        "matter-capture-status.json": "ff132303dbb59ea83349dc6b5f048799982ea58de3083f4f75caa9b60fb4775b",
+        "matter-cleanup.json": "73e6585feb62091c32864b3d17d73624dfae09963c8b3b1ff3ee91a4a368334e",
+        "guest-dns-relay.json": "6674876a8a7ad5262cdbd814a03f1f9859a990fb560cc598119976b8c607eb20",
+        "matter-udp.txt": "25c503129ce24cdcb49d2980b611506e070c8671e0aade1242e9a4ca3a427627",
+        "entity-functional.json": "e62382b2e8b6a5d2f7353bc1bdddeaf580122423d28a4e25a79749d6daf8b35f"
+      }
+    },
+    {
+      "profile": "temperature",
+      "topology": "standalone",
+      "raw_app_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "reviewed_result": {
+        "status": "PAIRED_SENSOR_UPDATES_NOT_REFLECTED_WITHIN_OBSERVED_WINDOWS",
+        "app_to_ha": "Not applicable; authorized sensor fixture input only.",
+        "ha_to_app": "HA23.5 then18.5 stabilized; both App numeric regions stayed21.50 at approximately11/31 seconds after each stable value.",
+        "gap": "No matching update observed; negotiated subscription timing and encrypted payloads are unknown."
+      },
+      "pairing": {
+        "app_completion_confirmed": true,
+        "setup_input_matches_generated": true,
+        "final": {
+          "at": 1796487700.0235012,
+          "fabric_count": 1,
+          "commissioned": true,
+          "ha_state": "18.5",
+          "brightness": null,
+          "ha_attributes": {
+            "unit_of_measurement": "°C",
+            "device_class": "temperature"
+          }
+        },
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned_true": true
+      },
+      "guest_region": {
+        "value": "Canada",
+        "source": "actual onboarding PNG and selected country node in XML",
+        "node": {
+          "text": "Canada",
+          "resource-id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]",
+          "package": "com.tuya.smartlife"
+        },
+        "capture": {
+          "capture": "02",
+          "png_sha256": "8e11d89958598d852c7ce649fbc44320f0a9fdc62b1dc4fd172c898997cdfbc6",
+          "xml_sha256": "8440fcf8acd387268344839f97e05bb7cec5c70ce6d1d565d93d0ce033f157d0",
+          "image_size": [
+            1080,
+            2400
+          ]
+        }
+      },
+      "integrity": {
+        "declared_hashes_verified": 53,
+        "all_match": true,
+        "cleanup_verified": true,
+        "stack_cleanup_exit_code": 0,
+        "cleanup_status": "stopped"
+      },
+      "capture_diagnostics": {
+        "capture_started": true,
+        "packets_captured": 92,
+        "packets_dropped_by_kernel": 0
+      },
+      "foreground_and_hierarchy": {
+        "instrumentation_finished": true,
+        "cache_cleared": true,
+        "focus_stable": true,
+        "focus_matches_root": true,
+        "all_focus_packages_smartlife": true,
+        "method": "own_probe_live_accessibility"
+      },
+      "actual_pngs_viewed": [
+        {
+          "capture": "02",
+          "png_sha256": "8e11d89958598d852c7ce649fbc44320f0a9fdc62b1dc4fd172c898997cdfbc6",
+          "xml_sha256": "8440fcf8acd387268344839f97e05bb7cec5c70ce6d1d565d93d0ce033f157d0",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "13",
+          "png_sha256": "a3f7e7e22752c69a34911742b28a5a0c6c033544635e84e4399b4b7d1120736a",
+          "xml_sha256": "9303ec86f2055155d7ffb9455a36697b469a6652beec981f88c18f5df29bcd8d",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "14",
+          "png_sha256": "a3f7e7e22752c69a34911742b28a5a0c6c033544635e84e4399b4b7d1120736a",
+          "xml_sha256": "e40d3e053d7424601d6d6f962ceca9e7e54b5744a5c8b0702f84742f328b07be",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "15",
+          "png_sha256": "bfd620d07faff3d0beb2d9f4bd272937861f415cbf1f423195a02c3e71a338aa",
+          "xml_sha256": "3a28947eec4884296b919261a248088fcadacdbcb6cbe73e88938e5bbf9bc6e6",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "16",
+          "png_sha256": "bfd620d07faff3d0beb2d9f4bd272937861f415cbf1f423195a02c3e71a338aa",
+          "xml_sha256": "7236e6565c15a46adf47e6730d85bb976af7dc9d2ebfbc4728689a3bec22b119",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "17",
+          "png_sha256": "bfd620d07faff3d0beb2d9f4bd272937861f415cbf1f423195a02c3e71a338aa",
+          "xml_sha256": "e14107fe6f7a1a46958a2f40c8db167c87716722e9473eee987e6207d369d3ca",
+          "image_size": [
+            1080,
+            2400
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "name": "ha_to_app_matter_lab.set_fixture",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "matter_lab.set_fixture",
+          "body": {
+            "value": 23.5
+          },
+          "started_at": 1796487633.5133903,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "before": {
+            "at": 1796487633.5167828,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "21.5",
+            "brightness": null,
+            "ha_attributes": {
+              "unit_of_measurement": "°C",
+              "device_class": "temperature"
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796487633.5209794,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "23.5",
+              "brightness": null,
+              "ha_attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+              }
+            },
+            {
+              "at": 1796487634.5247142,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "23.5",
+              "brightness": null,
+              "ha_attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+              }
+            }
+          ],
+          "captures": [
+            {
+              "capture": "14",
+              "png_sha256": "a3f7e7e22752c69a34911742b28a5a0c6c033544635e84e4399b4b7d1120736a",
+              "xml_sha256": "e40d3e053d7424601d6d6f962ceca9e7e54b5744a5c8b0702f84742f328b07be",
+              "image_size": [
+                1080,
+                2400
+              ],
+              "snapshot": {
+                "at": 1796487645.0198898,
+                "fabric_count": 1,
+                "commissioned": true,
+                "ha_state": "23.5",
+                "brightness": null,
+                "ha_attributes": {
+                  "unit_of_measurement": "°C",
+                  "device_class": "temperature"
+                }
+              },
+              "seconds_after_ha_stable": 11.034,
+              "observed_large_temperature": "21.50",
+              "observed_card_temperature": "21.50",
+              "matches_requested_value": false
+            },
+            {
+              "capture": "15",
+              "png_sha256": "bfd620d07faff3d0beb2d9f4bd272937861f415cbf1f423195a02c3e71a338aa",
+              "xml_sha256": "3a28947eec4884296b919261a248088fcadacdbcb6cbe73e88938e5bbf9bc6e6",
+              "image_size": [
+                1080,
+                2400
+              ],
+              "snapshot": {
+                "at": 1796487665.0574057,
+                "fabric_count": 1,
+                "commissioned": true,
+                "ha_state": "23.5",
+                "brightness": null,
+                "ha_attributes": {
+                  "unit_of_measurement": "°C",
+                  "device_class": "temperature"
+                }
+              },
+              "seconds_after_ha_stable": 31.08,
+              "observed_large_temperature": "21.50",
+              "observed_card_temperature": "21.50",
+              "matches_requested_value": false
+            }
+          ],
+          "target_udp_header_observation": {
+            "start": 1796487633.5133903,
+            "end": 1796487665.0574057,
+            "header_count": 0,
+            "filter": "numeric timestamp header with source/destination UDP15540; encrypted payload not decoded"
+          }
+        },
+        {
+          "name": "ha_to_app_matter_lab.set_fixture",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "matter_lab.set_fixture",
+          "body": {
+            "value": 18.5
+          },
+          "started_at": 1796487665.6053717,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "before": {
+            "at": 1796487665.6095443,
+            "fabric_count": 1,
+            "commissioned": true,
+            "ha_state": "23.5",
+            "brightness": null,
+            "ha_attributes": {
+              "unit_of_measurement": "°C",
+              "device_class": "temperature"
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796487665.6132708,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "18.5",
+              "brightness": null,
+              "ha_attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+              }
+            },
+            {
+              "at": 1796487666.6171355,
+              "fabric_count": 1,
+              "commissioned": true,
+              "ha_state": "18.5",
+              "brightness": null,
+              "ha_attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+              }
+            }
+          ],
+          "captures": [
+            {
+              "capture": "16",
+              "png_sha256": "bfd620d07faff3d0beb2d9f4bd272937861f415cbf1f423195a02c3e71a338aa",
+              "xml_sha256": "7236e6565c15a46adf47e6730d85bb976af7dc9d2ebfbc4728689a3bec22b119",
+              "image_size": [
+                1080,
+                2400
+              ],
+              "snapshot": {
+                "at": 1796487677.1042202,
+                "fabric_count": 1,
+                "commissioned": true,
+                "ha_state": "18.5",
+                "brightness": null,
+                "ha_attributes": {
+                  "unit_of_measurement": "°C",
+                  "device_class": "temperature"
+                }
+              },
+              "seconds_after_ha_stable": 11.025,
+              "observed_large_temperature": "21.50",
+              "observed_card_temperature": "21.50",
+              "matches_requested_value": false
+            },
+            {
+              "capture": "17",
+              "png_sha256": "bfd620d07faff3d0beb2d9f4bd272937861f415cbf1f423195a02c3e71a338aa",
+              "xml_sha256": "e14107fe6f7a1a46958a2f40c8db167c87716722e9473eee987e6207d369d3ca",
+              "image_size": [
+                1080,
+                2400
+              ],
+              "snapshot": {
+                "at": 1796487697.0986345,
+                "fabric_count": 1,
+                "commissioned": true,
+                "ha_state": "18.5",
+                "brightness": null,
+                "ha_attributes": {
+                  "unit_of_measurement": "°C",
+                  "device_class": "temperature"
+                }
+              },
+              "seconds_after_ha_stable": 31.022,
+              "observed_large_temperature": "21.50",
+              "observed_card_temperature": "21.50",
+              "matches_requested_value": false
+            }
+          ],
+          "target_udp_header_observation": {
+            "start": 1796487665.6053717,
+            "end": 1796487697.0986345,
+            "header_count": 3,
+            "filter": "numeric timestamp header with source/destination UDP15540; encrypted payload not decoded"
+          }
+        }
+      ],
+      "raw_functional_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "ha_writes_during_app_commands": 0,
+      "independent_controller_used": false,
+      "pixel_verification": [
+        {
+          "baseline": "13",
+          "capture": "14",
+          "whole_image_difference_bbox": null,
+          "app_content_crop": [
+            0,
+            136,
+            1080,
+            2400
+          ],
+          "app_content_pixel_identical": true
+        },
+        {
+          "baseline": "13",
+          "capture": "15",
+          "whole_image_difference_bbox": [
+            132,
+            54,
+            149,
+            82
+          ],
+          "app_content_crop": [
+            0,
+            136,
+            1080,
+            2400
+          ],
+          "app_content_pixel_identical": true
+        },
+        {
+          "baseline": "13",
+          "capture": "16",
+          "whole_image_difference_bbox": [
+            132,
+            54,
+            149,
+            82
+          ],
+          "app_content_crop": [
+            0,
+            136,
+            1080,
+            2400
+          ],
+          "app_content_pixel_identical": true
+        },
+        {
+          "baseline": "13",
+          "capture": "17",
+          "whole_image_difference_bbox": [
+            132,
+            54,
+            149,
+            82
+          ],
+          "app_content_crop": [
+            0,
+            136,
+            1080,
+            2400
+          ],
+          "app_content_pixel_identical": true
+        }
+      ],
+      "historical_comparison": {
+        "source": "app-attempt-13-main.json",
+        "prior": "Both prior short-window values also stayed21.50.",
+        "current": "Longer observations still do not display either requested value."
+      },
+      "source_files_sha256": {
+        "smartlife-guest/report.json": "d045d0b8e6f2a8535338df78c666da0f48f9d1944cdaa7d4ab6756df75351961",
+        "android-report.json": "ac06a9b4c78cb08d777d83c661a05d1a7adec0262f5256b72673c6db22804bea",
+        "matter-final.json": "0b7030db1c38abc880b66db407d3503cca998fc7f8cf960bb3a8b076447f3883",
+        "matter-observations.jsonl": "8f7c10e05728a64a2d89b2e3d50ee90ed5155fe3e74ca29e1a0856c31ef50346",
+        "matter-capture-status.json": "38fbc2451b24594e99bf95ecff24429c83b630cdc9cae6a0988e8cd2bb059e29",
+        "matter-cleanup.json": "73e6585feb62091c32864b3d17d73624dfae09963c8b3b1ff3ee91a4a368334e",
+        "guest-dns-relay.json": "79bcf988827d076b6b8d513a0524dbca919113e02fa8a2c219175818731b2488",
+        "matter-udp.txt": "2966cee9ddb3b1f2176e583700d926bb3e0a12468e05ee6d94c1ffe16a81fa1c",
+        "entity-functional.json": "df4f38c3e0c1ea2f2ecc93442c0b56f8d8da38eb0334df62dfedb226f91a11e3"
+      }
+    },
+    {
+      "profile": "illuminance",
+      "topology": "standalone",
+      "raw_app_status": "pairing_failed",
+      "reviewed_result": {
+        "status": "GENERIC_PAIRING_FAILURE_FUNCTIONAL_NOT_RUN",
+        "app_to_ha": "Not run.",
+        "ha_to_app": "Not run.",
+        "gap": "Failed to add the device, with no visible numeric error or unsupported-device message. Transientfabric1/commissionedtrue ended atfabric0/false; not a stable App pairing."
+      },
+      "pairing": {
+        "app_completion_confirmed": false,
+        "setup_input_matches_generated": true,
+        "final": {
+          "at": 1796487810.1410742,
+          "fabric_count": 0,
+          "commissioned": false,
+          "ha_state": "100",
+          "brightness": null,
+          "ha_attributes": {
+            "unit_of_measurement": "lx",
+            "device_class": "illuminance"
+          }
+        },
+        "max_observed_fabric_count": 1,
+        "ever_observed_commissioned_true": true
+      },
+      "guest_region": {
+        "value": "Canada",
+        "source": "actual onboarding PNG and selected country node in XML",
+        "node": {
+          "text": "Canada",
+          "resource-id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]",
+          "package": "com.tuya.smartlife"
+        },
+        "capture": {
+          "capture": "02",
+          "png_sha256": "264906e0a3d85d42f60d3f5664d5de4f52d61243e5193d0c1019bd047b54034d",
+          "xml_sha256": "ff75e515680a6a9ba73c2c830ebb506150d5dd7ff951f5ed9baf176eaea2b1ed",
+          "image_size": [
+            1080,
+            2400
+          ]
+        }
+      },
+      "integrity": {
+        "declared_hashes_verified": 38,
+        "all_match": true,
+        "cleanup_verified": true,
+        "stack_cleanup_exit_code": 0,
+        "cleanup_status": "stopped"
+      },
+      "capture_diagnostics": {
+        "capture_started": true,
+        "packets_captured": 71,
+        "packets_dropped_by_kernel": 0
+      },
+      "foreground_and_hierarchy": {
+        "instrumentation_finished": true,
+        "cache_cleared": true,
+        "focus_stable": true,
+        "focus_matches_root": true,
+        "all_focus_packages_smartlife": true,
+        "method": "own_probe_live_accessibility"
+      },
+      "actual_pngs_viewed": [
+        {
+          "capture": "02",
+          "png_sha256": "264906e0a3d85d42f60d3f5664d5de4f52d61243e5193d0c1019bd047b54034d",
+          "xml_sha256": "ff75e515680a6a9ba73c2c830ebb506150d5dd7ff951f5ed9baf176eaea2b1ed",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        {
+          "capture": "10",
+          "png_sha256": "27920d37f194df3fd667f469eb730d413411c2aec26882507c613f305fdc71c2",
+          "xml_sha256": "5e0102072425d84eaca2cef567fbefe5925adf149baa92f84c260f83d8d176df",
+          "image_size": [
+            1080,
+            2400
+          ]
+        }
+      ],
+      "operations": [],
+      "functional_file_present": false,
+      "independent_controller_used": false,
+      "commissioning_observations": [
+        {
+          "at": 1796487716.165965,
+          "fabric_count": 0,
+          "commissioned": false,
+          "ha_state": "100"
+        },
+        {
+          "at": 1796487803.6038823,
+          "fabric_count": 1,
+          "commissioned": false,
+          "ha_state": "100"
+        },
+        {
+          "at": 1796487805.6209612,
+          "fabric_count": 1,
+          "commissioned": true,
+          "ha_state": "100"
+        },
+        {
+          "at": 1796487806.6252878,
+          "fabric_count": 0,
+          "commissioned": false,
+          "ha_state": "100"
+        }
+      ],
+      "failure_ui": {
+        "capture": {
+          "capture": "10",
+          "png_sha256": "27920d37f194df3fd667f469eb730d413411c2aec26882507c613f305fdc71c2",
+          "xml_sha256": "5e0102072425d84eaca2cef567fbefe5925adf149baa92f84c260f83d8d176df",
+          "image_size": [
+            1080,
+            2400
+          ]
+        },
+        "headline": "Failed to add the device",
+        "visible_numeric_error_code": null,
+        "unsupported_message_visible": false,
+        "add_again_visible_but_not_tapped": true,
+        "collector_action": "stop_visible_pairing_failure_without_input"
+      },
+      "historical_comparison": {
+        "source": "app-attempt-13-additional.json",
+        "prior": "Generic failure with no functional panel.",
+        "current": "Generic failure repeats; retain transient commissioning and final failure separately, not Error3062."
+      },
+      "source_files_sha256": {
+        "smartlife-guest/report.json": "d311fb10ae35cead9958dc6d59db4f82f05b994fcfcbb0811fb62fd63cc66eee",
+        "android-report.json": "729efe18c5e7bbb7f1aa37cbdf6994363c70de60958c560a8c39ebe1dfa4246d",
+        "matter-final.json": "dbc7fd2f290b89240cd978f699e187b7cc5e5093347876dfde85bfd9d59def2a",
+        "matter-observations.jsonl": "ccfcf7ec7463b6b79f0662a36a721a14b5192d55bc59c16e06f150f82252d349",
+        "matter-capture-status.json": "78257186dd88852d8bc6064d57e507db45e399019a03f4ae3f06d1310c081cc4",
+        "matter-cleanup.json": "73e6585feb62091c32864b3d17d73624dfae09963c8b3b1ff3ee91a4a368334e",
+        "guest-dns-relay.json": "7cfcdef56da9869fb0fc48bc223dce716625f5c664b13c8a58a54335d38a3ea5",
+        "matter-udp.txt": "551dd63a26968d3105be5098b7e6f9f81b4ed3b3efdff8447662f81cc644d3cf"
+      }
+    }
+  ],
+  "limitations": [
+    "All four current onboarding screens show Canada; do not reuse United States scope.",
+    "Dimmable evidence proves basic on/off only; brightness was not identified or tested.",
+    "Fan reverse numbers match75/0, but modeOff contradicts HAon75; no full fan bidirectional PASS.",
+    "Temperature shows neither requested value within roughly11/31-second captures;30 seconds is not a proven negotiated maximum report interval.",
+    "UDP headers are not decoded attribute reports; zero/nonzero counts do not establish subscription root cause.",
+    "Sensor fixture writes are simulated source input, not App control success. Actuator App commands have zero HA writes.",
+    "Illuminance transient fabric1/commissionedtrue does not override generic App failure and finalfabric0.",
+    "These four profiles in one software-lab attempt do not establish physical-device compatibility, remote/cloud control, restart persistence, rapid races, or10-command repeatability."
+  ]
+}

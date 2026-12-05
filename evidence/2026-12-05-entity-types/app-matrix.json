@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "snapshot_at_utc": "2026-12-05T16:04:32Z",
-  "snapshot_kind": "standalone_reviewed_baseline_plus_completed_bridge_diagnostic_and_target7_precondition_history",
-  "scope_zh_tw": "26類所選已覆核standalone基準，另列bridge拓撲診斷與後續前置阻擋；新負面結果留存但不冒充未執行的裝置功能測試。",
+  "snapshot_at_utc": "2026-12-05T16:42:06Z",
+  "snapshot_kind": "reviewed_standalone_target7_retry_selected_bridgechild7_still_active",
+  "scope_zh_tw": "26 類最新選定 standalone 證據；七類採用已執行 target retry 結果，保留原 13 批與前置阻擋歷史。Bridge 診斷另列，bridgechild7 尚未計入。",
   "source_publication_commit": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
   "environment": {
     "versions": {
@@ -14,22 +14,77 @@
     "app": "Smart Life 7.2.3",
     "android_api": 35,
     "app_mode": "guest",
-    "app_guest_region": "United States of America",
-    "app_region_basis": "Observed onboarding for current cases, confirmed by main reviewer; not inferred from HA configuration.",
+    "app_guest_region": "Canada",
+    "app_region_basis": "All 26 selected standalone cases have actual Canada selected-country node provenance in onboarding-region-audit.json. This is UI country, not backend geography.",
     "ha_fixture_country": "TW",
     "ha_fixture_country_is_app_region": false,
     "selected_completed_app_topology": "standalone_single_entity",
     "physical_devices_tested": false,
     "physical_phone_tested": false,
     "vendor_account_tested": false,
-    "independent_controller_is_app_substitute": false
+    "independent_controller_is_app_substitute": false,
+    "historical_batch_regions": {
+      "47525709987": {
+        "countries": [
+          "Canada"
+        ],
+        "observation_count": 1,
+        "batch": "single"
+      },
+      "47526543971": {
+        "countries": [
+          "Canada"
+        ],
+        "observation_count": 9,
+        "batch": "9a"
+      },
+      "47526630657": {
+        "countries": [
+          "United States of America"
+        ],
+        "observation_count": 9,
+        "batch": "9b"
+      },
+      "47529532899": {
+        "countries": [
+          "Canada"
+        ],
+        "observation_count": 7,
+        "batch": "7c"
+      },
+      "47530710193": {
+        "countries": [
+          "Canada"
+        ],
+        "observation_count": 13,
+        "batch": "13"
+      },
+      "47533095696": {
+        "countries": [
+          "Canada"
+        ],
+        "observation_count": 7,
+        "batch": "bridge7"
+      },
+      "47539317439": {
+        "countries": [
+          "Canada"
+        ],
+        "observation_count": 7,
+        "batch": "target7-retry"
+      }
+    },
+    "region_audit_evidence": "onboarding-region-audit.json",
+    "region_audit_sha256": "5aabc9c48e9d319087ef609813a9086d586e8bfb8b084f62e3c5437390e13381",
+    "historical_9b_guest_region": "United States of America",
+    "region_comparison_limit": "9b USA network block versus Canada run13 changed region and validation/preflight; cannot isolate either. Bridge7 and standalone9a/7c all show Canada; observed pairing difference still does not establish a topology root cause."
   },
   "count_definitions": {
     "ui_attempted": "All 26 unique profiles have now reached actual App pairing flow across selected completed attempts. Earlier 9b welcome-screen network blocks remain historical, not device rejection evidence.",
     "paired": "App completion UI plus commissioned final fabric; transient fabric before Error 3062 is excluded.",
-    "functional_status": "Exactly one current evidence category per profile; prior attempts remain linked.",
-    "basic_verified": "CT and onoff each passed only the explicitly reviewed basic commands/reverse scope; not all functions, ten-cycle reliability, restart or race acceptance.",
-    "baseline_selection": "The app field and counts describe selected completed standalone device-level evidence through reviewed run 13. The completed bridge diagnostic is separate. The later target7 precondition block has no device-level test and is shown in latest_standalone_retest/history without replacing the baseline.",
+    "functional_status": "Exactly one current category per profile. Fan/humidifier numeric reverse with mode mismatch and lock command timeout remain partial/failing, never counted as full bidirectional PASS.",
+    "basic_verified": "Four profiles have only their explicitly reviewed basic bidirectional scope: CT, onoff, switch, and dimmable on/off (brightness untested). This is not four complete profile/function suites.",
+    "baseline_selection": "Select the latest executed reviewed standalone device-level attempt for the seven target retry profiles, including negative/partial results; retain prior13 and precondition history. Other19 standalone selections remain. Bridge counts are separate.",
     "history_policy": "Do not silently retain only favorable results. Preserve every actual failure and success. Later executed same-topology device tests must be displayed with prior outcomes; an unexecuted precondition-blocked test is not a failed App command.",
     "topology_policy": "Standalone counts are mutually exclusive across 26 profiles. Bridge pairing/functional counts use only the seven diagnostic profiles and must not be added to the standalone total."
   },
@@ -44,30 +99,31 @@
     "app_generic_pairing_failed": 1,
     "app_pre_pairing_network_blocked": 0,
     "functional": {
-      "APP_COMMANDS_PASS_REVERSE_UNPROVEN": 1,
+      "APP_COMMANDS_REVERSE_NUMERIC_PASS_MODE_INCONSISTENT": 2,
       "AQI_PANEL_UNSUPPORTED": 1,
       "BINARY_REVERSE_UNPROVEN": 4,
       "CT_BASIC_VERIFIED": 1,
+      "DIMMABLE_ONOFF_VERIFIED_BRIGHTNESS_NOT_TESTED": 1,
       "ONOFF_BASIC_VERIFIED": 1,
       "PAIRED_PANEL_UNSUPPORTED": 4,
       "PAIRING_FAILED_GENERIC": 1,
-      "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED": 1,
+      "PARTIAL_UNLOCK_LOCK_TIMEOUT": 1,
       "REJECTED_3062": 8,
       "SENSOR_REVERSE_UNPROVEN": 1,
-      "UI_CONTROLS_NOT_TESTED": 3
+      "SWITCH_ONOFF_BASIC_VERIFIED": 1
     },
     "functional_grouped": {
-      "basic_bidirectional_verified_in_limited_scope": 2,
-      "app_direction_commands_verified_reverse_unproven": 1,
-      "partial_app_on_only": 1,
-      "visible_controls_not_exercised": 3,
+      "basic_bidirectional_verified_in_limited_scope": 4,
+      "app_commands_and_reverse_numbers_mode_inconsistent": 2,
+      "unlock_observed_lock_command_timeout": 1,
       "sensor_reverse_unproven": 5,
       "paired_explicit_unsupported_panel": 5,
       "rejected_3062": 8,
       "generic_pairing_failed": 1
     },
     "selected_app_cleanup_verified": 26,
-    "historical_9b_pre_pairing_network_blocked": 9
+    "historical_9b_pre_pairing_network_blocked": 9,
+    "selected_app_guest_region_canada": 26
   },
   "sources": {
     "native": {
@@ -169,7 +225,7 @@
     },
     "13_main": {
       "path": "app-attempt-13-main.json",
-      "sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+      "sha256": "bb0bbd26db32613bb5f2627d973990bc7f949a16723a6289e57804ef021fff4c",
       "run": {
         "id": "47530710193",
         "head": "f72e4b9201fceb475d7d9b49aff68e0f461746e3",
@@ -180,11 +236,17 @@
         "archive_sha256": "ad6e1cfefc8e942e7371157a330796dda960723e6a810e0097f8f73e6db8e0e4",
         "archive_bytes": 36574709,
         "archive_hash_verified_locally": true
-      }
+      },
+      "previous_report_revisions": [
+        {
+          "sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+          "reason": "region scope correction; original artifact and functional outcomes preserved"
+        }
+      ]
     },
     "13_additional": {
       "path": "app-attempt-13-additional.json",
-      "sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+      "sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
       "run": {
         "id": "47530710193",
         "head": "f72e4b9201fceb475d7d9b49aff68e0f461746e3",
@@ -195,7 +257,13 @@
         "archive_sha256": "ad6e1cfefc8e942e7371157a330796dda960723e6a810e0097f8f73e6db8e0e4",
         "archive_bytes": 36574709,
         "archive_hash_verified_locally": true
-      }
+      },
+      "previous_report_revisions": [
+        {
+          "sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+          "reason": "region scope correction; original artifact and functional outcomes preserved"
+        }
+      ]
     },
     "bridge7_actuators": {
       "path": "app-bridge-actuators.json",
@@ -215,7 +283,7 @@
     },
     "bridge7_binary": {
       "path": "app-bridge-binary.json",
-      "sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+      "sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
       "run": {
         "id": "47533095696",
         "head": "59fb741213cc42565ea07f03452f82f20f94fcfb",
@@ -227,7 +295,13 @@
         "archive_bytes": 144156165,
         "archive_hash_verified_locally": true
       },
-      "scope": "separate bridge topology diagnostic; excluded from standalone baseline counts"
+      "scope": "separate bridge topology diagnostic; excluded from standalone baseline counts",
+      "previous_report_revisions": [
+        {
+          "sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+          "reason": "region scope correction; original artifact and functional outcomes preserved"
+        }
+      ]
     },
     "target7_precondition": {
       "path": "app-target7-precondition.json",
@@ -244,6 +318,40 @@
         "archive_hash_verified_locally": true
       },
       "scope": "first-case precondition block; all seven new functional tests not run"
+    },
+    "target7_main": {
+      "path": "app-target7-main.json",
+      "sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f",
+      "run": {
+        "id": 47539317439,
+        "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65"
+      },
+      "artifact": {
+        "id": 15941623021,
+        "zip_sha256": "5a89e5be665b139fb31ee20eb008f84de7ac3f5e17aaf1b7fdabe13cb94958a1",
+        "bytes": 23188566
+      },
+      "scope": "completed standalone retry; all seven actual outcomes selected, including failure and partial results"
+    },
+    "target7_secondary": {
+      "path": "app-target7-secondary.json",
+      "sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
+      "run": {
+        "id": 47539317439,
+        "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65"
+      },
+      "artifact": {
+        "id": 15941623021,
+        "zip_sha256": "5a89e5be665b139fb31ee20eb008f84de7ac3f5e17aaf1b7fdabe13cb94958a1",
+        "zip_bytes": 23188566,
+        "archive_hash_provenance": "main artifact extraction/audit; assigned extracted case hashes independently rechecked here"
+      },
+      "scope": "completed standalone retry; all seven actual outcomes selected, including failure and partial results"
+    },
+    "onboarding_regions": {
+      "path": "onboarding-region-audit.json",
+      "sha256": "5aabc9c48e9d319087ef609813a9086d586e8bfb8b084f62e3c5437390e13381",
+      "scope": "53 selected-country XML/PNG provenance records across seven historical batches; not server/backend geography"
     }
   },
   "profiles": [
@@ -277,18 +385,21 @@
         "source": "13_main",
         "run_id": "47530710193",
         "evidence": "app-attempt-13-main.json",
-        "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+        "source_sha256": "bb0bbd26db32613bb5f2627d973990bc7f949a16723a6289e57804ef021fff4c",
         "cleanup_verified": true,
         "note_zh_tw": "App on/off→HA off/on/off；HA-only on/off 各兩張畫面與搖桿狀態一致。只限單次雙向基本可行性。",
         "raw_reviewed_status": "PASS_SINGLE_ONOFF_FUNCTIONAL_FEASIBILITY",
-        "raw_ci_acceptance_unchanged": true
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "calibration02",
           "run_id": "47523456740",
           "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "f3bed96da7e3d9004376a7cabee02897d746e60d939a82a488a0f52c3af41f62"
         },
         {
           "source": "9a",
@@ -307,7 +418,9 @@
             "cleanup_verified": true,
             "note_zh_tw": "已配對 Light123；原採集器未完成原生開關控件識別，沒有已驗證操作。"
           },
-          "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53"
+          "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "current_source_file_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "guest_region": "Canada"
         },
         {
           "source": "13_main",
@@ -315,7 +428,9 @@
           "outcome": "ONOFF_BASIC_VERIFIED",
           "included_in_current_app_result": true,
           "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
-          "raw_reviewed_status": "PASS_SINGLE_ONOFF_FUNCTIONAL_FEASIBILITY"
+          "raw_reviewed_status": "PASS_SINGLE_ONOFF_FUNCTIONAL_FEASIBILITY",
+          "current_source_file_sha256": "bb0bbd26db32613bb5f2627d973990bc7f949a16723a6289e57804ef021fff4c",
+          "guest_region": "Canada"
         }
       ]
     },
@@ -343,24 +458,30 @@
       "app": {
         "ui_attempted": true,
         "pairing": "COMPLETED",
-        "functional_status": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED",
-        "functional_label_zh_tw": "App on 通過；亮度未辨識，off／反向未測",
-        "functional_verified_in_stated_scope": false,
-        "source": "13_main",
-        "run_id": "47530710193",
-        "evidence": "app-attempt-13-main.json",
-        "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+        "functional_status": "DIMMABLE_ONOFF_VERIFIED_BRIGHTNESS_NOT_TESTED",
+        "functional_label_zh_tw": "基本 on/off 雙向通過；亮度未測",
+        "functional_verified_in_stated_scope": true,
+        "source": "target7_secondary",
+        "run_id": "47539317439",
+        "evidence": "app-target7-secondary.json",
+        "source_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
         "cleanup_verified": true,
-        "note_zh_tw": "App on→HA on/brightness180；原面板未識別亮度控件，collector 在 off 與反向前停止。Setting 未開啟，不能宣稱 App 沒有亮度功能。",
-        "raw_reviewed_status": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED",
-        "raw_ci_acceptance_unchanged": true
+        "note_zh_tw": "App on/off 造成 HA 相反轉態；HA-only on/off 在 10／30 秒均對應藍綠／灰色搖桿。optional brightness 未識別且未點擊；不能宣稱調光功能通過。",
+        "raw_reviewed_status": "BASIC_ON_OFF_BIDIRECTIONAL_REVIEWED_PASS_BRIGHTNESS_NOT_TESTED",
+        "raw_ci_status": "PARTIAL_CONTROLS_REQUIRE_REVIEW",
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json",
+        "scope_is_limited_basic_functionality": true,
+        "full_profile_functionality_claim": false
       },
       "attempt_history": [
         {
           "source": "calibration02",
           "run_id": "47523456740",
           "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "f3bed96da7e3d9004376a7cabee02897d746e60d939a82a488a0f52c3af41f62"
         },
         {
           "source": "9a",
@@ -379,15 +500,34 @@
             "cleanup_verified": true,
             "note_zh_tw": "已配對 Light123；原採集器未完成原生面板識別，沒有已驗證調光操作。"
           },
-          "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53"
+          "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "current_source_file_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "guest_region": "Canada"
         },
         {
           "source": "13_main",
           "run_id": "47530710193",
           "outcome": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED",
-          "included_in_current_app_result": true,
+          "included_in_current_app_result": false,
           "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
-          "raw_reviewed_status": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED"
+          "raw_reviewed_status": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED",
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "COMPLETED",
+            "functional_status": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED",
+            "functional_label_zh_tw": "App on 通過；亮度未辨識，off／反向未測",
+            "functional_verified_in_stated_scope": false,
+            "source": "13_main",
+            "run_id": "47530710193",
+            "evidence": "app-attempt-13-main.json",
+            "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+            "cleanup_verified": true,
+            "note_zh_tw": "App on→HA on/brightness180；原面板未識別亮度控件，collector 在 off 與反向前停止。Setting 未開啟，不能宣稱 App 沒有亮度功能。",
+            "raw_reviewed_status": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED",
+            "raw_ci_acceptance_unchanged": true
+          },
+          "current_source_file_sha256": "bb0bbd26db32613bb5f2627d973990bc7f949a16723a6289e57804ef021fff4c",
+          "guest_region": "Canada"
         },
         {
           "source": "target7_precondition",
@@ -397,22 +537,50 @@
           "included_in_current_app_result": false,
           "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
           "case_started": false,
-          "new_app_functional_tests_executed": false
+          "new_app_functional_tests_executed": false,
+          "retest_snapshot": {
+            "run_id": "47536864807",
+            "source": "target7_precondition",
+            "evidence": "app-target7-precondition.json",
+            "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+            "case_started": false,
+            "pairing_attempted": false,
+            "functional_tests_executed": false,
+            "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+            "reason": "Batch stopped after switch common lab precondition failure",
+            "baseline_replaced": false,
+            "cleanup_verified": null,
+            "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+          },
+          "current_source_file_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "guest_region": "NOT_OBSERVED_APP_NOT_STARTED"
+        },
+        {
+          "source": "target7_secondary",
+          "run_id": "47539317439",
+          "topology": "standalone",
+          "outcome": "DIMMABLE_ONOFF_VERIFIED_BRIGHTNESS_NOT_TESTED",
+          "included_in_current_app_result": true,
+          "source_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
+          "raw_reviewed_status": "BASIC_ON_OFF_BIDIRECTIONAL_REVIEWED_PASS_BRIGHTNESS_NOT_TESTED",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "current_source_file_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470"
         }
       ],
       "latest_standalone_retest": {
-        "run_id": "47536864807",
-        "source": "target7_precondition",
-        "evidence": "app-target7-precondition.json",
-        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
-        "case_started": false,
-        "pairing_attempted": false,
-        "functional_tests_executed": false,
-        "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
-        "reason": "Batch stopped after switch common lab precondition failure",
-        "baseline_replaced": false,
-        "cleanup_verified": null,
-        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+        "run_id": "47539317439",
+        "source": "target7_secondary",
+        "evidence": "app-target7-secondary.json",
+        "source_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
+        "case_started": true,
+        "pairing_attempted": true,
+        "functional_tests_executed": true,
+        "status": "DIMMABLE_ONOFF_VERIFIED_BRIGHTNESS_NOT_TESTED",
+        "baseline_replaced": true,
+        "previous_selected_run_id": "47530710193",
+        "cleanup_verified": true,
+        "guest_region": "Canada"
       }
     },
     {
@@ -446,26 +614,33 @@
         "run_id": "47525709987",
         "evidence": "reviewed-app-single-ct.json",
         "cleanup_verified": true,
-        "note_zh_tw": "單次 genuine guest 配對，5 個 App 指令（on、亮度、暖色、冷色、off）各有 HA 因果轉態；HA 反向 on 同時改亮度／色溫、再 off，各 2 張畫面經審閱。不是 10 次重複性、重啟或交錯驗收。"
+        "note_zh_tw": "單次 genuine guest 配對，5 個 App 指令（on、亮度、暖色、冷色、off）各有 HA 因果轉態；HA 反向 on 同時改亮度／色溫、再 off，各 2 張畫面經審閱。不是 10 次重複性、重啟或交錯驗收。",
+        "source_sha256": "d69124adda3b4bfdd09c876674d8a26736e900736a4111959f4d4752c1ba364b",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "calibration01",
           "run_id": "47521454024",
           "outcome": "ENVIRONMENT_RELAY_UNAVAILABLE_APP_3007",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "8ef54b6a337a8f743695760a1a2d910d405eb15de8659e8747bab12435c3c112"
         },
         {
           "source": "calibration02",
           "run_id": "47523456740",
           "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "f3bed96da7e3d9004376a7cabee02897d746e60d939a82a488a0f52c3af41f62"
         },
         {
           "source": "ct",
           "run_id": "47525709987",
           "outcome": "CT_BASIC_VERIFIED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "d69124adda3b4bfdd09c876674d8a26736e900736a4111959f4d4752c1ba364b",
+          "guest_region": "Canada"
         }
       ]
     },
@@ -500,20 +675,26 @@
         "run_id": "47526543971",
         "evidence": "app-attempt-9a.json",
         "cleanup_verified": true,
-        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。"
+        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。",
+        "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "calibration02",
           "run_id": "47523456740",
           "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "f3bed96da7e3d9004376a7cabee02897d746e60d939a82a488a0f52c3af41f62"
         },
         {
           "source": "9a",
           "run_id": "47526543971",
           "outcome": "REJECTED_3062",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "guest_region": "Canada"
         },
         {
           "source": "bridge7_actuators",
@@ -522,7 +703,9 @@
           "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
           "included_in_current_app_result": false,
           "included_in_bridge_diagnostic": true,
-          "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97"
+          "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+          "current_source_file_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+          "guest_region": "Canada"
         }
       ],
       "bridge_diagnostic": {
@@ -543,7 +726,9 @@
         "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
         "cleanup_verified": true,
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       }
     },
     {
@@ -577,20 +762,26 @@
         "run_id": "47526543971",
         "evidence": "app-attempt-9a.json",
         "cleanup_verified": true,
-        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。"
+        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。",
+        "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "calibration02",
           "run_id": "47523456740",
           "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "f3bed96da7e3d9004376a7cabee02897d746e60d939a82a488a0f52c3af41f62"
         },
         {
           "source": "9a",
           "run_id": "47526543971",
           "outcome": "REJECTED_3062",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "guest_region": "Canada"
         }
       ]
     },
@@ -625,20 +816,26 @@
         "run_id": "47526543971",
         "evidence": "app-attempt-9a.json",
         "cleanup_verified": true,
-        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。"
+        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。",
+        "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "calibration02",
           "run_id": "47523456740",
           "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "f3bed96da7e3d9004376a7cabee02897d746e60d939a82a488a0f52c3af41f62"
         },
         {
           "source": "9a",
           "run_id": "47526543971",
           "outcome": "REJECTED_3062",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "guest_region": "Canada"
         }
       ]
     },
@@ -673,26 +870,33 @@
         "run_id": "47526543971",
         "evidence": "app-attempt-9a.json",
         "cleanup_verified": true,
-        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。"
+        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。",
+        "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "calibration01",
           "run_id": "47521454024",
           "outcome": "ENVIRONMENT_RELAY_UNAVAILABLE_APP_3007",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "8ef54b6a337a8f743695760a1a2d910d405eb15de8659e8747bab12435c3c112"
         },
         {
           "source": "calibration02",
           "run_id": "47523456740",
           "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "f3bed96da7e3d9004376a7cabee02897d746e60d939a82a488a0f52c3af41f62"
         },
         {
           "source": "9a",
           "run_id": "47526543971",
           "outcome": "REJECTED_3062",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "guest_region": "Canada"
         },
         {
           "source": "bridge7_actuators",
@@ -701,7 +905,9 @@
           "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
           "included_in_current_app_result": false,
           "included_in_bridge_diagnostic": true,
-          "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97"
+          "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+          "current_source_file_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+          "guest_region": "Canada"
         }
       ],
       "bridge_diagnostic": {
@@ -722,7 +928,9 @@
         "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
         "cleanup_verified": true,
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       }
     },
     {
@@ -756,20 +964,26 @@
         "run_id": "47526543971",
         "evidence": "app-attempt-9a.json",
         "cleanup_verified": true,
-        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。"
+        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。",
+        "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "calibration02",
           "run_id": "47523456740",
           "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "f3bed96da7e3d9004376a7cabee02897d746e60d939a82a488a0f52c3af41f62"
         },
         {
           "source": "9a",
           "run_id": "47526543971",
           "outcome": "REJECTED_3062",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "guest_region": "Canada"
         },
         {
           "source": "bridge7_actuators",
@@ -778,7 +992,9 @@
           "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
           "included_in_current_app_result": false,
           "included_in_bridge_diagnostic": true,
-          "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97"
+          "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+          "current_source_file_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+          "guest_region": "Canada"
         }
       ],
       "bridge_diagnostic": {
@@ -799,7 +1015,9 @@
         "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
         "cleanup_verified": true,
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       }
     },
     {
@@ -826,24 +1044,30 @@
       "app": {
         "ui_attempted": true,
         "pairing": "COMPLETED",
-        "functional_status": "APP_COMMANDS_PASS_REVERSE_UNPROVEN",
-        "functional_label_zh_tw": "App Low/Middle/Off 通過；反向未觀察到",
+        "functional_status": "APP_COMMANDS_REVERSE_NUMERIC_PASS_MODE_INCONSISTENT",
+        "functional_label_zh_tw": "App 三命令／反向數值通過；模式仍 Off",
         "functional_verified_in_stated_scope": false,
-        "source": "13_main",
-        "run_id": "47530710193",
-        "evidence": "app-attempt-13-main.json",
-        "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+        "source": "target7_secondary",
+        "run_id": "47539317439",
+        "evidence": "app-target7-secondary.json",
+        "source_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
         "cleanup_verified": true,
-        "note_zh_tw": "App Low/Middle/Off→HA percentage 0/33/66/0，無 HA 補寫。HA-only 75/0 的四張反向畫面仍為 Off、Speed Setting0/Current Speed0；約7秒短窗，非雙向通過。",
-        "raw_reviewed_status": "APP_COMMANDS_PASS_REVERSE_NOT_OBSERVED",
-        "raw_ci_acceptance_unchanged": true
+        "note_zh_tw": "App Low／Middle／Off 使 HA percentage 0→33→66→0；HA-only 75／0 的 10／30 秒兩欄數字正確。但 HA on75 時 Fan Mode 仍高亮 Off，非完整雙向通過。",
+        "raw_reviewed_status": "APP_COMMANDS_PASS_REVERSE_NUMERIC_PASS_MODE_INCONSISTENT",
+        "raw_ci_status": "FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW",
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json",
+        "scope_is_limited_basic_functionality": true,
+        "full_profile_functionality_claim": false
       },
       "attempt_history": [
         {
           "source": "calibration02",
           "run_id": "47523456740",
           "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "f3bed96da7e3d9004376a7cabee02897d746e60d939a82a488a0f52c3af41f62"
         },
         {
           "source": "9a",
@@ -862,15 +1086,34 @@
             "cleanup_verified": true,
             "note_zh_tw": "已配對 TEST_PRODUCT；FanMode 與 SpeedSetting 可見，原採集器未完成操作。"
           },
-          "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53"
+          "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "current_source_file_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "guest_region": "Canada"
         },
         {
           "source": "13_main",
           "run_id": "47530710193",
           "outcome": "APP_COMMANDS_PASS_REVERSE_UNPROVEN",
-          "included_in_current_app_result": true,
+          "included_in_current_app_result": false,
           "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
-          "raw_reviewed_status": "APP_COMMANDS_PASS_REVERSE_NOT_OBSERVED"
+          "raw_reviewed_status": "APP_COMMANDS_PASS_REVERSE_NOT_OBSERVED",
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "COMPLETED",
+            "functional_status": "APP_COMMANDS_PASS_REVERSE_UNPROVEN",
+            "functional_label_zh_tw": "App Low/Middle/Off 通過；反向未觀察到",
+            "functional_verified_in_stated_scope": false,
+            "source": "13_main",
+            "run_id": "47530710193",
+            "evidence": "app-attempt-13-main.json",
+            "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+            "cleanup_verified": true,
+            "note_zh_tw": "App Low/Middle/Off→HA percentage 0/33/66/0，無 HA 補寫。HA-only 75/0 的四張反向畫面仍為 Off、Speed Setting0/Current Speed0；約7秒短窗，非雙向通過。",
+            "raw_reviewed_status": "APP_COMMANDS_PASS_REVERSE_NOT_OBSERVED",
+            "raw_ci_acceptance_unchanged": true
+          },
+          "current_source_file_sha256": "bb0bbd26db32613bb5f2627d973990bc7f949a16723a6289e57804ef021fff4c",
+          "guest_region": "Canada"
         },
         {
           "source": "target7_precondition",
@@ -880,22 +1123,50 @@
           "included_in_current_app_result": false,
           "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
           "case_started": false,
-          "new_app_functional_tests_executed": false
+          "new_app_functional_tests_executed": false,
+          "retest_snapshot": {
+            "run_id": "47536864807",
+            "source": "target7_precondition",
+            "evidence": "app-target7-precondition.json",
+            "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+            "case_started": false,
+            "pairing_attempted": false,
+            "functional_tests_executed": false,
+            "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+            "reason": "Batch stopped after switch common lab precondition failure",
+            "baseline_replaced": false,
+            "cleanup_verified": null,
+            "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+          },
+          "current_source_file_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "guest_region": "NOT_OBSERVED_APP_NOT_STARTED"
+        },
+        {
+          "source": "target7_secondary",
+          "run_id": "47539317439",
+          "topology": "standalone",
+          "outcome": "APP_COMMANDS_REVERSE_NUMERIC_PASS_MODE_INCONSISTENT",
+          "included_in_current_app_result": true,
+          "source_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
+          "raw_reviewed_status": "APP_COMMANDS_PASS_REVERSE_NUMERIC_PASS_MODE_INCONSISTENT",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "current_source_file_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470"
         }
       ],
       "latest_standalone_retest": {
-        "run_id": "47536864807",
-        "source": "target7_precondition",
-        "evidence": "app-target7-precondition.json",
-        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
-        "case_started": false,
-        "pairing_attempted": false,
-        "functional_tests_executed": false,
-        "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
-        "reason": "Batch stopped after switch common lab precondition failure",
-        "baseline_replaced": false,
-        "cleanup_verified": null,
-        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+        "run_id": "47539317439",
+        "source": "target7_secondary",
+        "evidence": "app-target7-secondary.json",
+        "source_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
+        "case_started": true,
+        "pairing_attempted": true,
+        "functional_tests_executed": true,
+        "status": "APP_COMMANDS_REVERSE_NUMERIC_PASS_MODE_INCONSISTENT",
+        "baseline_replaced": true,
+        "previous_selected_run_id": "47530710193",
+        "cleanup_verified": true,
+        "guest_region": "Canada"
       }
     },
     {
@@ -922,17 +1193,22 @@
       "app": {
         "ui_attempted": true,
         "pairing": "COMPLETED",
-        "functional_status": "UI_CONTROLS_NOT_TESTED",
-        "functional_label_zh_tw": "已辨識 Power 候選，實際控制未測",
-        "functional_verified_in_stated_scope": false,
-        "source": "13_additional",
-        "run_id": "47530710193",
-        "evidence": "app-attempt-13-additional.json",
-        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "functional_status": "SWITCH_ONOFF_BASIC_VERIFIED",
+        "functional_label_zh_tw": "本次基本 on/off 雙向通過",
+        "functional_verified_in_stated_scope": true,
+        "source": "target7_main",
+        "run_id": "47539317439",
+        "evidence": "app-target7-main.json",
+        "source_sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f",
         "cleanup_verified": true,
-        "note_zh_tw": "完成配對；Power Off／Power＋底部電源圖示有據。原 collector 未送輸入，後續 selector 修正未納入本輪結果。",
-        "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
-        "raw_ci_acceptance_unchanged": true
+        "note_zh_tw": "App Power 兩次使 HA off→on→off；HA-only on/off 的 10／30 秒畫面皆正確。只限基本 on/off，不是重複性／重啟／交錯驗收。",
+        "raw_reviewed_status": "BASIC_ON_OFF_BIDIRECTIONAL_PASS",
+        "raw_ci_status": "FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW",
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json",
+        "scope_is_limited_basic_functionality": true,
+        "full_profile_functionality_claim": false
       },
       "attempt_history": [
         {
@@ -952,15 +1228,34 @@
             "cleanup_verified": true,
             "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
           },
-          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "current_source_file_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "guest_region": "United States of America"
         },
         {
           "source": "13_additional",
           "run_id": "47530710193",
           "outcome": "UI_CONTROLS_NOT_TESTED",
-          "included_in_current_app_result": true,
+          "included_in_current_app_result": false,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
-          "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED"
+          "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "COMPLETED",
+            "functional_status": "UI_CONTROLS_NOT_TESTED",
+            "functional_label_zh_tw": "已辨識 Power 候選，實際控制未測",
+            "functional_verified_in_stated_scope": false,
+            "source": "13_additional",
+            "run_id": "47530710193",
+            "evidence": "app-attempt-13-additional.json",
+            "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+            "cleanup_verified": true,
+            "note_zh_tw": "完成配對；Power Off／Power＋底部電源圖示有據。原 collector 未送輸入，後續 selector 修正未納入本輪結果。",
+            "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
+            "raw_ci_acceptance_unchanged": true
+          },
+          "current_source_file_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
+          "guest_region": "Canada"
         },
         {
           "source": "target7_precondition",
@@ -970,22 +1265,50 @@
           "included_in_current_app_result": false,
           "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
           "case_started": true,
-          "new_app_functional_tests_executed": false
+          "new_app_functional_tests_executed": false,
+          "retest_snapshot": {
+            "run_id": "47536864807",
+            "source": "target7_precondition",
+            "evidence": "app-target7-precondition.json",
+            "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+            "case_started": true,
+            "pairing_attempted": false,
+            "functional_tests_executed": false,
+            "status": "NOT_RUN_COMMON_LAB_PRECONDITION",
+            "reason": "LabDefaultWifiTransportNotObservedBeforeApp",
+            "baseline_replaced": false,
+            "cleanup_verified": true,
+            "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+          },
+          "current_source_file_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "guest_region": "NOT_OBSERVED_APP_NOT_STARTED"
+        },
+        {
+          "source": "target7_main",
+          "run_id": "47539317439",
+          "topology": "standalone",
+          "outcome": "SWITCH_ONOFF_BASIC_VERIFIED",
+          "included_in_current_app_result": true,
+          "source_sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f",
+          "raw_reviewed_status": "BASIC_ON_OFF_BIDIRECTIONAL_PASS",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "current_source_file_sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f"
         }
       ],
       "latest_standalone_retest": {
-        "run_id": "47536864807",
-        "source": "target7_precondition",
-        "evidence": "app-target7-precondition.json",
-        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+        "run_id": "47539317439",
+        "source": "target7_main",
+        "evidence": "app-target7-main.json",
+        "source_sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f",
         "case_started": true,
-        "pairing_attempted": false,
-        "functional_tests_executed": false,
-        "status": "NOT_RUN_COMMON_LAB_PRECONDITION",
-        "reason": "LabDefaultWifiTransportNotObservedBeforeApp",
-        "baseline_replaced": false,
+        "pairing_attempted": true,
+        "functional_tests_executed": true,
+        "status": "SWITCH_ONOFF_BASIC_VERIFIED",
+        "baseline_replaced": true,
+        "previous_selected_run_id": "47530710193",
         "cleanup_verified": true,
-        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+        "guest_region": "Canada"
       }
     },
     {
@@ -1013,29 +1336,36 @@
         "ui_attempted": true,
         "pairing": "COMPLETED",
         "functional_status": "SENSOR_REVERSE_UNPROVEN",
-        "functional_label_zh_tw": "HA 兩值後仍顯示 21.50，反向未證明",
+        "functional_label_zh_tw": "兩值約 11／31 秒仍 21.50，更新未觀察到",
         "functional_verified_in_stated_scope": false,
-        "source": "13_main",
-        "run_id": "47530710193",
-        "evidence": "app-attempt-13-main.json",
-        "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+        "source": "target7_secondary",
+        "run_id": "47539317439",
+        "evidence": "app-target7-secondary.json",
+        "source_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
         "cleanup_verified": true,
-        "note_zh_tw": "HA fixture 23.5/18.5 皆已轉態，但四張 App 圖仍顯示初始21.50、hash一致；約7秒短窗不能判定訂閱根因。",
-        "raw_reviewed_status": "SENSOR_REVERSE_NOT_OBSERVED",
-        "raw_ci_acceptance_unchanged": true
+        "note_zh_tw": "HA fixture 23.5／18.5 各兩次穩定讀值，App 約 11／31 秒仍顯示初始 21.50。內容像素與基準相同；不能推定訂閱根因或 30 秒必為回報上限。",
+        "raw_reviewed_status": "PAIRED_SENSOR_UPDATES_NOT_REFLECTED_WITHIN_OBSERVED_WINDOWS",
+        "raw_ci_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json",
+        "scope_is_limited_basic_functionality": true,
+        "full_profile_functionality_claim": false
       },
       "attempt_history": [
         {
           "source": "calibration01",
           "run_id": "47521454024",
           "outcome": "ENVIRONMENT_RELAY_UNAVAILABLE_APP_3007",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "8ef54b6a337a8f743695760a1a2d910d405eb15de8659e8747bab12435c3c112"
         },
         {
           "source": "calibration02",
           "run_id": "47523456740",
           "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
-          "included_in_current_app_result": false
+          "included_in_current_app_result": false,
+          "current_source_file_sha256": "f3bed96da7e3d9004376a7cabee02897d746e60d939a82a488a0f52c3af41f62"
         },
         {
           "source": "9a",
@@ -1054,15 +1384,34 @@
             "cleanup_verified": true,
             "note_zh_tw": "已配對；Done 後空標籤／未知面板使原採集流程停止，數值同步未驗證。"
           },
-          "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53"
+          "source_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "current_source_file_sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+          "guest_region": "Canada"
         },
         {
           "source": "13_main",
           "run_id": "47530710193",
           "outcome": "SENSOR_REVERSE_UNPROVEN",
-          "included_in_current_app_result": true,
+          "included_in_current_app_result": false,
           "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
-          "raw_reviewed_status": "SENSOR_REVERSE_NOT_OBSERVED"
+          "raw_reviewed_status": "SENSOR_REVERSE_NOT_OBSERVED",
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "COMPLETED",
+            "functional_status": "SENSOR_REVERSE_UNPROVEN",
+            "functional_label_zh_tw": "HA 兩值後仍顯示 21.50，反向未證明",
+            "functional_verified_in_stated_scope": false,
+            "source": "13_main",
+            "run_id": "47530710193",
+            "evidence": "app-attempt-13-main.json",
+            "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+            "cleanup_verified": true,
+            "note_zh_tw": "HA fixture 23.5/18.5 皆已轉態，但四張 App 圖仍顯示初始21.50、hash一致；約7秒短窗不能判定訂閱根因。",
+            "raw_reviewed_status": "SENSOR_REVERSE_NOT_OBSERVED",
+            "raw_ci_acceptance_unchanged": true
+          },
+          "current_source_file_sha256": "bb0bbd26db32613bb5f2627d973990bc7f949a16723a6289e57804ef021fff4c",
+          "guest_region": "Canada"
         },
         {
           "source": "target7_precondition",
@@ -1072,22 +1421,50 @@
           "included_in_current_app_result": false,
           "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
           "case_started": false,
-          "new_app_functional_tests_executed": false
+          "new_app_functional_tests_executed": false,
+          "retest_snapshot": {
+            "run_id": "47536864807",
+            "source": "target7_precondition",
+            "evidence": "app-target7-precondition.json",
+            "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+            "case_started": false,
+            "pairing_attempted": false,
+            "functional_tests_executed": false,
+            "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+            "reason": "Batch stopped after switch common lab precondition failure",
+            "baseline_replaced": false,
+            "cleanup_verified": null,
+            "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+          },
+          "current_source_file_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "guest_region": "NOT_OBSERVED_APP_NOT_STARTED"
+        },
+        {
+          "source": "target7_secondary",
+          "run_id": "47539317439",
+          "topology": "standalone",
+          "outcome": "SENSOR_REVERSE_UNPROVEN",
+          "included_in_current_app_result": true,
+          "source_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
+          "raw_reviewed_status": "PAIRED_SENSOR_UPDATES_NOT_REFLECTED_WITHIN_OBSERVED_WINDOWS",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "current_source_file_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470"
         }
       ],
       "latest_standalone_retest": {
-        "run_id": "47536864807",
-        "source": "target7_precondition",
-        "evidence": "app-target7-precondition.json",
-        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
-        "case_started": false,
-        "pairing_attempted": false,
-        "functional_tests_executed": false,
-        "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
-        "reason": "Batch stopped after switch common lab precondition failure",
-        "baseline_replaced": false,
-        "cleanup_verified": null,
-        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+        "run_id": "47539317439",
+        "source": "target7_secondary",
+        "evidence": "app-target7-secondary.json",
+        "source_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
+        "case_started": true,
+        "pairing_attempted": true,
+        "functional_tests_executed": true,
+        "status": "SENSOR_REVERSE_UNPROVEN",
+        "baseline_replaced": true,
+        "previous_selected_run_id": "47530710193",
+        "cleanup_verified": true,
+        "guest_region": "Canada"
       }
     },
     {
@@ -1120,11 +1497,13 @@
         "source": "13_additional",
         "run_id": "47530710193",
         "evidence": "app-attempt-13-additional.json",
-        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "source_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
         "cleanup_verified": true,
         "note_zh_tw": "曾fabric1/commissionedtrue，14.xml明示3062後fabric0；錯誤PNG未保存。未到functional collector，非sensor功能漏測。",
         "raw_reviewed_status": "PAIRING_REJECTED_ERROR_3062",
-        "raw_ci_acceptance_unchanged": true
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
@@ -1144,7 +1523,9 @@
             "cleanup_verified": true,
             "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
           },
-          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "current_source_file_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "guest_region": "United States of America"
         },
         {
           "source": "13_additional",
@@ -1152,7 +1533,9 @@
           "outcome": "REJECTED_3062",
           "included_in_current_app_result": true,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
-          "raw_reviewed_status": "PAIRING_REJECTED_ERROR_3062"
+          "raw_reviewed_status": "PAIRING_REJECTED_ERROR_3062",
+          "current_source_file_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
+          "guest_region": "Canada"
         }
       ]
     },
@@ -1183,14 +1566,19 @@
         "functional_status": "PAIRING_FAILED_GENERIC",
         "functional_label_zh_tw": "一般配對失敗，無數字碼，功能未測",
         "functional_verified_in_stated_scope": false,
-        "source": "13_additional",
-        "run_id": "47530710193",
-        "evidence": "app-attempt-13-additional.json",
-        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "source": "target7_secondary",
+        "run_id": "47539317439",
+        "evidence": "app-target7-secondary.json",
+        "source_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
         "cleanup_verified": true,
-        "note_zh_tw": "10–22.xml與22.png為 Failed to add the device。曾fabric1但未觀察到commissionedtrue，最終fabric0；71UDP，不能當作無Matter交握或猜測根因。",
-        "raw_reviewed_status": "PAIRING_FAILED_GENERIC_UI_NO_CODE",
-        "raw_ci_acceptance_unchanged": true
+        "note_zh_tw": "10.png／XML 顯示 Failed to add the device，無數字碼。觀測 0/false→1/false→1/true→0/false，最後 fabric0；functional 檔不存在，沒有兩值測試。",
+        "raw_reviewed_status": "GENERIC_PAIRING_FAILURE_FUNCTIONAL_NOT_RUN",
+        "raw_ci_status": "pairing_failed",
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json",
+        "scope_is_limited_basic_functionality": true,
+        "full_profile_functionality_claim": false
       },
       "attempt_history": [
         {
@@ -1210,15 +1598,34 @@
             "cleanup_verified": true,
             "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
           },
-          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "current_source_file_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "guest_region": "United States of America"
         },
         {
           "source": "13_additional",
           "run_id": "47530710193",
           "outcome": "PAIRING_FAILED_GENERIC",
-          "included_in_current_app_result": true,
+          "included_in_current_app_result": false,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
-          "raw_reviewed_status": "PAIRING_FAILED_GENERIC_UI_NO_CODE"
+          "raw_reviewed_status": "PAIRING_FAILED_GENERIC_UI_NO_CODE",
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "FAILED_GENERIC_NO_CODE",
+            "functional_status": "PAIRING_FAILED_GENERIC",
+            "functional_label_zh_tw": "一般配對失敗，無數字碼，功能未測",
+            "functional_verified_in_stated_scope": false,
+            "source": "13_additional",
+            "run_id": "47530710193",
+            "evidence": "app-attempt-13-additional.json",
+            "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+            "cleanup_verified": true,
+            "note_zh_tw": "10–22.xml與22.png為 Failed to add the device。曾fabric1但未觀察到commissionedtrue，最終fabric0；71UDP，不能當作無Matter交握或猜測根因。",
+            "raw_reviewed_status": "PAIRING_FAILED_GENERIC_UI_NO_CODE",
+            "raw_ci_acceptance_unchanged": true
+          },
+          "current_source_file_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
+          "guest_region": "Canada"
         },
         {
           "source": "target7_precondition",
@@ -1228,22 +1635,50 @@
           "included_in_current_app_result": false,
           "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
           "case_started": false,
-          "new_app_functional_tests_executed": false
+          "new_app_functional_tests_executed": false,
+          "retest_snapshot": {
+            "run_id": "47536864807",
+            "source": "target7_precondition",
+            "evidence": "app-target7-precondition.json",
+            "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+            "case_started": false,
+            "pairing_attempted": false,
+            "functional_tests_executed": false,
+            "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+            "reason": "Batch stopped after switch common lab precondition failure",
+            "baseline_replaced": false,
+            "cleanup_verified": null,
+            "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+          },
+          "current_source_file_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "guest_region": "NOT_OBSERVED_APP_NOT_STARTED"
+        },
+        {
+          "source": "target7_secondary",
+          "run_id": "47539317439",
+          "topology": "standalone",
+          "outcome": "PAIRING_FAILED_GENERIC",
+          "included_in_current_app_result": true,
+          "source_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
+          "raw_reviewed_status": "GENERIC_PAIRING_FAILURE_FUNCTIONAL_NOT_RUN",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "current_source_file_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470"
         }
       ],
       "latest_standalone_retest": {
-        "run_id": "47536864807",
-        "source": "target7_precondition",
-        "evidence": "app-target7-precondition.json",
-        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
-        "case_started": false,
-        "pairing_attempted": false,
+        "run_id": "47539317439",
+        "source": "target7_secondary",
+        "evidence": "app-target7-secondary.json",
+        "source_sha256": "2fa2b320b6247a2321ef9100c0051e7ba766d57a0ceaa15e0041051b5e9e7470",
+        "case_started": true,
+        "pairing_attempted": true,
         "functional_tests_executed": false,
-        "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
-        "reason": "Batch stopped after switch common lab precondition failure",
-        "baseline_replaced": false,
-        "cleanup_verified": null,
-        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+        "status": "PAIRING_FAILED_GENERIC",
+        "baseline_replaced": true,
+        "previous_selected_run_id": "47530710193",
+        "cleanup_verified": true,
+        "guest_region": "Canada"
       }
     },
     {
@@ -1276,11 +1711,13 @@
         "source": "13_additional",
         "run_id": "47530710193",
         "evidence": "app-attempt-13-additional.json",
-        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "source_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
         "cleanup_verified": true,
         "note_zh_tw": "完成配對；HA1020/990各兩張圖均為暫不支援面板。跨值hash差異只有狀態列分鐘，App面板相同。",
         "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
-        "raw_ci_acceptance_unchanged": true
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
@@ -1300,7 +1737,9 @@
             "cleanup_verified": true,
             "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
           },
-          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "current_source_file_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "guest_region": "United States of America"
         },
         {
           "source": "13_additional",
@@ -1308,7 +1747,9 @@
           "outcome": "PAIRED_PANEL_UNSUPPORTED",
           "included_in_current_app_result": true,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
-          "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED"
+          "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
+          "current_source_file_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
+          "guest_region": "Canada"
         }
       ]
     },
@@ -1342,11 +1783,13 @@
         "source": "13_additional",
         "run_id": "47530710193",
         "evidence": "app-attempt-13-additional.json",
-        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "source_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
         "cleanup_verified": true,
         "note_zh_tw": "完成配對；HA800/500各兩張圖均為暫不支援面板，4張PNG相同。",
         "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
-        "raw_ci_acceptance_unchanged": true
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
@@ -1366,7 +1809,9 @@
             "cleanup_verified": true,
             "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
           },
-          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "current_source_file_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "guest_region": "United States of America"
         },
         {
           "source": "13_additional",
@@ -1374,7 +1819,9 @@
           "outcome": "PAIRED_PANEL_UNSUPPORTED",
           "included_in_current_app_result": true,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
-          "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED"
+          "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
+          "current_source_file_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
+          "guest_region": "Canada"
         }
       ]
     },
@@ -1408,11 +1855,13 @@
         "source": "13_additional",
         "run_id": "47530710193",
         "evidence": "app-attempt-13-additional.json",
-        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "source_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
         "cleanup_verified": true,
         "note_zh_tw": "完成配對；HA35/10各兩張圖均為暫不支援面板，4張PNG相同。",
         "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
-        "raw_ci_acceptance_unchanged": true
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
@@ -1432,7 +1881,9 @@
             "cleanup_verified": true,
             "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
           },
-          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "current_source_file_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "guest_region": "United States of America"
         },
         {
           "source": "13_additional",
@@ -1440,7 +1891,9 @@
           "outcome": "PAIRED_PANEL_UNSUPPORTED",
           "included_in_current_app_result": true,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
-          "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED"
+          "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
+          "current_source_file_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
+          "guest_region": "Canada"
         }
       ]
     },
@@ -1475,14 +1928,19 @@
         "run_id": "47529532899",
         "evidence": "app-attempt-7c.json",
         "cleanup_verified": true,
-        "note_zh_tw": "完成配對且 fabric 1；兩值畫面皆顯示 The device type is not supported temporarily，沒有 AQI 類別同步證據。"
+        "note_zh_tw": "完成配對且 fabric 1；兩值畫面皆顯示 The device type is not supported temporarily，沒有 AQI 類別同步證據。",
+        "source_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "7c",
           "run_id": "47529532899",
           "outcome": "AQI_PANEL_UNSUPPORTED",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+          "guest_region": "Canada"
         }
       ]
     },
@@ -1517,14 +1975,19 @@
         "run_id": "47529532899",
         "evidence": "app-attempt-7c.json",
         "cleanup_verified": true,
-        "note_zh_tw": "HA 兩值均已生效；App 基準與四張後續畫面皆為 Off，沒有可歸因的轉態。"
+        "note_zh_tw": "HA 兩值均已生效；App 基準與四張後續畫面皆為 Off，沒有可歸因的轉態。",
+        "source_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "7c",
           "run_id": "47529532899",
           "outcome": "BINARY_REVERSE_UNPROVEN",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+          "guest_region": "Canada"
         },
         {
           "source": "bridge7_binary",
@@ -1533,7 +1996,9 @@
           "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
           "included_in_current_app_result": false,
           "included_in_bridge_diagnostic": true,
-          "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
+          "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+          "current_source_file_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
+          "guest_region": "Canada"
         }
       ],
       "bridge_diagnostic": {
@@ -1551,10 +2016,13 @@
         "reverse_10_30_executed": false,
         "source": "bridge7_binary",
         "evidence": "app-bridge-binary.json",
-        "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+        "source_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
         "cleanup_verified": true,
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json",
+        "recorded_source_sha256_before_region_correction": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
       }
     },
     {
@@ -1588,14 +2056,19 @@
         "run_id": "47529532899",
         "evidence": "app-attempt-7c.json",
         "cleanup_verified": true,
-        "note_zh_tw": "HA 兩值均已生效；基準與四張後續畫面皆為同一個 Open 面板。"
+        "note_zh_tw": "HA 兩值均已生效；基準與四張後續畫面皆為同一個 Open 面板。",
+        "source_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "7c",
           "run_id": "47529532899",
           "outcome": "BINARY_REVERSE_UNPROVEN",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+          "guest_region": "Canada"
         },
         {
           "source": "bridge7_binary",
@@ -1604,7 +2077,9 @@
           "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
           "included_in_current_app_result": false,
           "included_in_bridge_diagnostic": true,
-          "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
+          "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+          "current_source_file_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
+          "guest_region": "Canada"
         }
       ],
       "bridge_diagnostic": {
@@ -1622,10 +2097,13 @@
         "reverse_10_30_executed": false,
         "source": "bridge7_binary",
         "evidence": "app-bridge-binary.json",
-        "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+        "source_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
         "cleanup_verified": true,
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json",
+        "recorded_source_sha256_before_region_correction": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
       }
     },
     {
@@ -1659,14 +2137,19 @@
         "run_id": "47529532899",
         "evidence": "app-attempt-7c.json",
         "cleanup_verified": true,
-        "note_zh_tw": "HA 兩值均已生效；面板載入後基準與四張後續畫面皆為同一個 Open 面板。"
+        "note_zh_tw": "HA 兩值均已生效；面板載入後基準與四張後續畫面皆為同一個 Open 面板。",
+        "source_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "7c",
           "run_id": "47529532899",
           "outcome": "BINARY_REVERSE_UNPROVEN",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+          "guest_region": "Canada"
         },
         {
           "source": "bridge7_binary",
@@ -1675,7 +2158,9 @@
           "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
           "included_in_current_app_result": false,
           "included_in_bridge_diagnostic": true,
-          "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
+          "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+          "current_source_file_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
+          "guest_region": "Canada"
         }
       ],
       "bridge_diagnostic": {
@@ -1693,10 +2178,13 @@
         "reverse_10_30_executed": false,
         "source": "bridge7_binary",
         "evidence": "app-bridge-binary.json",
-        "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+        "source_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
         "cleanup_verified": true,
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json",
+        "recorded_source_sha256_before_region_correction": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
       }
     },
     {
@@ -1730,14 +2218,19 @@
         "run_id": "47529532899",
         "evidence": "app-attempt-7c.json",
         "cleanup_verified": true,
-        "note_zh_tw": "基準 HA off 時已顯示 On；兩值後仍 On。兩組 PNG 僅狀態列 44 像素不同，App 面板完全相同。"
+        "note_zh_tw": "基準 HA off 時已顯示 On；兩值後仍 On。兩組 PNG 僅狀態列 44 像素不同，App 面板完全相同。",
+        "source_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "7c",
           "run_id": "47529532899",
           "outcome": "BINARY_REVERSE_UNPROVEN",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+          "guest_region": "Canada"
         },
         {
           "source": "bridge7_binary",
@@ -1746,7 +2239,9 @@
           "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
           "included_in_current_app_result": false,
           "included_in_bridge_diagnostic": true,
-          "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
+          "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+          "current_source_file_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
+          "guest_region": "Canada"
         }
       ],
       "bridge_diagnostic": {
@@ -1764,10 +2259,13 @@
         "reverse_10_30_executed": false,
         "source": "bridge7_binary",
         "evidence": "app-bridge-binary.json",
-        "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+        "source_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
         "cleanup_verified": true,
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json",
+        "recorded_source_sha256_before_region_correction": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
       }
     },
     {
@@ -1805,14 +2303,19 @@
         "run_id": "47529532899",
         "evidence": "app-attempt-7c.json",
         "cleanup_verified": true,
-        "note_zh_tw": "曾有 fabric 1／commissioned，之後 Error 3062，最終 fabric 0。此實作還包含 PowerSource device type；不可泛化為所有實體煙霧／CO 裝置不支援。"
+        "note_zh_tw": "曾有 fabric 1／commissioned，之後 Error 3062，最終 fabric 0。此實作還包含 PowerSource device type；不可泛化為所有實體煙霧／CO 裝置不支援。",
+        "source_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "7c",
           "run_id": "47529532899",
           "outcome": "REJECTED_3062",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+          "guest_region": "Canada"
         }
       ]
     },
@@ -1851,14 +2354,19 @@
         "run_id": "47529532899",
         "evidence": "app-attempt-7c.json",
         "cleanup_verified": true,
-        "note_zh_tw": "曾有 fabric 1／commissioned，之後 Error 3062，最終 fabric 0。此實作還包含 PowerSource device type；不可泛化為所有實體煙霧／CO 裝置不支援。"
+        "note_zh_tw": "曾有 fabric 1／commissioned，之後 Error 3062，最終 fabric 0。此實作還包含 PowerSource device type；不可泛化為所有實體煙霧／CO 裝置不支援。",
+        "source_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
           "source": "7c",
           "run_id": "47529532899",
           "outcome": "REJECTED_3062",
-          "included_in_current_app_result": true
+          "included_in_current_app_result": true,
+          "current_source_file_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+          "guest_region": "Canada"
         }
       ]
     },
@@ -1886,17 +2394,22 @@
       "app": {
         "ui_attempted": true,
         "pairing": "COMPLETED",
-        "functional_status": "UI_CONTROLS_NOT_TESTED",
-        "functional_label_zh_tw": "已辨識 Lock/Unlock 候選，控制未測",
+        "functional_status": "PARTIAL_UNLOCK_LOCK_TIMEOUT",
+        "functional_label_zh_tw": "Unlock 解閂成功；Lock 30 秒逾時",
         "functional_verified_in_stated_scope": false,
-        "source": "13_additional",
-        "run_id": "47530710193",
-        "evidence": "app-attempt-13-additional.json",
-        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "source": "target7_main",
+        "run_id": "47539317439",
+        "evidence": "app-target7-main.json",
+        "source_sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f",
         "cleanup_verified": true,
-        "note_zh_tw": "完成配對；Lock Status 下可見 Lock/Unlock，HA初始locked。原collector未送輸入；保留 open/unlocked 語義差異。",
-        "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
-        "raw_ci_acceptance_unchanged": true
+        "note_zh_tw": "Unlock 使 HA locked→open（unlatch，非 unlocked）；下一次可見 Lock 點擊後 30 秒仍 open，FAIL_TIMEOUT_30S。反向未跑，不能稱鎖／解鎖可用。",
+        "raw_reviewed_status": "PARTIAL_UNLOCK_UNLATCH_OBSERVED_LOCK_TIMEOUT",
+        "raw_ci_status": "FAIL_OR_REVIEW_REQUIRED",
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json",
+        "scope_is_limited_basic_functionality": true,
+        "full_profile_functionality_claim": false
       },
       "attempt_history": [
         {
@@ -1916,15 +2429,34 @@
             "cleanup_verified": true,
             "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
           },
-          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "current_source_file_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "guest_region": "United States of America"
         },
         {
           "source": "13_additional",
           "run_id": "47530710193",
           "outcome": "UI_CONTROLS_NOT_TESTED",
-          "included_in_current_app_result": true,
+          "included_in_current_app_result": false,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
-          "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED"
+          "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "COMPLETED",
+            "functional_status": "UI_CONTROLS_NOT_TESTED",
+            "functional_label_zh_tw": "已辨識 Lock/Unlock 候選，控制未測",
+            "functional_verified_in_stated_scope": false,
+            "source": "13_additional",
+            "run_id": "47530710193",
+            "evidence": "app-attempt-13-additional.json",
+            "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+            "cleanup_verified": true,
+            "note_zh_tw": "完成配對；Lock Status 下可見 Lock/Unlock，HA初始locked。原collector未送輸入；保留 open/unlocked 語義差異。",
+            "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
+            "raw_ci_acceptance_unchanged": true
+          },
+          "current_source_file_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
+          "guest_region": "Canada"
         },
         {
           "source": "target7_precondition",
@@ -1934,22 +2466,50 @@
           "included_in_current_app_result": false,
           "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
           "case_started": false,
-          "new_app_functional_tests_executed": false
+          "new_app_functional_tests_executed": false,
+          "retest_snapshot": {
+            "run_id": "47536864807",
+            "source": "target7_precondition",
+            "evidence": "app-target7-precondition.json",
+            "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+            "case_started": false,
+            "pairing_attempted": false,
+            "functional_tests_executed": false,
+            "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+            "reason": "Batch stopped after switch common lab precondition failure",
+            "baseline_replaced": false,
+            "cleanup_verified": null,
+            "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+          },
+          "current_source_file_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "guest_region": "NOT_OBSERVED_APP_NOT_STARTED"
+        },
+        {
+          "source": "target7_main",
+          "run_id": "47539317439",
+          "topology": "standalone",
+          "outcome": "PARTIAL_UNLOCK_LOCK_TIMEOUT",
+          "included_in_current_app_result": true,
+          "source_sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f",
+          "raw_reviewed_status": "PARTIAL_UNLOCK_UNLATCH_OBSERVED_LOCK_TIMEOUT",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "current_source_file_sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f"
         }
       ],
       "latest_standalone_retest": {
-        "run_id": "47536864807",
-        "source": "target7_precondition",
-        "evidence": "app-target7-precondition.json",
-        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
-        "case_started": false,
-        "pairing_attempted": false,
-        "functional_tests_executed": false,
-        "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
-        "reason": "Batch stopped after switch common lab precondition failure",
-        "baseline_replaced": false,
-        "cleanup_verified": null,
-        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+        "run_id": "47539317439",
+        "source": "target7_main",
+        "evidence": "app-target7-main.json",
+        "source_sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f",
+        "case_started": true,
+        "pairing_attempted": true,
+        "functional_tests_executed": true,
+        "status": "PARTIAL_UNLOCK_LOCK_TIMEOUT",
+        "baseline_replaced": true,
+        "previous_selected_run_id": "47530710193",
+        "cleanup_verified": true,
+        "guest_region": "Canada"
       }
     },
     {
@@ -1982,11 +2542,13 @@
         "source": "13_additional",
         "run_id": "47530710193",
         "evidence": "app-attempt-13-additional.json",
-        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "source_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
         "cleanup_verified": true,
         "note_zh_tw": "完成配對後 matter accessory 面板明示 The device type is not supported temporarily，沒有Open/Close控制。",
         "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
-        "raw_ci_acceptance_unchanged": true
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json"
       },
       "attempt_history": [
         {
@@ -2006,7 +2568,9 @@
             "cleanup_verified": true,
             "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
           },
-          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "current_source_file_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "guest_region": "United States of America"
         },
         {
           "source": "13_additional",
@@ -2014,7 +2578,9 @@
           "outcome": "PAIRED_PANEL_UNSUPPORTED",
           "included_in_current_app_result": true,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
-          "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED"
+          "raw_reviewed_status": "PAIRED_PANEL_EXPLICITLY_UNSUPPORTED",
+          "current_source_file_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
+          "guest_region": "Canada"
         }
       ]
     },
@@ -2042,17 +2608,22 @@
       "app": {
         "ui_attempted": true,
         "pairing": "COMPLETED",
-        "functional_status": "UI_CONTROLS_NOT_TESTED",
-        "functional_label_zh_tw": "Fan Mode 面板可見，控制未測",
+        "functional_status": "APP_COMMANDS_REVERSE_NUMERIC_PASS_MODE_INCONSISTENT",
+        "functional_label_zh_tw": "App 電源／反向數值通過；模式矛盾、濕度 UI 未測",
         "functional_verified_in_stated_scope": false,
-        "source": "13_additional",
-        "run_id": "47530710193",
-        "evidence": "app-attempt-13-additional.json",
-        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "source": "target7_main",
+        "run_id": "47539317439",
+        "evidence": "app-target7-main.json",
+        "source_sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f",
         "cleanup_verified": true,
-        "note_zh_tw": "完成配對；顯示Fan Mode的Off/Low/Middle等，符合Matter Fan映射。原collector未送輸入，沒有已證明的原生濕度設定UI。",
-        "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
-        "raw_ci_acceptance_unchanged": true
+        "note_zh_tw": "App Low／Off 使 HA on／off；HA-only 33→60→off 在 10／30 秒兩欄數字顯示 33／60／0，但 Fan Mode 始終 Off。濕度控件未識別，屬 FanControl 映射，非完整加濕器通過。",
+        "raw_reviewed_status": "PARTIAL_POWER_AND_REVERSE_NUMBERS_MODE_INCONSISTENT",
+        "raw_ci_status": "PARTIAL_CONTROLS_REQUIRE_REVIEW",
+        "raw_ci_acceptance_unchanged": true,
+        "guest_region": "Canada",
+        "region_evidence": "onboarding-region-audit.json",
+        "scope_is_limited_basic_functionality": true,
+        "full_profile_functionality_claim": false
       },
       "attempt_history": [
         {
@@ -2072,15 +2643,34 @@
             "cleanup_verified": true,
             "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
           },
-          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57"
+          "source_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "current_source_file_sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+          "guest_region": "United States of America"
         },
         {
           "source": "13_additional",
           "run_id": "47530710193",
           "outcome": "UI_CONTROLS_NOT_TESTED",
-          "included_in_current_app_result": true,
+          "included_in_current_app_result": false,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
-          "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED"
+          "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
+          "app_snapshot": {
+            "ui_attempted": true,
+            "pairing": "COMPLETED",
+            "functional_status": "UI_CONTROLS_NOT_TESTED",
+            "functional_label_zh_tw": "Fan Mode 面板可見，控制未測",
+            "functional_verified_in_stated_scope": false,
+            "source": "13_additional",
+            "run_id": "47530710193",
+            "evidence": "app-attempt-13-additional.json",
+            "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+            "cleanup_verified": true,
+            "note_zh_tw": "完成配對；顯示Fan Mode的Off/Low/Middle等，符合Matter Fan映射。原collector未送輸入，沒有已證明的原生濕度設定UI。",
+            "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED",
+            "raw_ci_acceptance_unchanged": true
+          },
+          "current_source_file_sha256": "737aa589a6b768c556a8f5d7d7f5b54135a3ad59a70ce54a6538c86ff8773bba",
+          "guest_region": "Canada"
         },
         {
           "source": "target7_precondition",
@@ -2090,50 +2680,59 @@
           "included_in_current_app_result": false,
           "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
           "case_started": false,
-          "new_app_functional_tests_executed": false
+          "new_app_functional_tests_executed": false,
+          "retest_snapshot": {
+            "run_id": "47536864807",
+            "source": "target7_precondition",
+            "evidence": "app-target7-precondition.json",
+            "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+            "case_started": false,
+            "pairing_attempted": false,
+            "functional_tests_executed": false,
+            "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+            "reason": "Batch stopped after switch common lab precondition failure",
+            "baseline_replaced": false,
+            "cleanup_verified": null,
+            "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+          },
+          "current_source_file_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "guest_region": "NOT_OBSERVED_APP_NOT_STARTED"
+        },
+        {
+          "source": "target7_main",
+          "run_id": "47539317439",
+          "topology": "standalone",
+          "outcome": "APP_COMMANDS_REVERSE_NUMERIC_PASS_MODE_INCONSISTENT",
+          "included_in_current_app_result": true,
+          "source_sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f",
+          "raw_reviewed_status": "PARTIAL_POWER_AND_REVERSE_NUMBERS_MODE_INCONSISTENT",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "current_source_file_sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f"
         }
       ],
       "latest_standalone_retest": {
-        "run_id": "47536864807",
-        "source": "target7_precondition",
-        "evidence": "app-target7-precondition.json",
-        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
-        "case_started": false,
-        "pairing_attempted": false,
-        "functional_tests_executed": false,
-        "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
-        "reason": "Batch stopped after switch common lab precondition failure",
-        "baseline_replaced": false,
-        "cleanup_verified": null,
-        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+        "run_id": "47539317439",
+        "source": "target7_main",
+        "evidence": "app-target7-main.json",
+        "source_sha256": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f",
+        "case_started": true,
+        "pairing_attempted": true,
+        "functional_tests_executed": true,
+        "status": "APP_COMMANDS_REVERSE_NUMERIC_PASS_MODE_INCONSISTENT",
+        "baseline_replaced": true,
+        "previous_selected_run_id": "47530710193",
+        "cleanup_verified": true,
+        "guest_region": "Canada"
       }
     }
   ],
   "pending_not_evaluated": [
     {
-      "label": "standalone7_retry",
-      "run_id": "47539317439",
-      "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
-      "status_at_cutoff": "active_reported_by_main",
-      "profiles": [
-        "switch",
-        "lock",
-        "humidifier",
-        "light_dimmable",
-        "fan",
-        "temperature",
-        "illuminance"
-      ],
-      "topology": "standalone",
-      "included_in_results": false,
-      "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47539317439",
-      "note": "New runner retry after previous target7 precondition block; no outcome inferred."
-    },
-    {
       "label": "bridgechild7",
       "run_id": "47539369597",
       "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
-      "status_at_cutoff": "pending_reported_by_main",
+      "status_at_cutoff": "active_reported_by_main",
       "profiles": [
         "light_rgb",
         "cover",
@@ -2151,13 +2750,14 @@
         "require_departure_from_gateway_list_and_child_caption_identity",
         "planned_longer_reverse_observation"
       ],
-      "root_cause_isolation": false
+      "root_cause_isolation": false,
+      "note": "Active per main; no polling by this reviewer, no artifact result included, campaign is not complete."
     }
   ],
   "limitations_zh_tw": [
     "native 26／155 通過僅代表所選 Matter 協議檢查，不能視為 App 全功能通過。",
     "CT 限本次5個App指令與2個HA反向轉態；onoff限單次App on/off及HA-only on/off各兩圖。不代表10次可靠度、SL04重啟、SL05交錯、multi-admin或實體HAOS。",
-    "13的fan僅App→HA通過，reverse75/0仍Off；temperature兩值仍21.50。dimmable只有App on，亮度缺口使原collector在off/reverse前停止。",
+    "歷史第 13的fan僅App→HA通過，reverse75/0仍Off；temperature兩值仍21.50。dimmable只有App on，亮度缺口使原collector在off/reverse前停止。",
     "7c四二態與13數值／fan反向末幀約HA寫值開始後7秒；不是新10/30秒窗。零目標UDP與靜止畫面不能單獨證明無訂閱或判定根因。",
     "8類3062與5類暫不支援面板只描述固定App/guest地區/本輪mapping；不概括全部同類HA或實體裝置。illuminance一般失敗未顯示數字碼，不能當3062。",
     "9b舊9類配對前網路阻擋與校準01/02仍保留；13更新後不再用舊阻擋當目前結果。",
@@ -2165,7 +2765,10 @@
     "映射、極性與單位見docs/entity-mapping-limitations.md：contact inversion、leak ContactSensor、humidifier Fan、白通道及數值意義不可只看HA名稱。",
     "完成的bridge7七類都配對Gateway，但子面板未進入、10/30秒反向未跑；不得拿來宣稱較長窗口仍不同步，也不覆蓋standalone基準。",
     "原target7/47536864807只有switch前置gate停止，其餘六類未建case。兩HTTPS嘗試在GNU glibc lookup回EAI_AGAIN，無HTTP回應，不能稱為Android或Smart Life DNS故障。",
-    "standalone7新runner retry與bridgechild7排程狀態僅取自主線截至快照回報，不計結果；未自行查CI。"
+    "Standalone target retry 已按完成 artifact 與兩份覆核納入七類選定結果；只有 bridgechild7 仍取自主線 active 回報、尚不計結果。未自行查 CI。",
+    "最新七類選定結果包含較差結果：lock 上鎖逾時，以及 fan／humidifier 模式顯示矛盾；不得只選最好結果。",
+    "選定26類均為Canada onboarding；歷史9b為USA，與13比較同時改變地區及網路驗證前置條件。",
+    "Bridgechild7尚在執行，未計入結果，本快照不是全部工作完成。"
   ],
   "snapshot_history": [
     {
@@ -2238,9 +2841,53 @@
       "matrix_sha256": "f1c69d0359315ba0bde16fed4109176ae8d245ba17c485a81fe60d63e22bb25e",
       "documentation_sha256": "1980fad3134187fb0942ab88afa35253ce9603af7eb534623b3b6d2222873c4e",
       "note": "Preserved standalone outcomes; subsequent bridge diagnostic and precondition-blocked retry are recorded separately."
+    },
+    {
+      "snapshot_at_utc": "2026-12-05T16:04:32Z",
+      "snapshot_kind": "standalone_reviewed_baseline_plus_completed_bridge_diagnostic_and_target7_precondition_history",
+      "source_publication_commit": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
+      "counts": {
+        "unique_profiles": 26,
+        "native_profiles_passed": 26,
+        "native_checks_passed": 155,
+        "genuine_app_ui_attempted": 26,
+        "app_pairing_flow_reached": 26,
+        "app_pairing_completed": 17,
+        "app_rejected_3062": 8,
+        "app_generic_pairing_failed": 1,
+        "app_pre_pairing_network_blocked": 0,
+        "functional": {
+          "APP_COMMANDS_PASS_REVERSE_UNPROVEN": 1,
+          "AQI_PANEL_UNSUPPORTED": 1,
+          "BINARY_REVERSE_UNPROVEN": 4,
+          "CT_BASIC_VERIFIED": 1,
+          "ONOFF_BASIC_VERIFIED": 1,
+          "PAIRED_PANEL_UNSUPPORTED": 4,
+          "PAIRING_FAILED_GENERIC": 1,
+          "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED": 1,
+          "REJECTED_3062": 8,
+          "SENSOR_REVERSE_UNPROVEN": 1,
+          "UI_CONTROLS_NOT_TESTED": 3
+        },
+        "functional_grouped": {
+          "basic_bidirectional_verified_in_limited_scope": 2,
+          "app_direction_commands_verified_reverse_unproven": 1,
+          "partial_app_on_only": 1,
+          "visible_controls_not_exercised": 3,
+          "sensor_reverse_unproven": 5,
+          "paired_explicit_unsupported_panel": 5,
+          "rejected_3062": 8,
+          "generic_pairing_failed": 1
+        },
+        "selected_app_cleanup_verified": 26,
+        "historical_9b_pre_pairing_network_blocked": 9
+      },
+      "matrix_sha256": "ae65784b50230a1856a4419587b880ab58bcaeb569a690b071255358e0b305a8",
+      "documentation_sha256": "bcb99a3d81ec9420b384a0ef2ea537bf9042d31c70679733940e70a83bace3ad",
+      "note": "Previous selected standalone results, bridge diagnostic and original target7 precondition block are retained. Seven executed standalone retry cases now replace their selected outcomes; both positive and negative changes are included."
     }
   ],
-  "source_publication_commit_form": "full collector head reported by main; not a claim these updated reports are published",
+  "source_publication_commit_form": "tested code head; curated target retry and region correction working snapshot not yet published",
   "diagnostic_counts": {
     "bridge7": {
       "profiles": 7,
@@ -2261,6 +2908,19 @@
       "new_reverse_tests": 0,
       "started_case_cleanup_verified": 1,
       "status": "BLOCKED_COMMON_LAB_PRECONDITION"
+    },
+    "target7_retry": {
+      "profiles_requested": 7,
+      "cases_started": 7,
+      "app_pairing_completed": 6,
+      "generic_pairing_failed": 1,
+      "profiles_with_functional_attempts": 6,
+      "lock_command_timeout_cases": 1,
+      "cleanup_verified": 7,
+      "declared_hashes_verified": 404,
+      "main_review_hashes": 185,
+      "secondary_review_hashes": 219,
+      "all_raw_results_preserved": true
     }
   }
 }

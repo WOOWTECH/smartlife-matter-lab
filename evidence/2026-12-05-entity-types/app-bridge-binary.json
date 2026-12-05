@@ -16,7 +16,7 @@
     ],
     "actual_app": "Smart Life 7.2.3",
     "android_api": 35,
-    "guest_region": "United States of America",
+    "guest_region": "Canada",
     "topology": "bridge",
     "physical_devices_tested": false,
     "independent_controller_substitution": false,
@@ -1733,5 +1733,49 @@
     "No subscription request or encrypted Matter payload was decoded.",
     "Topology and planned observation-window changes were combined; no isolated root-cause claim.",
     "No private credentials, QR payloads, setup codes, raw private logs or absolute runtime paths are included; images remain original artifact-only references."
-  ]
+  ],
+  "region_scope_correction": {
+    "corrected_at_utc": "2026-12-05T16:34:33.264590+00:00",
+    "previous_report_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+    "previous_scope_value_incorrect": "United States of America",
+    "correct_scope_value": "Canada",
+    "basis": "Every assigned profile has the exact selected-country node in its original onboarding XML; representative original PNG viewed.",
+    "xml_records": [
+      {
+        "profile": "contact",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "a9e1f859e2d9d656a64095e63f85bf71bab25d6cc9a86fa35fdfdd88a7718957",
+        "png_sha256": "761129edbbe820e61377af114ffc0a307df25ef3e4e1fc538efece6d016e46d2"
+      },
+      {
+        "profile": "motion",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "e2f573f59be7bb00bfdad9074d635462404dbba7fc4978a3a1e1888f7671d68f",
+        "png_sha256": "12086560f45827c0781ee9471e0fc1a9aa7df211951fb1dbd7d479e571a3c2eb"
+      },
+      {
+        "profile": "presence",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "7331b13e2f32183c5fd1f3f226a826ff0892d9c8ac2dfce1ea671bc96546280a",
+        "png_sha256": "e6cf72701eb778957bdbfbffee5b795dc801fc1ffcb268a65eff215d7a578adb"
+      },
+      {
+        "profile": "leak",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "1236ff3232027afc70de49de21a0c1adfab9e14198e5e5c20157254f73917f54",
+        "png_sha256": "f4711f7b40a443d6af3c94528ebcc9d492333999558e82b0a4fabec1c426f166"
+      }
+    ],
+    "representative_png_viewed": "contact/02.png",
+    "functional_results_unchanged": true,
+    "legacy_runs_not_reclassified": true
+  }
 }

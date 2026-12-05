@@ -10,13 +10,27 @@
 
 **獨立 native Matter 已實跑 26／26 類、155 項所選檢查通過**；[逐類原始結果與實際 DeviceType](evidence/2026-12-05-entity-types/native/README.txt)均保留。真正 App 26 類也都曾進入配對流程；native 通過不等於 App 功能通過。環境為 HA Core 官方 Demo／隔離感測器 fixture、RiDDiX 2.1.0、Smart Life 7.2.3、Android 35 訪客模式，未涉及實體硬體或 HAOS。
 
-目前已審閱的有限基本雙向可行性包含[雙色溫燈](evidence/2026-12-05-entity-types/reviewed-app-single-ct.json)及[一般開關燈](evidence/2026-12-05-entity-types/app-attempt-13-main.json)。CT 的五個 App 指令完成開啟、亮度128、色溫2754K／5780K、關閉；一般燈完成開／關，兩者都有 HA→App 對應畫面。App 指令階段沒有 HA API 補寫。這些是指定範圍的軟體可行性證據，原 CI failure／NOT_ACCEPTED 保留，並未完成重啟、交錯或跨輪可靠性驗收。
+已審閱的基本雙向可行性包含[雙色溫燈](evidence/2026-12-05-entity-types/reviewed-app-single-ct.json)、[一般開關燈](evidence/2026-12-05-entity-types/app-attempt-13-main.json)及[開關](evidence/2026-12-05-entity-types/app-target7-main.json)。CT 的五個 App 指令完成開啟、亮度128、色溫2754K／5780K、關閉；一般燈與開關完成開／關及 HA→App 對應畫面。App 命令階段沒有 HA API 補寫。
 
-[13 類補測](evidence/2026-12-05-entity-types/app-attempt-13-main.json)另確認風扇 App Low／Middle／Off 會使 HA 成為33／66／0，但 HA 反向75／0時 App仍為Off；調光燈只完成App開啟，溫度面板保持21.50。[另外九類覆核](evidence/2026-12-05-entity-types/app-attempt-13-additional.json)記錄可見但未操作的開關／門鎖／加濕器、四個明示暫不支援的面板、濕度3062及照度一般配對失敗。新控件與長窗結果仍須看後續真正 App 證據。
+最新[七類重試的三類報告](evidence/2026-12-05-entity-types/app-target7-main.json)與[四類獨立覆核](evidence/2026-12-05-entity-types/app-target7-secondary.json)進一步確認：
 
-[第一批九類](evidence/2026-12-05-entity-types/app-attempt-9a.json)、[原先被網路阻擋的九類](evidence/2026-12-05-entity-types/app-attempt-9b.json)及[最後七類](evidence/2026-12-05-entity-types/app-attempt-7c.json)的舊失敗都保留。第二批九類原先未進配對，不能判為不支援；13類補測才取得新的配對結果。四個二態感測器的原短窗畫面尚未證明同步，AQI面板明示暫不支援，煙霧／CO為3062。
+| 類型 | 真正 App 的本輪結果 |
+|---|---|
+| 開關 | 開／關雙向基本通過 |
+| 調光燈 | 基本開／關雙向通過；亮度控件未辨識，未測 |
+| 風扇 | App Low／Middle／Off → HA33／66／0；反向75／0數字正確，Fan Mode仍Off，部分成功 |
+| 門鎖 | Unlock → HAopen（unlatch）；接著Lock等待30秒仍open，失敗 |
+| 加濕器 | Low／Off可開關；反向33／60／0數字正確，Fan Mode仍Off；獨立濕度控件未測 |
+| 溫度 | HA23.5／18.5，約11／31秒畫面仍21.50，未證明同步 |
+| 照度 | 無錯誤碼的一般配對失敗，短暫fabric1後最終0，功能未跑 |
 
-第一次獨立 bridge 診斷中，[RGB／窗簾／溫控器](evidence/2026-12-05-entity-types/app-bridge-actuators.json)及[四類二態](evidence/2026-12-05-entity-types/app-bridge-binary.json)均完成加入，但停在 Gateway 的唯一子卡片清單，功能未執行。此結果分開記錄，不能把 Gateway 加入當成七類控制成功。後續修正只允許一次已覆核的可見子卡片導覽，再辨識實際子面板。
+上述是指定範圍的軟體實測證據，原 CI failure／NOT_ACCEPTED 保留。調光燈只有基本開關通過，風扇／加濕器仍有模式不一致，不能將它們稱為完整型別雙向通過；重啟、交錯與跨輪可靠性亦未驗收。
+
+[第一批九類](evidence/2026-12-05-entity-types/app-attempt-9a.json)、[原先被網路阻擋的九類](evidence/2026-12-05-entity-types/app-attempt-9b.json)、[最後七類](evidence/2026-12-05-entity-types/app-attempt-7c.json)及[13類補測](evidence/2026-12-05-entity-types/app-attempt-13-additional.json)的舊失敗均保留。閥門／氣壓／CO₂／PM2.5／AQI有明示暫不支援面板；其餘配對拒絕與感測器未更新須逐列看來源，不能將未測當成不支援。
+
+[國家欄位來源覆核](evidence/2026-12-05-entity-types/onboarding-region-audit.json)已核對53個實際 onboarding XML／PNG雜湊：44次Canada、9次United States of America（9b）。已更正部分報告原先沿用USA的錯誤；這是訪客國家選單，不是實際雲端區域的判定。
+
+第一次獨立 bridge 診斷中，[RGB／窗簾／溫控器](evidence/2026-12-05-entity-types/app-bridge-actuators.json)及[四類二態](evidence/2026-12-05-entity-types/app-bridge-binary.json)均完成加入，但停在 Gateway 唯一子卡片清單，功能未執行。後續只允許一次已覆核的可見子卡片導覽；[橋接七類子面板實測](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47539369597)仍在執行，尚未列為功能成功。
 
 [第一批 App 校準](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47521454024)的雙色燈、窗簾、溫度感測器均出現 Error 3007，fabric 0，尚未測到功能操作。三類轉送器送出 0 包，回報 `LiveDnsSourceUnavailable`；新手動模式漏啟動真正 DNS 來源的程式條件已定位並修正，新增 App 前的來源／當次 PID／實際送包檢查。回歸測試已重現修正前失敗及修正後通過，仍需以真正 App 重測確認，不能據此判定三類裝置不受支援。
 
@@ -34,7 +48,7 @@ python3 tests/check_dns_forward_ownership.py
 
 這個腳本只驗證收集器隔離與失敗保留，不代表 App 測試通過。新類型必須看自己的真實操作與證據；橋接器來源碼支援也不能代替 App 相容性實測。
 
-## 最新實測：第三十七輪配對成功，第六次關燈失敗
+## 先前燈具可靠性實測：第三十七輪第六次關燈失敗
 
 [第三十七輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47515421658)通過新的 App 前唯讀網路等待，真正 Smart Life 掃碼加入成功，**SL-01 PASS**。前五次 App 開／關皆造成對應 HA 轉態；第六次關燈後，30 秒內保存的 **30 筆 HA 讀值全部 on**，逾時即時畫面仍是 White／亮度 71% 的開燈控制頁。未自動重點，App 階段 HA API 寫入為 0。[完整操作、取樣、畫面雜湊及證據](evidence/2026-12-05-smartlife-app/pairing-attempt-37.json)。
 

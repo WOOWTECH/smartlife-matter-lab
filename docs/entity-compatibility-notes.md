@@ -12,6 +12,12 @@
 | 本輪 App Error 3062 | 這組 App／映射／拓撲被拒絕；原始提示保留 | 所有同類產品都不支援、或已定位根因 |
 | 未辨識控件／載入中停止 | 採證尚未完成，應檢查實際畫面 | 裝置不受支援，或測項已通過 |
 
+## 本輪環境的國家欄位更正
+
+[53 次 onboarding 來源覆核](../evidence/2026-12-05-entity-types/onboarding-region-audit.json)發現，單 CT、9a、7c、13 類、第一次 bridge 七類及 targeted 七類重試均顯示 Canada；9b 九類顯示 United States of America。先前部分整理文件沿用 USA，現已更正，原始產物與 Git 歷史保留。這只是訪客 onboarding 的國家選單，不代表已辨識實際雲端服務區域，也與 HA fixture 的 TW 欄位不同。
+
+9b 的網路阻擋與後續 13 類成功進入配對，同時改變了國家選單與前置檢查，不能把改善只歸因於網路檢查。第一次 bridge 與 9a／7c 都是 Canada，但拓撲對照仍不能單獨定位 3062 根因。
+
 ## 已確認的採證缺口
 
 [第一批九類](../evidence/2026-12-05-entity-types/app-attempt-9a.json)中，開關燈、調光燈和風扇已配對，但原生面板的可見控件沒有 clickable 標記。新 selector 僅允許原始畫面已覆核的 `HomeScene_SwitchView_Switch` 或完整 `Fan Mode` 選項配置，使用當次 XML 邊界量測座標。功能是否通過仍要等新的 App 操作與 HA 觀測，XML 重播本身不算實測通過。
@@ -19,6 +25,10 @@
 溫度成功卡後曾只出現 `panel_status_layout`／`panel_loading_back`。新增約 90 秒、完全不送輸入的觀察；未知畫面仍停止。亮度控件在第一批調光燈畫面尚未出現，不能提前假設完整調光可用。
 
 [13 類補測的四類覆核](../evidence/2026-12-05-entity-types/app-attempt-13-main.json)已取得真正操作結果：一般燈 App 開／關與 HA 反向開／關均有對應畫面；風扇 App Low／Middle／Off 使 HA 百分比變為 33／66／0，但 HA 反向 75／0 時面板仍為 Off。調光燈只完成 App 開啟，亮度尚未辨識；溫度面板維持初始 21.50，未反映 HA 的 23.5／18.5。不能把這四種結果合稱全套通過。
+
+[targeted 七類重試](../evidence/2026-12-05-entity-types/app-target7-main.json)與[四類獨立覆核](../evidence/2026-12-05-entity-types/app-target7-secondary.json)已補上真正操作及 10／30 秒反向畫面。開關基本雙向通過；調光燈的基本開關雙向通過，但亮度沒有控件可驗證。風扇 App Low／Middle／Off 對應 HA33／66／0；HA75／0 反向數字正確，但 Fan Mode 仍為 Off。溫度兩個值在約11／31秒仍顯示21.50；照度為未提供錯誤碼的一般配對失敗，雖短暫 commissioned=true，最後仍為 fabric0／false。
+
+門鎖實際 Unlock 讓 HA locked→open，屬於 unlatch，不能稱為 unlocked；接著 Lock 等待30秒仍為open，收集器停止。加濕器 Fan Mode Low／Off 可使 HA 開／關，Low 同時把目標濕度40改成33。HA反向33／60／關閉時，Speed Setting／Current Speed 顯示33／60／0，但 Fan Mode 仍為Off；環境 current_humidity 一直是35，不能把 Current Speed 稱為實際濕度讀值。沒有辨識到獨立濕度設定控件，因此加濕器只列部分成功。App命令階段均沒有HA補寫。
 
 採證器後續僅允許「未找到控件且未送輸入」的亮度／濕度附加測項保留 `NOT_TESTED` 後繼續已辨識的開關與反向測試。未知主電源仍停止；任何已送出的命令若超時也停止，不重試或用 HA 寫入補成成功。
 

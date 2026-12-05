@@ -25,8 +25,8 @@
     "actual_app": "Smart Life 7.2.3",
     "android_api": 35,
     "guest_mode": true,
-    "app_guest_region": "United States of America",
-    "region_basis": "observed campaign onboarding; HA fixture country TW does not define App region",
+    "app_guest_region": "Canada",
+    "region_basis": "Actual per-profile selected-country TextView in onboarding XML; representative original PNG visually confirmed. HA fixture country TW does not define App region.",
     "topology": "standalone",
     "pinned_hub": "RiDDiX home-assistant-matter-hub 2.1.0"
   },
@@ -1860,5 +1860,89 @@
     "暫時 fabric1、配對完成、控制與反向同步是不同觀測。3062 或面板暫不支援不得泛化為全部 HA domain/Matter DeviceType 不支援。",
     "Sensor 末幀約 HA 寫入開始後 7 秒；這不是新 10/30 秒長窗。target UDP=0 不證明沒有訂閱或確定根因。",
     "未啟動 CI、服務、App 輸入或 HA 寫值；僅既有資料審查。圖片只引用相對路徑及雜湊，未複製；無私有執行路徑、配對碼、QR 內容或原始私有 log。"
-  ]
+  ],
+  "region_scope_correction": {
+    "corrected_at_utc": "2026-12-05T16:34:33.253777+00:00",
+    "previous_report_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+    "previous_scope_value_incorrect": "United States of America",
+    "correct_scope_value": "Canada",
+    "basis": "Every assigned profile has the exact selected-country node in its original onboarding XML; representative original PNG viewed.",
+    "xml_records": [
+      {
+        "profile": "switch",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "8a3f27b1119d76ec642a0eb8853b4e81c38db7d220c1c88b07456bee3519e047",
+        "png_sha256": "a2a2ea217446a9c9c924b48b49babe6987777af6a3865475326d8c8514171b12"
+      },
+      {
+        "profile": "lock",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "404ab54416935900f4d380d58f317b5ab24c22f1cc4feafdb859dea939ba14a9",
+        "png_sha256": "fd0a5837cc57bbb77c6e6db34eed7d919b9240c205682a403700eff9bdb40077"
+      },
+      {
+        "profile": "valve",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "c594ac491a3337ed6929b7e5d4ee935080e7697f5c8fd943fcdbbdf9d9e9ff8f",
+        "png_sha256": "55ea1d0fff3fcbd453f4ac5bb3f81268f341df35a0f0a3d08a5754f1a6f69ff7"
+      },
+      {
+        "profile": "humidifier",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "3e86c81607b4bfe5337704b8004e5d81b4fafd34588a033d9839b2fe538195fe",
+        "png_sha256": "57dd59c1ccf5f0ebf0203c81071a4b0d18bcbb0a1fcb8353afcce60dcf883be0"
+      },
+      {
+        "profile": "humidity",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "fd67e338536e77b75b0a4972c5612137f301413d6c8763d8dbb8659d1efa7760",
+        "png_sha256": "98c2141610db0f8c2f5ff62ab73507f09c31906770522ba44d2e8b3bc06f4d17"
+      },
+      {
+        "profile": "illuminance",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "5ad4d6af429fe393f34bde38d336a61c3daaa26895c8ec1cd29e4518410a6d26",
+        "png_sha256": "0e1b9d11bd7f1d0ff062d69966445d4f8608b14c20a91ff6ca68de684af8886e"
+      },
+      {
+        "profile": "pressure",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "76619814bc05df78481b5fe59544276de7dc5ec3506cb9fe1280d22a1275e77c",
+        "png_sha256": "6314c23b50280f24b5cbaf0658f051bd6534ef2a50cc020f2786a3765b5dfc97"
+      },
+      {
+        "profile": "co2",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "2cb431146ce9f57d3289cc393e3cb2047359ce17817ce25e79c19f97d8c7c882",
+        "png_sha256": "f33f9e5981f00e8aba2aa034910113b47645b287d9b3d5e0dddbbd82a832d00a"
+      },
+      {
+        "profile": "pm25",
+        "capture": "02",
+        "country": "Canada",
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "xml_sha256": "15107c6b4a9a115daae0a93985b46398479ac76d27a41b6fa66308b7f25c15f3",
+        "png_sha256": "ea8221c0290722e35c648f66eed303f67124015ca631d310971c0ca99efa24c9"
+      }
+    ],
+    "representative_png_viewed": "switch/02.png",
+    "functional_results_unchanged": true,
+    "legacy_runs_not_reclassified": true
+  }
 }

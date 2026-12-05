@@ -1,0 +1,606 @@
+{
+  "schema_version": 1,
+  "status": "RAW_ONBOARDING_COUNTRY_AUDITED",
+  "scope": "Country dropdown shown during guest onboarding, not an assertion about server/backend geography. HA fixture country TW is independent.",
+  "observations": 53,
+  "country_counts": {
+    "Canada": 44,
+    "United States of America": 9
+  },
+  "batch_provenance": [
+    {
+      "batch": "single",
+      "run": 47525709987,
+      "artifact": 15935795158,
+      "zip_sha256": "0cbf6d30b2fe910982f1804636df79e790c7f6f3ef8641fd0ab2eb88f1c6b20f",
+      "observations": [
+        {
+          "profile": "light_ct",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/light_ct/smartlife-guest/03.xml",
+          "xml_sha256": "7480a12b6b5bc1490ce6df3248d4e279e141d726af5f9c56b115b8a77c933a9d",
+          "png": "entity-types/light_ct/smartlife-guest/03.png",
+          "png_sha256": "ce1202870996779715fae78a23b7d3dc74b2f711cf2c49ce26cbe25fe3220017",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        }
+      ]
+    },
+    {
+      "batch": "9a",
+      "run": 47526543971,
+      "artifact": 15936316606,
+      "zip_sha256": "e45a13074f48f75dfb06070742816fff6a6c5b782a55d454269cc4e7a92d73db",
+      "observations": [
+        {
+          "profile": "climate",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/climate/smartlife-guest/02.xml",
+          "xml_sha256": "e47adb2e53b4fdb36917ab2c45313c9bf1f6203467d915d964c74cb258995a57",
+          "png": "entity-types/climate/smartlife-guest/02.png",
+          "png_sha256": "d5867987416888214ed9ea86a572f9d521aa05a941bb8fd411f5f67384059c66",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "cover",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/cover/smartlife-guest/03.xml",
+          "xml_sha256": "a0fd97e889def71e2868477ea2a32aee5982623371597a27184f636ba997479c",
+          "png": "entity-types/cover/smartlife-guest/03.png",
+          "png_sha256": "cef9ada29f3086252552cf7dbb009b0d1611111a791b130773c0f544499b5c2d",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "fan",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/fan/smartlife-guest/02.xml",
+          "xml_sha256": "57f5b52c70c1e0b8d0e0d52f89c098761b332cb9fb689136abd96a7b0785326d",
+          "png": "entity-types/fan/smartlife-guest/02.png",
+          "png_sha256": "bee94d00d115ef3376e54c7f81cafb9f0f61e359f6f5c45785d4e72fde84a6d7",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "light_dimmable",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/light_dimmable/smartlife-guest/02.xml",
+          "xml_sha256": "31993179c132fda7bb76e9596ec38cf86c978755b504a0fdc78d751f498d8e84",
+          "png": "entity-types/light_dimmable/smartlife-guest/02.png",
+          "png_sha256": "e16c0f7c89f75a000397657c730f92ff62faa214eee181e1fc9603e6360329f8",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "light_onoff",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/light_onoff/smartlife-guest/02.xml",
+          "xml_sha256": "b987d16d2a820fdfb1d5eed45d316ac773e440e778259e73961342bc1274e724",
+          "png": "entity-types/light_onoff/smartlife-guest/02.png",
+          "png_sha256": "dd945c0cc5f505ee592f5e280b30da38429cb960bf4168855e20ad9c26227b5d",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "light_rgb",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/light_rgb/smartlife-guest/02.xml",
+          "xml_sha256": "2643632d36db9edc91c21286e79578f93ad8000e96f3d631e158695cef6512be",
+          "png": "entity-types/light_rgb/smartlife-guest/02.png",
+          "png_sha256": "6f46110203e05f594bd0c861d8dd0eae25d3409cfc914c2b5231cc7c815e4c88",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "light_rgbw",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/light_rgbw/smartlife-guest/02.xml",
+          "xml_sha256": "94c102c1566144d6ed65a00142b242cd38c167759630719cf1fb4e629025421c",
+          "png": "entity-types/light_rgbw/smartlife-guest/02.png",
+          "png_sha256": "910064b5918ca29f46f1619f1497f848728f2f63a1ed301d2d984156b8a91ef4",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "light_rgbww",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/light_rgbww/smartlife-guest/02.xml",
+          "xml_sha256": "6b22ad111a1650e58aaad49a6e0259e0277c06476677ba4dc959767d344c6f4c",
+          "png": "entity-types/light_rgbww/smartlife-guest/02.png",
+          "png_sha256": "718e6a1cf35f1a39dd61d7c7a7be1a1a08ca5041b44009914528fa8428f903e7",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "temperature",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/temperature/smartlife-guest/02.xml",
+          "xml_sha256": "f63271418f3fa877fbd42d0fe98e7d5633dac491af1162b0ac6dd0e47a51a643",
+          "png": "entity-types/temperature/smartlife-guest/02.png",
+          "png_sha256": "055153a1b4521d907f73fbcf43e69097b5830bceb061ac1d06df867f0e603487",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        }
+      ]
+    },
+    {
+      "batch": "9b",
+      "run": 47526630657,
+      "artifact": 15936484194,
+      "zip_sha256": "373c208658cd9c1504111f95d44566b5c4b8128276b1740cf03d25dda7b14a34",
+      "observations": [
+        {
+          "profile": "co2",
+          "country_dropdown": "United States of America",
+          "xml": "entity-types/co2/smartlife-guest/02.xml",
+          "xml_sha256": "fecca1b5177165e83e888f38538e2567e743005dd3dbe25f9807fbeda63d4069",
+          "png": "entity-types/co2/smartlife-guest/02.png",
+          "png_sha256": "c999d4dea3ad33da90b5d1057e7fd7953f0600366f8df6374847165e78746c49",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[568,1734][1035,1783]"
+        },
+        {
+          "profile": "humidifier",
+          "country_dropdown": "United States of America",
+          "xml": "entity-types/humidifier/smartlife-guest/02.xml",
+          "xml_sha256": "4a69a1aeeb0a86285958c1fc00f17ba8f93b3a0cca47181ce40aff48072918af",
+          "png": "entity-types/humidifier/smartlife-guest/02.png",
+          "png_sha256": "0d032699e6189e4ffd4747f0fcb41e4873ace49c2927bd1c0e4360fd97d8b1b9",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[568,1734][1035,1783]"
+        },
+        {
+          "profile": "humidity",
+          "country_dropdown": "United States of America",
+          "xml": "entity-types/humidity/smartlife-guest/02.xml",
+          "xml_sha256": "7c6dcb83d02e6af5c76bdb72e6c1a4b26e3c0dcb704a4c4f69ed1e7cc94740ba",
+          "png": "entity-types/humidity/smartlife-guest/02.png",
+          "png_sha256": "23c9d220f260b51d5621b2aefa94bcee2deb23404dbf27a9db087648fd3c9ad4",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[568,1734][1035,1783]"
+        },
+        {
+          "profile": "illuminance",
+          "country_dropdown": "United States of America",
+          "xml": "entity-types/illuminance/smartlife-guest/02.xml",
+          "xml_sha256": "2651a128a4d3660a21c3c6d9d1140be0cbe15658aa8791c02832dd6e863eb0ed",
+          "png": "entity-types/illuminance/smartlife-guest/02.png",
+          "png_sha256": "fa0c9426a0eb71e8925e40f4e230a9fd09e01360fdd431bb27b3c0317acf32d3",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[568,1734][1035,1783]"
+        },
+        {
+          "profile": "lock",
+          "country_dropdown": "United States of America",
+          "xml": "entity-types/lock/smartlife-guest/02.xml",
+          "xml_sha256": "8a496915bb72674c37b65a93657edbee16bca614e84b7e64dffc1d38c8eccb29",
+          "png": "entity-types/lock/smartlife-guest/02.png",
+          "png_sha256": "89f549e1b7a8da1176d2ddc07d8ffe19cc027100cab5c4826f79a73907e361dd",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[568,1734][1035,1783]"
+        },
+        {
+          "profile": "pm25",
+          "country_dropdown": "United States of America",
+          "xml": "entity-types/pm25/smartlife-guest/02.xml",
+          "xml_sha256": "ecbb5593e2549ea9e3ff03940fdba248fffb75bc0acdf7c2d9ab2b610275871f",
+          "png": "entity-types/pm25/smartlife-guest/02.png",
+          "png_sha256": "af59bc73fe3c46539886010d33fef51ad1918a72555842bb7d1f46cd185ba698",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[568,1734][1035,1783]"
+        },
+        {
+          "profile": "pressure",
+          "country_dropdown": "United States of America",
+          "xml": "entity-types/pressure/smartlife-guest/02.xml",
+          "xml_sha256": "880b817790c67760ca6ed6a1e6274d4d5c20126794dd935744993d6e5a2b8e79",
+          "png": "entity-types/pressure/smartlife-guest/02.png",
+          "png_sha256": "b346b232409742202ccdfb3474c15ef2faf7ceafdd87871412a9fa217cb91e78",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[568,1734][1035,1783]"
+        },
+        {
+          "profile": "switch",
+          "country_dropdown": "United States of America",
+          "xml": "entity-types/switch/smartlife-guest/03.xml",
+          "xml_sha256": "a6ea472426fbc9e1ab781a97e6763c703795ab7e58af815b0e2577c983ef7863",
+          "png": "entity-types/switch/smartlife-guest/03.png",
+          "png_sha256": "c6b52b2cb756ba617f0083a85b46dfaab53c1fc44a52194bc8f3e042bc878cc7",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[568,1734][1035,1783]"
+        },
+        {
+          "profile": "valve",
+          "country_dropdown": "United States of America",
+          "xml": "entity-types/valve/smartlife-guest/02.xml",
+          "xml_sha256": "5527f1796efe5cae65fb4c50be1c9a9ee4cda8f24ea08f594fbd98ba4a2a2b34",
+          "png": "entity-types/valve/smartlife-guest/02.png",
+          "png_sha256": "ec46feb9e7b5819e59c69249e492c33b73d13243d95a8add252b2490da22a912",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[568,1734][1035,1783]"
+        }
+      ]
+    },
+    {
+      "batch": "7c",
+      "run": 47529532899,
+      "artifact": 15938060936,
+      "zip_sha256": "4aa0eaafc7153f237f9d0a2fc011ae12727bfc2eb92bcc5c1eb582121ca11219",
+      "observations": [
+        {
+          "profile": "air_quality",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/air_quality/smartlife-guest/03.xml",
+          "xml_sha256": "3441eefe700d8ffc62edd60d61f1996345d4bc22a5bccae5f75b0bdd07d20891",
+          "png": "entity-types/air_quality/smartlife-guest/03.png",
+          "png_sha256": "7c8204aeee94a312034cc01f3faaa3f1be80106d88b2e551f0dfce6c3a4f1e57",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "carbon_monoxide",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/carbon_monoxide/smartlife-guest/02.xml",
+          "xml_sha256": "e33a02b8dc36a0835714ce90bb9334cc9a913f3056a89a83da5ec9bd262854b3",
+          "png": "entity-types/carbon_monoxide/smartlife-guest/02.png",
+          "png_sha256": "9df666b5ca8482363e70f347a3593d4a88b60fb7e2acada628210acc9c598079",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "contact",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/contact/smartlife-guest/02.xml",
+          "xml_sha256": "38fa9b49af5020da644636659fb69c039149459c892fe7a013e63fd6370f4452",
+          "png": "entity-types/contact/smartlife-guest/02.png",
+          "png_sha256": "c11dd05f4b34d849d5be36287212a397790b870b07c18048d0c9f3d800eb2469",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "leak",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/leak/smartlife-guest/02.xml",
+          "xml_sha256": "4dca74cf69c43782c1ec53a92ac1abbca9fb1b5441976cb3939d499064674e6d",
+          "png": "entity-types/leak/smartlife-guest/02.png",
+          "png_sha256": "f315315e325fe0848522ebf1a46c6d127887350758ee4d8e4580f3f8070c9014",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "motion",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/motion/smartlife-guest/02.xml",
+          "xml_sha256": "08feefa4f50dd7ba41ff56668ee59c91808f176ec7ca53f33618186293a63b0f",
+          "png": "entity-types/motion/smartlife-guest/02.png",
+          "png_sha256": "361d477b7ac68158e0606eb4bd07f3e02efcf7e2d924e7403696a55d9258626b",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "presence",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/presence/smartlife-guest/02.xml",
+          "xml_sha256": "94b794c2a5080a9f7beadced689e2cfe6e764ab41536d93d9cad1f5ef4ec1470",
+          "png": "entity-types/presence/smartlife-guest/02.png",
+          "png_sha256": "6b1b31aa61431dfa0daa6588ccfc4ada93c826546d69acf7bf2795251448780b",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "smoke",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/smoke/smartlife-guest/02.xml",
+          "xml_sha256": "c6ec38cbbb7c496521147b65660ae3260a9d0e1b27ad3cab96cffda29c64d8fa",
+          "png": "entity-types/smoke/smartlife-guest/02.png",
+          "png_sha256": "ef2b04260fbb60edbe57dd52faec34432831e35d93bc35bc8df325149e06646e",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        }
+      ]
+    },
+    {
+      "batch": "13",
+      "run": 47530710193,
+      "artifact": 15939376491,
+      "zip_sha256": "ad6e1cfefc8e942e7371157a330796dda960723e6a810e0097f8f73e6db8e0e4",
+      "observations": [
+        {
+          "profile": "co2",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/co2/smartlife-guest/02.xml",
+          "xml_sha256": "2cb431146ce9f57d3289cc393e3cb2047359ce17817ce25e79c19f97d8c7c882",
+          "png": "entity-types/co2/smartlife-guest/02.png",
+          "png_sha256": "f33f9e5981f00e8aba2aa034910113b47645b287d9b3d5e0dddbbd82a832d00a",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "fan",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/fan/smartlife-guest/02.xml",
+          "xml_sha256": "c477605da2ebd374c9b9408f4e682ea1497520d6938b63222eaeb42ffba62015",
+          "png": "entity-types/fan/smartlife-guest/02.png",
+          "png_sha256": "6abe26a8e23bdd645c04f4ec96c868c7f0dc5e30ee0518fe886fe02830f50c58",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "humidifier",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/humidifier/smartlife-guest/02.xml",
+          "xml_sha256": "3e86c81607b4bfe5337704b8004e5d81b4fafd34588a033d9839b2fe538195fe",
+          "png": "entity-types/humidifier/smartlife-guest/02.png",
+          "png_sha256": "57dd59c1ccf5f0ebf0203c81071a4b0d18bcbb0a1fcb8353afcce60dcf883be0",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "humidity",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/humidity/smartlife-guest/02.xml",
+          "xml_sha256": "fd67e338536e77b75b0a4972c5612137f301413d6c8763d8dbb8659d1efa7760",
+          "png": "entity-types/humidity/smartlife-guest/02.png",
+          "png_sha256": "98c2141610db0f8c2f5ff62ab73507f09c31906770522ba44d2e8b3bc06f4d17",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "illuminance",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/illuminance/smartlife-guest/02.xml",
+          "xml_sha256": "5ad4d6af429fe393f34bde38d336a61c3daaa26895c8ec1cd29e4518410a6d26",
+          "png": "entity-types/illuminance/smartlife-guest/02.png",
+          "png_sha256": "0e1b9d11bd7f1d0ff062d69966445d4f8608b14c20a91ff6ca68de684af8886e",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "light_dimmable",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/light_dimmable/smartlife-guest/02.xml",
+          "xml_sha256": "52eddcf80f0dc06e25d56359361f709ed3233ffb2cebcac34ef22a3995a174cb",
+          "png": "entity-types/light_dimmable/smartlife-guest/02.png",
+          "png_sha256": "50799e9d958853ec2bcca95714f24c0295c38a5348d3735d613f9a95018c2036",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "light_onoff",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/light_onoff/smartlife-guest/03.xml",
+          "xml_sha256": "088a6ab63d683e7fac0ccb12c5d7b3fb06b862ff0af0b0f0753cfec0d5b87b4a",
+          "png": "entity-types/light_onoff/smartlife-guest/03.png",
+          "png_sha256": "c0804e0625766a2e54de67e7cf1cf2c8c21436c1fcf24f2478906858fb1f5792",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "lock",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/lock/smartlife-guest/02.xml",
+          "xml_sha256": "404ab54416935900f4d380d58f317b5ab24c22f1cc4feafdb859dea939ba14a9",
+          "png": "entity-types/lock/smartlife-guest/02.png",
+          "png_sha256": "fd0a5837cc57bbb77c6e6db34eed7d919b9240c205682a403700eff9bdb40077",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "pm25",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/pm25/smartlife-guest/02.xml",
+          "xml_sha256": "15107c6b4a9a115daae0a93985b46398479ac76d27a41b6fa66308b7f25c15f3",
+          "png": "entity-types/pm25/smartlife-guest/02.png",
+          "png_sha256": "ea8221c0290722e35c648f66eed303f67124015ca631d310971c0ca99efa24c9",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "pressure",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/pressure/smartlife-guest/02.xml",
+          "xml_sha256": "76619814bc05df78481b5fe59544276de7dc5ec3506cb9fe1280d22a1275e77c",
+          "png": "entity-types/pressure/smartlife-guest/02.png",
+          "png_sha256": "6314c23b50280f24b5cbaf0658f051bd6534ef2a50cc020f2786a3765b5dfc97",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "switch",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/switch/smartlife-guest/02.xml",
+          "xml_sha256": "8a3f27b1119d76ec642a0eb8853b4e81c38db7d220c1c88b07456bee3519e047",
+          "png": "entity-types/switch/smartlife-guest/02.png",
+          "png_sha256": "a2a2ea217446a9c9c924b48b49babe6987777af6a3865475326d8c8514171b12",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "temperature",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/temperature/smartlife-guest/02.xml",
+          "xml_sha256": "2217f139f5187870c5d924c021a2d9cb2551f91b742a82044c8a9a1e6a201315",
+          "png": "entity-types/temperature/smartlife-guest/02.png",
+          "png_sha256": "99bd6aa36fe5fb5f5fe9c1c44d8c9b2de16058b28933b48953b3b80680468f11",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "valve",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/valve/smartlife-guest/02.xml",
+          "xml_sha256": "c594ac491a3337ed6929b7e5d4ee935080e7697f5c8fd943fcdbbdf9d9e9ff8f",
+          "png": "entity-types/valve/smartlife-guest/02.png",
+          "png_sha256": "55ea1d0fff3fcbd453f4ac5bb3f81268f341df35a0f0a3d08a5754f1a6f69ff7",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        }
+      ]
+    },
+    {
+      "batch": "bridge7",
+      "run": 47533095696,
+      "artifact": 15940560561,
+      "zip_sha256": "0fee0c7c0c79cf6cc14b1b8297c3b125a0846c7caf8182a5ff60dbdee1e41600",
+      "observations": [
+        {
+          "profile": "climate",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/climate/smartlife-guest/02.xml",
+          "xml_sha256": "6be200adf45d029fedf73a03c6dcb41bdb1f942ea65464fabc6df73b51956a0a",
+          "png": "entity-types/climate/smartlife-guest/02.png",
+          "png_sha256": "d85b498b483540d76088e6ec7528999f6a8d9e2104f82eb9834f76c94d94a6c6",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "contact",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/contact/smartlife-guest/02.xml",
+          "xml_sha256": "a9e1f859e2d9d656a64095e63f85bf71bab25d6cc9a86fa35fdfdd88a7718957",
+          "png": "entity-types/contact/smartlife-guest/02.png",
+          "png_sha256": "761129edbbe820e61377af114ffc0a307df25ef3e4e1fc538efece6d016e46d2",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "cover",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/cover/smartlife-guest/02.xml",
+          "xml_sha256": "941c2cf66ecfe72030edc010518e4130caf260926da399f5cc5e5a32222ffa8b",
+          "png": "entity-types/cover/smartlife-guest/02.png",
+          "png_sha256": "e546bf1e4e5ea5a1551beb42a1d42c2836273fa5111e11ca6ca9ce95cb41a6f4",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "leak",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/leak/smartlife-guest/02.xml",
+          "xml_sha256": "1236ff3232027afc70de49de21a0c1adfab9e14198e5e5c20157254f73917f54",
+          "png": "entity-types/leak/smartlife-guest/02.png",
+          "png_sha256": "f4711f7b40a443d6af3c94528ebcc9d492333999558e82b0a4fabec1c426f166",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "light_rgb",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/light_rgb/smartlife-guest/03.xml",
+          "xml_sha256": "f683ea00bb16a0c033a5c0bb4b25eb513fdc36454dcd1af95eb64790bcbc847f",
+          "png": "entity-types/light_rgb/smartlife-guest/03.png",
+          "png_sha256": "30792fe940d66e58814dcd6de75f0fcb9375f6056433faeb0a2b997c0d974f7e",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "motion",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/motion/smartlife-guest/02.xml",
+          "xml_sha256": "e2f573f59be7bb00bfdad9074d635462404dbba7fc4978a3a1e1888f7671d68f",
+          "png": "entity-types/motion/smartlife-guest/02.png",
+          "png_sha256": "12086560f45827c0781ee9471e0fc1a9aa7df211951fb1dbd7d479e571a3c2eb",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "presence",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/presence/smartlife-guest/02.xml",
+          "xml_sha256": "7331b13e2f32183c5fd1f3f226a826ff0892d9c8ac2dfce1ea671bc96546280a",
+          "png": "entity-types/presence/smartlife-guest/02.png",
+          "png_sha256": "e6cf72701eb778957bdbfbffee5b795dc801fc1ffcb268a65eff215d7a578adb",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        }
+      ]
+    },
+    {
+      "batch": "target7-retry",
+      "run": 47539317439,
+      "artifact": 15941623021,
+      "zip_sha256": "5a89e5be665b139fb31ee20eb008f84de7ac3f5e17aaf1b7fdabe13cb94958a1",
+      "observations": [
+        {
+          "profile": "fan",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/fan/smartlife-guest/02.xml",
+          "xml_sha256": "b1fcba2e471087ca96953ef3240f1af90b8c3c4bbf39e8d4df6363537b8f5109",
+          "png": "entity-types/fan/smartlife-guest/02.png",
+          "png_sha256": "944e2f335ba315efab84648795953b81c48f4d078d1b44415498bbda7c080fab",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "humidifier",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/humidifier/smartlife-guest/02.xml",
+          "xml_sha256": "c954689547ae71e110a89bd00ad701355101073ab559a2b638abe36745f565b2",
+          "png": "entity-types/humidifier/smartlife-guest/02.png",
+          "png_sha256": "75879d4998f5e3831bdfcea64eea1df6086ca86d1792df8f7129055230e01bad",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "illuminance",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/illuminance/smartlife-guest/02.xml",
+          "xml_sha256": "ff75e515680a6a9ba73c2c830ebb506150d5dd7ff951f5ed9baf176eaea2b1ed",
+          "png": "entity-types/illuminance/smartlife-guest/02.png",
+          "png_sha256": "264906e0a3d85d42f60d3f5664d5de4f52d61243e5193d0c1019bd047b54034d",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "light_dimmable",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/light_dimmable/smartlife-guest/02.xml",
+          "xml_sha256": "069f5209a366279f5f5882216a74fe8ab30cb487596db3c067fb9d32d739e2d9",
+          "png": "entity-types/light_dimmable/smartlife-guest/02.png",
+          "png_sha256": "f5292a0268853f11a27bb10c66891a50355ced65d1ba8516c09f86da9f0ccde0",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "lock",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/lock/smartlife-guest/02.xml",
+          "xml_sha256": "5bd3b225470c8e1450fc303b7e1099d470599c382a68a4ce66dff5b41de82d34",
+          "png": "entity-types/lock/smartlife-guest/02.png",
+          "png_sha256": "2834e0fd8a8c12cb16a31fc518c78fc80562fc6ebaa78dd221ed55bee0e3b5db",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "switch",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/switch/smartlife-guest/03.xml",
+          "xml_sha256": "788308f9017510556c4ad5e4e0cb5af300ea2918f2e0186e22d233e64ef32d7d",
+          "png": "entity-types/switch/smartlife-guest/03.png",
+          "png_sha256": "2a8eed80f1730e18e2a996f71f0407b2731993c3e78ffb03c8b8f2989d934f78",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "temperature",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/temperature/smartlife-guest/02.xml",
+          "xml_sha256": "8440fcf8acd387268344839f97e05bb7cec5c70ce6d1d565d93d0ce033f157d0",
+          "png": "entity-types/temperature/smartlife-guest/02.png",
+          "png_sha256": "8e11d89958598d852c7ce649fbc44320f0a9fdc62b1dc4fd172c898997cdfbc6",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        }
+      ]
+    }
+  ],
+  "visual_review": "Seven representative country crops from actual source PNGs directly reviewed; every XML/PNG hash listed.",
+  "correction": "Earlier selected reports/documents incorrectly reused USA globally. Preserve original raw artifacts and Git history; corrected selected current reports to Canada. 9b was United States of America; its pre-App network failure versus Canada13 is confounded by region and changed preflight. Bridge7 versus 9a/7c share Canada; topology alone still not proven root cause.",
+  "not_observed": [
+    {
+      "run": 47536864807,
+      "reason": "Stopped before actual App; no onboarding country assumed."
+    }
+  ]
+}

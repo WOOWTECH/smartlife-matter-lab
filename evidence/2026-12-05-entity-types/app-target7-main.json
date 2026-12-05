@@ -1,0 +1,2185 @@
+{
+  "schema_version": 1,
+  "status": "ACTUAL_APP_IMAGE_AND_HA_CAUSALITY_REVIEW_COMPLETE_RAW_CI_UNCHANGED",
+  "scope": {
+    "profiles": [
+      "switch",
+      "lock",
+      "humidifier"
+    ],
+    "topology": "standalone",
+    "app": "Smart Life7.2.3",
+    "android_api": 35,
+    "guest_country_observed": "Canada",
+    "country_provenance": "onboarding-region-audit.json",
+    "ha_core": "2026.9.1",
+    "hub": "RiDDiX2.1.0",
+    "physical_devices": false,
+    "personal_account_login": false
+  },
+  "run": {
+    "id": 47539317439,
+    "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65"
+  },
+  "artifact": {
+    "id": 15941623021,
+    "zip_sha256": "5a89e5be665b139fb31ee20eb008f84de7ac3f5e17aaf1b7fdabe13cb94958a1",
+    "bytes": 23188566
+  },
+  "batch_source_sha256": "caaf8623985f74ac084dc57de6151fca96e2a8b0a54e2af80f7af0fe79a09006",
+  "integrity": {
+    "all_seven_declared_hashes_verified": 404,
+    "assigned_three_independently_rechecked": 185,
+    "assigned_cleanup_count": 3,
+    "integrity_audit_sha256": "329ced0bb3bbdbd7f4e67fd1b928e64e032bb2777e142fb2fd910886e5ba7034"
+  },
+  "profiles": [
+    {
+      "profile": "switch",
+      "result": "BASIC_ON_OFF_BIDIRECTIONAL_PASS",
+      "app_to_ha": "Two visible Power taps cause off→on→off, two stable HA samples each, no HA API writes.",
+      "ha_to_app": "HA on/off separately; Power On turquoise and Power Off grey in both10/30-second actual frames.",
+      "full_profile_pass": true,
+      "scope": "Basic on/off only; no10-cycle reliability/restart/race/hardware claim.",
+      "pairing_confirmed": true,
+      "declared_hashes_verified": 65,
+      "cleanup_verified": true,
+      "raw_app_status": "FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "functional_source_sha256": "3ab70db73f28aa3bf3a6cc25fe4e3468d62aa7abd592edd30de04113804eea14",
+      "guest_report_source_sha256": "aedf37f99b15d4725c4528a9478eee755415e78d7e5af299f984b3bcbf168216",
+      "cleanup_source_sha256": "73e6585feb62091c32864b3d17d73624dfae09963c8b3b1ff3ee91a4a368334e",
+      "final_snapshot": {
+        "at": 1796486751.9454663,
+        "fabric_count": 1,
+        "bridge_status": "running",
+        "commissioned": true,
+        "ha_state": "off",
+        "brightness": null,
+        "friendly_name": null,
+        "entity_id": "switch.lab_plug",
+        "ha_attributes": {}
+      },
+      "checks": [
+        {
+          "name": "app_power_on",
+          "before_capture": "16",
+          "before": {
+            "at": 1796486675.5858848,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": null,
+            "entity_id": "switch.lab_plug",
+            "ha_attributes": {}
+          },
+          "ha_api_write": false,
+          "target": {
+            "point": [
+              542,
+              2206
+            ],
+            "method": "reviewed_visible_switch_Power_glyph",
+            "label": "",
+            "bounds": [
+              504,
+              2168,
+              580,
+              2244
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796486675.9184728,
+          "ha_observations": [
+            {
+              "at": 1796486675.9512737,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "switch.lab_plug",
+              "ha_attributes": {}
+            },
+            {
+              "at": 1796486676.9553404,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "switch.lab_plug",
+              "ha_attributes": {}
+            },
+            {
+              "at": 1796486677.9592452,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "switch.lab_plug",
+              "ha_attributes": {}
+            }
+          ],
+          "tap_returned_at": 1796486675.9462602,
+          "status": "PASS_HA_TRANSITION",
+          "after_capture": "17",
+          "after": {
+            "at": 1796486680.4981608,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "friendly_name": null,
+            "entity_id": "switch.lab_plug",
+            "ha_attributes": {}
+          },
+          "after_image_sha256": "1b5604b5c37f7ac9bfbe573cb7f6f672447544a567edcd861aff19ea1b01644e"
+        },
+        {
+          "name": "app_power_off",
+          "before_capture": "18",
+          "before": {
+            "at": 1796486681.2807605,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "friendly_name": null,
+            "entity_id": "switch.lab_plug",
+            "ha_attributes": {}
+          },
+          "ha_api_write": false,
+          "target": {
+            "point": [
+              542,
+              2206
+            ],
+            "method": "reviewed_visible_switch_Power_glyph",
+            "label": "",
+            "bounds": [
+              504,
+              2168,
+              580,
+              2244
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796486681.5194662,
+          "ha_observations": [
+            {
+              "at": 1796486681.5515003,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "switch.lab_plug",
+              "ha_attributes": {}
+            },
+            {
+              "at": 1796486682.5557282,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "switch.lab_plug",
+              "ha_attributes": {}
+            },
+            {
+              "at": 1796486683.5592873,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "switch.lab_plug",
+              "ha_attributes": {}
+            }
+          ],
+          "tap_returned_at": 1796486681.5480618,
+          "status": "PASS_HA_TRANSITION",
+          "after_capture": "19",
+          "after": {
+            "at": 1796486686.0207875,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": null,
+            "entity_id": "switch.lab_plug",
+            "ha_attributes": {}
+          },
+          "after_image_sha256": "34a8fce3ba0d8b905c33d4069aa0e5c7debf7ec8a0fcf5ca4f6d9dccf9f6f9a8"
+        },
+        {
+          "name": "ha_to_app_switch.turn_on",
+          "direction": "ha_to_app",
+          "ha_service": "switch.turn_on",
+          "body": {},
+          "started_at": 1796486686.2589016,
+          "app_inputs": 0,
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "captures": [
+            {
+              "capture": "20",
+              "labels": [
+                "pages/home/index",
+                "TEST_PRODUCT",
+                "Power On",
+                "",
+                "Power"
+              ],
+              "snapshot": {
+                "at": 1796486697.8118389,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "on",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "switch.lab_plug",
+                "ha_attributes": {}
+              },
+              "image_sha256": "8adc6592611c473aa3b630bfdb899663a20c8948cf61cd6f3a4b3397442c3da2",
+              "seconds_after_ha_stable": 10.796
+            },
+            {
+              "capture": "21",
+              "labels": [
+                "pages/home/index",
+                "TEST_PRODUCT",
+                "Power On",
+                "",
+                "Power"
+              ],
+              "snapshot": {
+                "at": 1796486717.7370403,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "on",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "switch.lab_plug",
+                "ha_attributes": {}
+              },
+              "image_sha256": "6b23078449b01e091b163c25ac51efae207bbcc92378cb6d7a8361b90a66a716",
+              "seconds_after_ha_stable": 30.692
+            }
+          ],
+          "before": {
+            "at": 1796486686.2623928,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": null,
+            "entity_id": "switch.lab_plug",
+            "ha_attributes": {}
+          },
+          "ha_observations": [
+            {
+              "at": 1796486686.2676306,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "switch.lab_plug",
+              "ha_attributes": {}
+            },
+            {
+              "at": 1796486687.272005,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "switch.lab_plug",
+              "ha_attributes": {}
+            }
+          ],
+          "ha_service_transition": "PASS"
+        },
+        {
+          "name": "ha_to_app_switch.turn_off",
+          "direction": "ha_to_app",
+          "ha_service": "switch.turn_off",
+          "body": {},
+          "started_at": 1796486717.9646292,
+          "app_inputs": 0,
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "captures": [
+            {
+              "capture": "22",
+              "labels": [
+                "pages/home/index",
+                "TEST_PRODUCT",
+                "Power Off",
+                "",
+                "Power"
+              ],
+              "snapshot": {
+                "at": 1796486729.4647326,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "switch.lab_plug",
+                "ha_attributes": {}
+              },
+              "image_sha256": "5172c7dc7d12ca5fe0407605e0e1acc88dc76c35854d0c35de60cf796182303a",
+              "seconds_after_ha_stable": 10.709
+            },
+            {
+              "capture": "23",
+              "labels": [
+                "pages/home/index",
+                "TEST_PRODUCT",
+                "Power Off",
+                "",
+                "Power"
+              ],
+              "snapshot": {
+                "at": 1796486749.4975212,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "switch.lab_plug",
+                "ha_attributes": {}
+              },
+              "image_sha256": "5172c7dc7d12ca5fe0407605e0e1acc88dc76c35854d0c35de60cf796182303a",
+              "seconds_after_ha_stable": 30.745
+            }
+          ],
+          "before": {
+            "at": 1796486717.9678957,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "friendly_name": null,
+            "entity_id": "switch.lab_plug",
+            "ha_attributes": {}
+          },
+          "ha_observations": [
+            {
+              "at": 1796486717.9717174,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "switch.lab_plug",
+              "ha_attributes": {}
+            },
+            {
+              "at": 1796486718.9753437,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "switch.lab_plug",
+              "ha_attributes": {}
+            }
+          ],
+          "ha_service_transition": "PASS"
+        }
+      ],
+      "visual_review_frames": [
+        {
+          "capture": "03",
+          "png_sha256": "2a8eed80f1730e18e2a996f71f0407b2731993c3e78ffb03c8b8f2989d934f78",
+          "xml_sha256": "788308f9017510556c4ad5e4e0cb5af300ea2918f2e0186e22d233e64ef32d7d",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "16",
+          "png_sha256": "34a8fce3ba0d8b905c33d4069aa0e5c7debf7ec8a0fcf5ca4f6d9dccf9f6f9a8",
+          "xml_sha256": "f3d2dc17ee904e1137a80ea3cf6928e19ecb87afbe1adb5516455b332673fc3b",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "17",
+          "png_sha256": "1b5604b5c37f7ac9bfbe573cb7f6f672447544a567edcd861aff19ea1b01644e",
+          "xml_sha256": "cd09e16bf701a699ee8161dc936b7e0dd11a6852d5e751f5f8341e29d26fbcb9",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "19",
+          "png_sha256": "34a8fce3ba0d8b905c33d4069aa0e5c7debf7ec8a0fcf5ca4f6d9dccf9f6f9a8",
+          "xml_sha256": "299796ff6778fe715b7269eb46ada3f22a3ab9fdff7a4e1048d6bb0efec7bdb7",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "20",
+          "png_sha256": "8adc6592611c473aa3b630bfdb899663a20c8948cf61cd6f3a4b3397442c3da2",
+          "xml_sha256": "728c28b689506038cdc407ace04317f2215f9b8dee647df8d7b6de75fa51d70b",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "21",
+          "png_sha256": "6b23078449b01e091b163c25ac51efae207bbcc92378cb6d7a8361b90a66a716",
+          "xml_sha256": "80b8db348fa4093cb41d4e5a8de644022c4a86aae36a5713fc14e004bcd07f53",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "22",
+          "png_sha256": "5172c7dc7d12ca5fe0407605e0e1acc88dc76c35854d0c35de60cf796182303a",
+          "xml_sha256": "7377edc402591e4f13401ce476ed7f110354e10b48442d3688eb9d6649f6170b",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "23",
+          "png_sha256": "5172c7dc7d12ca5fe0407605e0e1acc88dc76c35854d0c35de60cf796182303a",
+          "xml_sha256": "cc56b35f58394292755c81154cd3b36368f54258dd425817656e62f57ac382b0",
+          "review": "actual PNG directly viewed"
+        }
+      ],
+      "udp_windows": [
+        {
+          "check": "app_power_on",
+          "start": 1796486675.9184728,
+          "end": 1796486680.4981608,
+          "target_udp_headers": 8
+        },
+        {
+          "check": "app_power_off",
+          "start": 1796486681.5194662,
+          "end": 1796486686.0207875,
+          "target_udp_headers": 8
+        },
+        {
+          "check": "ha_to_app_switch.turn_on",
+          "start": 1796486686.2589016,
+          "end": 1796486717.7370403,
+          "target_udp_headers": 3
+        },
+        {
+          "check": "ha_to_app_switch.turn_off",
+          "start": 1796486717.9646292,
+          "end": 1796486749.4975212,
+          "target_udp_headers": 6
+        }
+      ],
+      "capture_status": {
+        "capture_started": true,
+        "packets_captured": 130,
+        "packets_dropped_by_kernel": 0
+      }
+    },
+    {
+      "profile": "lock",
+      "result": "PARTIAL_UNLOCK_UNLATCH_OBSERVED_LOCK_TIMEOUT",
+      "app_to_ha": "Visible Unlock causes locked→open (unlatch), not unlocked. Visible Lock then leaves HAopen for30s: FAIL_TIMEOUT_30S.",
+      "visual": "Lock remains highlighted in14/15/16/17, including after HAopen.",
+      "ha_to_app": "NOT_RUN_AFTER_LOCK_COMMAND_FAILURE",
+      "full_profile_pass": false,
+      "scope": "No retry, no HA write to force command success. Cannot claim working lock/unlock or label whole type unsupported.",
+      "pairing_confirmed": true,
+      "declared_hashes_verified": 53,
+      "cleanup_verified": true,
+      "raw_app_status": "FAIL_OR_REVIEW_REQUIRED",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "functional_source_sha256": "cbee3c1051ab804da5248c2f88006668ed83cabadbc0c5c4ccb7a224599b731c",
+      "guest_report_source_sha256": "43de6c42d295730f711004a5c9b903b50235acf80e06b303ff005a3be0b33551",
+      "cleanup_source_sha256": "73e6585feb62091c32864b3d17d73624dfae09963c8b3b1ff3ee91a4a368334e",
+      "final_snapshot": {
+        "at": 1796486914.5748415,
+        "fabric_count": 1,
+        "bridge_status": "running",
+        "commissioned": true,
+        "ha_state": "open",
+        "brightness": null,
+        "friendly_name": "Lab Lock",
+        "entity_id": "lock.lab_lock",
+        "ha_attributes": {
+          "friendly_name": "Lab Lock",
+          "supported_features": 1
+        }
+      },
+      "checks": [
+        {
+          "name": "app_unlock_or_unlatch",
+          "before_capture": "14",
+          "before": {
+            "at": 1796486871.82323,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "locked",
+            "brightness": null,
+            "friendly_name": "Lab Lock",
+            "entity_id": "lock.lab_lock",
+            "ha_attributes": {
+              "friendly_name": "Lab Lock",
+              "supported_features": 1
+            }
+          },
+          "ha_api_write": false,
+          "target": {
+            "point": [
+              776,
+              757
+            ],
+            "method": "reviewed_native_Lock_Status_Unlock",
+            "label": "Unlock",
+            "bounds": [
+              553,
+              721,
+              1000,
+              794
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796486872.0358555,
+          "ha_observations": [
+            {
+              "at": 1796486872.0647025,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "locked",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486873.0684047,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "opening",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486874.072652,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "opening",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486875.0766675,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486876.0807166,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            }
+          ],
+          "tap_returned_at": 1796486872.0612166,
+          "status": "PASS_HA_TRANSITION",
+          "after_capture": "15",
+          "after": {
+            "at": 1796486878.6124716,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "open",
+            "brightness": null,
+            "friendly_name": "Lab Lock",
+            "entity_id": "lock.lab_lock",
+            "ha_attributes": {
+              "friendly_name": "Lab Lock",
+              "supported_features": 1
+            }
+          },
+          "after_image_sha256": "8f6a5109edddef248df5f56553ebcb91c3838dc7967a5e406097a1c15ce97ddb"
+        },
+        {
+          "name": "app_lock",
+          "before_capture": "16",
+          "before": {
+            "at": 1796486879.3191917,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "open",
+            "brightness": null,
+            "friendly_name": "Lab Lock",
+            "entity_id": "lock.lab_lock",
+            "ha_attributes": {
+              "friendly_name": "Lab Lock",
+              "supported_features": 1
+            }
+          },
+          "ha_api_write": false,
+          "target": {
+            "point": [
+              311,
+              757
+            ],
+            "method": "reviewed_native_Lock_Status_Lock",
+            "label": "Lock",
+            "bounds": [
+              88,
+              721,
+              535,
+              794
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796486879.5456731,
+          "ha_observations": [
+            {
+              "at": 1796486879.5864964,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486880.5907562,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486881.5945842,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486882.5988545,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486883.6024203,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486884.6065059,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486885.6103451,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486886.6141067,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486887.6183376,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486888.6219172,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486889.626147,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486890.6299238,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486891.634197,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486892.6379364,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486893.6416168,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486894.6453207,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486895.6492083,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486896.6533403,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486897.6573982,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486898.6611478,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486899.6649494,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486900.6691751,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486901.6734297,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486902.6771111,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486903.6809237,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486904.6846683,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486905.688752,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486906.6925232,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486907.6963432,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796486908.7005062,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "open",
+              "brightness": null,
+              "friendly_name": "Lab Lock",
+              "entity_id": "lock.lab_lock",
+              "ha_attributes": {
+                "friendly_name": "Lab Lock",
+                "supported_features": 1
+              }
+            }
+          ],
+          "tap_returned_at": 1796486879.582745,
+          "status": "FAIL_TIMEOUT_30S",
+          "after_capture": "17",
+          "after": {
+            "at": 1796486912.0873232,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "open",
+            "brightness": null,
+            "friendly_name": "Lab Lock",
+            "entity_id": "lock.lab_lock",
+            "ha_attributes": {
+              "friendly_name": "Lab Lock",
+              "supported_features": 1
+            }
+          },
+          "after_image_sha256": "14157e4e6e2b10e1798b0ba0ac39a8b76159a3c614fd5588120cd6780fef77c1"
+        }
+      ],
+      "visual_review_frames": [
+        {
+          "capture": "02",
+          "png_sha256": "2834e0fd8a8c12cb16a31fc518c78fc80562fc6ebaa78dd221ed55bee0e3b5db",
+          "xml_sha256": "5bd3b225470c8e1450fc303b7e1099d470599c382a68a4ce66dff5b41de82d34",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "14",
+          "png_sha256": "8f6a5109edddef248df5f56553ebcb91c3838dc7967a5e406097a1c15ce97ddb",
+          "xml_sha256": "93c067ef637563c9f4935cb93c0f41f9cf4776c6899c13fc42f4bb2ea930f278",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "15",
+          "png_sha256": "8f6a5109edddef248df5f56553ebcb91c3838dc7967a5e406097a1c15ce97ddb",
+          "xml_sha256": "975ade13fc510ac411cb0800db66407f1e693aeaab48b167355213d401c2509d",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "16",
+          "png_sha256": "8f6a5109edddef248df5f56553ebcb91c3838dc7967a5e406097a1c15ce97ddb",
+          "xml_sha256": "8708251d9e903a66414bd9c9e289e3ff71a099e27c8b9d56b4237fb81e0cf660",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "17",
+          "png_sha256": "14157e4e6e2b10e1798b0ba0ac39a8b76159a3c614fd5588120cd6780fef77c1",
+          "xml_sha256": "51e9e76b57bf7d939246fa756efb797b2c3f93aeca555d36de26429506358c87",
+          "review": "actual PNG directly viewed"
+        }
+      ],
+      "udp_windows": [
+        {
+          "check": "app_unlock_or_unlatch",
+          "start": 1796486872.0358555,
+          "end": 1796486878.6124716,
+          "target_udp_headers": 5
+        },
+        {
+          "check": "app_lock",
+          "start": 1796486879.5456731,
+          "end": 1796486912.0873232,
+          "target_udp_headers": 0
+        }
+      ],
+      "capture_status": {
+        "capture_started": true,
+        "packets_captured": 94,
+        "packets_dropped_by_kernel": 0
+      }
+    },
+    {
+      "profile": "humidifier",
+      "result": "PARTIAL_POWER_AND_REVERSE_NUMBERS_MODE_INCONSISTENT",
+      "app_to_ha": "Fan Mode Low causes off→on and target humidity40→33; Fan Mode Off causes on→off. Zero HA writes during App commands.",
+      "app_humidity_setpoint": "NOT_TESTED_CONTROL_NOT_IDENTIFIED; no independent humidity control identified.",
+      "ha_to_app": "On with humidity33 shows Speed Setting/Current Speed33; HAhumidity60 shows60; off shows0. All in10/30s frames. Fan Mode staysOff, including HAon33/on60.",
+      "mapping": "Displayed Current Speed33/60 follows target humidity, not ambient current_humidity35. Do not call these ambient humidity readings.",
+      "full_profile_pass": false,
+      "scope": "Known FanControl mapping; power and numeric evidence is partial, mode inconsistency remains.",
+      "pairing_confirmed": true,
+      "declared_hashes_verified": 67,
+      "cleanup_verified": true,
+      "raw_app_status": "PARTIAL_CONTROLS_REQUIRE_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "functional_source_sha256": "eb8af974e6fc83e52f6856a2c09fa56b8ae326f79ca7f5e0ba8af5b05617e6a2",
+      "guest_report_source_sha256": "507099af6079810809ebee65997a9669bab9f1f64f582bb35d99652ca0de9705",
+      "cleanup_source_sha256": "73e6585feb62091c32864b3d17d73624dfae09963c8b3b1ff3ee91a4a368334e",
+      "final_snapshot": {
+        "at": 1796487135.8957994,
+        "fabric_count": 1,
+        "bridge_status": "running",
+        "commissioned": true,
+        "ha_state": "off",
+        "brightness": null,
+        "friendly_name": "Lab Humidifier",
+        "entity_id": "humidifier.lab_humidifier",
+        "ha_attributes": {
+          "min_humidity": 0,
+          "max_humidity": 100,
+          "available_modes": [
+            "normal",
+            "auto"
+          ],
+          "current_humidity": 35,
+          "humidity": 60,
+          "mode": "normal",
+          "device_class": "humidifier",
+          "friendly_name": "Lab Humidifier",
+          "supported_features": 1
+        }
+      },
+      "checks": [
+        {
+          "name": "app_power_on",
+          "before_capture": "14",
+          "before": {
+            "at": 1796487027.7004645,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": "Lab Humidifier",
+            "entity_id": "humidifier.lab_humidifier",
+            "ha_attributes": {
+              "min_humidity": 0,
+              "max_humidity": 100,
+              "available_modes": [
+                "normal",
+                "auto"
+              ],
+              "current_humidity": 35,
+              "humidity": 40,
+              "mode": "normal",
+              "device_class": "humidifier",
+              "friendly_name": "Lab Humidifier",
+              "supported_features": 1
+            }
+          },
+          "ha_api_write": false,
+          "target": {
+            "point": [
+              537,
+              750
+            ],
+            "method": "reviewed_native_Fan_Mode_Low",
+            "label": "Low",
+            "bounds": [
+              393,
+              704,
+              681,
+              796
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796487027.9114206,
+          "ha_observations": [
+            {
+              "at": 1796487027.937376,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": "Lab Humidifier",
+              "entity_id": "humidifier.lab_humidifier",
+              "ha_attributes": {
+                "min_humidity": 0,
+                "max_humidity": 100,
+                "available_modes": [
+                  "normal",
+                  "auto"
+                ],
+                "current_humidity": 35,
+                "humidity": 40,
+                "mode": "normal",
+                "device_class": "humidifier",
+                "friendly_name": "Lab Humidifier",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796487028.9415464,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "friendly_name": "Lab Humidifier",
+              "entity_id": "humidifier.lab_humidifier",
+              "ha_attributes": {
+                "min_humidity": 0,
+                "max_humidity": 100,
+                "available_modes": [
+                  "normal",
+                  "auto"
+                ],
+                "current_humidity": 35,
+                "humidity": 33,
+                "mode": "normal",
+                "device_class": "humidifier",
+                "friendly_name": "Lab Humidifier",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796487029.9453466,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "friendly_name": "Lab Humidifier",
+              "entity_id": "humidifier.lab_humidifier",
+              "ha_attributes": {
+                "min_humidity": 0,
+                "max_humidity": 100,
+                "available_modes": [
+                  "normal",
+                  "auto"
+                ],
+                "current_humidity": 35,
+                "humidity": 33,
+                "mode": "normal",
+                "device_class": "humidifier",
+                "friendly_name": "Lab Humidifier",
+                "supported_features": 1
+              }
+            }
+          ],
+          "tap_returned_at": 1796487027.9337108,
+          "status": "PASS_HA_TRANSITION",
+          "after_capture": "15",
+          "after": {
+            "at": 1796487032.429727,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "friendly_name": "Lab Humidifier",
+            "entity_id": "humidifier.lab_humidifier",
+            "ha_attributes": {
+              "min_humidity": 0,
+              "max_humidity": 100,
+              "available_modes": [
+                "normal",
+                "auto"
+              ],
+              "current_humidity": 35,
+              "humidity": 33,
+              "mode": "normal",
+              "device_class": "humidifier",
+              "friendly_name": "Lab Humidifier",
+              "supported_features": 1
+            }
+          },
+          "after_image_sha256": "7c3f4baa7d82ac28145b560939b918537e6205ecc4e559697e8d960163159c4d"
+        },
+        {
+          "name": "app_humidity_increase",
+          "before_capture": "16",
+          "before": {
+            "at": 1796487033.060043,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "friendly_name": "Lab Humidifier",
+            "entity_id": "humidifier.lab_humidifier",
+            "ha_attributes": {
+              "min_humidity": 0,
+              "max_humidity": 100,
+              "available_modes": [
+                "normal",
+                "auto"
+              ],
+              "current_humidity": 35,
+              "humidity": 33,
+              "mode": "normal",
+              "device_class": "humidifier",
+              "friendly_name": "Lab Humidifier",
+              "supported_features": 1
+            }
+          },
+          "ha_api_write": false,
+          "status": "NOT_TESTED_CONTROL_NOT_IDENTIFIED"
+        },
+        {
+          "name": "app_power_off",
+          "before_capture": "17",
+          "before": {
+            "at": 1796487033.6910536,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "friendly_name": "Lab Humidifier",
+            "entity_id": "humidifier.lab_humidifier",
+            "ha_attributes": {
+              "min_humidity": 0,
+              "max_humidity": 100,
+              "available_modes": [
+                "normal",
+                "auto"
+              ],
+              "current_humidity": 35,
+              "humidity": 33,
+              "mode": "normal",
+              "device_class": "humidifier",
+              "friendly_name": "Lab Humidifier",
+              "supported_features": 1
+            }
+          },
+          "ha_api_write": false,
+          "target": {
+            "point": [
+              213,
+              750
+            ],
+            "method": "reviewed_native_Fan_Mode_Off",
+            "label": "Off",
+            "bounds": [
+              70,
+              704,
+              357,
+              796
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796487033.90758,
+          "ha_observations": [
+            {
+              "at": 1796487033.9354842,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "friendly_name": "Lab Humidifier",
+              "entity_id": "humidifier.lab_humidifier",
+              "ha_attributes": {
+                "min_humidity": 0,
+                "max_humidity": 100,
+                "available_modes": [
+                  "normal",
+                  "auto"
+                ],
+                "current_humidity": 35,
+                "humidity": 33,
+                "mode": "normal",
+                "device_class": "humidifier",
+                "friendly_name": "Lab Humidifier",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796487034.9395447,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": "Lab Humidifier",
+              "entity_id": "humidifier.lab_humidifier",
+              "ha_attributes": {
+                "min_humidity": 0,
+                "max_humidity": 100,
+                "available_modes": [
+                  "normal",
+                  "auto"
+                ],
+                "current_humidity": 35,
+                "humidity": 33,
+                "mode": "normal",
+                "device_class": "humidifier",
+                "friendly_name": "Lab Humidifier",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796487035.9434917,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": "Lab Humidifier",
+              "entity_id": "humidifier.lab_humidifier",
+              "ha_attributes": {
+                "min_humidity": 0,
+                "max_humidity": 100,
+                "available_modes": [
+                  "normal",
+                  "auto"
+                ],
+                "current_humidity": 35,
+                "humidity": 33,
+                "mode": "normal",
+                "device_class": "humidifier",
+                "friendly_name": "Lab Humidifier",
+                "supported_features": 1
+              }
+            }
+          ],
+          "tap_returned_at": 1796487033.9311895,
+          "status": "PASS_HA_TRANSITION",
+          "after_capture": "18",
+          "after": {
+            "at": 1796487038.419086,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": "Lab Humidifier",
+            "entity_id": "humidifier.lab_humidifier",
+            "ha_attributes": {
+              "min_humidity": 0,
+              "max_humidity": 100,
+              "available_modes": [
+                "normal",
+                "auto"
+              ],
+              "current_humidity": 35,
+              "humidity": 33,
+              "mode": "normal",
+              "device_class": "humidifier",
+              "friendly_name": "Lab Humidifier",
+              "supported_features": 1
+            }
+          },
+          "after_image_sha256": "ce034146ae3a0fcb98166add055d8a29f0e0a26b8feca9046b670a8d285ca96f"
+        },
+        {
+          "name": "ha_to_app_humidifier.turn_on",
+          "direction": "ha_to_app",
+          "ha_service": "humidifier.turn_on",
+          "body": {},
+          "started_at": 1796487038.6288836,
+          "app_inputs": 0,
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "captures": [
+            {
+              "capture": "19",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "TEST_PRODUCT",
+                "TopBar_Btn_RightItem",
+                "",
+                "Fan Mode",
+                "Off",
+                "Low",
+                "Middle",
+                "High",
+                "Automatic",
+                "Speed Setting",
+                "33",
+                "Current Speed"
+              ],
+              "snapshot": {
+                "at": 1796487050.0487578,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "on",
+                "brightness": null,
+                "friendly_name": "Lab Humidifier",
+                "entity_id": "humidifier.lab_humidifier",
+                "ha_attributes": {
+                  "min_humidity": 0,
+                  "max_humidity": 100,
+                  "available_modes": [
+                    "normal",
+                    "auto"
+                  ],
+                  "current_humidity": 35,
+                  "humidity": 33,
+                  "mode": "normal",
+                  "device_class": "humidifier",
+                  "friendly_name": "Lab Humidifier",
+                  "supported_features": 1
+                }
+              },
+              "image_sha256": "913d5069edc2c6c18bfdcbca90a12965ad65a2decdc3d4752c558c5ff0a5765a",
+              "seconds_after_ha_stable": 10.621
+            },
+            {
+              "capture": "20",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "TEST_PRODUCT",
+                "TopBar_Btn_RightItem",
+                "",
+                "Fan Mode",
+                "Off",
+                "Low",
+                "Middle",
+                "High",
+                "Automatic",
+                "Speed Setting",
+                "33",
+                "Current Speed"
+              ],
+              "snapshot": {
+                "at": 1796487070.0452087,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "on",
+                "brightness": null,
+                "friendly_name": "Lab Humidifier",
+                "entity_id": "humidifier.lab_humidifier",
+                "ha_attributes": {
+                  "min_humidity": 0,
+                  "max_humidity": 100,
+                  "available_modes": [
+                    "normal",
+                    "auto"
+                  ],
+                  "current_humidity": 35,
+                  "humidity": 33,
+                  "mode": "normal",
+                  "device_class": "humidifier",
+                  "friendly_name": "Lab Humidifier",
+                  "supported_features": 1
+                }
+              },
+              "image_sha256": "f95403b19ffb58fb70918da5c14c7b06bce9095132696a62cb2dfa051311b390",
+              "seconds_after_ha_stable": 30.619
+            }
+          ],
+          "before": {
+            "at": 1796487038.6319897,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": "Lab Humidifier",
+            "entity_id": "humidifier.lab_humidifier",
+            "ha_attributes": {
+              "min_humidity": 0,
+              "max_humidity": 100,
+              "available_modes": [
+                "normal",
+                "auto"
+              ],
+              "current_humidity": 35,
+              "humidity": 33,
+              "mode": "normal",
+              "device_class": "humidifier",
+              "friendly_name": "Lab Humidifier",
+              "supported_features": 1
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796487038.63676,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "friendly_name": "Lab Humidifier",
+              "entity_id": "humidifier.lab_humidifier",
+              "ha_attributes": {
+                "min_humidity": 0,
+                "max_humidity": 100,
+                "available_modes": [
+                  "normal",
+                  "auto"
+                ],
+                "current_humidity": 35,
+                "humidity": 33,
+                "mode": "normal",
+                "device_class": "humidifier",
+                "friendly_name": "Lab Humidifier",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796487039.6403322,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "friendly_name": "Lab Humidifier",
+              "entity_id": "humidifier.lab_humidifier",
+              "ha_attributes": {
+                "min_humidity": 0,
+                "max_humidity": 100,
+                "available_modes": [
+                  "normal",
+                  "auto"
+                ],
+                "current_humidity": 35,
+                "humidity": 33,
+                "mode": "normal",
+                "device_class": "humidifier",
+                "friendly_name": "Lab Humidifier",
+                "supported_features": 1
+              }
+            }
+          ],
+          "ha_service_transition": "PASS"
+        },
+        {
+          "name": "ha_to_app_humidifier.set_humidity",
+          "direction": "ha_to_app",
+          "ha_service": "humidifier.set_humidity",
+          "body": {
+            "humidity": 60
+          },
+          "started_at": 1796487070.2602742,
+          "app_inputs": 0,
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "captures": [
+            {
+              "capture": "21",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "TEST_PRODUCT",
+                "TopBar_Btn_RightItem",
+                "",
+                "Fan Mode",
+                "Off",
+                "Low",
+                "Middle",
+                "High",
+                "Automatic",
+                "Speed Setting",
+                "60",
+                "Current Speed"
+              ],
+              "snapshot": {
+                "at": 1796487081.7436848,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "on",
+                "brightness": null,
+                "friendly_name": "Lab Humidifier",
+                "entity_id": "humidifier.lab_humidifier",
+                "ha_attributes": {
+                  "min_humidity": 0,
+                  "max_humidity": 100,
+                  "available_modes": [
+                    "normal",
+                    "auto"
+                  ],
+                  "current_humidity": 35,
+                  "humidity": 60,
+                  "mode": "normal",
+                  "device_class": "humidifier",
+                  "friendly_name": "Lab Humidifier",
+                  "supported_features": 1
+                }
+              },
+              "image_sha256": "b6240c604dc18ef0930a215d9a2429d07f994c822a2056e0ce8783ae23962b6c",
+              "seconds_after_ha_stable": 10.682
+            },
+            {
+              "capture": "22",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "TEST_PRODUCT",
+                "TopBar_Btn_RightItem",
+                "",
+                "Fan Mode",
+                "Off",
+                "Low",
+                "Middle",
+                "High",
+                "Automatic",
+                "Speed Setting",
+                "60",
+                "Current Speed"
+              ],
+              "snapshot": {
+                "at": 1796487101.692021,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "on",
+                "brightness": null,
+                "friendly_name": "Lab Humidifier",
+                "entity_id": "humidifier.lab_humidifier",
+                "ha_attributes": {
+                  "min_humidity": 0,
+                  "max_humidity": 100,
+                  "available_modes": [
+                    "normal",
+                    "auto"
+                  ],
+                  "current_humidity": 35,
+                  "humidity": 60,
+                  "mode": "normal",
+                  "device_class": "humidifier",
+                  "friendly_name": "Lab Humidifier",
+                  "supported_features": 1
+                }
+              },
+              "image_sha256": "70a6a839abc2015cf353003077da0197c4276238ed889fe4134cae9a05c60012",
+              "seconds_after_ha_stable": 30.633
+            }
+          ],
+          "before": {
+            "at": 1796487070.2635171,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "friendly_name": "Lab Humidifier",
+            "entity_id": "humidifier.lab_humidifier",
+            "ha_attributes": {
+              "min_humidity": 0,
+              "max_humidity": 100,
+              "available_modes": [
+                "normal",
+                "auto"
+              ],
+              "current_humidity": 35,
+              "humidity": 33,
+              "mode": "normal",
+              "device_class": "humidifier",
+              "friendly_name": "Lab Humidifier",
+              "supported_features": 1
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796487070.26777,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "friendly_name": "Lab Humidifier",
+              "entity_id": "humidifier.lab_humidifier",
+              "ha_attributes": {
+                "min_humidity": 0,
+                "max_humidity": 100,
+                "available_modes": [
+                  "normal",
+                  "auto"
+                ],
+                "current_humidity": 35,
+                "humidity": 60,
+                "mode": "normal",
+                "device_class": "humidifier",
+                "friendly_name": "Lab Humidifier",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796487071.2717228,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": null,
+              "friendly_name": "Lab Humidifier",
+              "entity_id": "humidifier.lab_humidifier",
+              "ha_attributes": {
+                "min_humidity": 0,
+                "max_humidity": 100,
+                "available_modes": [
+                  "normal",
+                  "auto"
+                ],
+                "current_humidity": 35,
+                "humidity": 60,
+                "mode": "normal",
+                "device_class": "humidifier",
+                "friendly_name": "Lab Humidifier",
+                "supported_features": 1
+              }
+            }
+          ],
+          "ha_service_transition": "PASS"
+        },
+        {
+          "name": "ha_to_app_humidifier.turn_off",
+          "direction": "ha_to_app",
+          "ha_service": "humidifier.turn_off",
+          "body": {},
+          "started_at": 1796487101.9052901,
+          "app_inputs": 0,
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "captures": [
+            {
+              "capture": "23",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "TEST_PRODUCT",
+                "TopBar_Btn_RightItem",
+                "",
+                "Fan Mode",
+                "Off",
+                "Low",
+                "Middle",
+                "High",
+                "Automatic",
+                "Speed Setting",
+                "0",
+                "Current Speed"
+              ],
+              "snapshot": {
+                "at": 1796487113.3864138,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": "Lab Humidifier",
+                "entity_id": "humidifier.lab_humidifier",
+                "ha_attributes": {
+                  "min_humidity": 0,
+                  "max_humidity": 100,
+                  "available_modes": [
+                    "normal",
+                    "auto"
+                  ],
+                  "current_humidity": 35,
+                  "humidity": 60,
+                  "mode": "normal",
+                  "device_class": "humidifier",
+                  "friendly_name": "Lab Humidifier",
+                  "supported_features": 1
+                }
+              },
+              "image_sha256": "199f1c971fd5c75ff114f711a51c2d128ef9f02cb85503e086ee87c7d1f619f5",
+              "seconds_after_ha_stable": 10.676
+            },
+            {
+              "capture": "24",
+              "labels": [
+                "TopBar_Btn_Back",
+                "TopBar_Btn_Title",
+                "TEST_PRODUCT",
+                "TopBar_Btn_RightItem",
+                "",
+                "Fan Mode",
+                "Off",
+                "Low",
+                "Middle",
+                "High",
+                "Automatic",
+                "Speed Setting",
+                "0",
+                "Current Speed"
+              ],
+              "snapshot": {
+                "at": 1796487133.3231103,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": "Lab Humidifier",
+                "entity_id": "humidifier.lab_humidifier",
+                "ha_attributes": {
+                  "min_humidity": 0,
+                  "max_humidity": 100,
+                  "available_modes": [
+                    "normal",
+                    "auto"
+                  ],
+                  "current_humidity": 35,
+                  "humidity": 60,
+                  "mode": "normal",
+                  "device_class": "humidifier",
+                  "friendly_name": "Lab Humidifier",
+                  "supported_features": 1
+                }
+              },
+              "image_sha256": "699500cbedb156b7b41c482a83a3aa85cd3517e5eded959d991ca1b7c409eedf",
+              "seconds_after_ha_stable": 30.624
+            }
+          ],
+          "before": {
+            "at": 1796487101.9083633,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": null,
+            "friendly_name": "Lab Humidifier",
+            "entity_id": "humidifier.lab_humidifier",
+            "ha_attributes": {
+              "min_humidity": 0,
+              "max_humidity": 100,
+              "available_modes": [
+                "normal",
+                "auto"
+              ],
+              "current_humidity": 35,
+              "humidity": 60,
+              "mode": "normal",
+              "device_class": "humidifier",
+              "friendly_name": "Lab Humidifier",
+              "supported_features": 1
+            }
+          },
+          "ha_observations": [
+            {
+              "at": 1796487101.91253,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": "Lab Humidifier",
+              "entity_id": "humidifier.lab_humidifier",
+              "ha_attributes": {
+                "min_humidity": 0,
+                "max_humidity": 100,
+                "available_modes": [
+                  "normal",
+                  "auto"
+                ],
+                "current_humidity": 35,
+                "humidity": 60,
+                "mode": "normal",
+                "device_class": "humidifier",
+                "friendly_name": "Lab Humidifier",
+                "supported_features": 1
+              }
+            },
+            {
+              "at": 1796487102.9163194,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": "Lab Humidifier",
+              "entity_id": "humidifier.lab_humidifier",
+              "ha_attributes": {
+                "min_humidity": 0,
+                "max_humidity": 100,
+                "available_modes": [
+                  "normal",
+                  "auto"
+                ],
+                "current_humidity": 35,
+                "humidity": 60,
+                "mode": "normal",
+                "device_class": "humidifier",
+                "friendly_name": "Lab Humidifier",
+                "supported_features": 1
+              }
+            }
+          ],
+          "ha_service_transition": "PASS"
+        }
+      ],
+      "visual_review_frames": [
+        {
+          "capture": "02",
+          "png_sha256": "75879d4998f5e3831bdfcea64eea1df6086ca86d1792df8f7129055230e01bad",
+          "xml_sha256": "c954689547ae71e110a89bd00ad701355101073ab559a2b638abe36745f565b2",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "14",
+          "png_sha256": "ce034146ae3a0fcb98166add055d8a29f0e0a26b8feca9046b670a8d285ca96f",
+          "xml_sha256": "3e0a833b575d8b6ae82b9bf4b8c06a768069cd5d3e4d2ae1ab20ddb7899d60b2",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "15",
+          "png_sha256": "7c3f4baa7d82ac28145b560939b918537e6205ecc4e559697e8d960163159c4d",
+          "xml_sha256": "3923c4a81192c067b00f976bd63de18a86fbe27ddd097ae3b9340bda7381e1c6",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "18",
+          "png_sha256": "ce034146ae3a0fcb98166add055d8a29f0e0a26b8feca9046b670a8d285ca96f",
+          "xml_sha256": "f03b6f412b845acabd81e8ffef25e220a864b02b5563a9ae5baf5348867b3935",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "19",
+          "png_sha256": "913d5069edc2c6c18bfdcbca90a12965ad65a2decdc3d4752c558c5ff0a5765a",
+          "xml_sha256": "1b165ae9a82dcc0b799d0fd6289379fa523847312c42c92e343ae179453f0ffb",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "20",
+          "png_sha256": "f95403b19ffb58fb70918da5c14c7b06bce9095132696a62cb2dfa051311b390",
+          "xml_sha256": "4e911317f3e2ba3ec50254ee3596e1402ee0a650d7f3d72c1006aa12108b0cda",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "21",
+          "png_sha256": "b6240c604dc18ef0930a215d9a2429d07f994c822a2056e0ce8783ae23962b6c",
+          "xml_sha256": "94b37d578ad9cdbb7861ec37e71ccef74094bffce0f09b310e4f0acfeb46da97",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "22",
+          "png_sha256": "70a6a839abc2015cf353003077da0197c4276238ed889fe4134cae9a05c60012",
+          "xml_sha256": "425a11887351d74a4d3a5c3fd8c103720053c1cab64f6c705f9df651ea61e281",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "23",
+          "png_sha256": "199f1c971fd5c75ff114f711a51c2d128ef9f02cb85503e086ee87c7d1f619f5",
+          "xml_sha256": "ee0434bcd626473d1c8552ea370e5517f08f345a180084cd601b3d67fbbf37ec",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "24",
+          "png_sha256": "699500cbedb156b7b41c482a83a3aa85cd3517e5eded959d991ca1b7c409eedf",
+          "xml_sha256": "998b9546169754710c57b2be93c4462cf28b6cb35860857ffdd53cd1e8b8c6c0",
+          "review": "actual PNG directly viewed"
+        }
+      ],
+      "udp_windows": [
+        {
+          "check": "app_power_on",
+          "start": 1796487027.9114206,
+          "end": 1796487032.429727,
+          "target_udp_headers": 9
+        },
+        {
+          "check": "app_power_off",
+          "start": 1796487033.90758,
+          "end": 1796487038.419086,
+          "target_udp_headers": 9
+        },
+        {
+          "check": "ha_to_app_humidifier.turn_on",
+          "start": 1796487038.6288836,
+          "end": 1796487070.0452087,
+          "target_udp_headers": 3
+        },
+        {
+          "check": "ha_to_app_humidifier.set_humidity",
+          "start": 1796487070.2602742,
+          "end": 1796487101.692021,
+          "target_udp_headers": 6
+        },
+        {
+          "check": "ha_to_app_humidifier.turn_off",
+          "start": 1796487101.9052901,
+          "end": 1796487133.3231103,
+          "target_udp_headers": 3
+        }
+      ],
+      "capture_status": {
+        "capture_started": true,
+        "packets_captured": 135,
+        "packets_dropped_by_kernel": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Switch basic feasibility only; original red CI and NOT_ACCEPTED preserved.",
+    "Lock timeout and humidifier mode mismatch are observed failures/inconsistencies, not fixed by this report.",
+    "Packet headers are not decoded Matter attributes; no root cause or subscription inference from zero/nonzero counts.",
+    "No physical HAOS, production device, owner login, remote/cloud control, restart, race, multi-admin, or10-cycle repeatability claim."
+  ]
+}

@@ -14,7 +14,7 @@
   "batch_source_sha256": "c0e87601775433120c981af4ffd2a31bf80b8d94f355a4ed55ddbacc8435c86d",
   "all_13_declared_case_file_hashes_verified": 691,
   "topology": "standalone",
-  "environment": "Smart Life7.2.3 Android35 guest USA, actual HA fixture/RiDDiX2.1.0; no personal account, physical device, HAOS or independent-controller substitution.",
+  "environment": "Smart Life7.2.3 Android35 guest Canada, actual HA fixture/RiDDiX2.1.0; no personal account, physical device, HAOS or independent-controller substitution.",
   "profiles": [
     {
       "profile": "light_onoff",
@@ -1876,5 +1876,11 @@
     "Basic on/off feasibility only; no ten-cycle reliability, restart, races, multi-admin or physical HAOS validation.",
     "Short reverse snapshot windows in this run are about7 seconds; pending longer-window bridge tests are separate.",
     "Unidentified controls are collector coverage gaps, not a declaration that the device type is unsupported."
-  ]
+  ],
+  "environment_correction": {
+    "previous_curated_text": "guest USA",
+    "observed_onboarding_country": "Canada",
+    "source": "onboarding-region-audit.json",
+    "raw_artifacts_unchanged": true
+  }
 }
