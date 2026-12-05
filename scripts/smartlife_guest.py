@@ -67,8 +67,11 @@ def run():
     try:
         for index in range(20):
             root, labels = capture(index)
-            step = {'capture': f'{index:02d}', 'labels': labels}
+            packages = sorted({n.get('package') for n in root.iter('node') if n.get('package')})
+            step = {'capture': f'{index:02d}', 'labels': labels, 'packages': packages}
             report['steps'].append(step)
+            if 'com.tuya.smartlife' in packages:
+                report['app_ui_observed'] = True
             folded = {s.casefold() for s in labels}
             if guest_requested and ('add device' in folded or 'no devices' in folded):
                 report['guest_home_observed'] = True
@@ -81,8 +84,10 @@ def run():
             target = choose(root, ['Agree', 'Agree and Continue', 'Accept',
                                    'While using the app', 'Only this time', 'Allow',
                                    'Continue', 'Got it', 'OK'])
+            if not target and guest_requested:
+                target = choose(root, ['Continue as Guest'])
             if not target and not guest_requested:
-                target = choose(root, ['Try as Guest', 'Try now', 'Guest mode'])
+                target = choose(root, ['Try as Guest', 'Try now', 'Guest mode', 'Continue as Guest'])
                 if target:
                     guest_requested = True
                     report['guest_requested'] = True

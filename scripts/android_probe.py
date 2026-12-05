@@ -31,11 +31,11 @@ try:
   adb('shell','monkey','-p','com.tuya.smartlife','-c','android.intent.category.LAUNCHER','1');time.sleep(15)
   adb('shell','uiautomator','dump','/sdcard/lab-window.xml');adb('pull','/sdcard/lab-window.xml',str(OUT/'smartlife-ui.xml'))
   (OUT/'smartlife.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
-  if 'com.tuya.smartlife' not in (OUT/'smartlife-ui.xml').read_text():raise RuntimeError('Smart Life UI was not visible after launch')
-  report['smart_life_app']='launched_ui_visible';(OUT/'smartlife.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
   from smartlife_guest import run as run_guest
   guest=run_guest()
   report['smart_life_guest']={k:v for k,v in guest.items() if k!='steps'}
+  if guest.get('app_ui_observed'):report['smart_life_app']='launched_ui_visible'
+  else:raise RuntimeError('Smart Life UI was not observed after handling visible system prompts')
  else:
   adb('shell','am','start','-a','android.intent.action.VIEW','-d','market://details?id=com.tuya.smartlife');time.sleep(6)
   (OUT/'play-store.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
