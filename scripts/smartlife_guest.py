@@ -27,47 +27,59 @@ def adb(*args, check=True, binary=False, include_stderr=False, timeout=90):
     return result.stdout
 
 
+def focused_window():
+    """Read only the focused window's identity and owner; retain no raw dump."""
+    output = adb('shell', 'dumpsys', 'window', timeout=15)
+    match = re.search(r'^\s*mCurrentFocus=(Window\{[^\n}]+\})\s*$', output, re.M)
+    if not match:
+        return None
+    identity = match.group(1)
+    section = re.search(r'^\s*Window #\d+ ' + re.escape(identity) +
+                        r':(.*?)(?=^\s*Window #\d+ |\Z)', output, re.M | re.S)
+    owner = re.search(r'\bmOwnerUid=\d+[^\n]*\bpackage=([A-Za-z0-9_.]+)',
+                      section.group(1)) if section else None
+    # Application windows also carry an explicit package/activity component.
+    component = re.search(r'\bu\d+ ([A-Za-z0-9_.]+)/', identity)
+    package = owner.group(1) if owner else component.group(1) if component else None
+    return {'identity': identity, 'package': package} if package else None
+
+
 def fresh_hierarchy():
-    """Never accept a previous dump when uiautomator cannot reach global idle."""
-    remote = '/sdcard/guest-window.xml'
-    adb('shell', 'rm', '-f', remote)
-    output = adb('shell', 'uiautomator', 'dump', remote, check=False, include_stderr=True)
-    # A subprocess timeout stops the walk; do not open a second accessibility
-    # connection while the timed-out remote command may still own the first.
-    xml = adb('shell', 'cat', remote, check=False)
-    empty_webview = False
-    try:
-        root = ET.fromstring(xml)
-        if root.tag != 'hierarchy' or not list(root.iter('node')):
-            raise ValueError('EmptyHierarchy')
-        empty_webview = (any(n.get('class') == 'android.webkit.WebView' for n in root.iter('node'))
-                         and not any(n.get('text') or n.get('content-desc') for n in root.iter('node')))
-        if empty_webview:
-            raise ValueError('EmptyWebViewHierarchy')
-        return root, {'method': 'fresh_uiautomator_file'}
-    except (ET.ParseError, ValueError):
-        pass
-    # Only our disposable probe is instrumented; the vendor App is unchanged.
+    """Use a new own-probe capture with cache refresh and stable window ownership."""
     package = 'io.woowtech.matterlab.probe'
-    adb('shell', 'run-as', package, 'rm', '-f', 'files/ui-dump.xml')
-    result = adb('shell', 'am', 'instrument', '-w', package + '/.UiDump', check=False)
-    xml = adb('shell', 'run-as', package, 'cat', 'files/ui-dump.xml', check=False)
-    try:
-        root = ET.fromstring(xml)
-        if root.tag != 'hierarchy' or not list(root.iter('node')):
-            raise ValueError('EmptyHierarchy')
-    except (ET.ParseError, ValueError):
-        raise RuntimeError('FreshUiHierarchyUnavailable') from None
-    metadata = {'method': 'own_probe_live_accessibility',
-                'uiautomator_idle_error': 'idle' in output.lower(),
-                'legacy_empty_webview': empty_webview,
-                'instrumentation_finished': 'INSTRUMENTATION_CODE:' in result}
-    for key in ('root_attempts', 'node_count', 'xml_bytes', 'elapsed_ms'):
-        match = re.search(r'INSTRUMENTATION_RESULT: ' + key + r'=(\d+)', result)
-        if match:
-            metadata[key] = int(match.group(1))
-    metadata['cache_cleared'] = 'INSTRUMENTATION_RESULT: cache_cleared=true' in result
-    return root, metadata
+    for attempt in range(1, 4):
+        before = focused_window()
+        adb('shell', 'run-as', package, 'rm', '-f', 'files/ui-dump.xml')
+        result = adb('shell', 'am', 'instrument', '-w', package + '/.UiDump',
+                     check=False, timeout=20)
+        fields = dict(re.findall(r'^INSTRUMENTATION_RESULT: ([a-z_]+)=([^\r\n]*)', result, re.M))
+        if (any(fields.get(key) != value for key, value in
+                {'completed': 'true', 'success': 'true', 'status': 'ok', 'cache_cleared': 'true'}.items())
+                or not re.search(r'^INSTRUMENTATION_CODE: -1\s*$', result, re.M)):
+            raise RuntimeError('FreshUiProbeDidNotComplete')
+        xml = adb('shell', 'run-as', package, 'cat', 'files/ui-dump.xml', check=False)
+        after = focused_window()
+        try:
+            root = ET.fromstring(xml)
+            if (root.tag != 'hierarchy' or not list(root.iter('node'))
+                    or int(root.get('captured-at-elapsed-ms', '0')) <= 0):
+                raise ValueError('EmptyOrUndatedHierarchy')
+        except (ET.ParseError, ValueError):
+            raise RuntimeError('FreshUiHierarchyUnavailable') from None
+        root_package = root.find('node').get('package')
+        if before and before == after and root_package == before['package']:
+            metadata = {'method': 'own_probe_live_accessibility',
+                        'instrumentation_finished': True, 'cache_cleared': True,
+                        'focus_package': before['package'], 'focus_stable': True,
+                        'focus_matches_root': True, 'capture_attempt': attempt}
+            for key in ('root_attempts', 'node_count', 'xml_bytes', 'elapsed_ms'):
+                if fields.get(key, '').isdigit():
+                    metadata[key] = int(fields[key])
+            return root, metadata
+        if attempt < 3:
+            time.sleep(1)
+    raise RuntimeError('FreshUiForegroundMismatch: before=' + str((before or {}).get('package'))
+                       + ', after=' + str((after or {}).get('package')) + ', root=' + str(root_package))
 
 
 def capture(index, secret_values=(), screenshot=True):

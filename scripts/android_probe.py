@@ -82,9 +82,11 @@ try:
   if not report['wifi_before_app'].get('ready'):
    raise RuntimeError('LabDefaultWifiTransportNotObservedBeforeApp')
   adb('shell','monkey','-p','com.tuya.smartlife','-c','android.intent.category.LAUNCHER','1');time.sleep(15)
-  adb('shell','uiautomator','dump','/sdcard/lab-window.xml');adb('pull','/sdcard/lab-window.xml',str(OUT/'smartlife-ui.xml'))
+  from smartlife_guest import fresh_hierarchy, run as run_guest
+  import xml.etree.ElementTree as ET
+  root, report['initial_ui_capture'] = fresh_hierarchy()
+  (OUT/'smartlife-ui.xml').write_text(ET.tostring(root, encoding='unicode'))
   (OUT/'smartlife.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
-  from smartlife_guest import run as run_guest
   guest=run_guest()
   from smartlife_diagnostics import collect
   try:

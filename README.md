@@ -4,13 +4,15 @@
 
 **Smart Life 的實際配對驗收 SL-01 已通過；完整 App → Matter → HA 開關與反向同步仍未通過。**
 
-## 最新實測結果：第二十八輪
+## 最新實測結果：第二十九輪
 
-[第二十八輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47501081443)再次遇到 Wi-Fi 提示，尚未到電源按鈕。這次探針與設定頁提供一致線索：Wi-Fi 已開啟，AndroidWifi 顯示「Connected / No internet access」；App 提示當時預設連線為模擬行動網路，T-Mobile 顯示 Connected / 3G。[完整證據](evidence/2026-12-05-smartlife-app/pairing-attempt-28.json)。
+[第二十九輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47502334171)確認關閉模擬行動數據後，預設連線為 Wi-Fi，且 Internet 驗證通過；啟動 App 前再次核對仍相同。沒有修改 captive portal 或驗證結果。這是自有探針觀測，尚非 Smart Life 自己的連線證明。[完整證據與畫面雜湊](evidence/2026-12-05-smartlife-app/pairing-attempt-29.json)。
 
-此輪舊的 `ready=true` 只要求 Wi-Fi 已開啟、存在網路及宣告 Internet capability，沒有確認預設連線或驗證成功。下一輪會在拋棄式模擬器關閉行動數據，等待並核對 `active_wifi=true`；Internet 驗證布林仍保留原值，不修改 captive portal 或驗證結果。這是待驗證的連線選擇修正，不先宣告它解決根因。
+這輪卡在 UI 收集器：第 05–08 張新建 XML 仍顯示通知權限對話，但第 08 張實際截圖已是首頁 AI 導覽與 Got It。三次無效點擊後工具停止，沒有開始配對或電源測試。新檔案不保證 accessibility 內容新鮮；下一輪每次改用自有即時探針，要求清除快取、refresh、明確成功回報，並核對擷取前後焦點視窗及 XML 所屬 package；不一致就有界重取或停止。
 
-App 階段 fabric 0、指定 Matter UDP 0；之後獨立控制器透過 mDNS 配對與五項 HA 開關檢查皆 PASS，仍排除於 App 驗收。App SL-01 FAIL、完整路徑 NOT_ACCEPTED。日誌收集與 App 快照這輪正常完成；測試容器、轉播程序及臨時網路均清理。
+App 階段 fabric 0、指定 Matter UDP 0；之後獨立控制器透過 mDNS 配對與五項 HA 雙向檢查皆 PASS，排除於 App 驗收。這輪 SL-01 FAIL、完整路徑 NOT_ACCEPTED；不改寫第二十五、二十七輪的 App 配對成功。測試容器與轉播程序已停止，臨時網路已還原。
+
+[第二十八輪](evidence/2026-12-05-smartlife-app/pairing-attempt-28.json)曾觀察 Wi-Fi 無 Internet 驗證、預設為行動網路，App 停於 Turn on Wi-Fi 提示。第二十九輪已完成預設連線修正的驗證，但尚未重走到該 App 提示，因此不宣告所有 App 網路問題已解決。
 
 ## 最近確認的 App 面板：第二十七輪
 
