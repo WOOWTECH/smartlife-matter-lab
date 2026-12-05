@@ -6,6 +6,10 @@
 
 ## 最新真實配對結果
 
+[第十一輪](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47475356339)取得進展：一般 UDP 服務可發現且 echo 通過；原始 Matter 廣播仍不可見，改由 DNS-SD proxy 發布**同一真實節點**後，Android 能發現 Matter 服務，解析出的 IPv4 與 IPv6 ULA 均 echo 通過，link-local 則逾時。Smart Life 本身仍回報 3007，沒有 Matter 配對封包、fabric=0。[原始對照結果](evidence/2026-12-05-smartlife-app/pairing-attempt-11.json)。下一個對照只排除已確認不可達的 link-local 廣播位址；不能先認定它就是 App 逾時原因。
+
+## 較早的 App 配對紀錄
+
 [第八輪實測](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47470434605)已啟動 HA Core 2026.9.1 + RiDDiX 2.1.0，匯出一個測試燈，授予 App 必要藍牙／位置權限，並輸入節點實際產生的配對碼。Smart Life 開始搜尋，最後顯示 **Error 3007 / Device Pairing Timeout**；Matter fabric 仍為 0、HA 燈仍為 off。這輪未遇到帳號登入或裝置憑證警告。
 
 <img src="evidence/2026-12-05-smartlife-app/pairing-timeout-3007.png" width="250" alt="實際 Smart Life Error 3007 配對逾時畫面">
@@ -116,3 +120,5 @@ IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節�
 `matter_mdns_reflector` 是下一個可選隔離實驗：先用 Android 探針量測原始 Matter DNS-SD，再在 runner 實體介面與 loopback 之間原封轉送 IPv4 mDNS，重測後才由 Smart Life 配對。它不修改 App、配對碼或 Matter 認證。主機只保存標準 DNS-SD 公開欄位及封包計數；所有程序隨這輪結束。`acceptance.json` 將 SL-01 配對結果與控制／反向同步分開，後兩項在沒有證據時保持未執行。
 
 `matter_dns_proxy` 使用不同的 DNS-SD 回應器重新發布主機已發現的**同一真實節點**；保留服務名稱、SRV port、TXT 與 IPv4/IPv6 位址，並由真實 discriminator 產生標準 discovery subtype。它只改廣播回應方式，沒有替換 Matter 裝置或完成任何配對。在此前另測 `_matterlab._udp` 作為一般 UDP 服務對照。
+
+`matter_routable_only` 必須搭配 ULA，在這台拋棄式 runner 的 Hub 啟動前暫移 link-local 位址，使真實節點只廣播可路由位址；結束時先停容器，再恢復原 link-local、移除新增 ULA。此選項僅供 CI 診斷，未對任何個人手機或正式網路執行。

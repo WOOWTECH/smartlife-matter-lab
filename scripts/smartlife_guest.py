@@ -119,6 +119,10 @@ def run():
                     time.sleep(5)
                     continue
             if code_submitted:
+                if any('Searching for devices' in label for label in labels) and not report.get('discovery_diagnostics_collected'):
+                    from smartlife_diagnostics import discovery
+                    discovery(adb)
+                    report['discovery_diagnostics_collected'] = True
                 from matter_stack import snapshot
                 report['matter_snapshot'] = snapshot()
                 if report['matter_snapshot']['fabric_count'] > 0:

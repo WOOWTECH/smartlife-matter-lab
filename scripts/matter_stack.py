@@ -96,6 +96,19 @@ def start():
         command('sudo', '-n', 'ip', '-6', 'addr', 'add', ula, 'dev', interface, 'nodad')
         manifest['lab_ipv6'] = {'address': ula, 'interface': interface}
         manifest_path.write_text(json.dumps(manifest))
+    if os.environ.get('SMARTLIFE_ROUTABLE_ONLY', '').lower() == 'true':
+        if not ula:
+            raise RuntimeError('Routable-only lab experiment requires an IPv6 ULA')
+        addresses = json.loads(command('ip', '-j', '-6', 'addr', 'show', 'dev', interface))[0]['addr_info']
+        removed = []
+        manifest['removed_link_local'] = removed
+        for address in addresses:
+            if address.get('scope') != 'link':
+                continue
+            cidr = address['local'] + '/' + str(address['prefixlen'])
+            removed.append({'address': cidr, 'interface': interface})
+            manifest_path.write_text(json.dumps(manifest))
+            command('sudo', '-n', 'ip', '-6', 'addr', 'del', cidr, 'dev', interface)
     envfile = ROOT / 'hub.env'
     envfile.write_text('\n'.join([
         'HAMH_HOME_ASSISTANT_URL=http://127.0.0.1:18123',
@@ -146,6 +159,7 @@ def start():
               'entity': 'light.matter_lab', 'entity_state': 'off', 'device_count': 1,
               'server_mode': True, 'matter_port': 15540, 'interface': interface,
               'lab_ipv6_ula': ula, 'network_change': 'Assign real runner IPv6 ULA before starting Hub' if ula else 'none',
+              'routable_addresses_only': bool(manifest.get('removed_link_local')),
               'initial_fabric_count': len(bridge['commissioning'].get('fabrics', [])),
               'attestation': 'Development/test certificates; Smart Life acceptance is unverified.'}
     (OUT / 'matter-stack.json').write_text(json.dumps(report, indent=2))
@@ -207,6 +221,9 @@ def stop():
                             'exit_code': item['State']['ExitCode'], 'startup_errors': errors[-5:]})
         command('docker', 'stop', '--time', '20', name)
         command('docker', 'rm', name)
+    for address in manifest.get('removed_link_local', []):
+        command('sudo', '-n', 'ip', '-6', 'addr', 'replace', address['address'], 'dev', address['interface'], 'nodad')
+        address['restored'] = True
     if manifest.get('lab_ipv6'):
         config = manifest['lab_ipv6']
         command('sudo', '-n', 'ip', '-6', 'addr', 'del', config['address'], 'dev', config['interface'])

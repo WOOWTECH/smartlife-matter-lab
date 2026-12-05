@@ -1,0 +1,186 @@
+{
+  "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47475356339",
+  "tested_commit": "1ba84089350094bcdc641b6bfc2b3cdcdef9d728",
+  "artifact_id": 15914302052,
+  "artifact_sha256": "0799b38e69dbcc1bffbf23f24a96bde1712f81c2351378d22bebecca09fd766c",
+  "experiment": "Generic UDP control and original vs genuine-node DNS-SD proxy",
+  "matter_udp_packets": 0,
+  "matter-startup-check": {
+    "bridge_status": "running",
+    "status_reason": "",
+    "configured_port": 15540,
+    "device_count": 1,
+    "udp_listeners": [
+      "UNCONN 0      0                              0.0.0.0:15540 0.0.0.0:*",
+      "UNCONN 0      0                                 [::]:15540    [::]:*"
+    ]
+  },
+  "matter-discovery-udp-control": {
+    "completed": true,
+    "service_type": "_matterlab._udp.",
+    "services": [
+      {
+        "name": "WOOW-UDP-Lab",
+        "port": 18889,
+        "public_discovery_txt": {},
+        "addresses": [
+          {
+            "address": "10.1.0.185",
+            "link_local": false,
+            "ipv6": false,
+            "host_udp_echo": true
+          }
+        ]
+      }
+    ],
+    "discovery_started": true,
+    "service_found": true,
+    "stage": "udp-control"
+  },
+  "matter-host-baseline": {
+    "services": {
+      "03BA3065C034CB68._matterc._udp.local.": {
+        "server": "000D3AF7F4460000.local.",
+        "port": 15540,
+        "addresses": [
+          "10.1.0.185",
+          "fd00:574f:4f57::1",
+          "fe80::20d:3aff:fef7:f446"
+        ],
+        "public_discovery_txt": {
+          "DT": "269",
+          "D": "3905",
+          "CM": "1",
+          "VP": "65521+32768"
+        }
+      }
+    },
+    "reflector": {
+      "status": "not_requested",
+      "forwarded": {}
+    },
+    "dns_proxy": {
+      "status": "waiting_for_android_baseline"
+    }
+  },
+  "matter-discovery-baseline": {
+    "completed": true,
+    "service_type": "_matterc._udp.",
+    "services": [],
+    "discovery_started": true,
+    "stage": "baseline"
+  },
+  "matter-discovery-dns-proxy": {
+    "completed": true,
+    "service_type": "_matterc._udp.",
+    "services": [
+      {
+        "name": "03BA3065C034CB68",
+        "port": 15540,
+        "public_discovery_txt": {
+          "CM": "1",
+          "D": "3905",
+          "VP": "65521+32768",
+          "DT": "269"
+        },
+        "addresses": [
+          {
+            "address": "10.1.0.185",
+            "link_local": false,
+            "ipv6": false,
+            "host_udp_echo": true
+          },
+          {
+            "address": "fd00:574f:4f57::1",
+            "link_local": false,
+            "ipv6": true,
+            "host_udp_echo": true
+          },
+          {
+            "address": "fe80::20d:3aff:fef7:f446%wlan0",
+            "link_local": true,
+            "ipv6": true,
+            "host_udp_echo": false,
+            "error": "SocketTimeoutException: Poll timed out"
+          }
+        ]
+      }
+    ],
+    "discovery_started": true,
+    "service_found": true,
+    "stage": "dns-proxy"
+  },
+  "matter-network-host": {
+    "services": {
+      "03BA3065C034CB68._matterc._udp.local.": {
+        "server": "000D3AF7F4460000.local.",
+        "port": 15540,
+        "addresses": [
+          "10.1.0.185",
+          "fd00:574f:4f57::1",
+          "fe80::20d:3aff:fef7:f446"
+        ],
+        "public_discovery_txt": {
+          "DT": "269",
+          "D": "3905",
+          "CM": "1",
+          "VP": "65521+32768"
+        }
+      }
+    },
+    "reflector": {
+      "status": "not_requested",
+      "forwarded": {}
+    },
+    "dns_proxy": {
+      "status": "stopped",
+      "service_name": "03BA3065C034CB68._matterc._udp.local.",
+      "service_types": [
+        "_matterc._udp.local.",
+        "_S15._sub._matterc._udp.local.",
+        "_L3905._sub._matterc._udp.local.",
+        "_V65521._sub._matterc._udp.local.",
+        "_CM._sub._matterc._udp.local."
+      ],
+      "srv_txt_addresses_unchanged": true
+    }
+  },
+  "matter-final": {
+    "at": 1796443094.6119547,
+    "fabric_count": 0,
+    "bridge_status": "running",
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "matter-cleanup": {
+    "run": "47475356339",
+    "containers": [
+      "woow-smartlife-ha-47475356339",
+      "woow-smartlife-hub-47475356339"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "eth0",
+      "removed": true
+    },
+    "status": "stopped"
+  },
+  "acceptance": {
+    "SL-01": "FAIL",
+    "app_pairing": "failed_app_error_3007",
+    "app_error": "3007",
+    "fabric_count": 0,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "app": {
+    "matter_pairing": "failed_app_error_3007",
+    "app_error_code": "3007",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "status": "pairing_failed"
+  }
+}

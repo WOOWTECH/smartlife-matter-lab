@@ -18,6 +18,10 @@ on:
         description: 'Compare UDP control and real Matter discovery before/after DNS-SD proxy, then retry Smart Life'
         type: boolean
         default: false
+      matter_routable_only:
+        description: 'With ULA enabled, temporarily remove runner link-local address so Hub advertises reachable addresses only'
+        type: boolean
+        default: false
       apk_url:
         description: 'Optional HTTPS URL for international com.tuya.smartlife APK; leave empty for Google Play setup'
         type: string
@@ -47,6 +51,7 @@ jobs:
       SMARTLIFE_IPV6_ULA: ${{ inputs.matter_ipv6_ula }}
       SMARTLIFE_MDNS_REFLECTOR: ${{ inputs.matter_mdns_reflector }}
       SMARTLIFE_DNS_PROXY: ${{ inputs.matter_dns_proxy }}
+      SMARTLIFE_ROUTABLE_ONLY: ${{ inputs.matter_routable_only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
