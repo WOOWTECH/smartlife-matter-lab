@@ -23,9 +23,9 @@ on:
         type: boolean
         default: false
       pairing_method:
-        description: 'Real App manual setup code or real camera scan of the node QR payload'
+        description: 'Manual/QR App pairing; qr_then_android_control adds a separately attributed Android commissioner afterward'
         type: choice
-        options: [manual, qr]
+        options: [manual, qr, qr_then_android_control]
         default: manual
       camera_control:
         description: 'Public non-Matter QR camera diagnostic only; requires qr and matter_pairing=false'
@@ -81,10 +81,20 @@ jobs:
           sudo chmod a+rw /dev/kvm
           python3 -m venv runtime/tools
           runtime/tools/bin/pip install 'zeroconf==0.148.0'
-          if [[ "$SMARTLIFE_PAIRING_METHOD" == "qr" ]]; then
+          if [[ "$SMARTLIFE_PAIRING_METHOD" == qr* ]]; then
             runtime/tools/bin/pip install 'qrcode==8.2' 'pypng==0.20220715.0' 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6'
           fi
           echo "$PWD/runtime/tools/bin" >> "$GITHUB_PATH"
+      - name: Prepare independent Android controller dependencies
+        if: inputs.pairing_method == 'qr_then_android_control'
+        run: |
+          test "$SMARTLIFE_MATTER_PAIRING" == "true"
+          test "$SMARTLIFE_CAMERA_CONTROL" == "false"
+          python3 -c 'import shutil; assert shutil.disk_usage(".").free >= 2 * 1024**3'
+          mkdir -p runtime/android-controller
+          cd runtime/android-controller
+          npm install --ignore-scripts --no-audit --no-fund --save-exact @matter/main@0.18.0
+          cp package-lock.json ../../artifacts/android-controller-package-lock.json
       - name: Resolve official distribution or verify supplied APK hash
         run: python3 scripts/distribution.py
       - name: Verify APK signature and package before boot
@@ -92,7 +102,7 @@ jobs:
       - name: Prepare isolated HA and Matter images when requested
         run: python3 scripts/matter_stack.py prepare
       - name: Prepare real Matter node and private QR before camera boot
-        if: (inputs.matter_pairing || inputs.camera_control) && inputs.pairing_method == 'qr'
+        if: (inputs.matter_pairing || inputs.camera_control) && startsWith(inputs.pairing_method, 'qr')
         run: |
           python3 scripts/matter_stack.py start
           python3 scripts/prepare_qr.py
@@ -110,7 +120,7 @@ jobs:
           emulator-boot-timeout: 600
           emulator-options: >-
             -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-            ${{ inputs.pairing_method == 'qr' && format('-camera-back imagefile:{0}/runtime/matter/pairing.png', github.workspace) || '' }}
+            ${{ startsWith(inputs.pairing_method, 'qr') && format('-camera-back imagefile:{0}/runtime/matter/pairing.png', github.workspace) || '' }}
           script: bash scripts/run_android_lab.sh
       - name: Stop task-owned HA and Matter containers
         if: always()

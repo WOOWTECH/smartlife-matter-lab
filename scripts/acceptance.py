@@ -10,7 +10,9 @@ def evaluate(root):
         except (FileNotFoundError, ValueError):
             return {}
     guest = read('smartlife-guest/report.json')
-    final = read('matter-final.json')
+    control_requested = (root / 'android-matter-control.json').exists()
+    snapshot_name = 'matter-app-final.json' if control_requested else 'matter-final.json'
+    final = read(snapshot_name)
     paired = (guest.get('app_pairing_confirmed') is True
               and final.get('fabric_count', 0) > 0
               and final.get('commissioned') is True)
@@ -18,6 +20,8 @@ def evaluate(root):
             'app_pairing': guest.get('matter_pairing', 'not_run'),
             'app_error': guest.get('app_error_code'),
             'fabric_count': final.get('fabric_count'),
+            'snapshot_source': snapshot_name,
+            'independent_controller_excluded': control_requested,
             'ha_control': guest.get('ha_control', 'not_run'),
             'reverse_sync': guest.get('reverse_sync', 'not_run'),
             'full_path': 'NOT_ACCEPTED',

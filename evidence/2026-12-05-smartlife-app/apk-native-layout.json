@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "acafbecae5621d27db421d03ba3bcf10749b3591951ba4eeda793c6228a26a6d",
+  "method": "Read ZIP entry names from the already verified APK; no App binary changed",
+  "native_library_counts": {
+    "arm64-v8a": 88,
+    "armeabi-v7a": 86
+  },
+  "chip_controller_libraries": [
+    "lib/arm64-v8a/libCHIPController.so",
+    "lib/armeabi-v7a/libCHIPController.so"
+  ],
+  "x86_64_native_libraries": 0,
+  "limitation": "Smart Life uses Android native bridge for ARM libraries in this x86_64 emulator; this inventory alone does not prove a native-bridge failure."
+}

@@ -2,7 +2,7 @@
 set -euo pipefail
 mkdir -p artifacts runtime
 python3 scripts/build_probe.py
-if [[ "${SMARTLIFE_PAIRING_METHOD:-manual}" == "qr" && "${SMARTLIFE_MATTER_PAIRING:-false}" == "true" ]]; then
+if [[ "${SMARTLIFE_PAIRING_METHOD:-manual}" == qr* && "${SMARTLIFE_MATTER_PAIRING:-false}" == "true" ]]; then
   python3 scripts/matter_stack.py verify
 else
   python3 scripts/matter_stack.py start
@@ -27,3 +27,6 @@ for attempt in $(seq 1 20); do
   sleep 1
 done
 python3 scripts/android_probe.py
+if [[ "${SMARTLIFE_PAIRING_METHOD:-manual}" == "qr_then_android_control" ]]; then
+  python3 scripts/android_matter_control.py
+fi
