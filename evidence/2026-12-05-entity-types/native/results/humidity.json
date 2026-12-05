@@ -1,0 +1,118 @@
+{
+  "profile": "humidity",
+  "entity_id": "sensor.lab_humidity",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "HumiditySensorDevice",
+        "expected_id": 775,
+        "observed": [
+          {
+            "deviceType": 775,
+            "revision": 3
+          }
+        ]
+      },
+      "elapsed_ms": 16
+    },
+    {
+      "name": "ha_sensor_55_to_matter",
+      "status": "PASS",
+      "details": {
+        "injected_fixture": 55,
+        "before": 4000,
+        "expected": 5500,
+        "observed": 5500,
+        "subscription_settle_ms": 150,
+        "polarity": "source-defined"
+      },
+      "elapsed_ms": 158
+    },
+    {
+      "name": "ha_sensor_35_to_matter",
+      "status": "PASS",
+      "details": {
+        "injected_fixture": 35,
+        "before": 5500,
+        "expected": 3500,
+        "observed": 3500,
+        "subscription_settle_ms": 151,
+        "polarity": "source-defined"
+      },
+      "elapsed_ms": 157
+    }
+  ],
+  "started_at": "2026-12-05T12:33:04.122Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 632,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 775,
+          "revision": 3
+        }
+      ],
+      "server_clusters": [
+        3,
+        1029,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "40",
+    "attributes": {}
+  },
+  "final_ha": {
+    "state": "35",
+    "attributes": {}
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:33:07.846Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}

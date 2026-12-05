@@ -1,0 +1,118 @@
+{
+  "profile": "illuminance",
+  "entity_id": "sensor.lab_illuminance",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "LightSensorDevice",
+        "expected_id": 262,
+        "observed": [
+          {
+            "deviceType": 262,
+            "revision": 4
+          }
+        ]
+      },
+      "elapsed_ms": 29
+    },
+    {
+      "name": "ha_sensor_500_to_matter",
+      "status": "PASS",
+      "details": {
+        "injected_fixture": 500,
+        "before": 20001,
+        "expected": 26991,
+        "observed": 26991,
+        "subscription_settle_ms": 151,
+        "polarity": "source-defined"
+      },
+      "elapsed_ms": 166
+    },
+    {
+      "name": "ha_sensor_50_to_matter",
+      "status": "PASS",
+      "details": {
+        "injected_fixture": 50,
+        "before": 26991,
+        "expected": 16991,
+        "observed": 16991,
+        "subscription_settle_ms": 151,
+        "polarity": "source-defined"
+      },
+      "elapsed_ms": 157
+    }
+  ],
+  "started_at": "2026-12-05T12:33:09.820Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 642,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 262,
+          "revision": 4
+        }
+      ],
+      "server_clusters": [
+        3,
+        1024,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "100",
+    "attributes": {}
+  },
+  "final_ha": {
+    "state": "50",
+    "attributes": {}
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:33:13.570Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}

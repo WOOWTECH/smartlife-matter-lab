@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import pwd
 import re
 import shutil
 import signal
@@ -90,6 +91,19 @@ def run_case(repo, profile, batch):
             raise RuntimeError('StandaloneProfileStartupFailed')
         start('matter_network.py', 'matter-network.log')
         start('host_probe.py', 'host-probe.log')
+        if shutil.which('tcpdump'):
+            packets = (output / 'matter-udp.txt').open('wb')
+            diagnostics = (work / 'runtime/matter-tcpdump.log').open('wb')
+            handles.extend([packets, diagnostics])
+            capture = subprocess.Popen(
+                ['sudo', '-n', 'tcpdump', '-Z', pwd.getpwuid(os.getuid()).pw_name,
+                 '-tt', '-l', '-n', '-q', '-i', 'any', 'udp port 15540'],
+                cwd=work, env=env, stdout=packets, stderr=diagnostics,
+                start_new_session=True)
+            processes.append(capture)
+            manifest['processes'].append({'pid': capture.pid,
+                'script': 'tcpdump numeric target UDP headers only', 'status': 'running'})
+            save()
         # The existing observer is a persistent process with its own subcommand.
         handle = (work / 'runtime/matter-observer.log').open('wb'); handles.append(handle)
         observer = subprocess.Popen([sys.executable, str(repo / 'scripts/matter_stack.py'), 'observe'],
@@ -99,7 +113,10 @@ def run_case(repo, profile, batch):
         manifest['processes'].append({'pid': observer.pid, 'script': 'matter_stack.py observe', 'status': 'running'})
         save()
         time.sleep(3)
-        code = call('android_probe.py', timeout=300).returncode
+        # Includes first-launch onboarding, pairing, panel loading and the
+        # per-command 30-second observation windows. Outer timeout is a lab
+        # timeout, never evidence that this device type is unsupported.
+        code = call('android_probe.py', timeout=600).returncode
         report_file = output / 'smartlife-guest/report.json'
         if report_file.exists():
             guest = json.loads(report_file.read_text())
@@ -133,6 +150,10 @@ def run_case(repo, profile, batch):
         for handle in handles:
             handle.close()
         try:
+            call('smartlife_diagnostics.py', timeout=15)
+        except Exception as error:
+            result['capture_status_error'] = type(error).__name__
+        try:
             result['stack_cleanup_exit_code'] = call('matter_stack.py', 'stop', timeout=90).returncode
         except Exception as error:
             result['stack_cleanup_error'] = type(error).__name__
@@ -150,7 +171,7 @@ def run_case(repo, profile, batch):
                 'relay_cleanup_error' not in result and 'stack_cleanup_error' not in result)
         result['evidence_sha256'] = {
             str(path.relative_to(output)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in output.rglob('*') if path.is_file() and path.suffix in ('.json', '.png', '.xml')}
+            for path in output.rglob('*') if path.is_file() and path.suffix in ('.json', '.png', '.xml', '.txt')}
         manifest['status'] = 'stopped'; save()
         print(json.dumps({'profile': key, 'stage': 'finished', 'status': result['status'],
                           'pairing': result.get('pairing_confirmed'),

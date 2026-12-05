@@ -1,0 +1,119 @@
+{
+  "profile": "co2",
+  "entity_id": "sensor.lab_co2",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "AirQualitySensorDevice",
+        "expected_id": 44,
+        "observed": [
+          {
+            "deviceType": 44,
+            "revision": 1
+          }
+        ]
+      },
+      "elapsed_ms": 105
+    },
+    {
+      "name": "ha_sensor_800_to_matter",
+      "status": "PASS",
+      "details": {
+        "injected_fixture": 800,
+        "before": 450,
+        "expected": 800,
+        "observed": 800,
+        "subscription_settle_ms": 151,
+        "polarity": "source-defined"
+      },
+      "elapsed_ms": 160
+    },
+    {
+      "name": "ha_sensor_500_to_matter",
+      "status": "PASS",
+      "details": {
+        "injected_fixture": 500,
+        "before": 800,
+        "expected": 500,
+        "observed": 500,
+        "subscription_settle_ms": 150,
+        "polarity": "source-defined"
+      },
+      "elapsed_ms": 156
+    }
+  ],
+  "started_at": "2026-12-05T12:33:21.178Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 628,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 44,
+          "revision": 1
+        }
+      ],
+      "server_clusters": [
+        3,
+        91,
+        1037,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "450",
+    "attributes": {}
+  },
+  "final_ha": {
+    "state": "500",
+    "attributes": {}
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:33:25.002Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}

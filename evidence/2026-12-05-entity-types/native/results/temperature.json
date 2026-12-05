@@ -1,0 +1,118 @@
+{
+  "profile": "temperature",
+  "entity_id": "sensor.lab_temperature",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "TemperatureSensorDevice",
+        "expected_id": 770,
+        "observed": [
+          {
+            "deviceType": 770,
+            "revision": 3
+          }
+        ]
+      },
+      "elapsed_ms": 21
+    },
+    {
+      "name": "ha_sensor_23.5_to_matter",
+      "status": "PASS",
+      "details": {
+        "injected_fixture": 23.5,
+        "before": 2150,
+        "expected": 2350,
+        "observed": 2350,
+        "subscription_settle_ms": 150,
+        "polarity": "source-defined"
+      },
+      "elapsed_ms": 158
+    },
+    {
+      "name": "ha_sensor_18.5_to_matter",
+      "status": "PASS",
+      "details": {
+        "injected_fixture": 18.5,
+        "before": 2350,
+        "expected": 1850,
+        "observed": 1850,
+        "subscription_settle_ms": 150,
+        "polarity": "source-defined"
+      },
+      "elapsed_ms": 154
+    }
+  ],
+  "started_at": "2026-12-05T12:32:58.481Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 566,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 770,
+          "revision": 3
+        }
+      ],
+      "server_clusters": [
+        1026,
+        3,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "21.5",
+    "attributes": {}
+  },
+  "final_ha": {
+    "state": "18.5",
+    "attributes": {}
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:33:02.138Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}

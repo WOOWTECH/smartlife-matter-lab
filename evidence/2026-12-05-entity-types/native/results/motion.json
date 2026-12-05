@@ -1,0 +1,118 @@
+{
+  "profile": "motion",
+  "entity_id": "binary_sensor.lab_motion",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "OccupancySensorDevice",
+        "expected_id": 263,
+        "observed": [
+          {
+            "deviceType": 263,
+            "revision": 4
+          }
+        ]
+      },
+      "elapsed_ms": 42
+    },
+    {
+      "name": "ha_sensor_true_to_matter",
+      "status": "PASS",
+      "details": {
+        "injected_fixture": true,
+        "before": false,
+        "expected": true,
+        "observed": true,
+        "subscription_settle_ms": 151,
+        "polarity": "source-defined"
+      },
+      "elapsed_ms": 164
+    },
+    {
+      "name": "ha_sensor_false_to_matter",
+      "status": "PASS",
+      "details": {
+        "injected_fixture": false,
+        "before": true,
+        "expected": false,
+        "observed": false,
+        "subscription_settle_ms": 149,
+        "polarity": "source-defined"
+      },
+      "elapsed_ms": 153
+    }
+  ],
+  "started_at": "2026-12-05T12:33:43.974Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 612,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 263,
+          "revision": 4
+        }
+      ],
+      "server_clusters": [
+        3,
+        1030,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "off",
+    "attributes": {}
+  },
+  "final_ha": {
+    "state": "off",
+    "attributes": {}
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:33:47.705Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}

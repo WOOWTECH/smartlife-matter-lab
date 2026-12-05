@@ -1,0 +1,136 @@
+{
+  "profile": "switch",
+  "entity_id": "switch.lab_plug",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "OnOffPlugInUnitDevice",
+        "expected_id": 266,
+        "observed": [
+          {
+            "deviceType": 266,
+            "revision": 5
+          }
+        ]
+      },
+      "elapsed_ms": 49
+    },
+    {
+      "name": "matter_power_on_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "on",
+          "attributes": {}
+        },
+        "settle_ms": 158
+      },
+      "elapsed_ms": 182
+    },
+    {
+      "name": "matter_power_off_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "off",
+          "attributes": {}
+        },
+        "settle_ms": 156
+      },
+      "elapsed_ms": 173
+    },
+    {
+      "name": "ha_power_on_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_on_off": true,
+        "subscription_settle_ms": 150
+      },
+      "elapsed_ms": 158
+    },
+    {
+      "name": "ha_power_off_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_on_off": false,
+        "subscription_settle_ms": 150
+      },
+      "elapsed_ms": 153
+    }
+  ],
+  "started_at": "2026-12-05T12:32:51.034Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 733,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 266,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        3,
+        4,
+        6,
+        98,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "off",
+    "attributes": {}
+  },
+  "final_ha": {
+    "state": "off",
+    "attributes": {}
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:32:56.482Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}

@@ -1,0 +1,163 @@
+{
+  "profile": "lock",
+  "entity_id": "lock.lab_lock",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "DoorLockDevice",
+        "expected_id": 10,
+        "observed": [
+          {
+            "deviceType": 10,
+            "revision": 4
+          }
+        ]
+      },
+      "elapsed_ms": 8
+    },
+    {
+      "name": "matter_unlock_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "open",
+          "attributes": {
+            "supported_features": 1
+          }
+        },
+        "expected_native_state": "open",
+        "lab_mapping_lock_without_pin": true
+      },
+      "elapsed_ms": 2140
+    },
+    {
+      "name": "matter_lock_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "locked",
+          "attributes": {
+            "supported_features": 1
+          }
+        },
+        "expected_native_state": "locked",
+        "lab_mapping_lock_without_pin": true
+      },
+      "elapsed_ms": 2135
+    },
+    {
+      "name": "matter_unbolt_to_ha_unlock",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "unlocked",
+          "attributes": {
+            "supported_features": 1
+          }
+        }
+      },
+      "elapsed_ms": 2138
+    },
+    {
+      "name": "ha_unlock_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_lock_state": 2
+      },
+      "elapsed_ms": 2011
+    },
+    {
+      "name": "ha_lock_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_lock_state": 1
+      },
+      "elapsed_ms": 2005
+    },
+    {
+      "name": "ha_open_to_matter_unlatched",
+      "status": "PASS",
+      "details": {
+        "matter_lock_state": 3
+      },
+      "elapsed_ms": 2007
+    }
+  ],
+  "started_at": "2026-12-05T12:41:18.831Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 758,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 10,
+          "revision": 4
+        }
+      ],
+      "server_clusters": [
+        3,
+        257,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "locked",
+    "attributes": {
+      "supported_features": 1
+    }
+  },
+  "final_ha": {
+    "state": "open",
+    "attributes": {
+      "supported_features": 1
+    }
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:41:39.338Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}

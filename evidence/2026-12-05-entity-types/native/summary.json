@@ -1,0 +1,613 @@
+{
+  "scope": "independent_real_Matter_protocol_to_official_HA_Demo_entities",
+  "status": "PASS",
+  "profiles_passed": 26,
+  "profiles_total": 26,
+  "checks_passed": 155,
+  "smartlife_app_tested": false,
+  "physical_devices_tested": false,
+  "versions": {
+    "home_assistant": "2026.9.1",
+    "home-assistant-matter-hub": "2.1.0",
+    "@matter/main": "0.18.0",
+    "node": "v22.23.5"
+  },
+  "final_source": {
+    "entity_lab_ha.py": {
+      "sha256": "d2be8683d9baad27dd821edd47073611da024d85303c9a6e4b502c935c3d1ead"
+    },
+    "entity_protocol_matrix.mjs": {
+      "sha256": "b76330bc8466c1be1b006dfc10468d7a872413a92e663f957dc11e5442b89e30"
+    },
+    "run_entity_protocol_matrix.py": {
+      "sha256": "9bc8d42893246ec72bddbc1e8a837e631b218d447577e7e3fbb8c096d646dc6e"
+    }
+  },
+  "hub_cli_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+  "catalogue_sha256": "2ef34e86f2615008807fc683f8305161c8bdaab35ba795318a0aa20547e1a456",
+  "limitations": [
+    "Software lab using official HA Demo classes and real native services; not production physical devices or Smart Life App acceptance.",
+    "Development/test attestation policy; production DCL trust validation was not exercised.",
+    "One fresh single-entity standalone node and one controller fabric per profile; no bridge aggregation or multi-admin matrix.",
+    "RGBW/RGBWW native color vectors and HS conversion tested; separate white channels are not exposed as independent Matter controls here.",
+    "Humidifier fixture maps to FanControl percentage; valve fixture uses binary open/close.",
+    "Tests assert applicable selected commands and two sensor values/states, not every optional cluster command, range boundary, durability or race condition.",
+    "Final source hashes describe delivered files; original attempts ran earlier harness revisions, preserved as separate reports."
+  ],
+  "generated_at": 1796474565.6970563,
+  "profiles": [
+    {
+      "profile": "light_onoff",
+      "entity_id": "light.lab_onoff",
+      "status": "PASS",
+      "checks": 6,
+      "commissioning_ms": 736,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 256,
+              "revision": 4
+            }
+          ]
+        }
+      ],
+      "result": "results/light_onoff.json",
+      "sha256": "c8217f928ecb31993945ccde4176ae5ce668421a10aa3efd307a51e1876e564c",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "light_dimmable",
+      "entity_id": "light.lab_dimmable",
+      "status": "PASS",
+      "checks": 8,
+      "commissioning_ms": 793,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 257,
+              "revision": 4
+            }
+          ]
+        }
+      ],
+      "result": "results/light_dimmable.json",
+      "sha256": "6749e5ad6b41ffaead754886f3f77eb064742c728cd096984a1aff33ca2e0119",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "light_ct",
+      "entity_id": "light.matter_lab",
+      "status": "PASS",
+      "checks": 10,
+      "commissioning_ms": 710,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 269,
+              "revision": 5
+            }
+          ]
+        }
+      ],
+      "result": "results/light_ct.json",
+      "sha256": "edeff830872d8f6cdc7f9a5466f44b3c5657b4b908bc479e772640dc73e3943b",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "light_rgb",
+      "entity_id": "light.lab_rgb",
+      "status": "PASS",
+      "checks": 10,
+      "commissioning_ms": 709,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 269,
+              "revision": 5
+            }
+          ]
+        }
+      ],
+      "result": "results/light_rgb.json",
+      "sha256": "0e11ddd9128f80ef845d6fe254075b8e42b862b0918e5fadeeda33b76905714f",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "light_rgbw",
+      "entity_id": "light.lab_rgbw",
+      "status": "PASS",
+      "checks": 10,
+      "commissioning_ms": 727,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 269,
+              "revision": 5
+            }
+          ]
+        }
+      ],
+      "result": "results/light_rgbw.json",
+      "sha256": "de3e3fc1d087eb79cd9aba7f0fda3afa6ee2d91c91561428b329646408642ce1",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "light_rgbww",
+      "entity_id": "light.lab_rgbww",
+      "status": "PASS",
+      "checks": 10,
+      "commissioning_ms": 646,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 269,
+              "revision": 5
+            }
+          ]
+        }
+      ],
+      "result": "results/light_rgbww.json",
+      "sha256": "fe3dec5cf68bb942630e9d4bca360f2cd23eddf9be9dec357558b602e9114a94",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "cover",
+      "entity_id": "cover.lab_curtain",
+      "status": "PASS",
+      "checks": 6,
+      "commissioning_ms": 692,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 514,
+              "revision": 7
+            }
+          ]
+        }
+      ],
+      "result": "results/cover.json",
+      "sha256": "572281cc92941fbec35d50374cd6254e8c02dc8c6991aea761b7d5fea755df2a",
+      "original_batch": "20261205T123742023288Z"
+    },
+    {
+      "profile": "climate",
+      "entity_id": "climate.lab_thermostat",
+      "status": "PASS",
+      "checks": 7,
+      "commissioning_ms": 708,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 769,
+              "revision": 7
+            }
+          ]
+        }
+      ],
+      "result": "results/climate.json",
+      "sha256": "730ccd114860cbf3c7047dee1896b324ced1d566a236071f8ba3f8a1197a2f73",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "fan",
+      "entity_id": "fan.lab_speed",
+      "status": "PASS",
+      "checks": 8,
+      "commissioning_ms": 676,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 43,
+              "revision": 5
+            }
+          ]
+        }
+      ],
+      "result": "results/fan.json",
+      "sha256": "030ac1c24c019f669b2ee2b4d05eabaefead6d519448e865329a5f0adc787b13",
+      "original_batch": "20261205T123742023288Z"
+    },
+    {
+      "profile": "switch",
+      "entity_id": "switch.lab_plug",
+      "status": "PASS",
+      "checks": 6,
+      "commissioning_ms": 733,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 266,
+              "revision": 5
+            }
+          ]
+        }
+      ],
+      "result": "results/switch.json",
+      "sha256": "030b0c57a55f208a59211eae04af64b72ee67950c536e564e283222166bb191c",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "temperature",
+      "entity_id": "sensor.lab_temperature",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 566,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 770,
+              "revision": 3
+            }
+          ]
+        }
+      ],
+      "result": "results/temperature.json",
+      "sha256": "6450297d08438f7c8073c34b57c514940bbad382d61b63cad75db1ba61f9d379",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "humidity",
+      "entity_id": "sensor.lab_humidity",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 632,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 775,
+              "revision": 3
+            }
+          ]
+        }
+      ],
+      "result": "results/humidity.json",
+      "sha256": "2b1dc8b77e0cf908f36610d0886a6ab4f34767da0e58b33216a506296830d294",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "illuminance",
+      "entity_id": "sensor.lab_illuminance",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 642,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 262,
+              "revision": 4
+            }
+          ]
+        }
+      ],
+      "result": "results/illuminance.json",
+      "sha256": "15805a54e5ea65bae0ba3215ad0f1512d9f14f666735d18ab95fab10209898e5",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "pressure",
+      "entity_id": "sensor.lab_pressure",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 647,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 773,
+              "revision": 3
+            }
+          ]
+        }
+      ],
+      "result": "results/pressure.json",
+      "sha256": "3a5ebe17a11e8496fcbae2b9e86387514804373ed2f8c06662e163bdfbf9d880",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "co2",
+      "entity_id": "sensor.lab_co2",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 628,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 44,
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "result": "results/co2.json",
+      "sha256": "b7ef3f9b3b5f33e56b85cb872af43a192f0e65e6518ee8b9e062bab55c50d0fa",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "pm25",
+      "entity_id": "sensor.lab_pm25",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 595,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 44,
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "result": "results/pm25.json",
+      "sha256": "004a34d5275abea1251b7e4f154aeb28c282a758dc98bda40d18f668f0f6b26f",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "air_quality",
+      "entity_id": "sensor.lab_aqi",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 629,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 44,
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "result": "results/air_quality.json",
+      "sha256": "af963ca9bef18195b9a1d9ed06bde3ca2e1e4757a76f96785cc3a3f5592acc08",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "contact",
+      "entity_id": "binary_sensor.lab_contact",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 583,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 21,
+              "revision": 2
+            }
+          ]
+        }
+      ],
+      "result": "results/contact.json",
+      "sha256": "cb54287467b72ab60a671bee2242d4b6aa0d90288758b6030a2bb1da80834915",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "motion",
+      "entity_id": "binary_sensor.lab_motion",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 612,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 263,
+              "revision": 4
+            }
+          ]
+        }
+      ],
+      "result": "results/motion.json",
+      "sha256": "5d21f8787055e8afab5f9762de4ee74967d7e734b2ba99fd80987e9fbb055a27",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "presence",
+      "entity_id": "binary_sensor.lab_presence",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 605,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 263,
+              "revision": 4
+            }
+          ]
+        }
+      ],
+      "result": "results/presence.json",
+      "sha256": "ec3a9116555d6246e531f7dd6373714d3191390c78a57f0bb2d8bd484d221613",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "leak",
+      "entity_id": "binary_sensor.lab_leak",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 584,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 21,
+              "revision": 2
+            }
+          ]
+        }
+      ],
+      "result": "results/leak.json",
+      "sha256": "b80e336b3e5e97b5efc1db696a801898e483592942ad3e333034d94a4ce77aa2",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "smoke",
+      "entity_id": "binary_sensor.lab_smoke",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 526,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 118,
+              "revision": 2
+            },
+            {
+              "deviceType": 17,
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "result": "results/smoke.json",
+      "sha256": "83c0990b8fcad7acc810ea1d782fd1e3e84c02ada1964b9505ca11339e913fc2",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "carbon_monoxide",
+      "entity_id": "binary_sensor.lab_co",
+      "status": "PASS",
+      "checks": 4,
+      "commissioning_ms": 617,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 118,
+              "revision": 2
+            },
+            {
+              "deviceType": 17,
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "result": "results/carbon_monoxide.json",
+      "sha256": "6f570433df653dbe01bb5de14b71aaa586b87eeabab30ad885c74cfb38361919",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "lock",
+      "entity_id": "lock.lab_lock",
+      "status": "PASS",
+      "checks": 8,
+      "commissioning_ms": 758,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 10,
+              "revision": 4
+            }
+          ]
+        }
+      ],
+      "result": "results/lock.json",
+      "sha256": "06458d496a0f9a3307a91e103f41422c1b1db4a069035621e78851719512aee0",
+      "original_batch": "20261205T124106778524Z"
+    },
+    {
+      "profile": "valve",
+      "entity_id": "valve.lab_valve",
+      "status": "PASS",
+      "checks": 6,
+      "commissioning_ms": 701,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 66,
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "result": "results/valve.json",
+      "sha256": "4fe40ed34e06118dad0f19b1b8af1108c31721b64ea53b0b7508250166d732ea",
+      "original_batch": "20261205T123054467331Z"
+    },
+    {
+      "profile": "humidifier",
+      "entity_id": "humidifier.lab_humidifier",
+      "status": "PASS",
+      "checks": 8,
+      "commissioning_ms": 600,
+      "actual_device_types": [
+        {
+          "endpoint": 1,
+          "device_types": [
+            {
+              "deviceType": 43,
+              "revision": 5
+            }
+          ]
+        }
+      ],
+      "result": "results/humidifier.json",
+      "sha256": "786876f10a4c0947bf8e697bf1ca621c4b90d26b494e99859408c1e5a6b46278",
+      "original_batch": "20261205T123054467331Z"
+    }
+  ],
+  "cleanup": {
+    "completed": true,
+    "errors": [],
+    "remaining_owned_live_processes": 0
+  },
+  "publication": {
+    "source_results_sha256_verified": 26,
+    "final_result_bytes_preserved": true,
+    "credential_field_and_pattern_scan": "PASS",
+    "private_absolute_path_scan": "PASS",
+    "images_included": false,
+    "raw_logs_or_private_storage_included": false
+  },
+  "retest_explanation": "retests.json",
+  "source_commands": [
+    "PYTHONDONTWRITEBYTECODE=1 <existing-ha-python> scripts/run_entity_protocol_matrix.py --keep-services",
+    "PYTHONDONTWRITEBYTECODE=1 <existing-ha-python> scripts/run_entity_protocol_matrix.py --profiles cover,fan --keep-services",
+    "PYTHONDONTWRITEBYTECODE=1 <existing-ha-python> scripts/run_entity_protocol_matrix.py --profiles lock"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "profile": "fan",
+  "entity_id": "fan.lab_speed",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "FanDevice",
+        "expected_id": 43,
+        "observed": [
+          {
+            "deviceType": 43,
+            "revision": 5
+          }
+        ]
+      },
+      "elapsed_ms": 26
+    },
+    {
+      "name": "matter_power_on_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "on",
+          "attributes": {
+            "percentage": 33,
+            "preset_mode": null,
+            "oscillating": false,
+            "direction": "forward",
+            "supported_features": 63
+          }
+        },
+        "settle_ms": 157
+      },
+      "elapsed_ms": 197
+    },
+    {
+      "name": "matter_power_off_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "off",
+          "attributes": {
+            "percentage": 0,
+            "preset_mode": null,
+            "oscillating": false,
+            "direction": "forward",
+            "supported_features": 63
+          }
+        },
+        "settle_ms": 156
+      },
+      "elapsed_ms": 172
+    },
+    {
+      "name": "ha_power_on_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_on_off": true,
+        "subscription_settle_ms": 150
+      },
+      "elapsed_ms": 158
+    },
+    {
+      "name": "ha_power_off_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_on_off": false,
+        "subscription_settle_ms": 151
+      },
+      "elapsed_ms": 156
+    },
+    {
+      "name": "matter_speed_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "on",
+          "attributes": {
+            "percentage": 67,
+            "preset_mode": null,
+            "oscillating": false,
+            "direction": "forward",
+            "supported_features": 63
+          }
+        },
+        "requested_percent": 60,
+        "native_step": 33.333333333333336,
+        "expected_native_percent": 66,
+        "matter_percent": 60
+      },
+      "elapsed_ms": 54
+    },
+    {
+      "name": "ha_speed_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_percent": 30
+      },
+      "elapsed_ms": 154
+    }
+  ],
+  "started_at": "2026-12-05T12:38:06.647Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 676,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 43,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        3,
+        4,
+        514,
+        6,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "on",
+    "attributes": {
+      "percentage": 30,
+      "preset_mode": null,
+      "oscillating": false,
+      "direction": "forward",
+      "supported_features": 63
+    }
+  },
+  "final_ha": {
+    "state": "on",
+    "attributes": {
+      "percentage": 30,
+      "preset_mode": null,
+      "oscillating": false,
+      "direction": "forward",
+      "supported_features": 63
+    }
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:38:13.575Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}

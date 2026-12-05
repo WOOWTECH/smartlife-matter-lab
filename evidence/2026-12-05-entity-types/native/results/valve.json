@@ -1,0 +1,138 @@
+{
+  "profile": "valve",
+  "entity_id": "valve.lab_valve",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "WaterValveDevice",
+        "expected_id": 66,
+        "observed": [
+          {
+            "deviceType": 66,
+            "revision": 1
+          }
+        ]
+      },
+      "elapsed_ms": 32
+    },
+    {
+      "name": "matter_valve_open_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "open",
+          "attributes": {
+            "supported_features": 3
+          }
+        }
+      },
+      "elapsed_ms": 2160
+    },
+    {
+      "name": "matter_valve_close_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "closed",
+          "attributes": {
+            "supported_features": 3
+          }
+        }
+      },
+      "elapsed_ms": 2137
+    },
+    {
+      "name": "ha_valve_open_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_valve_state": 1
+      },
+      "elapsed_ms": 2164
+    },
+    {
+      "name": "ha_valve_close_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_valve_state": 0
+      },
+      "elapsed_ms": 2155
+    }
+  ],
+  "started_at": "2026-12-05T12:34:44.895Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 701,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 66,
+          "revision": 1
+        }
+      ],
+      "server_clusters": [
+        3,
+        129,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "closed",
+    "attributes": {
+      "supported_features": 3
+    }
+  },
+  "final_ha": {
+    "state": "closed",
+    "attributes": {
+      "supported_features": 3
+    }
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:34:58.265Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}

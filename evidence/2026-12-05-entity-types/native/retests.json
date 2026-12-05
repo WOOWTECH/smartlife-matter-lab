@@ -1,0 +1,117 @@
+{
+  "initial_full_batch": {
+    "batch": "20261205T123054467331Z",
+    "profiles_attempted": 26,
+    "passed": 23,
+    "failed": 3
+  },
+  "interpretation": "The three initial failures were test-harness API/expectation errors. They are not evidence of product incompatibility. Their failed attempts remain in the original QA archive; selected final result files are copied here byte-for-byte.",
+  "corrections": [
+    {
+      "profile": "cover",
+      "explanation": "SDK request mandatory field is liftPercent100thsValue; original local validation failure retained.",
+      "attempts": [
+        {
+          "batch": "20261205T123054467331Z",
+          "status": "FAIL",
+          "checks": 6,
+          "failed_checks": [
+            {
+              "name": "matter_cover_position_to_ha",
+              "error": {
+                "name": "Error",
+                "code": "128"
+              }
+            }
+          ],
+          "original_result_sha256": "ef8f7c13c842ca8a6839326870f6d4e268a7b47645f15d58c1d67b25781c6505",
+          "selected_final": false
+        },
+        {
+          "batch": "20261205T123742023288Z",
+          "status": "PASS",
+          "checks": 6,
+          "failed_checks": [],
+          "original_result_sha256": "572281cc92941fbec35d50374cd6254e8c02dc8c6991aea761b7d5fea755df2a",
+          "selected_final": true
+        }
+      ]
+    },
+    {
+      "profile": "fan",
+      "explanation": "RiDDiX rounds percentSetting to HA percentage_step. Three-speed fixture 60% produces approximately 66-67%, tolerance 1 native percentage point; exact 60 expectation was wrong.",
+      "attempts": [
+        {
+          "batch": "20261205T123054467331Z",
+          "status": "FAIL",
+          "checks": 8,
+          "failed_checks": [
+            {
+              "name": "matter_speed_to_ha",
+              "error": {
+                "name": "Error",
+                "code": "OBSERVATION_TIMEOUT"
+              }
+            }
+          ],
+          "original_result_sha256": "6790d2b259a836b90efda6392a804555133f056a759bb85463c44b3d44bd2b57",
+          "selected_final": false
+        },
+        {
+          "batch": "20261205T123742023288Z",
+          "status": "PASS",
+          "checks": 8,
+          "failed_checks": [],
+          "original_result_sha256": "030ac1c24c019f669b2ee2b4d05eabaefead6d519448e865329a5f0adc787b13",
+          "selected_final": true
+        }
+      ]
+    },
+    {
+      "profile": "lock",
+      "explanation": "OPEN-capable lock maps unlockDoor to HA lock.open; unboltDoor to lock.unlock. Strict final retest asserts opposite Matter lockState before HA unlock/lock; original mismatch and intermediate run retained.",
+      "attempts": [
+        {
+          "batch": "20261205T123054467331Z",
+          "status": "FAIL",
+          "checks": 6,
+          "failed_checks": [
+            {
+              "name": "matter_unlock_to_ha",
+              "error": {
+                "name": "Error",
+                "code": "OBSERVATION_TIMEOUT"
+              }
+            }
+          ],
+          "original_result_sha256": "d5c89e7173411723494f2920c7433dee0d3a90dfd6de0cd5ec44fb788659797e",
+          "selected_final": false
+        },
+        {
+          "batch": "20261205T123904947507Z",
+          "status": "PASS",
+          "checks": 8,
+          "failed_checks": [],
+          "original_result_sha256": "0bf6c76e41276fcfdae9ef841619ec7649690150b1cfcb2a7f9b55b8f42705d5",
+          "selected_final": false
+        },
+        {
+          "batch": "20261205T124106778524Z",
+          "status": "PASS",
+          "checks": 8,
+          "failed_checks": [],
+          "original_result_sha256": "06458d496a0f9a3307a91e103f41422c1b1db4a069035621e78851719512aee0",
+          "selected_final": true
+        }
+      ]
+    }
+  ],
+  "strict_lock_retest": "The selected final lock run establishes the opposite locked state and asserts the old Matter lockState before each HA unlock/lock command, requiring a newly observed transition. The preceding intermediate PASS is not the selected final evidence.",
+  "startup_attempt_without_cases": {
+    "batch": "20261205T124041897612Z",
+    "profiles_completed": 0,
+    "status": "STARTUP_GUARD_REFUSED",
+    "reason": "The local bind guard returned EADDRINUSE after cleanup. No profile command ran; this does not count as a device result. Read-only follow-up found no remaining owned process or listener, then the unchanged launcher completed the strict lock run."
+  },
+  "first_smoke_note": "The early on/off smoke is not selected final evidence. Its initial Hub metadata parser was corrected before the complete 26-profile run; the selected reports verify commissioning.isCommissioned and commissioning.fabrics."
+}

@@ -1,0 +1,141 @@
+{
+  "profile": "cover",
+  "entity_id": "cover.lab_curtain",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "WindowCoveringDevice",
+        "expected_id": 514,
+        "observed": [
+          {
+            "deviceType": 514,
+            "revision": 7
+          }
+        ]
+      },
+      "elapsed_ms": 21
+    },
+    {
+      "name": "matter_cover_position_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "open",
+          "attributes": {
+            "current_position": 80,
+            "current_tilt_position": 100,
+            "supported_features": 255
+          }
+        },
+        "matter_closed_percent100ths": 2000
+      },
+      "elapsed_ms": 4622
+    },
+    {
+      "name": "ha_cover_position_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_closed_percent100ths": 6000
+      },
+      "elapsed_ms": 4222
+    },
+    {
+      "name": "matter_cover_stop_to_ha",
+      "status": "PASS",
+      "details": {
+        "stopped_position": 50
+      },
+      "elapsed_ms": 3847
+    },
+    {
+      "name": "ha_cover_stop_to_matter",
+      "status": "PASS",
+      "details": {
+        "ha_position": 40,
+        "matter_closed_percent100ths": 6000
+      },
+      "elapsed_ms": 3510
+    }
+  ],
+  "started_at": "2026-12-05T12:37:43.784Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 692,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 514,
+          "revision": 7
+        }
+      ],
+      "server_clusters": [
+        3,
+        258,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "open",
+    "attributes": {
+      "current_position": 40,
+      "current_tilt_position": 100,
+      "supported_features": 255
+    }
+  },
+  "final_ha": {
+    "state": "open",
+    "attributes": {
+      "current_position": 40,
+      "current_tilt_position": 100,
+      "supported_features": 255
+    }
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:38:04.680Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}

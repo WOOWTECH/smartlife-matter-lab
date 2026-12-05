@@ -1,0 +1,308 @@
+{
+  "profile": "light_rgb",
+  "entity_id": "light.lab_rgb",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "ExtendedColorLightDevice",
+        "expected_id": 269,
+        "observed": [
+          {
+            "deviceType": 269,
+            "revision": 5
+          }
+        ]
+      },
+      "elapsed_ms": 47
+    },
+    {
+      "name": "matter_power_on_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "on",
+          "attributes": {
+            "brightness": 180,
+            "color_mode": "hs",
+            "hs_color": [
+              0,
+              100
+            ],
+            "rgb_color": [
+              255,
+              0,
+              0
+            ],
+            "supported_features": 0,
+            "supported_color_modes": [
+              "hs"
+            ]
+          }
+        },
+        "settle_ms": 155
+      },
+      "elapsed_ms": 175
+    },
+    {
+      "name": "matter_power_off_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "off",
+          "attributes": {
+            "brightness": null,
+            "color_mode": null,
+            "hs_color": null,
+            "rgb_color": null,
+            "supported_features": 0,
+            "supported_color_modes": [
+              "hs"
+            ]
+          }
+        },
+        "settle_ms": 157
+      },
+      "elapsed_ms": 173
+    },
+    {
+      "name": "ha_power_on_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_on_off": true,
+        "subscription_settle_ms": 151
+      },
+      "elapsed_ms": 158
+    },
+    {
+      "name": "ha_power_off_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_on_off": false,
+        "subscription_settle_ms": 150
+      },
+      "elapsed_ms": 155
+    },
+    {
+      "name": "matter_brightness_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "on",
+          "attributes": {
+            "brightness": 129,
+            "color_mode": "hs",
+            "hs_color": [
+              0,
+              100
+            ],
+            "rgb_color": [
+              255,
+              0,
+              0
+            ],
+            "supported_features": 0,
+            "supported_color_modes": [
+              "hs"
+            ]
+          }
+        },
+        "matter_level": 128
+      },
+      "elapsed_ms": 184
+    },
+    {
+      "name": "ha_brightness_to_matter",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "on",
+          "attributes": {
+            "brightness": 64,
+            "color_mode": "hs",
+            "hs_color": [
+              0,
+              100
+            ],
+            "rgb_color": [
+              255,
+              0,
+              0
+            ],
+            "supported_features": 0,
+            "supported_color_modes": [
+              "hs"
+            ]
+          }
+        },
+        "matter_level": 64
+      },
+      "elapsed_ms": 307
+    },
+    {
+      "name": "matter_hs_color_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "on",
+          "attributes": {
+            "brightness": 64,
+            "color_mode": "hs",
+            "hs_color": [
+              120,
+              100
+            ],
+            "rgb_color": [
+              0,
+              255,
+              0
+            ],
+            "supported_features": 0,
+            "supported_color_modes": [
+              "hs"
+            ]
+          }
+        },
+        "expected_hue_degrees": 120.5
+      },
+      "elapsed_ms": 175
+    },
+    {
+      "name": "ha_native_color_to_matter",
+      "status": "PASS",
+      "details": {
+        "native_service_payload": {
+          "rgb_color": [
+            0,
+            0,
+            255
+          ]
+        },
+        "ha": {
+          "state": "on",
+          "attributes": {
+            "brightness": 64,
+            "color_mode": "hs",
+            "hs_color": [
+              240,
+              100
+            ],
+            "rgb_color": [
+              0,
+              0,
+              255
+            ],
+            "supported_features": 0,
+            "supported_color_modes": [
+              "hs"
+            ]
+          }
+        },
+        "matter_hue": 169,
+        "matter_saturation": 254
+      },
+      "elapsed_ms": 308
+    }
+  ],
+  "started_at": "2026-12-05T12:31:23.556Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 709,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 269,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        3,
+        4,
+        6,
+        8,
+        98,
+        768,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "off",
+    "attributes": {
+      "brightness": null,
+      "color_mode": null,
+      "hs_color": null,
+      "rgb_color": null,
+      "supported_features": 0,
+      "supported_color_modes": [
+        "hs"
+      ]
+    }
+  },
+  "final_ha": {
+    "state": "on",
+    "attributes": {
+      "brightness": 64,
+      "color_mode": "hs",
+      "hs_color": [
+        240,
+        100
+      ],
+      "rgb_color": [
+        0,
+        0,
+        255
+      ],
+      "supported_features": 0,
+      "supported_color_modes": [
+        "hs"
+      ]
+    }
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:31:32.354Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}

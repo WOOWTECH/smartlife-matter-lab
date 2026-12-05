@@ -1,0 +1,193 @@
+{
+  "profile": "climate",
+  "entity_id": "climate.lab_thermostat",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "ThermostatDevice",
+        "expected_id": 769,
+        "observed": [
+          {
+            "deviceType": 769,
+            "revision": 7
+          }
+        ]
+      },
+      "elapsed_ms": 50
+    },
+    {
+      "name": "matter_thermostat_mode_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "heat",
+          "attributes": {
+            "temperature": 22,
+            "current_temperature": 21.5,
+            "target_temp_low": 19,
+            "target_temp_high": 25,
+            "hvac_modes": [
+              "off",
+              "heat",
+              "cool",
+              "heat_cool"
+            ],
+            "current_humidity": 40,
+            "supported_features": 387
+          }
+        }
+      },
+      "elapsed_ms": 200
+    },
+    {
+      "name": "matter_temperature_to_ha",
+      "status": "PASS",
+      "details": {
+        "ha": {
+          "state": "heat",
+          "attributes": {
+            "temperature": 23,
+            "current_temperature": 21.5,
+            "target_temp_low": 19,
+            "target_temp_high": 25,
+            "hvac_modes": [
+              "off",
+              "heat",
+              "cool",
+              "heat_cool"
+            ],
+            "current_humidity": 40,
+            "supported_features": 387
+          }
+        }
+      },
+      "elapsed_ms": 179
+    },
+    {
+      "name": "ha_thermostat_mode_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_system_mode": 3
+      },
+      "elapsed_ms": 157
+    },
+    {
+      "name": "ha_temperature_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_cooling_setpoint": 2400
+      },
+      "elapsed_ms": 160
+    },
+    {
+      "name": "ha_thermostat_off_to_matter",
+      "status": "PASS",
+      "details": {
+        "matter_system_mode": 0
+      },
+      "elapsed_ms": 155
+    }
+  ],
+  "started_at": "2026-12-05T12:32:13.951Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 708,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 769,
+          "revision": 7
+        }
+      ],
+      "server_clusters": [
+        3,
+        513,
+        516,
+        6,
+        1029,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "off",
+    "attributes": {
+      "temperature": 22,
+      "current_temperature": 21.5,
+      "target_temp_low": 19,
+      "target_temp_high": 25,
+      "hvac_modes": [
+        "off",
+        "heat",
+        "cool",
+        "heat_cool"
+      ],
+      "current_humidity": 40,
+      "supported_features": 387
+    }
+  },
+  "final_ha": {
+    "state": "off",
+    "attributes": {
+      "temperature": 24,
+      "current_temperature": 21.5,
+      "target_temp_low": 19,
+      "target_temp_high": 25,
+      "hvac_modes": [
+        "off",
+        "heat",
+        "cool",
+        "heat_cool"
+      ],
+      "current_humidity": 40,
+      "supported_features": 387
+    }
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:32:20.168Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}

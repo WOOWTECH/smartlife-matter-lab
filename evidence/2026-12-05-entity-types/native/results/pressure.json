@@ -1,0 +1,118 @@
+{
+  "profile": "pressure",
+  "entity_id": "sensor.lab_pressure",
+  "scope": "independent_protocol_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standalone_descriptor",
+      "status": "PASS",
+      "details": {
+        "functional_endpoints": 1,
+        "aggregator": false,
+        "bridged_basic_information": false
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "name": "expected_device_type",
+      "status": "PASS",
+      "details": {
+        "expected_name": "PressureSensorDevice",
+        "expected_id": 773,
+        "observed": [
+          {
+            "deviceType": 773,
+            "revision": 3
+          }
+        ]
+      },
+      "elapsed_ms": 17
+    },
+    {
+      "name": "ha_sensor_1020_to_matter",
+      "status": "PASS",
+      "details": {
+        "injected_fixture": 1020,
+        "before": 1010,
+        "expected": 1020,
+        "observed": 1020,
+        "subscription_settle_ms": 150,
+        "polarity": "source-defined"
+      },
+      "elapsed_ms": 163
+    },
+    {
+      "name": "ha_sensor_990_to_matter",
+      "status": "PASS",
+      "details": {
+        "injected_fixture": 990,
+        "before": 1020,
+        "expected": 990,
+        "observed": 990,
+        "subscription_settle_ms": 150,
+        "polarity": "source-defined"
+      },
+      "elapsed_ms": 153
+    }
+  ],
+  "started_at": "2026-12-05T12:33:15.503Z",
+  "commissioning_completed": true,
+  "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+  "commissioning_ms": 647,
+  "descriptor": [
+    {
+      "number": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_clusters": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ]
+    },
+    {
+      "number": 1,
+      "device_types": [
+        {
+          "deviceType": 773,
+          "revision": 3
+        }
+      ],
+      "server_clusters": [
+        3,
+        1027,
+        29
+      ]
+    }
+  ],
+  "initial_ha": {
+    "state": "1010",
+    "attributes": {}
+  },
+  "final_ha": {
+    "state": "990",
+    "attributes": {}
+  },
+  "controller_closed": true,
+  "finished_at": "2026-12-05T12:33:19.271Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true
+}
