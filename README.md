@@ -2,9 +2,40 @@
 
 用 GitHub Actions 建立可重跑的 Android 測試環境，目標是實際驗證 **Smart Life → Matter → HA**，以及 HA 狀態回傳 App。
 
-**Smart Life 的實際配對驗收 SL-01 已通過；完整 App → Matter → HA 開關與反向同步仍未通過。**
+**第三十輪已驗證真正 Smart Life → Matter → HA Core 開／關，以及 HA → Smart Life 畫面同步；單次雙向可行性經證據審閱通過，整套驗收尚未完成。實體手機、實體設備與 HAOS 部署尚未測試。**
 
-## 最新實測結果：第二十九輪
+## 最新實測結果：第三十輪
+
+[第三十輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47503971526)使用真正簽章的 Smart Life 7.2.3 訪客模式、Android 15 模擬器、HA Core 2026.9.1 DemoLight 與 RiDDiX 2.1.0 Standalone，完成以下實測。
+
+| 操作 | 實際觀測 | 結果 |
+|---|---|---|
+| Smart Life 掃真正節點 QR 並加入 | Cyprus / Added successfully；fabric 1、commissioned true | 通過 |
+| App 電源按鈕開燈 | HA off → on，亮度 180；此階段沒有 HA API 寫入 | 通過 |
+| App 電源按鈕關燈 | HA on → off；此階段沒有 HA API 寫入 | 通過 |
+| HA 開燈，完全不操作 App | App 自動顯示 White、Temperature 44%、亮度 71%；兩張連續截圖一致 | 審閱通過 |
+| HA 關燈，完全不操作 App | App 自動回到月亮畫面；兩張連續截圖一致 | 審閱通過 |
+
+App 點擊後，第一筆對應 HA 狀態分別在約 1.045 秒與 1.027 秒被取樣到，後續再讀一次確認；這是取樣觀測，不是精確延遲基準。獨立 Matter 控制器本輪完全跳過，沒有配對或控制；114 個指定 Matter UDP 封包都在 App 階段。
+
+**原始 CI 仍為 failure／NOT_ACCEPTED，原因是反向畫面當時等待審閱。** 現已逐張查看實際圖像並核對因果紀錄，另保存 `PASS_SINGLE_CYCLE_SOFTWARE_FEASIBILITY_REVIEWED`，沒有改寫原始產物或冒稱 CI 已綠燈。這是 Codex 的證據審閱，不代表負責人已人工核可。
+
+- [完整操作與原始判定](evidence/2026-12-05-smartlife-app/pairing-attempt-30.json)
+- [審閱結論、逐張畫面 SHA-256、適用範圍](evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json)
+- [原始 CI 截圖與 XML 產物](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47503971526/artifacts/15925894204)，GitHub 標示到期日為 2026-12-12；亦已在任務目錄保存並驗證整包雜湊。
+
+本輪使用自有 UiDump 即時探針，清除快取、refresh 並核對前後焦點；已通過原先通知權限／首頁導覽的卡點。Wi-Fi 是預設且通過 Internet 驗證的連線；模擬行動數據已關閉。真正節點的 DNS 記錄轉播仍是這個模擬器環境的一部分，不能直接當成同 LAN 實機部署已驗證。
+
+這次證明單一軟體燈的雙向開／關路徑；尚未驗證調光、色溫調整、多裝置、長時間穩定性或斷線重連。最終 HA 為 off；測試容器、轉播程序與臨時網路均已清理。既定 SL-02 的 10 次 App 開關本輪只完成 2 次；SL-04 重啟保留配對與 SL-05 快速交錯尚未測。接續補足可在隔離環境執行的測項；SL-06 有 Tuya hub 才能測的遠端控制、實體手機／HAOS 部署仍需實際環境。
+
+## 待驗證：第三十一輪的既定測項
+
+已實作、尚未實跑：10 次 App 因果開／關、App 關閉重開後控制、只重啟同一輪 Hub 容器並保留資料後控制，以及兩種順序各 3 次的快速交錯。交錯以停止輸入後 App 與 HA 是否收斂為準，不假定兩條傳輸路徑的命令接收順序。結果須待 CI 證據完成。
+
+狀態辨識僅接受第三十輪已審閱面板內容的精確 RGB 雜湊；只排除系統時鐘與導覽區。未知畫面停止並等待審閱。Hub 重啟會核對本輪擁有權、相同容器、映像、掛載、bridge ID 與 fabric，並要求 App 真正控制成功才算 SL-04 通過。
+
+## 前一輪：第二十九輪
+
 
 [第二十九輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47502334171)確認關閉模擬行動數據後，預設連線為 Wi-Fi，且 Internet 驗證通過；啟動 App 前再次核對仍相同。沒有修改 captive portal 或驗證結果。這是自有探針觀測，尚非 Smart Life 自己的連線證明。[完整證據與畫面雜湊](evidence/2026-12-05-smartlife-app/pairing-attempt-29.json)。
 

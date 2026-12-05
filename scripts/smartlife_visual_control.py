@@ -8,6 +8,7 @@ import hashlib
 import time
 from matter_stack import snapshot, request, ROOT
 from smartlife_visual import locate_power
+from smartlife_panel_state import reviewed_state
 
 APP = 'com.tuya.smartlife'
 
@@ -35,6 +36,7 @@ def run(report, result, frame, adb):
         path = Path('artifacts/smartlife-guest') / step['screen_image']
         raw = path.read_bytes()
         step['image_sha256'] = hashlib.sha256(raw).hexdigest()
+        step['reviewed_panel'] = reviewed_state(raw)
         return root, labels, step, locate_power(raw)
 
     def stable_ha(expected):
@@ -50,16 +52,17 @@ def run(report, result, frame, adb):
             time.sleep(1)
         raise RuntimeError('VisualControlHATransitionNotObserved:' + expected)
 
-    # A single tap at the freshly identified glyph, with HA read-only throughout.
-    for expected in ('on', 'off'):
+    # Ten causal commands, one tap per fresh glyph; HA remains read-only.
+    for command_index, expected in enumerate(('on', 'off') * 5, 1):
         root, labels, before, button = observe()
         opposite = 'off' if expected == 'on' else 'on'
-        if before['matter_snapshot']['ha_state'] != opposite or button is None:
+        if (before['matter_snapshot']['ha_state'] != opposite or button is None
+                or before['reviewed_panel']['state'] != opposite):
             result['status'] = 'visual_power_or_ha_precondition_requires_review'
             return
-        op = {'direction': 'app_to_ha', 'expected': expected, 'before_capture': before['capture'],
+        op = {'direction': 'app_to_ha', 'command_index': command_index, 'expected': expected, 'before_capture': before['capture'],
               'before_snapshot': before['matter_snapshot'], 'power_locator': button,
-              'ha_api_write': False}
+              'ha_api_write': False, 'before_panel_state': before['reviewed_panel']}
         evidence['operations'].append(op)
         left, top, right, bottom = button['bounds']
         before['action'] = 'tap_visually_reviewed_power_glyph'
@@ -71,10 +74,14 @@ def run(report, result, frame, adb):
         _, _, after, _ = observe()
         op['after_capture'] = after['capture']
         op['after_snapshot'] = after['matter_snapshot']
-        if after['matter_snapshot']['ha_state'] != expected:
+        op['after_panel_state'] = after['reviewed_panel']
+        if (after['matter_snapshot']['ha_state'] != expected
+                or after['reviewed_panel']['state'] != expected):
             raise RuntimeError('VisualControlHAChangedBeforeImage')
         op['ha_transition'] = 'PASS'
         op['app_visual_state'] = 'requires_review'
+    evidence['app_commands_completed'] = 10
+    evidence['SL-02'] = 'PASS_10_CAUSAL_APP_COMMANDS'
     report['ha_control'] = 'PASS'
 
     # Reverse direction: only HA writes; no App taps, navigation, or refreshes.
@@ -93,12 +100,16 @@ def run(report, result, frame, adb):
         time.sleep(5)
         for _ in range(2):
             _, _, observed, _ = observe()
-            if observed['matter_snapshot']['ha_state'] != expected:
+            if (observed['matter_snapshot']['ha_state'] != expected
+                    or observed['reviewed_panel']['state'] != expected):
                 raise RuntimeError('VisualReverseHAChangedBeforeImage')
             op['observed_captures'].append({'capture': observed['capture'],
                                            'snapshot': observed['matter_snapshot'],
-                                           'image_sha256': observed['image_sha256']})
+                                           'image_sha256': observed['image_sha256'],
+                                           'reviewed_panel': observed['reviewed_panel']})
             time.sleep(2)
         op['app_visual_state'] = 'requires_review'
     report['reverse_sync'] = 'visual_evidence_requires_review'
     result['status'] = 'visual_sequences_recorded_requires_review'
+    from smartlife_extended import run as run_extended
+    run_extended(report, result, observe, frame, adb, stable_ha)

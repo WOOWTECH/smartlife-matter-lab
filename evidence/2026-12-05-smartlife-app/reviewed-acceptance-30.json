@@ -1,0 +1,201 @@
+{
+  "result": "PASS_SINGLE_CYCLE_SOFTWARE_FEASIBILITY_REVIEWED",
+  "review_kind": "Codex visual evidence and causal-record review; not owner/human approval",
+  "run": 47503971526,
+  "tested_commit": "349b8f7abfc16808ec65060e140c0ba04cbe9334",
+  "artifact_id": 15925894204,
+  "artifact_sha256": "598b43d5b6ca6c0551010ecfc53cde1945f043cad82e4e3f7ef3edfd55759721",
+  "artifact_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47503971526/artifacts/15925894204",
+  "artifact_expires_at": "2026-12-12T09:31:25Z",
+  "scope": {
+    "app": "Actual signed Smart Life 7.2.3 / 798, guest mode, Canada selection",
+    "android": "Android 15 x86_64 emulator with ARM native bridge",
+    "ha": "Home Assistant Core 2026.9.1 DemoLight light.matter_lab",
+    "bridge": "RiDDiX 2.1.0 Standalone",
+    "transport": "Real Matter node and unchanged private QR, genuine DNS record relay into Android; Wi-Fi default, virtual cellular data disabled"
+  },
+  "raw_ci_acceptance": {
+    "SL-01": "PASS",
+    "app_pairing": "app_completion_and_commissioned_node_observed",
+    "app_error": null,
+    "fabric_count": 1,
+    "snapshot_source": "matter-app-final.json",
+    "independent_controller_excluded": true,
+    "ha_control": "PASS",
+    "reverse_sync": "visual_evidence_requires_review",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "raw_ci_conclusion": "failure",
+  "raw_ci_result_modified": false,
+  "checks": [
+    {
+      "id": "SL-01",
+      "status": "PASS",
+      "observed": "Smart Life added the single actual lab node",
+      "captures": [
+        "13"
+      ]
+    },
+    {
+      "id": "APP-ON",
+      "status": "PASS",
+      "observed": "Visible App Power tap changed HA off to on; no HA API write",
+      "captures": [
+        "16",
+        "17"
+      ]
+    },
+    {
+      "id": "APP-OFF",
+      "status": "PASS",
+      "observed": "Visible App Power tap changed HA on to off; no HA API write",
+      "captures": [
+        "18",
+        "19"
+      ]
+    },
+    {
+      "id": "HA-ON-TO-APP",
+      "status": "PASS",
+      "observed": "Only HA wrote on; App changed to White/Temperature44%/brightness71%, stable in two captures",
+      "captures": [
+        "20",
+        "21",
+        "22"
+      ]
+    },
+    {
+      "id": "HA-OFF-TO-APP",
+      "status": "PASS",
+      "observed": "Only HA wrote off; App returned to moon panel, stable in two captures",
+      "captures": [
+        "23",
+        "24",
+        "25"
+      ]
+    },
+    {
+      "id": "ISOLATION",
+      "status": "PASS",
+      "observed": "Independent controller skipped, attempts empty; 114 Matter packets all in App phase",
+      "captures": []
+    },
+    {
+      "id": "FINAL-CLEANUP",
+      "status": "PASS",
+      "observed": "HA final off; owned containers stopped, relay exited, ULA removed and link-local restored",
+      "captures": []
+    }
+  ],
+  "images": [
+    {
+      "artifact_path": "smartlife-guest/13.png",
+      "sha256": "896ff28e7a34e7cadc26b50bdaa01e6278cb55c5a8c9dcc507a0327b1fc622b3",
+      "visual_reviewed": true,
+      "observed_state": "successful_add",
+      "description": "Single Cyprus success card and Done"
+    },
+    {
+      "artifact_path": "smartlife-guest/16.png",
+      "sha256": "7d4de3f9f2e7dc08d14b1d9fd7bb4862b66b7b78a9aa0af2267dd8a131c2eded",
+      "visual_reviewed": true,
+      "observed_state": "off",
+      "description": "Cyprus moon illustration; brightness/temperature controls absent"
+    },
+    {
+      "artifact_path": "smartlife-guest/17.png",
+      "sha256": "ca605271adc78b1d7c945ce2d4bc6c5448159531d785964958d37a10aa876089",
+      "visual_reviewed": true,
+      "observed_state": "on",
+      "description": "Cyprus White panel, Temperature44%, brightness71%, visible Power button"
+    },
+    {
+      "artifact_path": "smartlife-guest/19.png",
+      "sha256": "7d4de3f9f2e7dc08d14b1d9fd7bb4862b66b7b78a9aa0af2267dd8a131c2eded",
+      "visual_reviewed": true,
+      "observed_state": "off",
+      "description": "Cyprus moon illustration; brightness/temperature controls absent"
+    },
+    {
+      "artifact_path": "smartlife-guest/20.png",
+      "sha256": "7d4de3f9f2e7dc08d14b1d9fd7bb4862b66b7b78a9aa0af2267dd8a131c2eded",
+      "visual_reviewed": true,
+      "observed_state": "off",
+      "description": "Cyprus moon illustration; brightness/temperature controls absent"
+    },
+    {
+      "artifact_path": "smartlife-guest/21.png",
+      "sha256": "ca605271adc78b1d7c945ce2d4bc6c5448159531d785964958d37a10aa876089",
+      "visual_reviewed": true,
+      "observed_state": "on",
+      "description": "Cyprus White panel, Temperature44%, brightness71%, visible Power button"
+    },
+    {
+      "artifact_path": "smartlife-guest/22.png",
+      "sha256": "5b443bd3e1bec899263e642cfc1e10a246b6f6359d15d555a250eaa3a166b67c",
+      "visual_reviewed": true,
+      "observed_state": "on",
+      "description": "Cyprus White panel, Temperature44%, brightness71%, visible Power button"
+    },
+    {
+      "artifact_path": "smartlife-guest/23.png",
+      "sha256": "5b443bd3e1bec899263e642cfc1e10a246b6f6359d15d555a250eaa3a166b67c",
+      "visual_reviewed": true,
+      "observed_state": "on",
+      "description": "Cyprus White panel, Temperature44%, brightness71%, visible Power button"
+    },
+    {
+      "artifact_path": "smartlife-guest/24.png",
+      "sha256": "542e9a6688dfcf8f64d0a1faaab09b1e31cd8c6922689d822a352be152405758",
+      "visual_reviewed": true,
+      "observed_state": "off",
+      "description": "Cyprus moon illustration; brightness/temperature controls absent"
+    },
+    {
+      "artifact_path": "smartlife-guest/25.png",
+      "sha256": "542e9a6688dfcf8f64d0a1faaab09b1e31cd8c6922689d822a352be152405758",
+      "visual_reviewed": true,
+      "observed_state": "off",
+      "description": "Cyprus moon illustration; brightness/temperature controls absent"
+    }
+  ],
+  "limitations": [
+    "One software-lab on/off sequence and reverse sequence; not a long-duration or repeated reliability result.",
+    "No physical phone, physical light, HAOS add-on deployment or multiple device types tested.",
+    "App UI state inferred from reviewed paired-device panels: off moon illustration versus on brightness/temperature controls, corroborated by causal HA transitions; no native checked-state exposed.",
+    "Brightness/temperature percentages are displayed but changing these controls was not tested.",
+    "Independent controller made no commissioning/control attempts in this run.",
+    "No owner approval or vendor account login was performed.",
+    "Same-LAN physical deployment without the emulator DNS relay remains untested.",
+    "Original CI still says NOT_ACCEPTED because images required later review; this is a separate reviewed result.",
+    "Screenshot binaries remain in original CI artifact and private task evidence; no new repository image upload."
+  ],
+  "timing": [
+    {
+      "direction": "app_to_ha",
+      "expected": "on",
+      "first_expected_sample_seconds_after_tap": 1.045,
+      "note": "Polling observation, not an exact latency benchmark."
+    },
+    {
+      "direction": "app_to_ha",
+      "expected": "off",
+      "first_expected_sample_seconds_after_tap": 1.027,
+      "note": "Polling observation, not an exact latency benchmark."
+    }
+  ],
+  "full_acceptance_suite": "NOT_COMPLETE",
+  "reviewers": [
+    "Codex primary: actual images and causal records",
+    "Original Helmholtz: independent actual images, causal code and cleanup review"
+  ],
+  "requirements": {
+    "SL-01": "PASS",
+    "SL-02": "PARTIAL: 2 of 10 commands",
+    "SL-03": "PASS_REVIEWED_SINGLE_ON_OFF",
+    "SL-04": "NOT_RUN",
+    "SL-05": "NOT_RUN",
+    "SL-06": "NOT_RUN_CONDITIONAL_TUYA_HUB_REQUIRED"
+  }
+}
