@@ -1,0 +1,1175 @@
+{
+  "run": 47515421658,
+  "job": 145659767148,
+  "ci_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47515421658",
+  "tested_commit": "dc3e5ef50d6a40d9c193b6653ac0cd80699a0972",
+  "artifact_id": 15931605478,
+  "artifact_sha256": "3ccd512ccf4248a87c74caa1db47ac434f35e82abc03aea7929f090e87ff43aa",
+  "artifact_expires_at": "2026-12-12T11:45:19Z",
+  "raw_ci_conclusion": "failure",
+  "conclusion": "Actual Smart Life paired (SL01 PASS); first five causal App commands passed. Sixth Off timed out: all30HA readings and fresh timeout App image remainedon.18 targetUDP packets followedtap, includingHub replies; headers do not establishOff semantics orroot cause. Ten-commandrepeatabilityFAIL; reverse/restarts/racesnotreached.",
+  "app": {
+    "app": "com.tuya.smartlife",
+    "mode": "guest_only",
+    "personal_account_login": "not_run",
+    "matter_pairing": "app_completion_and_commissioned_node_observed",
+    "ha_control": "FAIL",
+    "reverse_sync": "not_run",
+    "status": "app_command_ha_transition_timeout"
+  },
+  "wifi_before_app": {
+    "at": 1796470964.5325456,
+    "stage": "immediately_before_app_after_5",
+    "identity": "own_probe_not_vendor_app",
+    "wifi_enabled": true,
+    "active_wifi": true,
+    "active_ethernet": false,
+    "active_cellular": false,
+    "active_vpn": false,
+    "active_internet": true,
+    "active_validated": true,
+    "any_wifi": true,
+    "wifi_internet": true,
+    "wifi_validated": true,
+    "completed": true,
+    "status": "observed",
+    "ready": true,
+    "mobile_data_setting": "0",
+    "latest_sample_ready": true,
+    "consecutive_ready_samples": 2,
+    "deadline_reached": false
+  },
+  "wifi_before_app_samples": [
+    {
+      "at": 1796470955.3594513,
+      "stage": "immediately_before_app_after_1",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": false,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": false,
+      "active_validated": false,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": false,
+      "mobile_data_setting": "0"
+    },
+    {
+      "at": 1796470957.6734753,
+      "stage": "immediately_before_app_after_2",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": true,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": true,
+      "active_validated": true,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": true,
+      "mobile_data_setting": "0"
+    },
+    {
+      "at": 1796470959.9821818,
+      "stage": "immediately_before_app_after_3",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": false,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": false,
+      "active_validated": false,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": false,
+      "mobile_data_setting": "0"
+    },
+    {
+      "at": 1796470962.277825,
+      "stage": "immediately_before_app_after_4",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": true,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": true,
+      "active_validated": true,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": true,
+      "mobile_data_setting": "0"
+    },
+    {
+      "at": 1796470964.5325456,
+      "stage": "immediately_before_app_after_5",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": true,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": true,
+      "active_validated": true,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": true,
+      "mobile_data_setting": "0"
+    }
+  ],
+  "visual_control": {
+    "source": "actual_smartlife_visible_power_glyph",
+    "operations": [
+      {
+        "direction": "app_to_ha",
+        "command_index": 1,
+        "expected": "on",
+        "before_capture": "15",
+        "before_snapshot": {
+          "at": 1796471046.7173607,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "friendly_name": null
+        },
+        "power_locator": {
+          "bounds": [
+            448,
+            1987,
+            634,
+            2174
+          ],
+          "resolution": [
+            1080,
+            2400
+          ],
+          "target": "visually reviewed Power button",
+          "method": "blue_disk_and_separate_open_ring_vertical_stem_v1",
+          "circle_iou": 0.94821,
+          "glyph_annular_fraction": 1.0,
+          "blue_pixels": 25888,
+          "ring_pixels": 640,
+          "stem_pixels": 126,
+          "image_sha256": "01fba4c821bc80d27d873d2814a38f1693a0845b6e88a2f7a3c64b6f4190a909"
+        },
+        "ha_api_write": false,
+        "before_panel_state": {
+          "state": "off",
+          "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        },
+        "tap_at": 1796471047.104819,
+        "tap_returned_at": 1796471047.1498837,
+        "ha_observations": [
+          {
+            "at": 1796471047.1534224,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471048.1611547,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471049.168214,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          }
+        ],
+        "after_capture": "16",
+        "after_snapshot": {
+          "at": 1796471052.7810452,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "on",
+          "brightness": 180,
+          "friendly_name": null
+        },
+        "after_panel_state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        },
+        "ha_transition": "PASS",
+        "app_visual_state": "requires_review"
+      },
+      {
+        "direction": "app_to_ha",
+        "command_index": 2,
+        "expected": "off",
+        "before_capture": "17",
+        "before_snapshot": {
+          "at": 1796471054.3081539,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "on",
+          "brightness": 180,
+          "friendly_name": null
+        },
+        "power_locator": {
+          "bounds": [
+            448,
+            1987,
+            634,
+            2174
+          ],
+          "resolution": [
+            1080,
+            2400
+          ],
+          "target": "visually reviewed Power button",
+          "method": "blue_disk_and_separate_open_ring_vertical_stem_v1",
+          "circle_iou": 0.94821,
+          "glyph_annular_fraction": 1.0,
+          "blue_pixels": 25888,
+          "ring_pixels": 640,
+          "stem_pixels": 126,
+          "image_sha256": "0f1b8c9e98e214b6effb9552547bbf0e31841a9ddacb1ba07f0a17f2d119d484"
+        },
+        "ha_api_write": false,
+        "before_panel_state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        },
+        "tap_at": 1796471055.0059361,
+        "tap_returned_at": 1796471055.0731492,
+        "ha_observations": [
+          {
+            "at": 1796471055.078134,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471056.082812,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471057.0878341,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": null
+          }
+        ],
+        "after_capture": "18",
+        "after_snapshot": {
+          "at": 1796471061.1355438,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "friendly_name": null
+        },
+        "after_panel_state": {
+          "state": "off",
+          "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        },
+        "ha_transition": "PASS",
+        "app_visual_state": "requires_review"
+      },
+      {
+        "direction": "app_to_ha",
+        "command_index": 3,
+        "expected": "on",
+        "before_capture": "19",
+        "before_snapshot": {
+          "at": 1796471062.270239,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "friendly_name": null
+        },
+        "power_locator": {
+          "bounds": [
+            448,
+            1987,
+            634,
+            2174
+          ],
+          "resolution": [
+            1080,
+            2400
+          ],
+          "target": "visually reviewed Power button",
+          "method": "blue_disk_and_separate_open_ring_vertical_stem_v1",
+          "circle_iou": 0.94821,
+          "glyph_annular_fraction": 1.0,
+          "blue_pixels": 25888,
+          "ring_pixels": 640,
+          "stem_pixels": 126,
+          "image_sha256": "01fba4c821bc80d27d873d2814a38f1693a0845b6e88a2f7a3c64b6f4190a909"
+        },
+        "ha_api_write": false,
+        "before_panel_state": {
+          "state": "off",
+          "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        },
+        "tap_at": 1796471062.7131681,
+        "tap_returned_at": 1796471062.7386277,
+        "ha_observations": [
+          {
+            "at": 1796471062.7434063,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471063.7477767,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471064.7515926,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          }
+        ],
+        "after_capture": "20",
+        "after_snapshot": {
+          "at": 1796471068.3839478,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "on",
+          "brightness": 180,
+          "friendly_name": null
+        },
+        "after_panel_state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        },
+        "ha_transition": "PASS",
+        "app_visual_state": "requires_review"
+      },
+      {
+        "direction": "app_to_ha",
+        "command_index": 4,
+        "expected": "off",
+        "before_capture": "21",
+        "before_snapshot": {
+          "at": 1796471069.59049,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "on",
+          "brightness": 180,
+          "friendly_name": null
+        },
+        "power_locator": {
+          "bounds": [
+            448,
+            1987,
+            634,
+            2174
+          ],
+          "resolution": [
+            1080,
+            2400
+          ],
+          "target": "visually reviewed Power button",
+          "method": "blue_disk_and_separate_open_ring_vertical_stem_v1",
+          "circle_iou": 0.94821,
+          "glyph_annular_fraction": 1.0,
+          "blue_pixels": 25888,
+          "ring_pixels": 640,
+          "stem_pixels": 126,
+          "image_sha256": "0f1b8c9e98e214b6effb9552547bbf0e31841a9ddacb1ba07f0a17f2d119d484"
+        },
+        "ha_api_write": false,
+        "before_panel_state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        },
+        "tap_at": 1796471070.1196427,
+        "tap_returned_at": 1796471070.1416676,
+        "ha_observations": [
+          {
+            "at": 1796471070.145547,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471071.1490052,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471072.1526985,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": null
+          }
+        ],
+        "after_capture": "22",
+        "after_snapshot": {
+          "at": 1796471075.6848226,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "friendly_name": null
+        },
+        "after_panel_state": {
+          "state": "off",
+          "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        },
+        "ha_transition": "PASS",
+        "app_visual_state": "requires_review"
+      },
+      {
+        "direction": "app_to_ha",
+        "command_index": 5,
+        "expected": "on",
+        "before_capture": "23",
+        "before_snapshot": {
+          "at": 1796471076.5337522,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "friendly_name": null
+        },
+        "power_locator": {
+          "bounds": [
+            448,
+            1987,
+            634,
+            2174
+          ],
+          "resolution": [
+            1080,
+            2400
+          ],
+          "target": "visually reviewed Power button",
+          "method": "blue_disk_and_separate_open_ring_vertical_stem_v1",
+          "circle_iou": 0.94821,
+          "glyph_annular_fraction": 1.0,
+          "blue_pixels": 25888,
+          "ring_pixels": 640,
+          "stem_pixels": 126,
+          "image_sha256": "01fba4c821bc80d27d873d2814a38f1693a0845b6e88a2f7a3c64b6f4190a909"
+        },
+        "ha_api_write": false,
+        "before_panel_state": {
+          "state": "off",
+          "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        },
+        "tap_at": 1796471076.840834,
+        "tap_returned_at": 1796471076.8667512,
+        "ha_observations": [
+          {
+            "at": 1796471076.8705626,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471077.8740873,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471078.8775873,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          }
+        ],
+        "after_capture": "24",
+        "after_snapshot": {
+          "at": 1796471082.376279,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "on",
+          "brightness": 180,
+          "friendly_name": null
+        },
+        "after_panel_state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        },
+        "ha_transition": "PASS",
+        "app_visual_state": "requires_review"
+      },
+      {
+        "direction": "app_to_ha",
+        "command_index": 6,
+        "expected": "off",
+        "before_capture": "25",
+        "before_snapshot": {
+          "at": 1796471083.2883456,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "on",
+          "brightness": 180,
+          "friendly_name": null
+        },
+        "power_locator": {
+          "bounds": [
+            448,
+            1987,
+            634,
+            2174
+          ],
+          "resolution": [
+            1080,
+            2400
+          ],
+          "target": "visually reviewed Power button",
+          "method": "blue_disk_and_separate_open_ring_vertical_stem_v1",
+          "circle_iou": 0.94821,
+          "glyph_annular_fraction": 1.0,
+          "blue_pixels": 25888,
+          "ring_pixels": 640,
+          "stem_pixels": 126,
+          "image_sha256": "0f1b8c9e98e214b6effb9552547bbf0e31841a9ddacb1ba07f0a17f2d119d484"
+        },
+        "ha_api_write": false,
+        "before_panel_state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        },
+        "tap_at": 1796471083.6488395,
+        "tap_returned_at": 1796471083.6739297,
+        "ha_observations": [
+          {
+            "at": 1796471083.6772625,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471084.6804447,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471085.6837423,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471086.6870954,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471087.6907425,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471088.6940465,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471089.697198,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471090.7003508,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471091.7031345,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471092.7058163,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471093.7093358,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471094.7122824,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471095.7157893,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471096.7191727,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471097.722178,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471098.7252629,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471099.7281837,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471100.7309122,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471101.734217,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471102.7371283,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471103.7403836,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471104.743705,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471105.7471416,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471106.7504954,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471107.753605,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471108.7566564,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471109.7596333,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471110.7625675,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471111.7655914,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          {
+            "at": 1796471112.768051,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          }
+        ],
+        "ha_transition": "FAIL_TIMEOUT_30S",
+        "timeout_capture": "26",
+        "timeout_snapshot": {
+          "at": 1796471114.2212772,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "on",
+          "brightness": 180,
+          "friendly_name": null
+        },
+        "timeout_panel_state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      }
+    ],
+    "ui_state_interpretation": "requires_visual_review",
+    "ha_writes_during_app_phase": 0
+  },
+  "raw_acceptance": {
+    "SL-01": "PASS",
+    "app_pairing": "app_completion_and_commissioned_node_observed",
+    "app_error": null,
+    "fabric_count": 1,
+    "snapshot_source": "matter-app-final.json",
+    "independent_controller_excluded": true,
+    "ha_control": "FAIL",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "app_phase_final": {
+    "at": 1796471116.0976982,
+    "fabric_count": 1,
+    "bridge_status": "running",
+    "commissioned": true,
+    "ha_state": "on",
+    "brightness": 180,
+    "friendly_name": null
+  },
+  "reviewed_images": [
+    {
+      "capture": "18",
+      "file_sha256": "01fba4c821bc80d27d873d2814a38f1693a0845b6e88a2f7a3c64b6f4190a909",
+      "visual_review": "Codex viewed actual image",
+      "observed_state": "off",
+      "description": "Moon off panel",
+      "focus": {
+        "method": "own_probe_live_accessibility",
+        "instrumentation_finished": true,
+        "cache_cleared": true,
+        "focus_package": "com.tuya.smartlife",
+        "focus_stable": true,
+        "focus_matches_root": true,
+        "capture_attempt": 1,
+        "root_attempts": 2,
+        "node_count": 30,
+        "xml_bytes": 11048,
+        "elapsed_ms": 131
+      }
+    },
+    {
+      "capture": "25",
+      "file_sha256": "0f1b8c9e98e214b6effb9552547bbf0e31841a9ddacb1ba07f0a17f2d119d484",
+      "visual_review": "Codex viewed actual image",
+      "observed_state": "on",
+      "description": "White control panel, Temperature44%,brightness71%, visible Power glyph",
+      "focus": {
+        "method": "own_probe_live_accessibility",
+        "instrumentation_finished": true,
+        "cache_cleared": true,
+        "focus_package": "com.tuya.smartlife",
+        "focus_stable": true,
+        "focus_matches_root": true,
+        "capture_attempt": 1,
+        "root_attempts": 2,
+        "node_count": 63,
+        "xml_bytes": 22516,
+        "elapsed_ms": 133
+      }
+    },
+    {
+      "capture": "26",
+      "file_sha256": "afbb5a1c8e42b1e6f3891ba44ee6c490cb5d1df472832eb8c57932f8c9aff6ae",
+      "visual_review": "Codex viewed actual image",
+      "observed_state": "on",
+      "description": "White control panel, Temperature44%,brightness71%, visible Power glyph",
+      "focus": {
+        "method": "own_probe_live_accessibility",
+        "instrumentation_finished": true,
+        "cache_cleared": true,
+        "focus_package": "com.tuya.smartlife",
+        "focus_stable": true,
+        "focus_matches_root": true,
+        "capture_attempt": 1,
+        "root_attempts": 1,
+        "node_count": 63,
+        "xml_bytes": 22516,
+        "elapsed_ms": 71
+      }
+    }
+  ],
+  "image_review_limits": "Actual images18,25,26 viewed by Codex; no human/owner approval claimed. PNGs remain in original CI artifact and private task QA, not added to public source. Exact reference matching is not proof App received a touch.",
+  "packet_review": {
+    "reviewers": [
+      "primary Codex",
+      "original Helmholtz"
+    ],
+    "sixth_tap_utc": "2026-12-05T11:44:43.648839+00:00",
+    "target_packets_after_sixth_tap": 18,
+    "target_packet_delays_seconds": [
+      0.55926,
+      0.562121,
+      0.564416,
+      0.572939,
+      0.573575,
+      0.577926,
+      0.582286,
+      0.583231,
+      0.585203,
+      0.599135,
+      0.600254,
+      0.606137,
+      0.607113,
+      0.608045,
+      0.609663,
+      4.984819,
+      4.986584,
+      4.994731
+    ],
+    "hub_replies_present": true,
+    "kernel_drops": 0,
+    "interpretation": "Observed traffic involvesport15540. UDP headers do not decode Off command semantics or identify failure layer. Unlike Run35, new target traffic exists after the failing tap."
+  },
+  "independent_controller": {
+    "status": "skipped_existing_fabric_requires_review",
+    "attempts": [],
+    "app_phase_matter_packets": 190,
+    "all_phase_matter_packets": 190,
+    "excluded_from_app_acceptance": true
+  },
+  "capture": {
+    "capture_started": true,
+    "packets_captured": 1483,
+    "packets_dropped_by_kernel": 0
+  },
+  "cleanup": {
+    "run": "47515421658",
+    "containers": [
+      "woow-smartlife-ha-47515421658",
+      "woow-smartlife-hub-47515421658"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "enp39s0",
+      "removed": true
+    },
+    "removed_link_local": [
+      {
+        "address": "fe80::ff:e8ff:fe64:7da1/64",
+        "interface": "enp39s0",
+        "restored": true
+      }
+    ],
+    "status": "stopped"
+  },
+  "relay_cleanup": {
+    "process_exit_observed": true,
+    "force_killed": false,
+    "guest_final_status": "stopped"
+  },
+  "final_ha_state_before_container_stop": "on",
+  "evidence_file_sha256": {
+    "smartlife-guest/report.json": "4897b1e4202453a46bb73d7251d36cda948644f28ea1d4b0951ede52d05fd354",
+    "android-report.json": "52187c958b8de1359bf9cc1274cb82fd042bbc78266d96186ca03da8ed769cad",
+    "wifi-state.json": "f552acd8d7f7e72acf4000c608dc496596808fd568a9509027fc2125d619e25a",
+    "matter-app-final.json": "3596f9183966d9b550b35ca38bd410ef711644883393ed4f34ed1e6f96365847",
+    "acceptance.json": "908b5cce7300e17db0bc59f8e5197cc981bfa3dcf2f54e19261d267c4be60a62",
+    "matter-cleanup.json": "debcafb1c0108f7ce02974e7c33a00e4527e7c81e5893d3db1592013f6bf8203",
+    "matter-app-udp.txt": "3040fb2ca4006610be9d0de27022d5e7fe0fd9d3fc119b82f0b442695df71416"
+  },
+  "post_run_source_fix": {
+    "change": "Moved before-App wait import/assignment outside relay-only branch to avoid KeyError in manual/qr modes. Relay-mode behavior tested inRun37 unchanged.",
+    "validation": "Actual caller block replayed for manual/qr/relay, ready and notready; regression redKeyError thenPASS. Full AndroidCI for othermodes notrun.",
+    "new_ci_dispatched": false
+  },
+  "assessment": "Corepath feasible (Run33 tencommands+HAreverse); cross-run reliability notestablished (Run35/37 failures). SL04/05notverified. Physicalphone,HAOS,physicaldevices,SL06TuyaHubremote untested.",
+  "next_evidence_needed": "To locate failed commands, correlate App-side input/command acknowledgement with decrypted Matter command/result and HA events, or compare an owner-unlocked physical same-LAN phone. No phone unlock, vendor login or production migration attempted."
+}
