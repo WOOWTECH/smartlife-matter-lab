@@ -30,6 +30,8 @@
 
 涂鴉公開的 [iOS Matter SDK error enum](https://tuya.github.io/tuyasmart_home_ios_sdk_api_reference/ios-arm64_2_thing_smart_matter_kit_8framework_2_headers_2_thing_smart_matter_kit_errors_8h_source.html) 將 `3062` 命名為 `kThingSmartMatterPidNotExist`，註解是 matter pid not exist。這是產品識別／分類映射值得檢查的線索；來源是 iOS SDK，不能直接證明 Android 7.2.3 使用相同路徑，也不能單憑名稱定位本次拒絕原因。實驗保留原開發 VID/PID，不以其他廠商身分繞過。
 
+涂鴉的 [Matter Sub-Device Config File](https://developer.tuya.com/en/docs/connect-subdevices-to-gateways/tuyaos-gateway-datapoint-engine?id=Kcmcy0x2r5936) 另說明，Matter 與 Tuya DP 的轉換使用配置檔，首次接入時可由 App／相容閘道向雲端取得。這能解釋為何協定屬性可讀，仍需要另外驗證 App 的品類與面板映射；它只是架構背景，尚未證明本次拒絕或顯示問題由哪個配置造成。文件更新於 2023-06-09，不能代替本輪固定版本 App 的實測。
+
 原團隊檢查實際安裝的 [RiDDiX 2.1.0](https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v2.1.0) bundle：有色彩能力時會同時加入 XY、ColorTemperature 與 HueSaturation。改用 XY fixture 仍會加入 HS，因此不是移除 HS 的有效對照。這也排除「建構程式漏加 CT」這個特定猜測；尚未證明全部實際屬性回應正確或定位 3062。
 
 另以兩個新建、初始關閉的 CT／RGB 節點[實際讀取 ColorControl 屬性](../evidence/color-attribute-native.json)：兩者 current mireds 均為 250，CT 有效範圍 153–500，RGB 為 125–667，FeatureMap 與 colorCapabilities 相符。18 個指定欄位皆可讀，額外讀取 CT 不支援的兩個 HS 欄位所產生的錯誤原樣保留。這排除了本次「RGB 初始 CT 缺值或零值」假設；完整規範符合性、其他屬性與 3062 根因仍未證明。這項探針沒有 App 操作、HA 寫入或致動命令。

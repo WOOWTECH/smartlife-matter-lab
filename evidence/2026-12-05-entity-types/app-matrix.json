@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "snapshot_at_utc": "2026-12-05T15:39:19Z",
-  "snapshot_kind": "curated_completed_evidence_including_reviewed_13_before_bridge7_target7",
-  "scope_zh_tw": "26 類軟體實驗室實體的已完成證據快照；native 協議檢查與真正 App 配對／功能審閱分開，沒有實體裝置或整套端到端驗收宣告。",
-  "source_publication_commit": "236778a",
+  "snapshot_at_utc": "2026-12-05T16:04:32Z",
+  "snapshot_kind": "standalone_reviewed_baseline_plus_completed_bridge_diagnostic_and_target7_precondition_history",
+  "scope_zh_tw": "26類所選已覆核standalone基準，另列bridge拓撲診斷與後續前置阻擋；新負面結果留存但不冒充未執行的裝置功能測試。",
+  "source_publication_commit": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
   "environment": {
     "versions": {
       "home_assistant": "2026.9.1",
@@ -28,7 +28,10 @@
     "ui_attempted": "All 26 unique profiles have now reached actual App pairing flow across selected completed attempts. Earlier 9b welcome-screen network blocks remain historical, not device rejection evidence.",
     "paired": "App completion UI plus commissioned final fabric; transient fabric before Error 3062 is excluded.",
     "functional_status": "Exactly one current evidence category per profile; prior attempts remain linked.",
-    "basic_verified": "CT and onoff each passed only the explicitly reviewed basic commands/reverse scope; not all functions, ten-cycle reliability, restart or race acceptance."
+    "basic_verified": "CT and onoff each passed only the explicitly reviewed basic commands/reverse scope; not all functions, ten-cycle reliability, restart or race acceptance.",
+    "baseline_selection": "The app field and counts describe selected completed standalone device-level evidence through reviewed run 13. The completed bridge diagnostic is separate. The later target7 precondition block has no device-level test and is shown in latest_standalone_retest/history without replacing the baseline.",
+    "history_policy": "Do not silently retain only favorable results. Preserve every actual failure and success. Later executed same-topology device tests must be displayed with prior outcomes; an unexecuted precondition-blocked test is not a failed App command.",
+    "topology_policy": "Standalone counts are mutually exclusive across 26 profiles. Bridge pairing/functional counts use only the seven diagnostic profiles and must not be added to the standalone total."
   },
   "counts": {
     "unique_profiles": 26,
@@ -193,6 +196,54 @@
         "archive_bytes": 36574709,
         "archive_hash_verified_locally": true
       }
+    },
+    "bridge7_actuators": {
+      "path": "app-bridge-actuators.json",
+      "sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+      "run": {
+        "id": "47533095696",
+        "head": "59fb741213cc42565ea07f03452f82f20f94fcfb",
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47533095696"
+      },
+      "artifact": {
+        "id": "15940560561",
+        "archive_sha256": "0fee0c7c0c79cf6cc14b1b8297c3b125a0846c7caf8182a5ff60dbdee1e41600",
+        "archive_bytes": 144156165,
+        "archive_hash_verified_locally": true
+      },
+      "scope": "separate bridge topology diagnostic; excluded from standalone baseline counts"
+    },
+    "bridge7_binary": {
+      "path": "app-bridge-binary.json",
+      "sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+      "run": {
+        "id": "47533095696",
+        "head": "59fb741213cc42565ea07f03452f82f20f94fcfb",
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47533095696"
+      },
+      "artifact": {
+        "id": "15940560561",
+        "archive_sha256": "0fee0c7c0c79cf6cc14b1b8297c3b125a0846c7caf8182a5ff60dbdee1e41600",
+        "archive_bytes": 144156165,
+        "archive_hash_verified_locally": true
+      },
+      "scope": "separate bridge topology diagnostic; excluded from standalone baseline counts"
+    },
+    "target7_precondition": {
+      "path": "app-target7-precondition.json",
+      "sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+      "run": {
+        "id": "47536864807",
+        "head_prefix": "236778a",
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47536864807"
+      },
+      "artifact": {
+        "id": "15940138745",
+        "archive_sha256": "dae39534f5308c72a8adf4355f0ac2274ed197ed2c4ed9416513980d38824b1e",
+        "archive_bytes": 20505,
+        "archive_hash_verified_locally": true
+      },
+      "scope": "first-case precondition block; all seven new functional tests not run"
     }
   },
   "profiles": [
@@ -337,8 +388,32 @@
           "included_in_current_app_result": true,
           "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
           "raw_reviewed_status": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED"
+        },
+        {
+          "source": "target7_precondition",
+          "run_id": "47536864807",
+          "topology": "standalone",
+          "outcome": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+          "included_in_current_app_result": false,
+          "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "case_started": false,
+          "new_app_functional_tests_executed": false
         }
-      ]
+      ],
+      "latest_standalone_retest": {
+        "run_id": "47536864807",
+        "source": "target7_precondition",
+        "evidence": "app-target7-precondition.json",
+        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+        "case_started": false,
+        "pairing_attempted": false,
+        "functional_tests_executed": false,
+        "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+        "reason": "Batch stopped after switch common lab precondition failure",
+        "baseline_replaced": false,
+        "cleanup_verified": null,
+        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+      }
     },
     {
       "profile": "light_ct",
@@ -439,8 +514,37 @@
           "run_id": "47526543971",
           "outcome": "REJECTED_3062",
           "included_in_current_app_result": true
+        },
+        {
+          "source": "bridge7_actuators",
+          "run_id": "47533095696",
+          "topology": "bridge",
+          "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97"
         }
-      ]
+      ],
+      "bridge_diagnostic": {
+        "run_id": "47533095696",
+        "topology": "single_entity_bridge",
+        "pairing": "COMPLETED_GATEWAY",
+        "app_pairing_confirmed": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+        "raw_reviewed_status": "PAIRED_GATEWAY_ONLY_COLLECTOR_NAVIGATION_UNFINISHED",
+        "gateway_caption": "cw7kinnselbesfp9",
+        "gateway_online_count_text": "Online device: 0 item",
+        "child_panel_entered": false,
+        "reverse_10_30_executed": false,
+        "source": "bridge7_actuators",
+        "evidence": "app-bridge-actuators.json",
+        "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+        "cleanup_verified": true,
+        "replaces_standalone_baseline": false,
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+      }
     },
     {
       "profile": "light_rgbw",
@@ -589,8 +693,37 @@
           "run_id": "47526543971",
           "outcome": "REJECTED_3062",
           "included_in_current_app_result": true
+        },
+        {
+          "source": "bridge7_actuators",
+          "run_id": "47533095696",
+          "topology": "bridge",
+          "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97"
         }
-      ]
+      ],
+      "bridge_diagnostic": {
+        "run_id": "47533095696",
+        "topology": "single_entity_bridge",
+        "pairing": "COMPLETED_GATEWAY",
+        "app_pairing_confirmed": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+        "raw_reviewed_status": "PAIRED_GATEWAY_ONLY_COLLECTOR_NAVIGATION_UNFINISHED",
+        "gateway_caption": "Wi-Fi Window Covering Motor",
+        "gateway_online_count_text": "Online device: 0 item",
+        "child_panel_entered": false,
+        "reverse_10_30_executed": false,
+        "source": "bridge7_actuators",
+        "evidence": "app-bridge-actuators.json",
+        "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+        "cleanup_verified": true,
+        "replaces_standalone_baseline": false,
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+      }
     },
     {
       "profile": "climate",
@@ -637,8 +770,37 @@
           "run_id": "47526543971",
           "outcome": "REJECTED_3062",
           "included_in_current_app_result": true
+        },
+        {
+          "source": "bridge7_actuators",
+          "run_id": "47533095696",
+          "topology": "bridge",
+          "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97"
         }
-      ]
+      ],
+      "bridge_diagnostic": {
+        "run_id": "47533095696",
+        "topology": "single_entity_bridge",
+        "pairing": "COMPLETED_GATEWAY",
+        "app_pairing_confirmed": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+        "raw_reviewed_status": "PAIRED_GATEWAY_ONLY_COLLECTOR_NAVIGATION_UNFINISHED",
+        "gateway_caption": "mts150",
+        "gateway_online_count_text": "Online device: 0 item",
+        "child_panel_entered": false,
+        "reverse_10_30_executed": false,
+        "source": "bridge7_actuators",
+        "evidence": "app-bridge-actuators.json",
+        "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+        "cleanup_verified": true,
+        "replaces_standalone_baseline": false,
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+      }
     },
     {
       "profile": "fan",
@@ -709,8 +871,32 @@
           "included_in_current_app_result": true,
           "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
           "raw_reviewed_status": "APP_COMMANDS_PASS_REVERSE_NOT_OBSERVED"
+        },
+        {
+          "source": "target7_precondition",
+          "run_id": "47536864807",
+          "topology": "standalone",
+          "outcome": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+          "included_in_current_app_result": false,
+          "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "case_started": false,
+          "new_app_functional_tests_executed": false
         }
-      ]
+      ],
+      "latest_standalone_retest": {
+        "run_id": "47536864807",
+        "source": "target7_precondition",
+        "evidence": "app-target7-precondition.json",
+        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+        "case_started": false,
+        "pairing_attempted": false,
+        "functional_tests_executed": false,
+        "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+        "reason": "Batch stopped after switch common lab precondition failure",
+        "baseline_replaced": false,
+        "cleanup_verified": null,
+        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+      }
     },
     {
       "profile": "switch",
@@ -775,8 +961,32 @@
           "included_in_current_app_result": true,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
           "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED"
+        },
+        {
+          "source": "target7_precondition",
+          "run_id": "47536864807",
+          "topology": "standalone",
+          "outcome": "NOT_RUN_COMMON_LAB_PRECONDITION",
+          "included_in_current_app_result": false,
+          "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "case_started": true,
+          "new_app_functional_tests_executed": false
         }
-      ]
+      ],
+      "latest_standalone_retest": {
+        "run_id": "47536864807",
+        "source": "target7_precondition",
+        "evidence": "app-target7-precondition.json",
+        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+        "case_started": true,
+        "pairing_attempted": false,
+        "functional_tests_executed": false,
+        "status": "NOT_RUN_COMMON_LAB_PRECONDITION",
+        "reason": "LabDefaultWifiTransportNotObservedBeforeApp",
+        "baseline_replaced": false,
+        "cleanup_verified": true,
+        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+      }
     },
     {
       "profile": "temperature",
@@ -853,8 +1063,32 @@
           "included_in_current_app_result": true,
           "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
           "raw_reviewed_status": "SENSOR_REVERSE_NOT_OBSERVED"
+        },
+        {
+          "source": "target7_precondition",
+          "run_id": "47536864807",
+          "topology": "standalone",
+          "outcome": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+          "included_in_current_app_result": false,
+          "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "case_started": false,
+          "new_app_functional_tests_executed": false
         }
-      ]
+      ],
+      "latest_standalone_retest": {
+        "run_id": "47536864807",
+        "source": "target7_precondition",
+        "evidence": "app-target7-precondition.json",
+        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+        "case_started": false,
+        "pairing_attempted": false,
+        "functional_tests_executed": false,
+        "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+        "reason": "Batch stopped after switch common lab precondition failure",
+        "baseline_replaced": false,
+        "cleanup_verified": null,
+        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+      }
     },
     {
       "profile": "humidity",
@@ -985,8 +1219,32 @@
           "included_in_current_app_result": true,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
           "raw_reviewed_status": "PAIRING_FAILED_GENERIC_UI_NO_CODE"
+        },
+        {
+          "source": "target7_precondition",
+          "run_id": "47536864807",
+          "topology": "standalone",
+          "outcome": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+          "included_in_current_app_result": false,
+          "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "case_started": false,
+          "new_app_functional_tests_executed": false
         }
-      ]
+      ],
+      "latest_standalone_retest": {
+        "run_id": "47536864807",
+        "source": "target7_precondition",
+        "evidence": "app-target7-precondition.json",
+        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+        "case_started": false,
+        "pairing_attempted": false,
+        "functional_tests_executed": false,
+        "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+        "reason": "Batch stopped after switch common lab precondition failure",
+        "baseline_replaced": false,
+        "cleanup_verified": null,
+        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+      }
     },
     {
       "profile": "pressure",
@@ -1267,8 +1525,37 @@
           "run_id": "47529532899",
           "outcome": "BINARY_REVERSE_UNPROVEN",
           "included_in_current_app_result": true
+        },
+        {
+          "source": "bridge7_binary",
+          "run_id": "47533095696",
+          "topology": "bridge",
+          "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
         }
-      ]
+      ],
+      "bridge_diagnostic": {
+        "run_id": "47533095696",
+        "topology": "single_entity_bridge",
+        "pairing": "COMPLETED_GATEWAY",
+        "app_pairing_confirmed": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+        "raw_reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
+        "gateway_caption": "Color Light",
+        "gateway_online_count_text": "Online device: 0 item",
+        "child_panel_entered": false,
+        "reverse_10_30_executed": false,
+        "source": "bridge7_binary",
+        "evidence": "app-bridge-binary.json",
+        "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+        "cleanup_verified": true,
+        "replaces_standalone_baseline": false,
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+      }
     },
     {
       "profile": "motion",
@@ -1309,8 +1596,37 @@
           "run_id": "47529532899",
           "outcome": "BINARY_REVERSE_UNPROVEN",
           "included_in_current_app_result": true
+        },
+        {
+          "source": "bridge7_binary",
+          "run_id": "47533095696",
+          "topology": "bridge",
+          "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
         }
-      ]
+      ],
+      "bridge_diagnostic": {
+        "run_id": "47533095696",
+        "topology": "single_entity_bridge",
+        "pairing": "COMPLETED_GATEWAY",
+        "app_pairing_confirmed": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+        "raw_reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
+        "gateway_caption": "Occupancy Sensor",
+        "gateway_online_count_text": "Online device: 0 item",
+        "child_panel_entered": false,
+        "reverse_10_30_executed": false,
+        "source": "bridge7_binary",
+        "evidence": "app-bridge-binary.json",
+        "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+        "cleanup_verified": true,
+        "replaces_standalone_baseline": false,
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+      }
     },
     {
       "profile": "presence",
@@ -1351,8 +1667,37 @@
           "run_id": "47529532899",
           "outcome": "BINARY_REVERSE_UNPROVEN",
           "included_in_current_app_result": true
+        },
+        {
+          "source": "bridge7_binary",
+          "run_id": "47533095696",
+          "topology": "bridge",
+          "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
         }
-      ]
+      ],
+      "bridge_diagnostic": {
+        "run_id": "47533095696",
+        "topology": "single_entity_bridge",
+        "pairing": "COMPLETED_GATEWAY",
+        "app_pairing_confirmed": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+        "raw_reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
+        "gateway_caption": "Occupancy Sensor",
+        "gateway_online_count_text": "Online device: 0 item",
+        "child_panel_entered": false,
+        "reverse_10_30_executed": false,
+        "source": "bridge7_binary",
+        "evidence": "app-bridge-binary.json",
+        "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+        "cleanup_verified": true,
+        "replaces_standalone_baseline": false,
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+      }
     },
     {
       "profile": "leak",
@@ -1393,8 +1738,37 @@
           "run_id": "47529532899",
           "outcome": "BINARY_REVERSE_UNPROVEN",
           "included_in_current_app_result": true
+        },
+        {
+          "source": "bridge7_binary",
+          "run_id": "47533095696",
+          "topology": "bridge",
+          "outcome": "BRIDGE_PAIRED_CHILD_FUNCTIONAL_NOT_TESTED",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
         }
-      ]
+      ],
+      "bridge_diagnostic": {
+        "run_id": "47533095696",
+        "topology": "single_entity_bridge",
+        "pairing": "COMPLETED_GATEWAY",
+        "app_pairing_confirmed": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+        "raw_reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
+        "gateway_caption": "Color Light",
+        "gateway_online_count_text": "Online device: 0 item",
+        "child_panel_entered": false,
+        "reverse_10_30_executed": false,
+        "source": "bridge7_binary",
+        "evidence": "app-bridge-binary.json",
+        "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
+        "cleanup_verified": true,
+        "replaces_standalone_baseline": false,
+        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。"
+      }
     },
     {
       "profile": "smoke",
@@ -1551,8 +1925,32 @@
           "included_in_current_app_result": true,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
           "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED"
+        },
+        {
+          "source": "target7_precondition",
+          "run_id": "47536864807",
+          "topology": "standalone",
+          "outcome": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+          "included_in_current_app_result": false,
+          "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "case_started": false,
+          "new_app_functional_tests_executed": false
         }
-      ]
+      ],
+      "latest_standalone_retest": {
+        "run_id": "47536864807",
+        "source": "target7_precondition",
+        "evidence": "app-target7-precondition.json",
+        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+        "case_started": false,
+        "pairing_attempted": false,
+        "functional_tests_executed": false,
+        "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+        "reason": "Batch stopped after switch common lab precondition failure",
+        "baseline_replaced": false,
+        "cleanup_verified": null,
+        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+      }
     },
     {
       "profile": "valve",
@@ -1683,40 +2081,40 @@
           "included_in_current_app_result": true,
           "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
           "raw_reviewed_status": "PAIRED_CONTROLS_NOT_TESTED"
+        },
+        {
+          "source": "target7_precondition",
+          "run_id": "47536864807",
+          "topology": "standalone",
+          "outcome": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+          "included_in_current_app_result": false,
+          "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+          "case_started": false,
+          "new_app_functional_tests_executed": false
         }
-      ]
+      ],
+      "latest_standalone_retest": {
+        "run_id": "47536864807",
+        "source": "target7_precondition",
+        "evidence": "app-target7-precondition.json",
+        "source_sha256": "ea7788ffd70e40ce8287c33870d39e1ac5603849ffbd33d85bfe0a5da4908f93",
+        "case_started": false,
+        "pairing_attempted": false,
+        "functional_tests_executed": false,
+        "status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+        "reason": "Batch stopped after switch common lab precondition failure",
+        "baseline_replaced": false,
+        "cleanup_verified": null,
+        "cleanup_scope": "only switch case was started and cleaned; remaining cases were not created"
+      }
     }
   ],
   "pending_not_evaluated": [
     {
-      "label": "bridge7",
-      "run_id": "47533095696",
-      "head": "59fb741213cc42565ea07f03452f82f20f94fcfb",
+      "label": "standalone7_retry",
+      "run_id": "47539317439",
+      "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
       "status_at_cutoff": "active_reported_by_main",
-      "included_in_results": false,
-      "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47533095696",
-      "profiles": [
-        "light_rgb",
-        "cover",
-        "climate",
-        "contact",
-        "motion",
-        "presence",
-        "leak"
-      ],
-      "variables_changed": [
-        "single_entity_bridge_topology",
-        "longer_10_and_30_second_reverse_observation"
-      ],
-      "root_cause_isolation": false
-    },
-    {
-      "label": "target7",
-      "run_id": "47536864807",
-      "head_prefix": "236778a",
-      "status_at_cutoff": "pending_reported_by_main",
-      "included_in_results": false,
-      "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47536864807",
       "profiles": [
         "switch",
         "lock",
@@ -1727,11 +2125,31 @@
         "illuminance"
       ],
       "topology": "standalone",
+      "included_in_results": false,
+      "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47539317439",
+      "note": "New runner retry after previous target7 precondition block; no outcome inferred."
+    },
+    {
+      "label": "bridgechild7",
+      "run_id": "47539369597",
+      "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
+      "status_at_cutoff": "pending_reported_by_main",
+      "profiles": [
+        "light_rgb",
+        "cover",
+        "climate",
+        "contact",
+        "motion",
+        "presence",
+        "leak"
+      ],
+      "topology": "bridge",
+      "included_in_results": false,
+      "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47539369597",
       "changes": [
-        "reviewed_visible_control_selectors",
-        "optional_brightness_and_humidity_coverage_gaps",
-        "longer_10_and_30_second_reverse_observation",
-        "safe_terminal_pairing_error_capture"
+        "single_visible_child_card_navigation",
+        "require_departure_from_gateway_list_and_child_caption_identity",
+        "planned_longer_reverse_observation"
       ],
       "root_cause_isolation": false
     }
@@ -1745,7 +2163,9 @@
     "9b舊9類配對前網路阻擋與校準01/02仍保留；13更新後不再用舊阻擋當目前結果。",
     "原始CI NOT_ACCEPTED／failure與各輪報告不被審閱矩陣改寫；selector修正與排程不是新的實測結果。",
     "映射、極性與單位見docs/entity-mapping-limitations.md：contact inversion、leak ContactSensor、humidifier Fan、白通道及數值意義不可只看HA名稱。",
-    "bridge7 active與target7 pending是主線截至快照的回報，未主動查CI；兩者未計入結果。"
+    "完成的bridge7七類都配對Gateway，但子面板未進入、10/30秒反向未跑；不得拿來宣稱較長窗口仍不同步，也不覆蓋standalone基準。",
+    "原target7/47536864807只有switch前置gate停止，其餘六類未建case。兩HTTPS嘗試在GNU glibc lookup回EAI_AGAIN，無HTTP回應，不能稱為Android或Smart Life DNS故障。",
+    "standalone7新runner retry與bridgechild7排程狀態僅取自主線截至快照回報，不計結果；未自行查CI。"
   ],
   "snapshot_history": [
     {
@@ -1774,7 +2194,73 @@
       "matrix_sha256": "e5b0649e2f19aacd32300461822331f05463cb8d3a727eec2ede3c1e367d0fba",
       "documentation_sha256": "8dec73d30f847e9e45458ee5cda8aaf58f74d77572590eecdb962ab831a99e56",
       "note": "Earlier per-profile attempts and evidence sources remain in this matrix."
+    },
+    {
+      "snapshot_at_utc": "2026-12-05T15:39:19Z",
+      "snapshot_kind": "curated_completed_evidence_including_reviewed_13_before_bridge7_target7",
+      "source_publication_commit": "236778a",
+      "counts": {
+        "unique_profiles": 26,
+        "native_profiles_passed": 26,
+        "native_checks_passed": 155,
+        "genuine_app_ui_attempted": 26,
+        "app_pairing_flow_reached": 26,
+        "app_pairing_completed": 17,
+        "app_rejected_3062": 8,
+        "app_generic_pairing_failed": 1,
+        "app_pre_pairing_network_blocked": 0,
+        "functional": {
+          "APP_COMMANDS_PASS_REVERSE_UNPROVEN": 1,
+          "AQI_PANEL_UNSUPPORTED": 1,
+          "BINARY_REVERSE_UNPROVEN": 4,
+          "CT_BASIC_VERIFIED": 1,
+          "ONOFF_BASIC_VERIFIED": 1,
+          "PAIRED_PANEL_UNSUPPORTED": 4,
+          "PAIRING_FAILED_GENERIC": 1,
+          "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED": 1,
+          "REJECTED_3062": 8,
+          "SENSOR_REVERSE_UNPROVEN": 1,
+          "UI_CONTROLS_NOT_TESTED": 3
+        },
+        "functional_grouped": {
+          "basic_bidirectional_verified_in_limited_scope": 2,
+          "app_direction_commands_verified_reverse_unproven": 1,
+          "partial_app_on_only": 1,
+          "visible_controls_not_exercised": 3,
+          "sensor_reverse_unproven": 5,
+          "paired_explicit_unsupported_panel": 5,
+          "rejected_3062": 8,
+          "generic_pairing_failed": 1
+        },
+        "selected_app_cleanup_verified": 26,
+        "historical_9b_pre_pairing_network_blocked": 9
+      },
+      "matrix_sha256": "f1c69d0359315ba0bde16fed4109176ae8d245ba17c485a81fe60d63e22bb25e",
+      "documentation_sha256": "1980fad3134187fb0942ab88afa35253ce9603af7eb534623b3b6d2222873c4e",
+      "note": "Preserved standalone outcomes; subsequent bridge diagnostic and precondition-blocked retry are recorded separately."
     }
   ],
-  "source_publication_commit_form": "prefix_reported_by_main; main collector publication, not a claim this matrix has been published"
+  "source_publication_commit_form": "full collector head reported by main; not a claim these updated reports are published",
+  "diagnostic_counts": {
+    "bridge7": {
+      "profiles": 7,
+      "bridge_app_pairing_completed": 7,
+      "child_functional_not_tested": 7,
+      "child_functional_pass": 0,
+      "reverse_10_30_executed": 0,
+      "cleanup_verified": 7,
+      "source_hash_checks_by_main": 550,
+      "independent_binary_case_hash_checks": 314
+    },
+    "target7_original": {
+      "profiles_requested": 7,
+      "cases_started": 1,
+      "cases_not_started": 6,
+      "new_pairing_attempts": 0,
+      "new_functional_tests": 0,
+      "new_reverse_tests": 0,
+      "started_case_cleanup_verified": 1,
+      "status": "BLOCKED_COMMON_LAB_PRECONDITION"
+    }
+  }
 }

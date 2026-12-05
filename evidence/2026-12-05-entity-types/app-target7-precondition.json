@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "status": "REVIEWED_COMMON_LAB_PRECONDITION_BLOCK_ALL_SEVEN_NEW_FUNCTION_TESTS_NOT_RUN",
+  "reviewed_at_utc": "2026-12-05T16:01:59.712844+00:00",
+  "run": {
+    "id": "47536864807",
+    "head_prefix": "236778a"
+  },
+  "artifact": {
+    "id": "15940138745",
+    "zip_sha256": "dae39534f5308c72a8adf4355f0ac2274ed197ed2c4ed9416513980d38824b1e",
+    "zip_bytes": 20505,
+    "verified": true
+  },
+  "scope": {
+    "topology": "standalone",
+    "profiles_requested": [
+      "switch",
+      "lock",
+      "humidifier",
+      "light_dimmable",
+      "fan",
+      "temperature",
+      "illuminance"
+    ],
+    "actual_case_directories": [
+      "switch"
+    ],
+    "no_actual_app_command_evidence": true,
+    "source_batch_label_is_not_proof_app_flow_ran": true,
+    "physical_devices_tested": false,
+    "independent_controller_used": false
+  },
+  "counts": {
+    "profiles_requested": 7,
+    "cases_started": 1,
+    "cases_not_started": 6,
+    "new_app_pairing_attempts": 0,
+    "new_functional_tests": 0,
+    "new_reverse_tests": 0,
+    "started_case_cleanup_verified": 1
+  },
+  "batch": {
+    "raw_status": "BLOCKED_COMMON_LAB_PRECONDITION",
+    "case_status": "lab_precondition_failed",
+    "lab_precondition_error": "LabDefaultWifiTransportNotObservedBeforeApp",
+    "probe_exit_code": 1,
+    "declared_case_hashes_verified": 14,
+    "batch_sha256": "0847516922c65638b1980b0dcd26e47be6b532fe00298da308c3b86696f85375"
+  },
+  "switch_stop": {
+    "stage": "wifi_before_app_failure",
+    "app_installation_status": "installed",
+    "pairing": "not_run",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "guest_ui_report_present": false,
+    "entity_functional_file_present": false,
+    "error": "LabDefaultWifiTransportNotObservedBeforeApp",
+    "wifi_before_app": {
+      "stage": "immediately_before_app_after_12",
+      "status": "observed",
+      "wifi_enabled": true,
+      "active_wifi": false,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": false,
+      "active_validated": false,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": false,
+      "completed": true,
+      "internet_validation_required": true,
+      "ready": false,
+      "mobile_data_setting": "0",
+      "latest_sample_ready": false,
+      "consecutive_ready_samples": 0,
+      "deadline_reached": false
+    },
+    "early_wifi_preflight": {
+      "stage": "before_network_baseline_after_12",
+      "status": "observed",
+      "wifi_enabled": true,
+      "active_wifi": true,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": true,
+      "active_validated": false,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": false,
+      "completed": true,
+      "internet_validation_required": true,
+      "ready": false,
+      "mobile_data_setting": "0",
+      "latest_sample_ready": false,
+      "consecutive_ready_samples": 0,
+      "deadline_reached": false
+    },
+    "all_wifi_samples_summary": {
+      "samples": 25,
+      "true_counts": {
+        "wifi_enabled": 25,
+        "active_wifi": 21,
+        "any_wifi": 25,
+        "wifi_validated": 0,
+        "active_validated": 0,
+        "ready": 0
+      },
+      "false_counts": {
+        "active_wifi": 4,
+        "wifi_validated": 25,
+        "active_validated": 25,
+        "ready": 25
+      }
+    },
+    "final_fabric_count": 0,
+    "final_commissioned": false,
+    "matter_capture": {
+      "capture_started": true,
+      "packets_captured": 0,
+      "packets_dropped_by_kernel": 0
+    }
+  },
+  "internet_diagnostic": {
+    "completed": true,
+    "stage": "wifi_before_app_failure",
+    "status": "observed",
+    "identity": "shellNode_notvendor",
+    "matter_controller_started": false,
+    "dns_resolver": "guest_shell_glibc_lookup_not_android_netd",
+    "dns_failure_proves_android_dns_failure": false,
+    "vendor_app_connectivity_proven": false,
+    "network_policy_changed": false,
+    "runtime_prepared": false,
+    "guest_watchdog_seconds": 22,
+    "node_version": "v22.23.5",
+    "guest_exit_code": 0,
+    "guest_deadline_reached": false,
+    "elapsed_ms": 6,
+    "host_elapsed_ms": 74,
+    "requests": [
+      {
+        "target": "gstatic_204",
+        "url": "https://connectivitycheck.gstatic.com/generate_204",
+        "status": "error",
+        "phase": "dns",
+        "elapsed_ms": 5,
+        "error_code": "EAI_AGAIN",
+        "http_response_observed": false,
+        "dns": {
+          "status": "error",
+          "elapsed_ms": 5,
+          "error_code": "EAI_AGAIN"
+        }
+      },
+      {
+        "target": "tuya_us_root",
+        "url": "https://openapi.tuyaus.com/",
+        "status": "error",
+        "phase": "dns",
+        "elapsed_ms": 5,
+        "error_code": "EAI_AGAIN",
+        "http_response_observed": false,
+        "dns": {
+          "status": "error",
+          "elapsed_ms": 5,
+          "error_code": "EAI_AGAIN"
+        }
+      }
+    ],
+    "interpretation": "Two allowlisted HTTPS request attempts ran, but both stopped during GNU glibc lookup with EAI_AGAIN before an HTTP response. This is shellNode, not vendor-App or Android Bionic/netd resolver proof."
+  },
+  "cleanup": {
+    "verified": true,
+    "stack_exit_code": 0,
+    "stack_status": "stopped",
+    "relay_process_exit_observed": true,
+    "owned_adb_reverse_removed_verified": true
+  },
+  "profiles": [
+    {
+      "profile": "switch",
+      "case_started": true,
+      "new_app_pairing_attempted": false,
+      "new_app_commands_executed": false,
+      "new_reverse_tests_executed": false,
+      "new_functional_status": "NOT_RUN_COMMON_LAB_PRECONDITION",
+      "device_support_conclusion": null,
+      "previous_standalone_result_preserved": {
+        "pairing": "COMPLETED",
+        "functional_status": "UI_CONTROLS_NOT_TESTED",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "overwritten": false
+      }
+    },
+    {
+      "profile": "lock",
+      "case_started": false,
+      "new_app_pairing_attempted": false,
+      "new_app_commands_executed": false,
+      "new_reverse_tests_executed": false,
+      "new_functional_status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+      "device_support_conclusion": null,
+      "previous_standalone_result_preserved": {
+        "pairing": "COMPLETED",
+        "functional_status": "UI_CONTROLS_NOT_TESTED",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "overwritten": false
+      }
+    },
+    {
+      "profile": "humidifier",
+      "case_started": false,
+      "new_app_pairing_attempted": false,
+      "new_app_commands_executed": false,
+      "new_reverse_tests_executed": false,
+      "new_functional_status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+      "device_support_conclusion": null,
+      "previous_standalone_result_preserved": {
+        "pairing": "COMPLETED",
+        "functional_status": "UI_CONTROLS_NOT_TESTED",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "overwritten": false
+      }
+    },
+    {
+      "profile": "light_dimmable",
+      "case_started": false,
+      "new_app_pairing_attempted": false,
+      "new_app_commands_executed": false,
+      "new_reverse_tests_executed": false,
+      "new_functional_status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+      "device_support_conclusion": null,
+      "previous_standalone_result_preserved": {
+        "pairing": "COMPLETED",
+        "functional_status": "PARTIAL_APP_ON_BRIGHTNESS_UNIDENTIFIED",
+        "source": "13_main",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-main.json",
+        "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+        "overwritten": false
+      }
+    },
+    {
+      "profile": "fan",
+      "case_started": false,
+      "new_app_pairing_attempted": false,
+      "new_app_commands_executed": false,
+      "new_reverse_tests_executed": false,
+      "new_functional_status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+      "device_support_conclusion": null,
+      "previous_standalone_result_preserved": {
+        "pairing": "COMPLETED",
+        "functional_status": "APP_COMMANDS_PASS_REVERSE_UNPROVEN",
+        "source": "13_main",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-main.json",
+        "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+        "overwritten": false
+      }
+    },
+    {
+      "profile": "temperature",
+      "case_started": false,
+      "new_app_pairing_attempted": false,
+      "new_app_commands_executed": false,
+      "new_reverse_tests_executed": false,
+      "new_functional_status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+      "device_support_conclusion": null,
+      "previous_standalone_result_preserved": {
+        "pairing": "COMPLETED",
+        "functional_status": "SENSOR_REVERSE_UNPROVEN",
+        "source": "13_main",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-main.json",
+        "source_sha256": "ff7b12a7294e7ea68285b748b700d8992e324599a49d644cc304fd209e174c7c",
+        "overwritten": false
+      }
+    },
+    {
+      "profile": "illuminance",
+      "case_started": false,
+      "new_app_pairing_attempted": false,
+      "new_app_commands_executed": false,
+      "new_reverse_tests_executed": false,
+      "new_functional_status": "NOT_RUN_BATCH_STOPPED_AFTER_FIRST_PRECONDITION_FAILURE",
+      "device_support_conclusion": null,
+      "previous_standalone_result_preserved": {
+        "pairing": "FAILED_GENERIC_NO_CODE",
+        "functional_status": "PAIRING_FAILED_GENERIC",
+        "source": "13_additional",
+        "run_id": "47530710193",
+        "evidence": "app-attempt-13-additional.json",
+        "source_sha256": "556eca797d5c7ab2e8a35ea0aaa47bcf7423822a17f0d56cf96969f630a80ea9",
+        "overwritten": false
+      }
+    }
+  ],
+  "source_evidence": [
+    {
+      "artifact_path": "entity-types/switch/matter-stack.json",
+      "sha256": "1ae21bdfba612d17f55228d4ac9216aa2d3e404041f5f9e1c76fe70a2380ef2d",
+      "bytes": 690
+    },
+    {
+      "artifact_path": "entity-types/switch/matter-cleanup.json",
+      "sha256": "a3b126f86e370b7ad14200181cbbbea03c744b71cf5286ed3d4f273cfcdbbbcc",
+      "bytes": 394
+    },
+    {
+      "artifact_path": "entity-types/switch/matter-udp.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "artifact_path": "entity-types/switch/apk-verification.json",
+      "sha256": "9903977211b61510a10ff82051a4d67677a0932bc79486a751400f21a61413fc",
+      "bytes": 629
+    },
+    {
+      "artifact_path": "entity-types/switch/matter-container-status.json",
+      "sha256": "6b106a0625bc54eb4d4e90489f845cbd78eb15d0814f07834422db053fb90550",
+      "bytes": 283
+    },
+    {
+      "artifact_path": "entity-types/switch/host-probe.json",
+      "sha256": "d48f2f7ecf34b681478f2d652167c6ca3b2c3271ab9358399d57e31ff957cb74",
+      "bytes": 568
+    },
+    {
+      "artifact_path": "entity-types/switch/android-report.json",
+      "sha256": "4efd6ff2ba8fe73a1f025faf810266e778cb0670584f2a6832d8c2c386cefd1e",
+      "bytes": 6978
+    },
+    {
+      "artifact_path": "entity-types/switch/matter-startup-check.json",
+      "sha256": "70393a80be825b6347f9ce6cd923c2d564bd02747edc5c713025e8e6c30fbde3",
+      "bytes": 283
+    },
+    {
+      "artifact_path": "entity-types/switch/guest-dns-relay.json",
+      "sha256": "0fbc324b618be2abf616a73bc7b3fb54dcaa04f2f856ff9f918a7bd9bc910970",
+      "bytes": 2286
+    },
+    {
+      "artifact_path": "entity-types/switch/matter-capture-status.json",
+      "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503",
+      "bytes": 88
+    },
+    {
+      "artifact_path": "entity-types/switch/wifi-state.json",
+      "sha256": "5f36768c1dd29946eb9af52a92dac3e188304e40ad8f84e4c28398a2cb531edf",
+      "bytes": 14694
+    },
+    {
+      "artifact_path": "entity-types/switch/internet-probe-wifi_before_app_failure.json",
+      "sha256": "a2e90d57ad335e43646eff9fea71558a00446037e368548f4a9148d30aa69120",
+      "bytes": 1331
+    },
+    {
+      "artifact_path": "entity-types/switch/matter-network-host.json",
+      "sha256": "a798933d866f3652fc4e51a3533974ea7c72f3aed1a1675eb65f476775637928",
+      "bytes": 1160
+    },
+    {
+      "artifact_path": "entity-types/switch/matter-final.json",
+      "sha256": "a8c2aef396d3e615b04e8f89730d907289f0f78dd4c96e1f77c853a5cb34a5fc",
+      "bytes": 231
+    }
+  ],
+  "limitations": [
+    "本輪七類新功能全部未測，不能稱為實際App命令失敗、裝置不支援或較長反向窗失敗。",
+    "App已安裝不代表配對／操作流程啟動；只有第一switch案例在前置gate停止，其餘六類沒有case資料。",
+    "25個樣本的wifi_validated與active_validated皆false；active_wifi有21true/4false。這些觀測不單獨確定Android、emulator或供應商服務根因。",
+    "EAI_AGAIN來自GNU glibc shell Node lookup，不是Android Bionic/netd或Smart Life DNS實測；兩GET為嘗試，沒有HTTP狀態回應。",
+    "第13批及其他已覆核standalone成功／限制保留，本輪只新增阻擋歷史；原始CI與報告不改寫。",
+    "未新跑CI、App、HA或網路測試；未改Android policy/settings/routes，未安裝runtime。無憑證、私有路徑、DNS地址或原始私有log。"
+  ]
+}

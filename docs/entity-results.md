@@ -1,10 +1,10 @@
 **HA → Matter → Smart Life：26 類實測結果**
 
-證據截止：2026-12-05 15:39:19 UTC。已納入 CT、9a、9b、7c 與第13批的完成證據；保留舊輪次，僅更新各類目前採用結果。機器可讀版本為 [app-matrix.json](../evidence/2026-12-05-entity-types/app-matrix.json)。
+證據截止：2026-12-05 16:04:32 UTC。Standalone基準納入CT、9a、9b、7c與第13批；另列已完成bridge診斷及後續target7前置阻擋，保留全部歷史。機器可讀版本為 [app-matrix.json](../evidence/2026-12-05-entity-types/app-matrix.json)。
 
-**native：26／26 類、155／155 個所選協議檢查通過。真正 App：26 類已實際進入配對流程，17 類完成配對、8 類出現3062、1類一般配對失敗（無數字碼）。** 暫時fabric1不等於App完成配對；目前選定26個案例均已驗證清理。
+**native：26／26 類、155／155 個所選協議檢查通過。Standalone基準的真正 App：26 類已實際進入配對流程，17 類完成配對、8 類出現3062、1類一般配對失敗（無數字碼）。** 暫時fabric1不等於App完成配對；目前選定26個案例均已驗證清理。
 
-互斥功能分類：基本雙向可行性已審閱 **2**（CT與onoff，各有嚴格範圍）、App方向通過但反向未證明 **1**（fan）、僅App on部分通過 **1**（dimmable）、可見控制未實測 **3**、感測器反向未證明 **5**、已配對但面板明示暫不支援 **5**、3062拒絕 **8**、一般配對失敗 **1**；合計26。
+Standalone基準互斥功能分類：基本雙向可行性已審閱 **2**（CT與onoff，各有嚴格範圍）、App方向通過但反向未證明 **1**（fan）、僅App on部分通過 **1**（dimmable）、可見控制未實測 **3**、感測器反向未證明 **5**、已配對但面板明示暫不支援 **5**、3062拒絕 **8**、一般配對失敗 **1**；合計26。
 
 固定環境：HA Core2026.9.1、RiDDiX home-assistant-matter-hub2.1.0、Matter.js0.18.0、Smart Life7.2.3、Android API35、guest、單實體standalone。App onboarding實際地區為 **United States of America**；HA fixture country=TW不代表App地區。
 
@@ -53,6 +53,16 @@ humidity在14.xml明示3062，錯誤PNG未保存；曾commissioned=true後fabric
 
 第13批run [47530710193](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47530710193)，head `f72e4b9201fceb475d7d9b49aff68e0f461746e3`，artifact15939376491，ZIP SHA256 `ad6e1cfefc8e942e7371157a330796dda960723e6a810e0097f8f73e6db8e0e4`，36,574,709bytes。全691個宣告hash及13類cleanup已核對；兩份覆核與原始資料引用雜湊收錄於矩陣。
 
-截至本快照，主線回報[bridge7／47533095696](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47533095696)（head `59fb741213cc42565ea07f03452f82f20f94fcfb`）active；[target7／47536864807](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47536864807)（head前綴`236778a`）pending。兩輪均未計入結果。bridge7同時改bridge topology與10／30秒反向窗，不能視為單一根因隔離；target7包含switch、lock、humidifier、dimmable、fan、temperature、illuminance，以可見selector、optional覆蓋缺口及長窗採證。排程狀態來自主線回報，未另查CI。
+本表的26列及17配對／8個3062／1個一般失敗是**所選已覆核standalone基準**，不是把所有拓撲的最佳結果混在一起。JSON的`app`與原功能分類維持不變；`bridge_diagnostic`獨立記錄拓撲結果，`latest_standalone_retest`明列後續阻擋。歷史不刪，新的實際失敗與既有成功都必須呈現；未執行的前置阻擋不能冒充App命令失敗。
+
+已完成[bridge7／47533095696](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47533095696)：**7／7配對Matter Gateway Fallback，7／7子功能NOT_TESTED，10／30秒反向0次**。RGB、cover、climate相較原standalone3062，確有本實驗中的配對差異，但尚無功能成功或根因證明。四類binary原standalone基準也維持。來源：[三類actuator覆核](../evidence/2026-12-05-entity-types/app-bridge-actuators.json)、[四類binary覆核](../evidence/2026-12-05-entity-types/app-bridge-binary.json)。主線核對550個case hash與7類cleanup；binary獨立核對其中314個。
+
+Gateway清單已有唯一可見子卡片，同時顯示「Online device: 0 item」；原collector未點入卡片，故不是已執行的長窗反向失敗。contact／leak caption為Color Light、圖示卻是門窗磁；motion／presence為Occupancy Sensor。這些App文字不能替代Matter Descriptor身份或證明離線。bridgechild後續單次可見導航修正尚未產生本表結果。
+
+原[target7／47536864807](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47536864807)已完成且為 **BLOCKED_COMMON_LAB_PRECONDITION**，並非App操作階段：只開始switch，在`wifi_before_app_failure`停止且清理成功；其餘lock、humidifier、dimmable、fan、temperature、illuminance六類未建case。七類新功能均未測，既有第13批結果保留。[獨立前置阻擋報告](../evidence/2026-12-05-entity-types/app-target7-precondition.json)已核對20,505byte ZIP與14個case hash。
+
+25個Wi-Fi樣本皆未validated，active_wifi為21true／4false。Node對兩個allowlisted HTTPS網址的診斷嘗試都在GNU glibc DNS lookup階段回EAI_AGAIN，沒有HTTP回應；它不是Android Bionic/netd或Smart Life的解析測試，不能稱Android DNS故障。這輪亦沒有Matter UDP或fabric。
+
+截至本快照，主線回報[standalone7新runner／47539317439](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47539317439) active；[bridgechild7／47539369597](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47539369597) pending，兩者head均為`74f8caf354f68b89c43a2400f82df1cfe7a32c65`。兩輪尚未計入結果，也未由本審閱自行查CI。
 
 以上為官方HA Demo實體的軟體實驗室結果，沒有實體手機、實體裝置、個人供應商帳號、HAOS或遠端／雲端控制驗收主張。
