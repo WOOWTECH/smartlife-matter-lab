@@ -28,6 +28,14 @@ App 點擊後，第一筆對應 HA 狀態分別在約 1.045 秒與 1.027 秒被�
 
 這次證明單一軟體燈的雙向開／關路徑；尚未驗證調光、色溫調整、多裝置、長時間穩定性或斷線重連。最終 HA 為 off；測試容器、轉播程序與臨時網路均已清理。既定 SL-02 的 10 次 App 開關本輪只完成 2 次；SL-04 重啟保留配對與 SL-05 快速交錯尚未測。接續補足可在隔離環境執行的測項；SL-06 有 Tuya hub 才能測的遠端控制、實體手機／HAOS 部署仍需實際環境。
 
+## 接續實測：第三十二輪仍遇到系統視窗不同步
+
+[第三十二輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47510224635)沒有走到配對；第 08 張實際畫面已是首頁 AI 導覽，但自有 UiDump、clearCache 與前後焦點觀測仍回報舊通知權限視窗。三次無效操作後停止。這證明現有新鮮度檢查仍有限制，無法宣告所有舊視窗問題已解決。[完整證據](evidence/2026-12-05-smartlife-app/pairing-attempt-32.json)。
+
+接續在同一拋棄式模擬器中，啟動 App 前預授予標準通知與相機權限，並保存 Android 真正回報的 granted flags；位置與藍牙本來已採相同方式。這是移除系統權限對話轉場的測試環境設定，沒有登入供應商帳號或改寫 App 回應。仍需下一輪實測，不能先宣告它解決框架快取根因。
+
+本輪 App fabric 0、指定 Matter UDP 0；之後獨立控制器 mDNS 配對及五項 HA 檢查 PASS，仍排除於 App 驗收。十次開關、重啟及交錯未執行；測試容器與轉播程序停止、臨時網路還原。
+
 ## 接續實測：第三十一輪的收集器檢查點
 
 [第三十一輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47509319468)再次真正加入裝置，第一個 App 電源點擊讓 HA off → on；但精確畫面雜湊不符，收集器立即停止。十次開關、App／Hub 重啟與六次交錯都尚未完成。[原始結果與差異分析](evidence/2026-12-05-smartlife-app/pairing-attempt-31.json)。

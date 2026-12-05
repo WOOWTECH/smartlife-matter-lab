@@ -54,10 +54,11 @@ try:
    report['bluetooth_setting']=adb('shell','settings','get','global','bluetooth_on',check=False).strip()
   adb('install','-r',str(apk));report['smart_life_app']='installed'
   if os.environ.get('SMARTLIFE_MATTER_PAIRING','').lower()=='true':
-   required=['android.permission.ACCESS_COARSE_LOCATION','android.permission.ACCESS_FINE_LOCATION','android.permission.BLUETOOTH_SCAN','android.permission.BLUETOOTH_CONNECT','android.permission.BLUETOOTH_ADVERTISE']
+   required=['android.permission.ACCESS_COARSE_LOCATION','android.permission.ACCESS_FINE_LOCATION','android.permission.BLUETOOTH_SCAN','android.permission.BLUETOOTH_CONNECT','android.permission.BLUETOOTH_ADVERTISE','android.permission.POST_NOTIFICATIONS','android.permission.CAMERA']
    for permission in required:adb('shell','pm','grant','com.tuya.smartlife',permission)
    package_state=adb('shell','dumpsys','package','com.tuya.smartlife')
    report['pregranted_lab_permissions']={permission:bool(re.search(re.escape(permission)+r': granted=true',package_state)) for permission in required}
+   if not all(report['pregranted_lab_permissions'].values()):raise RuntimeError('LabPermissionsNotGranted')
    report['location_setting']=adb('shell','cmd','location','is-location-enabled',check=False).strip()
   if os.environ.get('SMARTLIFE_MATTER_PAIRING','').lower()=='true':
    matter_discovery('udp-control', '_matterlab._udp.')
