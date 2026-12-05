@@ -1,0 +1,1222 @@
+{
+  "run": 47509319468,
+  "job": 145640707940,
+  "ci_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47509319468",
+  "tested_commit": "0ea516299a9afa35916cccbbfe9a1d225e63f384",
+  "artifact_id": 15928048860,
+  "artifact_sha256": "5dd52d5da8d0948dd013aee0859df3d894ca6c6bde939ea412828f2a11a514f1",
+  "artifact_expires_at": "2026-12-12T10:32:38Z",
+  "conclusion": "Real App paired and first Power tap changed HA off to on. Collector rejected on-panel content hash due exactly one header pixel differing by1 versus Run30; functional region y450+ is identical. Ten-command,restart,race tests not reached. Raw NOT_ACCEPTED preserved; cleanup complete.",
+  "image_review": {
+    "capture": "17",
+    "sha256": "88eda8d9ce05ccac9812adabcb71cc48f301652eb51d2d2a28104b9328e126a9",
+    "visually_reviewed": true,
+    "visible": "Actual Cyprus White panel Temperature44% brightness71%, matches HAon",
+    "compared_to": "Run30 capture17",
+    "old_crop": [
+      0,
+      160,
+      1080,
+      2320
+    ],
+    "differing_pixels_in_old_crop": 1,
+    "difference_coordinate": [
+      13,
+      414
+    ],
+    "maximum_channel_delta": 1,
+    "functional_region": [
+      0,
+      450,
+      1080,
+      2320
+    ],
+    "functional_region_bit_exact_match": true,
+    "binary_publication": "Not uploaded to repo; original CI artifact and private QA preserve binaries"
+  },
+  "next_change": "Exclude header from exact-state digest; unchanged independent focused package and paired-device-name identity checks. No fuzzy similarity or state inference from HA.",
+  "app": {
+    "app": "com.tuya.smartlife",
+    "mode": "guest_only",
+    "personal_account_login": "not_run",
+    "guest_home_observed": true,
+    "matter_pairing": "app_completion_and_commissioned_node_observed",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "steps": [
+      {
+        "capture": "00",
+        "labels": [
+          "Viewing full screen",
+          "To exit, swipe down from the top of your screen",
+          "Got it"
+        ],
+        "packages": [
+          "android"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "android",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 2,
+          "node_count": 6,
+          "xml_bytes": 2332,
+          "elapsed_ms": 116
+        },
+        "action": "tap_visible_label",
+        "target": "Got it"
+      },
+      {
+        "capture": "01",
+        "labels": [
+          "User Agreement and Privacy Policy",
+          "We understand the importance of your privacy protection. To fully present the way of collection and use of your personal information, we have revised our \"Privacy Policy\", \"User Agreement\" in detail in accordance with the latest laws and regulations. \nIf you are a child, please make your guardian or parent to fully comprehend our \"Children's Privacy Protection Statement\" and seek their consent and guidance before you use our products. \nWhen you tap [Agree], it means that you have fully read, understand, and accept the updated content. \nIf you have any questions, please feel free to contact us. \nThank you for your support and understanding!",
+          "Privacy Policy\u00a0\u00a0User Agreement and Children's Privacy Statement",
+          "Agree",
+          "Disagree"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 2,
+          "node_count": 15,
+          "xml_bytes": 6454,
+          "elapsed_ms": 120
+        },
+        "action": "tap_visible_label",
+        "target": "Agree"
+      },
+      {
+        "capture": "02",
+        "labels": [
+          "Log In",
+          "Sign Up",
+          "Try as Guest"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 1,
+          "node_count": 12,
+          "xml_bytes": 4610,
+          "elapsed_ms": 43
+        },
+        "action": "tap_visible_label",
+        "target": "Try as Guest"
+      },
+      {
+        "capture": "03",
+        "labels": [
+          "Canada",
+          "Some app features may not be available without login",
+          "Continue"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 2,
+          "node_count": 19,
+          "xml_bytes": 7233,
+          "elapsed_ms": 118
+        },
+        "action": "tap_visible_label",
+        "target": "Continue"
+      },
+      {
+        "capture": "04",
+        "labels": [
+          "Some features in SmartLife may not work properly without HMS Core, which is not installed on your device.",
+          "OK"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 10,
+          "node_count": 10,
+          "xml_bytes": 3916,
+          "elapsed_ms": 1143
+        },
+        "action": "tap_visible_label",
+        "target": "OK"
+      },
+      {
+        "capture": "05",
+        "labels": [
+          "Allow SmartLife to send you notifications?",
+          "Allow",
+          "Don\u2019t allow"
+        ],
+        "packages": [
+          "com.google.android.permissioncontroller"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.google.android.permissioncontroller",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 1,
+          "node_count": 13,
+          "xml_bytes": 5430,
+          "elapsed_ms": 23
+        },
+        "action": "tap_visible_label",
+        "target": "Allow"
+      },
+      {
+        "capture": "06",
+        "labels": [
+          "AI Assistant",
+          "More manipulate menu",
+          "Favorites",
+          "How can I help?",
+          "\ud83d\udcdd Try out AI notes on the go!",
+          "AI Protect",
+          "24/7 Smart Security Diagnosis, Accurate Potential Risk Identification",
+          "Today",
+          "0.00",
+          "kWh",
+          "Edit",
+          "Home",
+          "Smart",
+          "Explore",
+          "Me",
+          "Hey Tuya, your AI assistant",
+          "Can operate devices, answer questions, take notes for reminders, and much more. Feel free to ask anything at any time.",
+          "Got It"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 2,
+          "node_count": 79,
+          "xml_bytes": 29800,
+          "elapsed_ms": 148
+        },
+        "action": "tap_visible_label",
+        "target": "Got It"
+      },
+      {
+        "capture": "07",
+        "labels": [
+          "AI Assistant",
+          "More manipulate menu",
+          "Favorites",
+          "How can I help?",
+          "\ud83d\udcdd Try out AI notes on the go!",
+          "AI Protect",
+          "24/7 Smart Security Diagnosis, Accurate Potential Risk Identification",
+          "Today",
+          "0.00",
+          "kWh",
+          "Edit",
+          "Home",
+          "Smart",
+          "Explore",
+          "Me"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 2,
+          "node_count": 70,
+          "xml_bytes": 26277,
+          "elapsed_ms": 138
+        },
+        "action": "tap_visible_label",
+        "target": "More manipulate menu"
+      },
+      {
+        "capture": "08",
+        "labels": [
+          "Add Device",
+          "Create Scene",
+          "Add Card",
+          "Scan"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 2,
+          "node_count": 18,
+          "xml_bytes": 6792,
+          "elapsed_ms": 115
+        },
+        "action": "tap_visible_label",
+        "target": "Scan"
+      },
+      {
+        "capture": "09",
+        "labels": [
+          "Allow SmartLife to take pictures and record video?",
+          "While using the app",
+          "Only this time",
+          "Don\u2019t allow"
+        ],
+        "packages": [
+          "com.google.android.permissioncontroller"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.google.android.permissioncontroller",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 2,
+          "node_count": 14,
+          "xml_bytes": 5913,
+          "elapsed_ms": 114
+        },
+        "action": "tap_visible_label",
+        "target": "While using the app"
+      },
+      {
+        "capture": "10",
+        "labels": [
+          "Connecting to device \u2026",
+          "Check if the device is powered on and nearby."
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 1,
+          "node_count": 10,
+          "xml_bytes": 3881,
+          "elapsed_ms": 70
+        }
+      },
+      {
+        "capture": "11",
+        "labels": [
+          "Uncertified Device",
+          "This device is uncertified and might cause security and stability problems.",
+          "Add Anyway",
+          "Cancel"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 2,
+          "node_count": 12,
+          "xml_bytes": 4653,
+          "elapsed_ms": 114
+        },
+        "action": "tap_visible_label",
+        "target": "Add Anyway"
+      },
+      {
+        "capture": "12",
+        "labels": [
+          "Close",
+          "Linking device \u2026",
+          "Power on the device."
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 3,
+          "node_count": 18,
+          "xml_bytes": 6894,
+          "elapsed_ms": 477
+        }
+      },
+      {
+        "capture": "13",
+        "labels": [
+          "Close",
+          "Add Device",
+          "1 device(s) added successfully",
+          "Cyprus",
+          "Added successfully",
+          "Edit Device Information",
+          "Done"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 1,
+          "node_count": 31,
+          "xml_bytes": 11701,
+          "elapsed_ms": 89
+        },
+        "phase": "after_app_fabric",
+        "matter_snapshot": {
+          "at": 1796466733.60124,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "friendly_name": null
+        },
+        "screen_image": "13.png",
+        "action": "tap_visible_label",
+        "target": "Done"
+      },
+      {
+        "capture": "14",
+        "labels": [],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 2,
+          "node_count": 21,
+          "xml_bytes": 7918,
+          "elapsed_ms": 246
+        },
+        "phase": "after_app_fabric",
+        "matter_snapshot": {
+          "at": 1796466739.6425955,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "friendly_name": null
+        },
+        "screen_image": "14.png",
+        "action": "observe_miniapp_loading_only"
+      },
+      {
+        "capture": "15",
+        "labels": [
+          "pages/home/index",
+          "Cyprus"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 1,
+          "node_count": 30,
+          "xml_bytes": 11048,
+          "elapsed_ms": 82
+        },
+        "phase": "after_app_fabric",
+        "matter_snapshot": {
+          "at": 1796466745.1458094,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "friendly_name": null
+        },
+        "screen_image": "15.png"
+      },
+      {
+        "capture": "16",
+        "labels": [
+          "pages/home/index",
+          "Cyprus"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 2,
+          "node_count": 30,
+          "xml_bytes": 11048,
+          "elapsed_ms": 164
+        },
+        "phase": "after_app_fabric",
+        "matter_snapshot": {
+          "at": 1796466746.469579,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "friendly_name": null
+        },
+        "screen_image": "16.png",
+        "image_sha256": "2f2b29a82f10f1efe0e077f4b8c039e5978edf21b58a1354f5f4f3ed710f1ffd",
+        "reviewed_panel": {
+          "state": "off",
+          "content_sha256": "5824db3f8e8a0096dd727c13bc4825cb03fb272d1c8a172eeb03db204d91f406",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            160,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        },
+        "action": "tap_visually_reviewed_power_glyph",
+        "tap_point": [
+          541,
+          2080
+        ]
+      },
+      {
+        "capture": "17",
+        "labels": [
+          "pages/home/index",
+          "Cyprus",
+          "Color",
+          "White",
+          "44%",
+          "Temperature",
+          "71%"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "instrumentation_finished": true,
+          "cache_cleared": true,
+          "focus_package": "com.tuya.smartlife",
+          "focus_stable": true,
+          "focus_matches_root": true,
+          "capture_attempt": 1,
+          "root_attempts": 1,
+          "node_count": 63,
+          "xml_bytes": 22516,
+          "elapsed_ms": 82
+        },
+        "phase": "after_app_fabric",
+        "matter_snapshot": {
+          "at": 1796466752.6475549,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "on",
+          "brightness": 180,
+          "friendly_name": null
+        },
+        "screen_image": "17.png",
+        "image_sha256": "88eda8d9ce05ccac9812adabcb71cc48f301652eb51d2d2a28104b9328e126a9",
+        "reviewed_panel": {
+          "state": null,
+          "content_sha256": "57827ff88d41c2bbeae65cf5d95a90f4f26df72d872037dbcbb9e7e2b6cb3eca",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            160,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      }
+    ],
+    "status": "ui_probe_error",
+    "pairing_method": "real_camera_qr",
+    "app_ui_observed": true,
+    "guest_requested": true,
+    "hms_core_warning_observed": true,
+    "home_plus_menu_requested": true,
+    "scan_requested": true,
+    "matter_snapshot": {
+      "at": 1796466752.6475549,
+      "fabric_count": 1,
+      "bridge_status": "running",
+      "commissioned": true,
+      "ha_state": "on",
+      "brightness": 180,
+      "friendly_name": null
+    },
+    "development_attestation_warning_accepted": true,
+    "post_fabric": {
+      "source": "actual_smartlife_ui",
+      "checks": [],
+      "status": "visual_control_in_progress",
+      "device_name": "Cyprus",
+      "identity_source": "single_success_card_for_actual_lab_qr_in_empty_guest",
+      "completion_capture": "13",
+      "visual_control": {
+        "source": "actual_smartlife_visible_power_glyph",
+        "operations": [
+          {
+            "direction": "app_to_ha",
+            "command_index": 1,
+            "expected": "on",
+            "before_capture": "16",
+            "before_snapshot": {
+              "at": 1796466746.469579,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": null
+            },
+            "power_locator": {
+              "bounds": [
+                448,
+                1987,
+                634,
+                2174
+              ],
+              "resolution": [
+                1080,
+                2400
+              ],
+              "target": "visually reviewed Power button",
+              "method": "blue_disk_and_separate_open_ring_vertical_stem_v1",
+              "circle_iou": 0.94821,
+              "glyph_annular_fraction": 1.0,
+              "blue_pixels": 25888,
+              "ring_pixels": 640,
+              "stem_pixels": 126,
+              "image_sha256": "2f2b29a82f10f1efe0e077f4b8c039e5978edf21b58a1354f5f4f3ed710f1ffd"
+            },
+            "ha_api_write": false,
+            "before_panel_state": {
+              "state": "off",
+              "content_sha256": "5824db3f8e8a0096dd727c13bc4825cb03fb272d1c8a172eeb03db204d91f406",
+              "method": "exact_reviewed_run30_rgb_content",
+              "crop": [
+                0,
+                160,
+                1080,
+                2320
+              ],
+              "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+            },
+            "tap_at": 1796466746.907619,
+            "ha_observations": [
+              {
+                "at": 1796466746.955955,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null
+              },
+              {
+                "at": 1796466747.9603097,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "on",
+                "brightness": 180,
+                "friendly_name": null
+              },
+              {
+                "at": 1796466748.966036,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "on",
+                "brightness": 180,
+                "friendly_name": null
+              }
+            ],
+            "after_capture": "17",
+            "after_snapshot": {
+              "at": 1796466752.6475549,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "on",
+              "brightness": 180,
+              "friendly_name": null
+            },
+            "after_panel_state": {
+              "state": null,
+              "content_sha256": "57827ff88d41c2bbeae65cf5d95a90f4f26df72d872037dbcbb9e7e2b6cb3eca",
+              "method": "exact_reviewed_run30_rgb_content",
+              "crop": [
+                0,
+                160,
+                1080,
+                2320
+              ],
+              "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+            }
+          }
+        ],
+        "ui_state_interpretation": "requires_visual_review",
+        "ha_writes_during_app_phase": 0
+      }
+    },
+    "app_completion_ui_observed": true,
+    "app_pairing_confirmed": true,
+    "error": "RuntimeError: VisualControlHAChangedBeforeImage",
+    "acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified"
+  },
+  "app_snapshot": {
+    "at": 1796466754.9935343,
+    "fabric_count": 1,
+    "bridge_status": "running",
+    "commissioned": true,
+    "ha_state": "on",
+    "brightness": 180,
+    "friendly_name": null
+  },
+  "wifi": {
+    "samples": [
+      {
+        "at": 1796466516.72435,
+        "stage": "before_network_baseline_before",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": false,
+        "active_validated": false,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": false,
+        "mobile_data_setting": "1"
+      },
+      {
+        "at": 1796466520.033681,
+        "stage": "before_network_baseline_after_1",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": false,
+        "active_validated": false,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": false,
+        "mobile_data_setting": "0"
+      },
+      {
+        "at": 1796466523.0235107,
+        "stage": "before_network_baseline_after_2",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": true,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": true,
+        "active_validated": true,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": true,
+        "mobile_data_setting": "0"
+      },
+      {
+        "at": 1796466525.740853,
+        "stage": "before_network_baseline_after_3",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": false,
+        "active_validated": false,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": false,
+        "mobile_data_setting": "0"
+      },
+      {
+        "at": 1796466528.3134391,
+        "stage": "before_network_baseline_after_4",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": true,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": true,
+        "active_validated": true,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": true,
+        "mobile_data_setting": "0"
+      },
+      {
+        "at": 1796466531.0146377,
+        "stage": "before_network_baseline_after_5",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": false,
+        "active_validated": false,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": false,
+        "mobile_data_setting": "0"
+      },
+      {
+        "at": 1796466533.909335,
+        "stage": "before_network_baseline_after_6",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": true,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": true,
+        "active_validated": true,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": true,
+        "mobile_data_setting": "0"
+      },
+      {
+        "at": 1796466536.650194,
+        "stage": "before_network_baseline_after_7",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": false,
+        "active_validated": false,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": false,
+        "mobile_data_setting": "0"
+      },
+      {
+        "at": 1796466540.31381,
+        "stage": "before_network_baseline_after_8",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": false,
+        "active_validated": false,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": false,
+        "mobile_data_setting": "0"
+      },
+      {
+        "at": 1796466543.2693498,
+        "stage": "before_network_baseline_after_9",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": true,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": true,
+        "active_validated": true,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": true,
+        "mobile_data_setting": "0"
+      },
+      {
+        "at": 1796466546.448139,
+        "stage": "before_network_baseline_after_10",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": false,
+        "active_validated": false,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": false,
+        "mobile_data_setting": "0"
+      },
+      {
+        "at": 1796466549.5228045,
+        "stage": "before_network_baseline_after_11",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": false,
+        "active_validated": false,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": false,
+        "mobile_data_setting": "0"
+      },
+      {
+        "at": 1796466553.0481365,
+        "stage": "before_network_baseline_after_12",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": false,
+        "active_validated": false,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": false,
+        "mobile_data_setting": "0"
+      },
+      {
+        "at": 1796466656.0813367,
+        "stage": "immediately_before_app",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": true,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": true,
+        "active_validated": true,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": true,
+        "completed": true,
+        "status": "observed",
+        "ready": true,
+        "mobile_data_setting": "0"
+      }
+    ]
+  },
+  "independent_control": {
+    "commissioning_source": "independent_android_matterjs_controller",
+    "status": "skipped_existing_fabric_requires_review",
+    "attempts": [],
+    "smartlife_success_claimed": false,
+    "started_at": 1796466754.9752288,
+    "app_phase_matter_packets": 123,
+    "app_phase_fabric_count": 1,
+    "finished_at": 1796466754.994538,
+    "all_phase_matter_packets": 123
+  },
+  "guest_dns_relay": {
+    "requested": true,
+    "status": "active",
+    "runtime": {
+      "completed": true,
+      "ok": true,
+      "status": "node_version_smoke_passed",
+      "stage": "guest_node_version",
+      "host_node_version": "v22.23.5",
+      "guest_node_version": "v22.23.5",
+      "dependency_count": 7,
+      "total_bytes": 131032016,
+      "cleanup_required": true,
+      "privateguestroot": "/data/local/tmp/woow-matter-controller",
+      "scope": "node_version_only",
+      "policy_changed": false
+    },
+    "guest": {
+      "status": "active",
+      "pid": 7111,
+      "role": "guest_relay_of_genuine_lab_dns_records",
+      "source_url": "http://10.0.2.2:18888/matter-dns/v1.json",
+      "policy_changed": false,
+      "frames_sent": 1,
+      "loopback_frames_received": 0,
+      "source_packet_sha256": [
+        "a5c4066a707e06f68096ab272bbc3bd8e1947f40015ff2cc29ec15506b909160"
+      ],
+      "interfaces": [
+        {
+          "name": "wlan0",
+          "address": "10.0.2.16",
+          "bind": true,
+          "join": true,
+          "sent": 1,
+          "loopback": 0
+        }
+      ],
+      "errors": [],
+      "source_age_seconds": 0.8404073715209961,
+      "expired_packets_skipped": 0,
+      "source_kinds": [
+        "commissionable"
+      ],
+      "source_generated_at": 1796466653.7885926,
+      "last_round_sent": 1
+    },
+    "guest_final": {
+      "status": "stopped",
+      "pid": 7111,
+      "role": "guest_relay_of_genuine_lab_dns_records",
+      "source_url": "http://10.0.2.2:18888/matter-dns/v1.json",
+      "policy_changed": false,
+      "frames_sent": 56,
+      "loopback_frames_received": 56,
+      "source_packet_sha256": [
+        "8bf468b29ece27403c494b9d01a9b369bec554c9d4752b5ed795fc1d952edf1e"
+      ],
+      "interfaces": [
+        {
+          "name": "wlan0",
+          "address": "10.0.2.16",
+          "bind": true,
+          "join": true,
+          "sent": 56,
+          "loopback": 56
+        }
+      ],
+      "errors": [],
+      "source_age_seconds": 0.12565326690673828,
+      "expired_packets_skipped": 0,
+      "source_kinds": [
+        "operational"
+      ],
+      "source_generated_at": 1796466753.8133466,
+      "last_round_sent": 1
+    },
+    "process_exit_observed": true,
+    "force_killed": false
+  },
+  "qr_source": {
+    "source": "Actual RiDDiX commissioning.qrPairingCode, unchanged",
+    "public_camera_control": false,
+    "camera": "Android Emulator imagefile back camera",
+    "resolution": [
+      640,
+      480
+    ],
+    "source_orientation": "landscape",
+    "qr_center": [
+      110,
+      240
+    ],
+    "qr_square_pixels": 165,
+    "placement_note": "Emulator rotation-crop compensation; public camera control must verify actual App visibility",
+    "source_image_decodes_to_expected_payload": true,
+    "qr_image_uploaded": false,
+    "scan_result": "Must be observed in the real Smart Life UI"
+  },
+  "capture": {
+    "capture_started": true,
+    "packets_captured": 1143,
+    "packets_dropped_by_kernel": 0
+  },
+  "diagnostics": {
+    "raw_log_uploaded": false,
+    "decode_replacements": 0,
+    "scope": "Disposable emulator, all processes; counters cannot be attributed to Smart Life alone.",
+    "note": "Counters alone do not establish the cause of pairing failure.",
+    "signals": {
+      "network_unreachable": 0,
+      "no_route_to_host": 0,
+      "pase_mentions": 0,
+      "mdns_mentions": 3,
+      "attestation_mentions": 69,
+      "ble_connection_failure": 114,
+      "error_3007": 0,
+      "error_3004": 0
+    },
+    "current_app_process": {
+      "scope": "Current com.tuya.smartlife primary PID(s), parsed from logcat brief; other/restarted processes excluded.",
+      "matched_lines": 12385,
+      "signals": {
+        "network_unreachable": 0,
+        "no_route_to_host": 0,
+        "pase_mentions": 0,
+        "mdns_mentions": 0,
+        "attestation_mentions": 30,
+        "ble_connection_failure": 0,
+        "error_3007": 0,
+        "error_3004": 0
+      }
+    }
+  },
+  "acceptance": {
+    "SL-01": "FAIL",
+    "app_pairing": "app_completion_and_commissioned_node_observed",
+    "app_error": null,
+    "fabric_count": 1,
+    "snapshot_source": "matter-app-final.json",
+    "independent_controller_excluded": true,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "cleanup": {
+    "run": "47509319468",
+    "containers": [
+      "woow-smartlife-ha-47509319468",
+      "woow-smartlife-hub-47509319468"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "enp39s0",
+      "removed": true
+    },
+    "removed_link_local": [
+      {
+        "address": "fe80::ff:ecff:fe58:60f3/64",
+        "interface": "enp39s0",
+        "restored": true
+      }
+    ],
+    "status": "stopped"
+  },
+  "limitations": [
+    "Only first Appon command reached; no secondoff,restarts or interleaving in thisrun.",
+    "Raw SL01FAIL because guest collector error; actual successcard/fabric evidence retained separately, not rewriting CI.",
+    "HA finalon before taskcontainers stopped; no cleanup-off claimed.",
+    "No owner approval, vendor login, physicalphone/hardware or HAOS deployment tested."
+  ]
+}

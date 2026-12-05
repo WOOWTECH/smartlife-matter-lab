@@ -1,7 +1,7 @@
 """Match only exact content from visually reviewed Run30 on/off panels.
 
 The caller must establish the live foreground, paired node, and device identity.
-Unknown pixels are never guessed as a state. Crop excludes system clock/nav only.
+Unknown pixels are never guessed as a state. Crop excludes system clock/nav and header; device identity is checked separately.
 """
 from io import BytesIO
 import hashlib
@@ -9,10 +9,10 @@ from PIL import Image
 
 REVIEW_SOURCE = 'evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json'
 REVIEWED = {
-    '5824db3f8e8a0096dd727c13bc4825cb03fb272d1c8a172eeb03db204d91f406': 'off',
-    '79800008e89e510cdc48c73afaa51d6b63adc730ba6d48eef1854c14961eb9bf': 'on',
+    'e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b': 'off',
+    '1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0': 'on',
 }
-CROP = (0, 160, 1080, 2320)
+CROP = (0, 450, 1080, 2320)
 
 
 def reviewed_state(raw):
