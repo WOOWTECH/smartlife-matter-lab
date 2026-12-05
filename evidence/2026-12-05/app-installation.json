@@ -1,0 +1,25 @@
+{
+  "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47466662940",
+  "tested_commit": "53ca18ef85b0f2f05e42d00715359b372089fc25",
+  "apk_verification": {
+    "status": "signature_and_package_verified",
+    "apk_certificate_sha256": "0fc361999cc0c35ba8aca57daa5593a20cf55727702ea85ad7b3228949f888fe",
+    "apk_badging": [
+      "package: name='com.tuya.smartlife' versionCode='798' versionName='7.2.3' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+      "install-location:'auto'",
+      "sdkVersion:'23'",
+      "targetSdkVersion:'35'",
+      "uses-permission: name='android.permission.ACCESS_BACKGROUND_LOCATION'",
+      "optional-permission: name='android.permission.ACCESS_BACKGROUND_LOCATION'"
+    ],
+    "build_tools": "37.0.0"
+  },
+  "smart_life_installation": "passed",
+  "observed_screen": "Android Viewing full screen / Got it overlay, with Smart Life privacy dialog visible behind it",
+  "harness_error": "Smart Life UI was not visible after launch",
+  "interpretation": "The installer succeeded. The initial UI assertion ran before dismissing a system-owned overlay.",
+  "smart_life_login": "not_run",
+  "matter_pairing": "not_run",
+  "ha_control": "not_run",
+  "artifact_sha256": "c55977dc4932e02ed938c82539d4811bc67ecf61da4146dd1673725833c1d2e4"
+}

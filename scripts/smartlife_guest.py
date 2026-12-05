@@ -62,6 +62,8 @@ def run():
     guest_requested = False
     add_requested = False
     matter_requested = False
+    menu_requested = False
+    scan_requested = False
     unchanged = 0
     previous = None
     try:
@@ -73,8 +75,14 @@ def run():
             if 'com.tuya.smartlife' in packages:
                 report['app_ui_observed'] = True
             folded = {s.casefold() for s in labels}
-            if guest_requested and ('add device' in folded or 'no devices' in folded):
+            if guest_requested and ('add device' in folded or 'no devices' in folded or {'home', 'smart', 'me'}.issubset(folded)):
                 report['guest_home_observed'] = True
+            if any('HMS Core' in label for label in labels):
+                report['hms_core_warning_observed'] = True
+            if scan_requested and any('EditText' in n.get('class', '') for n in root.iter('node')) and any('setup code' in label.casefold() for label in labels):
+                report['matter_code_entry_observed'] = True
+                report['status'] = 'matter_setup_code_required'
+                break
             if add_requested and any('matter' in s.casefold() for s in labels):
                 report['matter_option_observed'] = True
             # Stop on account forms; this public job never handles passwords/OTP.
@@ -92,10 +100,23 @@ def run():
                     guest_requested = True
                     report['guest_requested'] = True
             if not target and guest_requested and not add_requested:
-                target = choose(root, ['Add Device', 'Add device'])
+                if menu_requested and not scan_requested:
+                    target = choose(root, ['Scan', 'Scan QR Code', 'Scan to Add'])
+                    if target:
+                        scan_requested = True
+                        report['scan_requested'] = True
+                if not target and not scan_requested:
+                    target = choose(root, ['Add Device', 'Add device'])
+                    if target:
+                        add_requested = True
+                        report['add_device_requested'] = True
+            if not target and report['guest_home_observed'] and not menu_requested:
+                target = choose(root, ['More manipulate menu'])
                 if target:
-                    add_requested = True
-                    report['add_device_requested'] = True
+                    menu_requested = True
+                    report['home_plus_menu_requested'] = True
+            if not target and scan_requested:
+                target = choose(root, ['Enter Setup Code', 'Enter Setup Code of Matter Device', 'Enter Code', 'Input setup code'])
             if not target and add_requested and not matter_requested:
                 target = choose(root, ['Matter', 'Matter Device', 'Matter devices'])
                 if target:
