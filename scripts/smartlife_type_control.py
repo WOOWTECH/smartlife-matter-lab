@@ -13,6 +13,49 @@ from smartlife_visual import locate_power, _components, _box
 APP = 'com.tuya.smartlife'
 
 
+def reviewed_native_control(root, kind, purpose, names=()):
+    """9a's visible native controls omit clickable even on their ancestors.
+
+    Require the reviewed semantic layout and live measured bounds. The caller
+    separately verifies the identified device, foreground, image and HA baseline.
+    """
+    nodes = [n for n in root.iter('node') if n.get('package') == APP
+             and n.get('enabled') == 'true' and n.get('visible-to-user') == 'true']
+    def label(node):
+        return (node.get('text') or node.get('content-desc') or '').strip()
+    choices = []
+    if kind in ('light_onoff', 'light_dimmable') and purpose == 'power':
+        for node in nodes:
+            if (node.get('content-desc') == 'HomeScene_SwitchView_Switch'
+                    and node.get('class') == 'android.view.ViewGroup'
+                    and any(label(child) == 'Switch' for child in node.iter('node'))):
+                choices.append(node)
+        method = 'reviewed_native_HomeScene_switch'
+        geometry = lambda b: (250 <= b[0] < b[2] <= 830 and 700 <= b[1] < b[3] <= 1800
+                              and 300 <= b[2]-b[0] <= 420 and 600 <= b[3]-b[1] <= 800)
+    elif kind == 'fan' and purpose in ('power', 'speed'):
+        visible = {label(n) for n in nodes}
+        if not {'Fan Mode', 'Off', 'Low', 'Middle', 'High', 'Automatic',
+                'Speed Setting', 'Current Speed'}.issubset(visible):
+            return None
+        wanted = 'Middle' if purpose == 'speed' else ('Off' if 'Off' in names else 'Low')
+        choices = [n for n in nodes if label(n) == wanted]
+        method = 'reviewed_native_Fan_Mode_' + wanted
+        geometry = lambda b: (0 <= b[0] < b[2] <= 1080 and 600 <= b[1] < b[3] <= 1000
+                              and 100 <= b[2]-b[0] <= 400 and 50 <= b[3]-b[1] <= 130)
+    else:
+        return None
+    if len(choices) != 1:
+        return None
+    node = choices[0]
+    bounds = [int(n) for n in re.findall(r'\d+', node.get('bounds', ''))]
+    if len(bounds) != 4 or not geometry(bounds):
+        return None
+    return {'point': [(bounds[0]+bounds[2])//2, (bounds[1]+bounds[3])//2],
+            'method': method, 'label': label(node), 'bounds': bounds,
+            'accessibility_clickable': node.get('clickable')}
+
+
 def point_for_light(png, purpose):
     """Measure visible controls; no power/state inference is performed here."""
     if not isinstance(png, bytes) or len(png) > 16 * 1024 * 1024 or not locate_power(png):
@@ -139,6 +182,9 @@ def run(report, result, frame, adb):
 
     def control(root, labels, image, purpose, names=()):
         target = named(root, names) if names else None
+        if target:
+            return target
+        target = reviewed_native_control(root, profile['kind'], purpose, names)
         if target:
             return target
         if purpose in ('brightness','speed','position','humidity'):
@@ -285,7 +331,7 @@ def run(report, result, frame, adb):
                     command('app_select_green', 'green', lambda s,b: 85<=s['ha_attributes'].get('hs_color',[-1000])[0]<=155)
                     command('app_select_blue', 'blue', lambda s,b: 205<=s['ha_attributes'].get('hs_color',[-1000])[0]<=275)
                 if kind == 'fan':
-                    command('app_fan_speed_medium', 'speed', lambda s,b: s['ha_attributes'].get('percentage') in (66,67), ('Medium','Mid','50%'))
+                    command('app_fan_speed_medium', 'speed', lambda s,b: s['ha_attributes'].get('percentage') in (66,67), ('Medium','Middle','Mid','50%'))
                 if kind == 'humidifier':
                     command('app_humidity_increase', 'humidity', lambda s,b: s['ha_attributes'].get('humidity',0)>b['ha_attributes'].get('humidity',100), ('+','Increase'))
                 command('app_power_off', 'power', lambda s,b: s['ha_state']=='off', ('Turn off','Off','Power'))

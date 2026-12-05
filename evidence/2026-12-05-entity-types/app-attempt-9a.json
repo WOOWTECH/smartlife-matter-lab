@@ -1,0 +1,800 @@
+{
+  "schema_version": 1,
+  "scope": "Nine actual Smart Life guest App attempts against pinned standalone software HA profiles; raw outcomes only, no reviewed functional pass.",
+  "status": "ATTEMPTS_RECORDED_CONTROLS_UNVERIFIED",
+  "run": {
+    "id": 47526543971,
+    "head_sha": "46fb84cf8cbcf864616106b7671bfaced61a881d",
+    "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47526543971"
+  },
+  "artifact": {
+    "id": 15936316606,
+    "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47526543971/artifacts/15936316606",
+    "archive_sha256": "e45a13074f48f75dfb06070742816fff6a6c5b782a55d454269cc4e7a92d73db",
+    "archive_bytes": 19256257,
+    "archive_hash_verified_locally": true
+  },
+  "pairing_method": "manual_code_with_genuine_guest_dns_relay",
+  "dns_source_transport": "owned_adb_reverse_for_dns_source_only",
+  "counts": {
+    "profiles_attempted": 9,
+    "app_error_3062_after_transient_fabric": 5,
+    "app_pairing_confirmed": 4,
+    "functional_commands_executed": 0,
+    "functional_profiles_passed": 0,
+    "cleanup_verified": 9
+  },
+  "profiles": [
+    {
+      "profile": "cover",
+      "attempt_status": "APP_ERROR_3062_AFTER_TRANSIENT_FABRIC",
+      "raw_app_status": "ui_probe_error",
+      "raw_matter_pairing": "failed_app_error_3062",
+      "manual_code_matches_generated": true,
+      "app_pairing_confirmed": false,
+      "fabric_history": {
+        "maximum_observed_count": 1,
+        "commissioned_true_observed": true,
+        "final_count": 0,
+        "final_commissioned": false
+      },
+      "ui_evidence": {
+        "error_code": "3062",
+        "error_text": "This Matter device is not supported.",
+        "error_capture": "15",
+        "labels_verified_in_xml": true
+      },
+      "functional_controls": "NOT_VERIFIED",
+      "functional_commands_executed": 0,
+      "raw_functional_check_statuses": [],
+      "reverse_sync": "NOT_RUN",
+      "advertised_identity": {
+        "vendor_id": 65521,
+        "product_id": 32768,
+        "source": "genuine commissionable DNS VP field"
+      },
+      "relay_frames_sent": 77,
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 72,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true
+      },
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/cover/smartlife-guest/report.json",
+          "sha256": "9a6e75fcdcda3a8ca15069acb46df7e919b05a25dc93a659ebe3aa6824c012c0"
+        },
+        {
+          "artifact_path": "entity-types/cover/matter-final.json",
+          "sha256": "bc167c14b43e9cc5863a9c62d090117fb35320a89a4161f71543422b93e53cbe"
+        },
+        {
+          "artifact_path": "entity-types/cover/guest-dns-relay.json",
+          "sha256": "0f413594842a30ba26ff9527ad62ab289417034e01a9048f093dbe725584db9b"
+        },
+        {
+          "artifact_path": "entity-types/cover/matter-network-host.json",
+          "sha256": "a7f3f0ccda71a843a8fc30255670f0cebb94a29890fc418f2760a552eba0877c"
+        },
+        {
+          "artifact_path": "entity-types/cover/matter-cleanup.json",
+          "sha256": "409227e5ffc10014e36a69e31f152787b8fab2238b12e9160e425c28061228e3"
+        },
+        {
+          "artifact_path": "entity-types/cover/matter-capture-status.json",
+          "sha256": "e9555bbbdd34e53076ea1167c207d5d163e6ab03bf27cb6e8269cc7af31ccf1f"
+        },
+        {
+          "artifact_path": "entity-types/cover/smartlife-guest/15.xml",
+          "sha256": "dc0ce7f6a25576afae0a3b53f0403dea5c6fa49600a279d55fc0dc6753769e14"
+        },
+        {
+          "artifact_path": "entity-types/cover/matter-observations.jsonl",
+          "sha256": "64d971f210de784371838cefc84709c5194743cf0874d5f4c753818e537dcdad"
+        }
+      ]
+    },
+    {
+      "profile": "temperature",
+      "attempt_status": "APP_PAIRED_CONTROLS_UNVERIFIED",
+      "raw_app_status": "unknown_post_fabric_ui_requires_review",
+      "raw_matter_pairing": "app_completion_and_commissioned_node_observed",
+      "manual_code_matches_generated": true,
+      "app_pairing_confirmed": true,
+      "fabric_history": {
+        "maximum_observed_count": 1,
+        "commissioned_true_observed": true,
+        "final_count": 1,
+        "final_commissioned": true
+      },
+      "ui_evidence": {
+        "device_name": "ioBroker temperature",
+        "completion_capture": "11",
+        "last_capture": "12",
+        "after_done_labels_empty": true,
+        "reason": "Unknown post-completion UI; sensor updates not exercised"
+      },
+      "functional_controls": "NOT_VERIFIED",
+      "functional_commands_executed": 0,
+      "raw_functional_check_statuses": [],
+      "reverse_sync": "NOT_RUN",
+      "advertised_identity": {
+        "vendor_id": 65521,
+        "product_id": 32768,
+        "source": "genuine commissionable DNS VP field"
+      },
+      "relay_frames_sent": 58,
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 90,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true
+      },
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/temperature/smartlife-guest/report.json",
+          "sha256": "e9629d3c731a54e2537588d2b8e92423d7e8a44b81797f0216b08da5ab3e9e10"
+        },
+        {
+          "artifact_path": "entity-types/temperature/matter-final.json",
+          "sha256": "d5135db95c7de3e5c8c5086b3eff1af120d2865117f437664f9c7c1f6f65b19b"
+        },
+        {
+          "artifact_path": "entity-types/temperature/guest-dns-relay.json",
+          "sha256": "226a01102a99a6a61b68ced3f0e67f621e540171f55410852ff3cb3f12a7b622"
+        },
+        {
+          "artifact_path": "entity-types/temperature/matter-network-host.json",
+          "sha256": "6013356de1d60ff432ad0b8c827677e7ee25c816c184f0efadeddb7a886e024c"
+        },
+        {
+          "artifact_path": "entity-types/temperature/matter-cleanup.json",
+          "sha256": "409227e5ffc10014e36a69e31f152787b8fab2238b12e9160e425c28061228e3"
+        },
+        {
+          "artifact_path": "entity-types/temperature/matter-capture-status.json",
+          "sha256": "e86b87b6e8f14d6d34c078c060cde09180a6a5fd94a6578e1acf508b442ec916"
+        },
+        {
+          "artifact_path": "entity-types/temperature/smartlife-guest/12.xml",
+          "sha256": "078cb4f956904e76019969aa6cfd6b235f71d32d88b22876d809a86af2452dc0"
+        },
+        {
+          "artifact_path": "entity-types/temperature/matter-observations.jsonl",
+          "sha256": "ea3a676d92044ed0cc71acbe1ec26ef8d4aebd7d05ba6669e267432717fae0fc"
+        }
+      ]
+    },
+    {
+      "profile": "light_onoff",
+      "attempt_status": "APP_PAIRED_CONTROLS_UNVERIFIED",
+      "raw_app_status": "FAIL_OR_REVIEW_REQUIRED",
+      "raw_matter_pairing": "app_completion_and_commissioned_node_observed",
+      "manual_code_matches_generated": true,
+      "app_pairing_confirmed": true,
+      "fabric_history": {
+        "maximum_observed_count": 1,
+        "commissioned_true_observed": true,
+        "final_count": 1,
+        "final_commissioned": true
+      },
+      "ui_evidence": {
+        "device_name": "Light123",
+        "completion_capture": "12",
+        "last_capture": "15",
+        "visible_control_labels": [
+          "HomeScene_SwitchView_Switch",
+          "Switch"
+        ],
+        "reason": "Native panel control not recognized by existing adapter; no functional tap issued"
+      },
+      "functional_controls": "NOT_VERIFIED",
+      "functional_commands_executed": 0,
+      "raw_functional_check_statuses": [
+        "NOT_TESTED_CONTROL_NOT_IDENTIFIED"
+      ],
+      "reverse_sync": "NOT_RUN",
+      "advertised_identity": {
+        "vendor_id": 65521,
+        "product_id": 32768,
+        "source": "genuine commissionable DNS VP field"
+      },
+      "relay_frames_sent": 71,
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 89,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true
+      },
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/light_onoff/smartlife-guest/report.json",
+          "sha256": "0c22535500bf85157eccb7c18f1c554adfadc36c8df5dff12543714ad14bc0ab"
+        },
+        {
+          "artifact_path": "entity-types/light_onoff/matter-final.json",
+          "sha256": "0d34c2023177a58ebb7ad640e1130c78f847cde05d382c99e9efde86aa7ebeaf"
+        },
+        {
+          "artifact_path": "entity-types/light_onoff/guest-dns-relay.json",
+          "sha256": "93ea46951c9fe20c541769db0f1a403c93ee4b4699b8bad7104d7fe793b0a850"
+        },
+        {
+          "artifact_path": "entity-types/light_onoff/matter-network-host.json",
+          "sha256": "255dc6ce514695653b14949ac6b026b096116f0c00c05e14893772615a6950b7"
+        },
+        {
+          "artifact_path": "entity-types/light_onoff/matter-cleanup.json",
+          "sha256": "409227e5ffc10014e36a69e31f152787b8fab2238b12e9160e425c28061228e3"
+        },
+        {
+          "artifact_path": "entity-types/light_onoff/matter-capture-status.json",
+          "sha256": "f59c29a4c25456e2ac465e60e6e48b5a3c4d7f63fa9148ff6a43a36ffba65d18"
+        },
+        {
+          "artifact_path": "entity-types/light_onoff/smartlife-guest/15.xml",
+          "sha256": "7dec45f9842f55f3e49f4b0ebd6737151cd0631fa3788d4ca1a8f3a088d345b7"
+        },
+        {
+          "artifact_path": "entity-types/light_onoff/matter-observations.jsonl",
+          "sha256": "6b6a18e129aa213fbde021929bf892da53d262e5d94d014a7f4e1e6deeec0c62"
+        }
+      ]
+    },
+    {
+      "profile": "light_dimmable",
+      "attempt_status": "APP_PAIRED_CONTROLS_UNVERIFIED",
+      "raw_app_status": "FAIL_OR_REVIEW_REQUIRED",
+      "raw_matter_pairing": "app_completion_and_commissioned_node_observed",
+      "manual_code_matches_generated": true,
+      "app_pairing_confirmed": true,
+      "fabric_history": {
+        "maximum_observed_count": 1,
+        "commissioned_true_observed": true,
+        "final_count": 1,
+        "final_commissioned": true
+      },
+      "ui_evidence": {
+        "device_name": "Light123",
+        "completion_capture": "11",
+        "last_capture": "14",
+        "visible_control_labels": [
+          "HomeScene_SwitchView_Switch",
+          "Switch"
+        ],
+        "reason": "Native panel control not recognized by existing adapter; no functional tap issued"
+      },
+      "functional_controls": "NOT_VERIFIED",
+      "functional_commands_executed": 0,
+      "raw_functional_check_statuses": [
+        "NOT_TESTED_CONTROL_NOT_IDENTIFIED"
+      ],
+      "reverse_sync": "NOT_RUN",
+      "advertised_identity": {
+        "vendor_id": 65521,
+        "product_id": 32768,
+        "source": "genuine commissionable DNS VP field"
+      },
+      "relay_frames_sent": 67,
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 89,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true
+      },
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/light_dimmable/smartlife-guest/report.json",
+          "sha256": "b738335c965b6c73a0e92a0f93b64a1646b4330a560dbaad54acfb7773b342e4"
+        },
+        {
+          "artifact_path": "entity-types/light_dimmable/matter-final.json",
+          "sha256": "fea59aeb853cb40aa2835d3edcf5b0f1ae9bd6d382e4eb0c080cc2dfb6bf1ba2"
+        },
+        {
+          "artifact_path": "entity-types/light_dimmable/guest-dns-relay.json",
+          "sha256": "b6c51e6bc3f330fc790e428ca698f7f12098d614f8b1b64db16d245a57a3a533"
+        },
+        {
+          "artifact_path": "entity-types/light_dimmable/matter-network-host.json",
+          "sha256": "2fa78d2eafde168363ce3d0c341677d8251494e22b3255b21295ef9c2c3f5cf5"
+        },
+        {
+          "artifact_path": "entity-types/light_dimmable/matter-cleanup.json",
+          "sha256": "409227e5ffc10014e36a69e31f152787b8fab2238b12e9160e425c28061228e3"
+        },
+        {
+          "artifact_path": "entity-types/light_dimmable/matter-capture-status.json",
+          "sha256": "f59c29a4c25456e2ac465e60e6e48b5a3c4d7f63fa9148ff6a43a36ffba65d18"
+        },
+        {
+          "artifact_path": "entity-types/light_dimmable/smartlife-guest/14.xml",
+          "sha256": "61ebe5c5a19c115a68cde08425f7b1fe206cec844ed6a4efd8cdd3ff9f8a85dd"
+        },
+        {
+          "artifact_path": "entity-types/light_dimmable/matter-observations.jsonl",
+          "sha256": "b55fd5f07acf2fe6a06dda3ba4b242f5409e0c03c73995a1525500f118aacfe7"
+        }
+      ]
+    },
+    {
+      "profile": "light_rgb",
+      "attempt_status": "APP_ERROR_3062_AFTER_TRANSIENT_FABRIC",
+      "raw_app_status": "ui_probe_error",
+      "raw_matter_pairing": "failed_app_error_3062",
+      "manual_code_matches_generated": true,
+      "app_pairing_confirmed": false,
+      "fabric_history": {
+        "maximum_observed_count": 1,
+        "commissioned_true_observed": true,
+        "final_count": 0,
+        "final_commissioned": false
+      },
+      "ui_evidence": {
+        "error_code": "3062",
+        "error_text": "This Matter device is not supported.",
+        "error_capture": "14",
+        "labels_verified_in_xml": true
+      },
+      "functional_controls": "NOT_VERIFIED",
+      "functional_commands_executed": 0,
+      "raw_functional_check_statuses": [],
+      "reverse_sync": "NOT_RUN",
+      "advertised_identity": {
+        "vendor_id": 65521,
+        "product_id": 32768,
+        "source": "genuine commissionable DNS VP field"
+      },
+      "relay_frames_sent": 64,
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 73,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true
+      },
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/light_rgb/smartlife-guest/report.json",
+          "sha256": "bdcfff9602d07bde7bbfba461ce97bca2144dbd9e5e11b6f9a13b7fbbee65777"
+        },
+        {
+          "artifact_path": "entity-types/light_rgb/matter-final.json",
+          "sha256": "ddf2e950259475ba68e694ce1f07887d618edb5cbb15702aad985599a5e42e33"
+        },
+        {
+          "artifact_path": "entity-types/light_rgb/guest-dns-relay.json",
+          "sha256": "012b934ba72c54486814c3913b4d43277cc7924f80598a7529bfbe24df29bf2e"
+        },
+        {
+          "artifact_path": "entity-types/light_rgb/matter-network-host.json",
+          "sha256": "033c1d6341666a52c140244c0bbeb218bad99cdcd17631360742f604dafb0279"
+        },
+        {
+          "artifact_path": "entity-types/light_rgb/matter-cleanup.json",
+          "sha256": "409227e5ffc10014e36a69e31f152787b8fab2238b12e9160e425c28061228e3"
+        },
+        {
+          "artifact_path": "entity-types/light_rgb/matter-capture-status.json",
+          "sha256": "b67d76e1ee7eefabcffea96c6ad9e5f92c7d873ba3d8f7994aaee274aa3e90ab"
+        },
+        {
+          "artifact_path": "entity-types/light_rgb/smartlife-guest/14.xml",
+          "sha256": "b55b3e59184ee5cd2e7cbdb9797394ec51516dff7e31d4b37dc0c62e9f7695fa"
+        },
+        {
+          "artifact_path": "entity-types/light_rgb/matter-observations.jsonl",
+          "sha256": "f618b35ca6dbe49d4b032d6ffe3e0e4359bb9c91dbc5a416c0b919decb28c1bd"
+        }
+      ]
+    },
+    {
+      "profile": "light_rgbw",
+      "attempt_status": "APP_ERROR_3062_AFTER_TRANSIENT_FABRIC",
+      "raw_app_status": "ui_probe_error",
+      "raw_matter_pairing": "failed_app_error_3062",
+      "manual_code_matches_generated": true,
+      "app_pairing_confirmed": false,
+      "fabric_history": {
+        "maximum_observed_count": 1,
+        "commissioned_true_observed": true,
+        "final_count": 0,
+        "final_commissioned": false
+      },
+      "ui_evidence": {
+        "error_code": "3062",
+        "error_text": "This Matter device is not supported.",
+        "error_capture": "14",
+        "labels_verified_in_xml": true
+      },
+      "functional_controls": "NOT_VERIFIED",
+      "functional_commands_executed": 0,
+      "raw_functional_check_statuses": [],
+      "reverse_sync": "NOT_RUN",
+      "advertised_identity": {
+        "vendor_id": 65521,
+        "product_id": 32768,
+        "source": "genuine commissionable DNS VP field"
+      },
+      "relay_frames_sent": 66,
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 74,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true
+      },
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/light_rgbw/smartlife-guest/report.json",
+          "sha256": "64a543805fa63770e4f0a93c6083df774c5c647f0398fa0eb254183208d9a76b"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbw/matter-final.json",
+          "sha256": "15ae2d0fd188db6b0573634a3f75449eb6d0f3623d81f9c6019bf97d22e587f6"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbw/guest-dns-relay.json",
+          "sha256": "ab1b78369ad3949b6662e780e36953a0ef77cb8b775c510d8f0cab507e395c09"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbw/matter-network-host.json",
+          "sha256": "9690c814a10290a2c5cca7efe0cacf1987d3ff9cc7d1c7b68f43e444fea50241"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbw/matter-cleanup.json",
+          "sha256": "409227e5ffc10014e36a69e31f152787b8fab2238b12e9160e425c28061228e3"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbw/matter-capture-status.json",
+          "sha256": "43b670aeb680ad0cb7711470e20b9a9c943d5cde8a1cf1ab52e57512963cde16"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbw/smartlife-guest/14.xml",
+          "sha256": "056674cb4cf5d3e07faeaeecd20d09145cc733defcd4f2f334885bdd7b02e408"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbw/matter-observations.jsonl",
+          "sha256": "c8e9c794248203e56a97e7b8ad1c362d10eb049a5d57484cca7cb5660ba05c28"
+        }
+      ]
+    },
+    {
+      "profile": "light_rgbww",
+      "attempt_status": "APP_ERROR_3062_AFTER_TRANSIENT_FABRIC",
+      "raw_app_status": "ui_probe_error",
+      "raw_matter_pairing": "failed_app_error_3062",
+      "manual_code_matches_generated": true,
+      "app_pairing_confirmed": false,
+      "fabric_history": {
+        "maximum_observed_count": 1,
+        "commissioned_true_observed": true,
+        "final_count": 0,
+        "final_commissioned": false
+      },
+      "ui_evidence": {
+        "error_code": "3062",
+        "error_text": "This Matter device is not supported.",
+        "error_capture": "14",
+        "labels_verified_in_xml": true
+      },
+      "functional_controls": "NOT_VERIFIED",
+      "functional_commands_executed": 0,
+      "raw_functional_check_statuses": [],
+      "reverse_sync": "NOT_RUN",
+      "advertised_identity": {
+        "vendor_id": 65521,
+        "product_id": 32768,
+        "source": "genuine commissionable DNS VP field"
+      },
+      "relay_frames_sent": 79,
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 73,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true
+      },
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/light_rgbww/smartlife-guest/report.json",
+          "sha256": "d93b384c307ae58f8c36fd3f33cdec9da9a528a5a0f17dc9c9ed09964a6aab62"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbww/matter-final.json",
+          "sha256": "bc66fdc940d036e2adfeb4e337f22808d7cedb1d56a58201e4d7a0c0fdfd6d48"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbww/guest-dns-relay.json",
+          "sha256": "6aaa8c7cd8646dd9466f03e58cb28e68181c7d75242ad60c0dfae5590edea444"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbww/matter-network-host.json",
+          "sha256": "285d9130f85bae1a78a9534f0306b210acdffb8c0578e918d16c7537e3eb3ee5"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbww/matter-cleanup.json",
+          "sha256": "409227e5ffc10014e36a69e31f152787b8fab2238b12e9160e425c28061228e3"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbww/matter-capture-status.json",
+          "sha256": "b67d76e1ee7eefabcffea96c6ad9e5f92c7d873ba3d8f7994aaee274aa3e90ab"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbww/smartlife-guest/14.xml",
+          "sha256": "d76294a6132e1fddc08012af5496632eb35ef13131d0bb0e9dbfac2b542fed89"
+        },
+        {
+          "artifact_path": "entity-types/light_rgbww/matter-observations.jsonl",
+          "sha256": "ad37d6da2ebb23c5adf263eb807ba9f6d356e27d61b1b7e1610bb7772682ca5a"
+        }
+      ]
+    },
+    {
+      "profile": "climate",
+      "attempt_status": "APP_ERROR_3062_AFTER_TRANSIENT_FABRIC",
+      "raw_app_status": "ui_probe_error",
+      "raw_matter_pairing": "failed_app_error_3062",
+      "manual_code_matches_generated": true,
+      "app_pairing_confirmed": false,
+      "fabric_history": {
+        "maximum_observed_count": 1,
+        "commissioned_true_observed": true,
+        "final_count": 0,
+        "final_commissioned": false
+      },
+      "ui_evidence": {
+        "error_code": "3062",
+        "error_text": "This Matter device is not supported.",
+        "error_capture": "14",
+        "labels_verified_in_xml": true
+      },
+      "functional_controls": "NOT_VERIFIED",
+      "functional_commands_executed": 0,
+      "raw_functional_check_statuses": [],
+      "reverse_sync": "NOT_RUN",
+      "advertised_identity": {
+        "vendor_id": 65521,
+        "product_id": 32768,
+        "source": "genuine commissionable DNS VP field"
+      },
+      "relay_frames_sent": 67,
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 73,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true
+      },
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/climate/smartlife-guest/report.json",
+          "sha256": "1e2e4da6dbbc565e2f261920f596544a764042cc5b8a222dd5a39fccaa41a1f0"
+        },
+        {
+          "artifact_path": "entity-types/climate/matter-final.json",
+          "sha256": "4d2718ad52d4997d211a0f765c9aa5dec6c85b23df18be464c73eabbc99f9db9"
+        },
+        {
+          "artifact_path": "entity-types/climate/guest-dns-relay.json",
+          "sha256": "492a6284a0967d3cece9e56d50f8186a0b0e6ecf0f2567e37a72a1ca25853c89"
+        },
+        {
+          "artifact_path": "entity-types/climate/matter-network-host.json",
+          "sha256": "5841c67d999b6526698672ed271740697204cc7ac9085dad647c2e473c1ede93"
+        },
+        {
+          "artifact_path": "entity-types/climate/matter-cleanup.json",
+          "sha256": "409227e5ffc10014e36a69e31f152787b8fab2238b12e9160e425c28061228e3"
+        },
+        {
+          "artifact_path": "entity-types/climate/matter-capture-status.json",
+          "sha256": "b67d76e1ee7eefabcffea96c6ad9e5f92c7d873ba3d8f7994aaee274aa3e90ab"
+        },
+        {
+          "artifact_path": "entity-types/climate/smartlife-guest/14.xml",
+          "sha256": "5efb566c861d78396065ffa1d6ab902944ce1507f3ae487fbb56576d2f6e12ad"
+        },
+        {
+          "artifact_path": "entity-types/climate/matter-observations.jsonl",
+          "sha256": "6726caaaebf78adf56f0f3bf8ad7e6aae2fca0d4ad1c30ed40d73a90275db311"
+        }
+      ]
+    },
+    {
+      "profile": "fan",
+      "attempt_status": "APP_PAIRED_CONTROLS_UNVERIFIED",
+      "raw_app_status": "FAIL_OR_REVIEW_REQUIRED",
+      "raw_matter_pairing": "app_completion_and_commissioned_node_observed",
+      "manual_code_matches_generated": true,
+      "app_pairing_confirmed": true,
+      "fabric_history": {
+        "maximum_observed_count": 1,
+        "commissioned_true_observed": true,
+        "final_count": 1,
+        "final_commissioned": true
+      },
+      "ui_evidence": {
+        "device_name": "TEST_PRODUCT",
+        "completion_capture": "11",
+        "last_capture": "14",
+        "visible_control_labels": [
+          "Fan Mode",
+          "Off",
+          "Low",
+          "Middle",
+          "High",
+          "Automatic",
+          "Speed Setting",
+          "0",
+          "Current Speed"
+        ],
+        "reason": "Fan panel control not recognized by existing adapter; no functional tap issued"
+      },
+      "functional_controls": "NOT_VERIFIED",
+      "functional_commands_executed": 0,
+      "raw_functional_check_statuses": [
+        "NOT_TESTED_CONTROL_NOT_IDENTIFIED"
+      ],
+      "reverse_sync": "NOT_RUN",
+      "advertised_identity": {
+        "vendor_id": 65521,
+        "product_id": 32768,
+        "source": "genuine commissionable DNS VP field"
+      },
+      "relay_frames_sent": 58,
+      "matter_capture": {
+        "capture_started": true,
+        "packets_captured": 89,
+        "packets_dropped_by_kernel": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true
+      },
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/fan/smartlife-guest/report.json",
+          "sha256": "07ae67afcff5b495d6462e08dac02d9e186ead9222822a606bd9e8255349a170"
+        },
+        {
+          "artifact_path": "entity-types/fan/matter-final.json",
+          "sha256": "68f4ba27c1030f2c01e5a76d87ca9fd6ab5dd0fb30e307654ca81ff096cf0722"
+        },
+        {
+          "artifact_path": "entity-types/fan/guest-dns-relay.json",
+          "sha256": "a8935dc9520dcc28c0b3e0b6cf7fc09b20162294875b420fa4dfc0d131c1e222"
+        },
+        {
+          "artifact_path": "entity-types/fan/matter-network-host.json",
+          "sha256": "0ddf67e46c483c4467c605b8121a899b04856e3bab56d76a71f282cdb50cff08"
+        },
+        {
+          "artifact_path": "entity-types/fan/matter-cleanup.json",
+          "sha256": "409227e5ffc10014e36a69e31f152787b8fab2238b12e9160e425c28061228e3"
+        },
+        {
+          "artifact_path": "entity-types/fan/matter-capture-status.json",
+          "sha256": "f59c29a4c25456e2ac465e60e6e48b5a3c4d7f63fa9148ff6a43a36ffba65d18"
+        },
+        {
+          "artifact_path": "entity-types/fan/smartlife-guest/14.xml",
+          "sha256": "a391a561eb163dde4061033b37b90abab05b45a429fd9f6ee0b0a810b68d479b"
+        },
+        {
+          "artifact_path": "entity-types/fan/matter-observations.jsonl",
+          "sha256": "fc60d340be618237984f6e47988c345d815728af9ff4aeb6824689a29e994325"
+        }
+      ]
+    }
+  ],
+  "interpretation": {
+    "unsupported_message_scope": "The exact five tested profile/configuration combinations in this run.",
+    "general_ha_domain_incompatibility_proven": false,
+    "root_cause_proven": false,
+    "controls_on_paired_profiles_verified": false,
+    "physical_devices_tested": false,
+    "independent_controller_substituted": false,
+    "note": "A transient fabric and commissioned=true did not establish App completion for the five 3062 attempts; all five final snapshots returned to fabric zero. Four other profiles reached App completion, but no functional controls or reverse transitions were exercised."
+  },
+  "source_review": {
+    "package": "home-assistant-matter-hub",
+    "version": "2.1.0",
+    "bundled_matter_version": "0.18.0",
+    "bundle": "dist/backend/cli.js",
+    "bundle_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "rgb_missing_color_temperature_feature_supported_by_source": false,
+    "rgb_features_constructed": [
+      "Xy",
+      "ColorTemperature",
+      "HueSaturation"
+    ],
+    "rgb_source_lines": [
+      190044,
+      190046,
+      190047,
+      190049,
+      190072
+    ],
+    "extended_color_light_requirement_lines": [
+      171053,
+      171067,
+      171069,
+      171070
+    ],
+    "vid_pid_default_source_lines": [
+      176060,
+      176062
+    ],
+    "standalone_vid_pid_source_lines": [
+      180866,
+      180868
+    ],
+    "limitations": "This source review does not substitute for captured on-wire ColorControl FeatureMap/ColorCapabilities or prove the reason for Smart Life error 3062."
+  },
+  "publication": {
+    "allowlisted_summary_only": true,
+    "images_copied_to_repository": false,
+    "image_review_claimed_by_this_summary": false,
+    "pairing_codes_tokens_and_keys_included": false,
+    "private_absolute_paths_included": false,
+    "raw_ci_results_rewritten": false
+  }
+}

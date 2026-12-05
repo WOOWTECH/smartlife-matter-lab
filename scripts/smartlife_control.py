@@ -12,6 +12,12 @@ APP = 'com.tuya.smartlife'
 NAME = 'WOOW Lab Light'
 
 
+def identified_panel_loading(root, labels):
+    """Observed empty/native loading destinations; this authorizes observation only."""
+    return not labels or any(n.get('package') == APP and n.get('resource-id') in {
+        APP + ':id/panel_status_layout', APP + ':id/panel_loading_back'} for n in root.iter('node'))
+
+
 def visible_switch(root, device_name=NAME):
     """An unambiguous native switch on the identified device's panel only."""
     labels = {n.get('text') or n.get('content-desc') for n in root.iter('node')}
@@ -128,7 +134,7 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
         added_name = completed_device(root, state)
         if added_name:
             result['device_name'] = added_name
-            result['identity_source'] = 'single_success_card_for_actual_lab_qr_in_empty_guest'
+            result['identity_source'] = 'single_success_card_for_actual_lab_setup_in_empty_guest'
             result['completion_capture'] = step['capture']
             report['app_completion_ui_observed'] = True
             report['app_pairing_confirmed'] = True
@@ -143,6 +149,16 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
             report['matter_pairing'] = 'app_completion_and_commissioned_node_observed'
             result['completion_capture'] = step['capture']
         miniapp = any(n.get('resource-id') == APP + ':id/miniapp_container' for n in root.iter('node'))
+        if (report.get('app_completion_ui_observed') and not home and not completion
+                and identified_panel_loading(root, labels)):
+            if panel_deadline is None:
+                panel_deadline = time.monotonic() + 90
+            step['action'] = 'observe_identified_panel_loading_only'
+            if time.monotonic() < panel_deadline:
+                time.sleep(4)
+                continue
+            result['status'] = 'native_panel_not_identified_within_90s'
+            return
         from entity_profiles import selected as selected_profile
         if (selected_profile() and report.get('app_completion_ui_observed')
                 and named and not home and not completion):
