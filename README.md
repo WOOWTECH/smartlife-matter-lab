@@ -4,6 +4,24 @@
 
 **目前是環境驗證階段。Workflow 綠燈只代表 Android 測試環境完成檢查，不代表 Smart Life 已配對成功。** 每份 JSON 都分開記錄安裝、登入、配對、控制及反向同步。
 
+## 已執行的實測：2026-12-05
+
+[第二輪 Actions 執行成功](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47463572014)。在 GitHub 的真實 Android 15 模擬器執行網路探針，結果如下；未使用模擬的 Smart Life 回應。
+
+| 測項 | 實際結果 |
+|---|---|
+| Android 啟動、Google Play 存在 | 通過，API 35；系統回報 x86_64 / arm64-v8a 與 native bridge |
+| Android → runner HTTP | 通過 |
+| Android mDNS 發現及解析主機服務 | 通過 |
+| 連線到 mDNS 解析出的服務位址 | 通過 |
+| Android → 主機別名 `fec0::2` 的 IPv6 UDP echo | 通過 |
+| Smart Life 安裝、登入 | 未執行；截圖停在 Google Play「Sign in」 |
+| Smart Life Matter 配對、控制 HA、反向同步 | 未執行 |
+
+原始 [Android 報告](evidence/2026-12-05/android-report.json)、[主機報告](evidence/2026-12-05/host-probe.json)及 [run / commit / artifact 雜湊](evidence/2026-12-05/provenance.json)已保存在 repo。[完整截圖與產物](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47463572014/artifacts/15908677091)保留至 2026-12-12 UTC；需登入有權限的 GitHub 帳號。
+
+IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節點位址可達或認證／配對成功。此輪沒有啟動 HA 或 Matter 裝置。下一步需要合法取得且可核對簽章的 Smart Life APK，再加入帳號持有人可操作的登入方式及 HA / Matter 節點。目前 workflow 沒有遠端互動登入介面，也不會自動完成配對。
+
 ## 啟動環境
 
 在 **Actions → Android Smart Life lab readiness → Run workflow** 手動啟動。沒有排程或 push 自動啟動；同時最多一輪，25 分鐘上限，產物保留 7 天。私有 repo 的 GitHub runner 會使用帳號的 Actions 額度。

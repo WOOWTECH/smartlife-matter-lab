@@ -1,0 +1,20 @@
+{
+  "observed_date_utc": "2026-12-05",
+  "repository": "https://github.com/WOOWTECH/smartlife-matter-lab",
+  "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47463572014",
+  "run_id": 47463572014,
+  "run_conclusion": "success",
+  "tested_commit": "a9bb8b60896d6af5ce694e30d1107b74733a973b",
+  "artifact_id": 15908677091,
+  "artifact_name": "android-smartlife-evidence",
+  "artifact_sha256": "1a777bac24175f2b81724ab2ace2ff5e1204a17dbebcd4f1821a5e39d7289c3d",
+  "artifact_expires_at_utc": "2026-12-12T01:50:40Z",
+  "raw_json_sha256": {
+    "android-report.json": "6496d7636d2e2bead89b177f889379e6ce39ea8345bcdc5579099d948e5b0501",
+    "host-probe.json": "efa9e62b86cde9699f02a925311a84371d18b57c8b2f3eb051b559d4acd89d69",
+    "distribution.json": "29df602f82ad425b6d332606af85b8e58dc823afe0a19eb637ce73a94155f182"
+  },
+  "scope": "Android network prerequisites only; generic mDNS service and IPv6 UDP echo to emulator host alias.",
+  "smart_life_end_to_end_acceptance": "NOT_ACCEPTED",
+  "observed_screen": "Google Play Sign in; Smart Life is not installed."
+}

@@ -1,0 +1,77 @@
+{
+  "status": "android_environment_verified",
+  "smart_life_app": "requires_google_play_sign_in_or_verified_apk",
+  "smart_life_login": "not_run",
+  "smart_life_matter_pairing": "not_run",
+  "ha_control": "not_run",
+  "reverse_sync": "not_run",
+  "android": {
+    "ro.build.version.release": "15",
+    "ro.build.version.sdk": "35",
+    "ro.product.cpu.abilist": "x86_64,arm64-v8a",
+    "ro.dalvik.vm.native.bridge": "libndk_translation.so"
+  },
+  "network_inventory": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 state UNKNOWN qlen 1000\n    inet6 ::1/128 scope host \n       valid_lft forever preferred_lft forever\n2: dummy0: <BROADCAST,NOARP,UP,LOWER_UP> mtu 1500 state UNKNOWN qlen 1000\n    inet6 fe80::f0ce:1ff:fed7:7f8/64 scope link \n       valid_lft forever preferred_lft forever\n16: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP qlen 1000\n    inet6 fec0::3cc0:92dc:8efa:da0a/64 scope site temporary dynamic \n       valid_lft 86385sec preferred_lft 14385sec\n    inet6 fec0::b976:31a3:c041:c98d/64 scope site dynamic mngtmpaddr stable-privacy \n       valid_lft 86385sec preferred_lft 14385sec\n    inet6 fe80::b45b:68b8:daf3:57b/64 scope link stable-privacy \n       valid_lft forever preferred_lft forever\n",
+  "google_play_installed": true,
+  "network_probe": {
+    "host_tcp": true,
+    "mdns_discovered": true,
+    "mdns_resolved": true,
+    "completed": true,
+    "started_elapsed_ms": 72223,
+    "smart_life_pairing": "not_run",
+    "addresses": [
+      {
+        "interface": "dummy0",
+        "address": "fe80::f0ce:1ff:fed7:7f8%dummy0",
+        "ipv6": true,
+        "link_local": true
+      },
+      {
+        "interface": "wlan0",
+        "address": "fe80::b45b:68b8:daf3:57b%wlan0",
+        "ipv6": true,
+        "link_local": true
+      },
+      {
+        "interface": "wlan0",
+        "address": "fec0::b976:31a3:c041:c98d",
+        "ipv6": true,
+        "link_local": false
+      },
+      {
+        "interface": "wlan0",
+        "address": "fec0::3cc0:92dc:8efa:da0a",
+        "ipv6": true,
+        "link_local": false
+      },
+      {
+        "interface": "wlan0",
+        "address": "10.0.2.16",
+        "ipv6": false,
+        "link_local": false
+      },
+      {
+        "interface": "lo",
+        "address": "::1",
+        "ipv6": true,
+        "link_local": false
+      },
+      {
+        "interface": "lo",
+        "address": "127.0.0.1",
+        "ipv6": false,
+        "link_local": false
+      }
+    ],
+    "ipv6_udp_host_alias": true,
+    "discovery_started": true,
+    "resolved_host": "10.0.138.230",
+    "resolved_port": 18888,
+    "resolved_service_tcp": true,
+    "completed_elapsed_ms": 97359
+  },
+  "probe_wall_seconds": 29.01,
+  "transport_status": "host_tcp_and_mdns_observed",
+  "acceptance": "NOT_ACCEPTED: Smart Life pairing and controls have not been exercised"
+}
