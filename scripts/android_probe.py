@@ -9,10 +9,19 @@ try:
  adb('wait-for-device');report['android']={k:adb('shell','getprop',k).strip() for k in ['ro.build.version.release','ro.build.version.sdk','ro.product.cpu.abilist','ro.dalvik.vm.native.bridge']}
  report['network_inventory']=adb('shell','ip','-6','addr',check=False)
  report['google_play_installed']='com.android.vending' in adb('shell','pm','list','packages','com.android.vending')
- adb('install','-r','runtime/probe/probe.apk');adb('shell','am','start','-n','io.woowtech.matterlab.probe/.MainActivity');time.sleep(28)
- report['network_probe']=json.loads(adb('shell','run-as','io.woowtech.matterlab.probe','cat','files/probe.json'))
- assert report['network_probe']['completed'],'Network probe did not complete'
- report['transport_status']='host_tcp_and_mdns_observed' if report['network_probe']['host_tcp'] and report['network_probe']['mdns_resolved'] else 'network_gap_observed'
+ adb('install','-r','runtime/probe/probe.apk');adb('shell','am','start','-n','io.woowtech.matterlab.probe/.MainActivity')
+ started=time.monotonic();latest={}
+ while time.monotonic()-started<90:
+  try:latest=json.loads(adb('shell','run-as','io.woowtech.matterlab.probe','cat','files/probe.json',check=False))
+  except (ValueError,RuntimeError):pass
+  if latest.get('completed'):break
+  time.sleep(2)
+ report['network_probe']=latest;report['probe_wall_seconds']=round(time.monotonic()-started,2)
+ if not latest.get('completed'):
+  report['probe_failure']='Network probe did not signal completion within 90 seconds'
+  (OUT/'probe-android-runtime.log').write_text(adb('logcat','-d','-s','AndroidRuntime:*',check=False))
+ (OUT/'network-probe.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
+ report['transport_status']='host_tcp_and_mdns_observed' if latest.get('host_tcp') and latest.get('mdns_resolved') and latest.get('resolved_service_tcp') else 'network_gap_observed'
  apk=Path('runtime/smartlife.apk')
  if apk.exists():
   sdk=Path(os.environ['ANDROID_HOME']);tools=sorted((sdk/'build-tools').iterdir(),key=lambda p:tuple(int(x) if x.isdigit() else 0 for x in p.name.split('.')))[-1]
@@ -32,7 +41,9 @@ try:
   (OUT/'play-store.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
   adb('shell','uiautomator','dump','/sdcard/lab-window.xml');adb('pull','/sdcard/lab-window.xml',str(OUT/'play-store-ui.xml'))
   report['smart_life_app']='requires_google_play_sign_in_or_verified_apk'
- report['status']='android_environment_verified';report['acceptance']='NOT_ACCEPTED: Smart Life pairing and controls have not been exercised'
+ report['status']='failed' if report.get('probe_failure') else 'android_environment_verified';
+ if report.get('probe_failure'):sys.exitcode=1
+ report['acceptance']='NOT_ACCEPTED: Smart Life pairing and controls have not been exercised'
 except Exception as e:report['status']='failed';report['error']=str(e);sys.exitcode=1
 finally:
  (OUT/'android-report.json').write_text(json.dumps(report,indent=2))

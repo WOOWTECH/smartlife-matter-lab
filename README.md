@@ -26,7 +26,9 @@
 
 1. 從 Android 連到 runner 的 HTTP 回應器 `10.0.2.2:18888`。
 2. 使用 NsdManager 找尋 runner 宣告的 `_matterlab._tcp` mDNS 服務。
-3. 記錄 Android IPv6 介面、mDNS 發現及解析結果。
+3. 實際連到 mDNS 解析出的主機位址，確認服務可達。
+4. 對模擬器候選主機別名 `fec0::2` 執行 IPv6 UDP echo 探測；這個別名是否可用由結果判斷。
+5. 記錄 Android IPv6 介面與各測項結果。
 
 這是通訊前置條件探針，**不是 Matter 裝置、Smart Life 或認證模擬器**。即使探針成功，仍需驗證 Matter IPv6 UDP、裝置認證、真實 App 配對與操作；探針失敗則可定位 GitHub／emulator 網路邊界。
 
