@@ -44,6 +44,24 @@
 
 後續收集器只在本 case 已完成配對、明確 bridge 拓撲、唯一已覆核子卡片及穩定 App 前景下，點一次卡片文字位置，避開右上選單。若仍留在 Gateway 清單，不能因子名稱存在就視為已進控制面板，也不重點。子卡片的產品名稱（例如 Color Light）不代表 HA 感測器映射類型；仍須看實際子面板及 HA 因果結果。
 
+另以新的隔離 cover／contact bridge 節點[實際讀取 reachable](../evidence/2026-12-05-entity-types/bridge-reachability-native.json)：兩者子端點2均為 `reachable=true`、clusterRevision6，Descriptor 類型分別符合 WindowCovering／ContactSensor 加 BridgedNode，HA 維持 closed／off。沒有 HA 寫入或致動命令。這不能證明前一輪 App 讀到什麼，也不能把其 Online0 解讀成這個屬性為 false。初次清理的 TCP TIME_WAIT／strict-bind 失敗及稍後普通 bind 確認埠釋放，均分別保留；案例未重跑。
+
+兩種模式的預期導覽不同，圖中的後續步驟仍需各自取得實測證據：
+
+```mermaid
+flowchart LR
+    HA[HA 單一隔離實體] --> Hub[RiDDiX]
+    Hub --> S[Standalone 節點]
+    S --> SP[App 裝置面板]
+    Hub --> B[Matter Bridge]
+    B --> G[App Gateway 清單]
+    G --> C[唯一子裝置卡片]
+    C --> CP[子裝置面板]
+    SP --> V[App 操作與 HA 轉態核對]
+    CP --> V
+    V --> R[HA 改值與 App 畫面核對]
+```
+
 所有原始失敗、未測到的項目、清理與畫面雜湊均保留；覆核結論另存，不能將原始紅燈 CI 改寫為全套驗收成功。
 
 ## 感測器的短窗與接續觀察

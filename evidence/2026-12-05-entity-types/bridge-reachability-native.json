@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-05T16:18:06.561199+00:00",
+  "title": "Fresh bridge cover/contact child reachable actual reads",
+  "result": "ATTRIBUTE_READS_PASS_CLEANUP_VERIFIED_AFTER_TIME_WAIT",
+  "scope": {
+    "topology": "fresh_single_entity_bridge_per_case",
+    "profiles": [
+      "cover",
+      "contact"
+    ],
+    "independent_native_controller": true,
+    "app_tested": false,
+    "physical_device_tested": false,
+    "ha_service_writes": 0,
+    "actuator_commands_sent": 0,
+    "commissioning_to_fresh_owned_nodes": true,
+    "dependencies_installed": false,
+    "runtime_copied": false,
+    "network_policy_changed": false,
+    "original_catalogue_and_reports_modified": false
+  },
+  "runtime": {
+    "ha": "2026.9.1",
+    "hub": "2.1.0",
+    "matter_js": "0.18.0",
+    "hub_cli_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "node": "v22.23.5"
+  },
+  "configuration": {
+    "serverMode": false,
+    "same_default_vendor_id": 65521,
+    "same_default_product_id": 32768,
+    "custom_vendor_or_product_overrides": false,
+    "ha_port": 20123,
+    "hub_port": 20482,
+    "node_ports": [
+      18540,
+      18542
+    ],
+    "controller_ports": [
+      18541,
+      18543
+    ],
+    "all_task_ports_free_before_start_ipv4_ipv6": true,
+    "catalogue_entities_registered": 26
+  },
+  "source_expectation": {
+    "bundle": "home-assistant-matter-hub/dist/backend/cli.js",
+    "bundle_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "initialize_and_update_lines": [
+      181457,
+      181469
+    ],
+    "reachable_line": 181500,
+    "reachable_expression": "entity.state?.state != null && entity.state.state !== \"unavailable\"",
+    "meaning": "closed and off are available states in this expression; this experiment reads actual values rather than assuming them",
+    "matter_server_source": "@matter/node/src/behaviors/bridged-device-basic-information/BridgedDeviceBasicInformationServer.ts",
+    "matter_server_sha256": "d351eb303b703da8150c583fc221491465aa3549aed97ccbf0cea9566bd2f73a"
+  },
+  "cases": [
+    {
+      "profile": "cover",
+      "entity_id": "cover.lab_curtain",
+      "status": "PASS",
+      "scope": "independent_bridge_attribute_inspection_only",
+      "topology": "bridge_single_entity",
+      "smartlife_app_tested": false,
+      "physical_device_tested": false,
+      "actuator_commands_sent": 0,
+      "ha_service_writes": 0,
+      "started_at": "2026-12-05T16:15:28.671Z",
+      "finished_at": "2026-12-05T16:15:30.193Z",
+      "checks": [
+        {
+          "name": "single_aggregator_single_functional_child_with_bridged_basic_information",
+          "status": "PASS"
+        },
+        {
+          "name": "reachable_and_cluster_revision_read",
+          "status": "PASS"
+        },
+        {
+          "name": "initial_ha_preserved_no_ha_write_or_actuator_command",
+          "status": "PASS"
+        }
+      ],
+      "initial_ha": {
+        "state": "closed",
+        "attributes": {
+          "device_class": "curtain",
+          "current_position": 0,
+          "supported_features": 255
+        }
+      },
+      "final_ha": {
+        "state": "closed",
+        "attributes": {
+          "device_class": "curtain",
+          "current_position": 0,
+          "supported_features": 255
+        }
+      },
+      "commissioning_completed": true,
+      "commissioning_ms": 855,
+      "identity": {
+        "vendorId": 65521,
+        "productId": 32768,
+        "vendorName": "riddix",
+        "productName": "MatterHub",
+        "nodeLabel": "Reachability cover"
+      },
+      "descriptor": [
+        {
+          "endpoint": 0,
+          "parent": null,
+          "device_types": [
+            {
+              "deviceType": 22,
+              "revision": 5
+            }
+          ],
+          "server_list": [
+            31,
+            40,
+            48,
+            51,
+            60,
+            62,
+            63,
+            101,
+            29
+          ],
+          "parts_list": [
+            1,
+            2
+          ]
+        },
+        {
+          "endpoint": 1,
+          "parent": 0,
+          "device_types": [
+            {
+              "deviceType": 14,
+              "revision": 2
+            }
+          ],
+          "server_list": [
+            29
+          ],
+          "parts_list": [
+            2
+          ]
+        },
+        {
+          "endpoint": 2,
+          "parent": 1,
+          "device_types": [
+            {
+              "deviceType": 514,
+              "revision": 7
+            },
+            {
+              "deviceType": 19,
+              "revision": 3
+            }
+          ],
+          "server_list": [
+            3,
+            57,
+            258,
+            29
+          ],
+          "parts_list": []
+        }
+      ],
+      "child_endpoint": 2,
+      "bridged_basic_information": {
+        "reachable": true,
+        "clusterRevision": 6
+      },
+      "read_method": "Endpoint.getStateOf requested attributes; reachable recorded without assuming expected value",
+      "controller_closed": true,
+      "hub_after": {
+        "status": "running",
+        "device_count": 1,
+        "commissioned": true,
+        "fabric_count": 1
+      },
+      "owned_bridge_deleted": true,
+      "deleted_node_get_404": true,
+      "raw_result_sha256": "2c2a61066b85cf2aae12eb971b952c3de4d25e475fcd043c5d001377cf508e81",
+      "functional_device_type_name": "WindowCovering"
+    },
+    {
+      "profile": "contact",
+      "entity_id": "binary_sensor.lab_contact",
+      "status": "PASS",
+      "scope": "independent_bridge_attribute_inspection_only",
+      "topology": "bridge_single_entity",
+      "smartlife_app_tested": false,
+      "physical_device_tested": false,
+      "actuator_commands_sent": 0,
+      "ha_service_writes": 0,
+      "started_at": "2026-12-05T16:15:31.789Z",
+      "finished_at": "2026-12-05T16:15:33.024Z",
+      "checks": [
+        {
+          "name": "single_aggregator_single_functional_child_with_bridged_basic_information",
+          "status": "PASS"
+        },
+        {
+          "name": "reachable_and_cluster_revision_read",
+          "status": "PASS"
+        },
+        {
+          "name": "initial_ha_preserved_no_ha_write_or_actuator_command",
+          "status": "PASS"
+        }
+      ],
+      "initial_ha": {
+        "state": "off",
+        "attributes": {
+          "device_class": "door"
+        }
+      },
+      "final_ha": {
+        "state": "off",
+        "attributes": {
+          "device_class": "door"
+        }
+      },
+      "commissioning_completed": true,
+      "commissioning_ms": 579,
+      "identity": {
+        "vendorId": 65521,
+        "productId": 32768,
+        "vendorName": "riddix",
+        "productName": "MatterHub",
+        "nodeLabel": "Reachability contact"
+      },
+      "descriptor": [
+        {
+          "endpoint": 0,
+          "parent": null,
+          "device_types": [
+            {
+              "deviceType": 22,
+              "revision": 5
+            }
+          ],
+          "server_list": [
+            31,
+            40,
+            48,
+            51,
+            60,
+            62,
+            63,
+            101,
+            29
+          ],
+          "parts_list": [
+            1,
+            2
+          ]
+        },
+        {
+          "endpoint": 1,
+          "parent": 0,
+          "device_types": [
+            {
+              "deviceType": 14,
+              "revision": 2
+            }
+          ],
+          "server_list": [
+            29
+          ],
+          "parts_list": [
+            2
+          ]
+        },
+        {
+          "endpoint": 2,
+          "parent": 1,
+          "device_types": [
+            {
+              "deviceType": 21,
+              "revision": 2
+            },
+            {
+              "deviceType": 19,
+              "revision": 3
+            }
+          ],
+          "server_list": [
+            3,
+            69,
+            57,
+            128,
+            29
+          ],
+          "parts_list": []
+        }
+      ],
+      "child_endpoint": 2,
+      "bridged_basic_information": {
+        "reachable": true,
+        "clusterRevision": 6
+      },
+      "read_method": "Endpoint.getStateOf requested attributes; reachable recorded without assuming expected value",
+      "controller_closed": true,
+      "hub_after": {
+        "status": "running",
+        "device_count": 1,
+        "commissioned": true,
+        "fabric_count": 1
+      },
+      "owned_bridge_deleted": true,
+      "deleted_node_get_404": true,
+      "raw_result_sha256": "3e416d2f842d8336cf186a07d97cd594cd6c0b2db07b0bdf17d6b98c5e57ff63",
+      "functional_device_type_name": "ContactSensor"
+    }
+  ],
+  "initial_runner_cleanup_result": {
+    "status_preserved": "FAIL",
+    "raw_summary_sha256": "18bb515f1aaf6973a6708482a042b97ab9de4d5c2cadcddf07978f05732bf69c",
+    "cleanup": {
+      "completed": false,
+      "errors": [],
+      "at": 1796487334.2494488,
+      "all_task_ports_released": false,
+      "port_error": "OSError"
+    },
+    "explanation": "The final immediate strict ordinary bind failed after both case reads and node deletion had succeeded. A subsequent read-only socket inspection observed TCP TIME_WAIT and no listeners; original summary is unchanged.",
+    "socket_observation": {
+      "provenance": "existing terminal tool output chunk 667eeb; recorded here after observation, not a preserved original socket dump",
+      "tcp_time_wait_state_hex": "06",
+      "tcp_time_wait_by_port": {
+        "20123": 2,
+        "20482": 3
+      },
+      "tcp_listener_count": 0,
+      "udp_listener_count": 0,
+      "all_four_owned_pids_gone": true,
+      "all_four_udp_ports_bind_free_ipv4_ipv6": true,
+      "ordinary_ipv4_tcp_bind_errors": {
+        "20123": "EADDRINUSE",
+        "20482": "EADDRINUSE"
+      }
+    }
+  },
+  "post_cleanup_verification": {
+    "completed": true,
+    "verification_sha256": "a175c5ca7eef09a21e4261ed6c3a42db2578b7157ac2f3bfadecbf56926dfadd",
+    "started_at": 1796487419.6785278,
+    "finished_at": 1796487419.7008865,
+    "maximum_wait_seconds": 60,
+    "samples": 1,
+    "all_ports_bind_free": true,
+    "listener_count": 0,
+    "time_wait_count": 0,
+    "owned_process_count": 4,
+    "all_owned_pids_gone": true,
+    "all_owned_nodes_deleted_verified": true,
+    "node_deletion_verification": "DELETE exact owned bridge ID followed by GET 404",
+    "so_reuseaddr_used": false,
+    "case_rerun": false,
+    "service_restart": false,
+    "manifest_records_pid_start_ticks_and_owned_node_ids": true,
+    "manifest_sha256": "1189c991aa4ea21e3decaab9497809ae60fa12d1c7f59ada18b3c9eb54348f95"
+  },
+  "provenance": {
+    "capacity_upper_bound_bytes": 268435456,
+    "storage_guard_passed_before_creation_and_execution": true,
+    "existing_runtimes_reused": true,
+    "private_raw_qa_name": "bridge-reachability-20261205",
+    "probe_sources": [
+      {
+        "name": "run_reachability_probe.py",
+        "sha256": "9b89d7a8149e6675e02c76147b564c1c16d92e936133d5fe60d49c70f6e0b6c9"
+      },
+      {
+        "name": "reachability.mjs",
+        "sha256": "22e05bfe28aa5f2aed975dfde0a90a7c14c07b8f51780b188ee065e43e9dfc09"
+      }
+    ],
+    "preserved_input_hash_list_sha256": "8ec3f209c5a2b5f8faf5c0056dcb01dd3db9bd8ac9a0526779dd3c3113eb44a9",
+    "preserved_inputs_count": 39,
+    "preserved_inputs_all_unchanged": true,
+    "original_native_text_files_count": 30,
+    "command": "PYTHONDONTWRITEBYTECODE=1 <existing-ha-python> qa/bridge-reachability-20261205/run_reachability_probe.py",
+    "syntax_checks": [
+      "Python ast.parse for new runner",
+      "node --check for new controller"
+    ],
+    "runtime_attempts_per_profile": 1
+  },
+  "limitations": [
+    "Only initial available HA closed/off states were read; unavailable and subsequent reachability updates were not tested.",
+    "Reading reachable=true on these fresh native cases does not establish what the prior Smart Life controller read, cached, subscribed to, or used for its Online 0 label.",
+    "This is not an Android or Smart Life test and does not establish an App failure cause or physical-device compatibility.",
+    "Descriptor/reachable reads do not test actuator controls, sensor pushes, or subscription timing.",
+    "The original strict cleanup bind FAIL is retained; later ordinary bind verification is separate evidence, without SO_REUSEADDR or service restart."
+  ]
+}
