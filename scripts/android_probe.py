@@ -24,16 +24,13 @@ try:
  report['transport_status']='host_tcp_and_mdns_observed' if latest.get('host_tcp') and latest.get('mdns_resolved') and latest.get('resolved_service_tcp') else 'network_gap_observed'
  apk=Path('runtime/smartlife.apk')
  if apk.exists():
-  sdk=Path(os.environ['ANDROID_HOME']);tools=sorted((sdk/'build-tools').iterdir(),key=lambda p:tuple(int(x) if x.isdigit() else 0 for x in p.name.split('.')))[-1]
-  sig=subprocess.run([str(tools/'apksigner'),'verify','--print-certs',str(apk)],capture_output=True,text=True,check=True).stdout
-  actual=re.search(r'Signer #1 certificate SHA-256 digest: ([0-9a-f]+)',sig).group(1)
-  assert actual==os.environ['SMARTLIFE_CERT_SHA256'].lower().replace(':',''),'Signer certificate mismatch'
-  badging=subprocess.run([str(tools/'aapt'),'dump','badging',str(apk)],capture_output=True,text=True,check=True).stdout
-  assert "package: name='com.tuya.smartlife'" in badging,'Not the international Smart Life package'
-  report['apk_certificate_sha256']=actual;report['apk_badging']=badging.splitlines()[:6]
+  verification=json.loads((OUT/'apk-verification.json').read_text())
+  assert verification['status']=='signature_and_package_verified'
+  report['apk_certificate_sha256']=verification['apk_certificate_sha256'];report['apk_badging']=verification['apk_badging']
   adb('install','-r',str(apk));report['smart_life_app']='installed'
   adb('shell','monkey','-p','com.tuya.smartlife','-c','android.intent.category.LAUNCHER','1');time.sleep(15)
   adb('shell','uiautomator','dump','/sdcard/lab-window.xml');adb('pull','/sdcard/lab-window.xml',str(OUT/'smartlife-ui.xml'))
+  (OUT/'smartlife.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
   if 'com.tuya.smartlife' not in (OUT/'smartlife-ui.xml').read_text():raise RuntimeError('Smart Life UI was not visible after launch')
   report['smart_life_app']='launched_ui_visible';(OUT/'smartlife.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
   from smartlife_guest import run as run_guest
