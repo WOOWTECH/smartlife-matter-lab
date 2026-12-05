@@ -10,9 +10,11 @@
 
 **獨立原生 Matter 已實跑 26/26 類、155 項檢查通過**；[逐類原始結果、實際 DeviceType、雜湊與重測說明](evidence/2026-12-05-entity-types/native/README.txt)均保留。這是 HA Core 官方 Demo 實體與真正 RiDDiX／Matter 控制器測試，未涉及實體硬體，也不是 Smart Life App 的 26 類驗收。
 
+**真正 Smart Life App 基本功能目前已覆核 1/26 類：雙色溫燈。** [單 CT 實測](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47525709987)成功手動配對，5 次 App 操作分別讓 HA 開啟、亮度變成 128、色溫變成 2754K／5780K、關閉；App 操作期間 HA API 寫入為 0。HA 反向設定 5000K／亮度 64 後，兩張 App 畫面均顯示色溫 66%／亮度 26%，再關閉則兩張均顯示月亮。[已覆核文字證據及原始畫面雜湊](evidence/2026-12-05-entity-types/reviewed-app-single-ct.json)。來源轉送器退出、專屬 ADB 轉送移除、容器及網路均確認清理。其餘 25 類接續分批實測；本次不代表舊的十次重複穩定性或整套驗收通過，原 CI failure／NOT_ACCEPTED 保留。
+
 [第一批 App 校準](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47521454024)的雙色燈、窗簾、溫度感測器均出現 Error 3007，fabric 0，尚未測到功能操作。三類轉送器送出 0 包，回報 `LiveDnsSourceUnavailable`；新手動模式漏啟動真正 DNS 來源的程式條件已定位並修正，新增 App 前的來源／當次 PID／實際送包檢查。回歸測試已重現修正前失敗及修正後通過，仍需以真正 App 重測確認，不能據此判定三類裝置不受支援。
 
-[第二批十類](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47523456740)均已產生真正 DNS 來源，但 guest Node 讀取 HTTP 來源時回報 `ENETUNREACH`，送出 0 包。前置檢查因此停止，**Smart Life 尚未啟動**；十類都完成清理，不能列為 App 功能測試失敗或不支援。下一步先以單一 CT 燈驗證測試專用的 `adb reverse --no-rebind` 來源通道，通過後再續測全部。此通道僅搬運真實節點的 DNS 原始記錄，App 的配對／控制仍走真正 Matter UDP；原 Android 路由故障的根因尚未確認。[ADB 官方介面](https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/user/adb.1.md)。
+[第二批十類](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47523456740)均已產生真正 DNS 來源，但 guest Node 讀取 HTTP 來源時回報 `ENETUNREACH`，送出 0 包。前置檢查因此停止，**Smart Life 尚未啟動**；十類都完成清理，不能列為 App 功能測試失敗或不支援。後續單 CT 已實際驗證測試專用的 `adb reverse --no-rebind` 來源通道。此通道僅搬運真實節點的 DNS 原始記錄，App 的配對／控制仍走真正 Matter UDP；原 Android 路由故障的根因尚未確認。[ADB 官方介面](https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/user/adb.1.md)。
 
 新增 Actions **Smart Life entity type matrix**：`profiles=all` 依序測全部，或填 catalogue 中以逗號分隔的 ID。真正 App 以空訪客資料逐項加入新的單一 standalone 節點，手動輸入本輪真實設定碼，搭配真實 DNS 記錄轉播；不執行獨立控制器補操作。App 失敗立即保留；上一項清理未確認完成就不開始下一項。先校準 `light_ct,cover,temperature`，再繼續其餘類型，校準不是完成全部。
 

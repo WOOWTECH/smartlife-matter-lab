@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "reviewed_status": "PASS_SINGLE_CT_FUNCTIONAL_FEASIBILITY",
+  "scope": "One genuine Smart Life guest pairing, five App commands, and two HA-to-App reverse transitions for the software light_ct profile only.",
+  "run": {
+    "id": 47525709987,
+    "head_sha": "46fb84cf8cbcf864616106b7671bfaced61a881d",
+    "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47525709987"
+  },
+  "artifact": {
+    "id": 15935795158,
+    "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47525709987/artifacts/15935795158",
+    "archive_sha256": "0cbf6d30b2fe910982f1804636df79e790c7f6f3ef8641fd0ab2eb88f1c6b20f",
+    "archive_bytes": 5798871,
+    "archive_hash_verified_locally": true
+  },
+  "raw_results_preserved": {
+    "functional_status": "FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW",
+    "acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+    "ci_conclusion_reported_by_run_owner": "failure",
+    "raw_files_changed": false
+  },
+  "profile": {
+    "id": "light_ct",
+    "entity_id": "light.matter_lab",
+    "ha_core": "2026.9.1",
+    "hub": "RiDDiX home-assistant-matter-hub 2.1.0",
+    "standalone": true,
+    "device_count": 1
+  },
+  "pairing": {
+    "method": "manual_code",
+    "entered_code_matches_generated": true,
+    "app_completion_ui_observed": true,
+    "completion_capture": "12",
+    "device_name_observed": "Cyprus",
+    "fabric_count": 1,
+    "commissioned": true,
+    "development_attestation_warning_accepted": true,
+    "personal_account_login": "NOT_RUN",
+    "independent_controller_used": false
+  },
+  "transport": {
+    "dns_source_transport": "owned_adb_reverse_for_dns_source_only",
+    "dns_source_url": "http://127.0.0.1:18887/matter-dns/v1.json",
+    "guest_relay_frames_sent": 158,
+    "matter_udp_packets_captured": 171,
+    "packets_dropped_by_kernel": 0,
+    "adb_transport_used_for": "DNS record source HTTP only; App actions use visible UI and device communication remains Matter UDP"
+  },
+  "app_commands": [
+    {
+      "name": "app_power_on",
+      "raw_status": "PASS_HA_TRANSITION",
+      "reviewed_status": "PASS_THIS_COMMAND",
+      "before_capture": "16",
+      "after_capture": "17",
+      "before": {
+        "state": "off",
+        "brightness_0_255": null,
+        "color_temp_kelvin": null
+      },
+      "after": {
+        "state": "on",
+        "brightness_0_255": 180,
+        "color_temp_kelvin": 4000
+      },
+      "ha_api_write": false,
+      "tap_at": 1796477967.9534698,
+      "first_matching_ha_at": 1796477968.9891448,
+      "first_matching_observation_after_tap_seconds": 1.035675,
+      "two_consecutive_target_observations": true
+    },
+    {
+      "name": "app_brightness_midpoint",
+      "raw_status": "PASS_HA_TRANSITION",
+      "reviewed_status": "PASS_THIS_COMMAND",
+      "before_capture": "18",
+      "after_capture": "19",
+      "before": {
+        "state": "on",
+        "brightness_0_255": 180,
+        "color_temp_kelvin": 4000
+      },
+      "after": {
+        "state": "on",
+        "brightness_0_255": 128,
+        "color_temp_kelvin": 4000
+      },
+      "ha_api_write": false,
+      "tap_at": 1796477973.7883518,
+      "first_matching_ha_at": 1796477974.8193767,
+      "first_matching_observation_after_tap_seconds": 1.031025,
+      "two_consecutive_target_observations": true
+    },
+    {
+      "name": "app_warm_color_temperature",
+      "raw_status": "PASS_HA_TRANSITION",
+      "reviewed_status": "PASS_THIS_COMMAND",
+      "before_capture": "20",
+      "after_capture": "21",
+      "before": {
+        "state": "on",
+        "brightness_0_255": 128,
+        "color_temp_kelvin": 4000
+      },
+      "after": {
+        "state": "on",
+        "brightness_0_255": 128,
+        "color_temp_kelvin": 2754
+      },
+      "ha_api_write": false,
+      "tap_at": 1796477979.8832564,
+      "first_matching_ha_at": 1796477980.918925,
+      "first_matching_observation_after_tap_seconds": 1.035669,
+      "two_consecutive_target_observations": true
+    },
+    {
+      "name": "app_cool_color_temperature",
+      "raw_status": "PASS_HA_TRANSITION",
+      "reviewed_status": "PASS_THIS_COMMAND",
+      "before_capture": "22",
+      "after_capture": "23",
+      "before": {
+        "state": "on",
+        "brightness_0_255": 128,
+        "color_temp_kelvin": 2754
+      },
+      "after": {
+        "state": "on",
+        "brightness_0_255": 128,
+        "color_temp_kelvin": 5780
+      },
+      "ha_api_write": false,
+      "tap_at": 1796477986.3082597,
+      "first_matching_ha_at": 1796477987.342041,
+      "first_matching_observation_after_tap_seconds": 1.033781,
+      "two_consecutive_target_observations": true
+    },
+    {
+      "name": "app_power_off",
+      "raw_status": "PASS_HA_TRANSITION",
+      "reviewed_status": "PASS_THIS_COMMAND",
+      "before_capture": "24",
+      "after_capture": "25",
+      "before": {
+        "state": "on",
+        "brightness_0_255": 128,
+        "color_temp_kelvin": 5780
+      },
+      "after": {
+        "state": "off",
+        "brightness_0_255": null,
+        "color_temp_kelvin": null
+      },
+      "ha_api_write": false,
+      "tap_at": 1796477992.200897,
+      "first_matching_ha_at": 1796477993.231286,
+      "first_matching_observation_after_tap_seconds": 1.030389,
+      "two_consecutive_target_observations": true
+    }
+  ],
+  "reverse_transitions": [
+    {
+      "ha_service": "light.turn_on",
+      "ha_service_body": {
+        "brightness": 64,
+        "color_temp_kelvin": 5000
+      },
+      "before": {
+        "state": "off",
+        "brightness_0_255": null,
+        "color_temp_kelvin": null
+      },
+      "after": {
+        "state": "on",
+        "brightness_0_255": 64,
+        "color_temp_kelvin": 5000
+      },
+      "captures": [
+        "26",
+        "27"
+      ],
+      "app_inputs": 0,
+      "raw_status": "VISUAL_REVIEW_REQUIRED",
+      "reviewed_status": "PASS_OBSERVED_REVERSE_UI_CHANGE"
+    },
+    {
+      "ha_service": "light.turn_off",
+      "ha_service_body": {},
+      "before": {
+        "state": "on",
+        "brightness_0_255": 64,
+        "color_temp_kelvin": 5000
+      },
+      "after": {
+        "state": "off",
+        "brightness_0_255": null,
+        "color_temp_kelvin": null
+      },
+      "captures": [
+        "28",
+        "29"
+      ],
+      "app_inputs": 0,
+      "raw_status": "VISUAL_REVIEW_REQUIRED",
+      "reviewed_status": "PASS_OBSERVED_REVERSE_UI_CHANGE"
+    }
+  ],
+  "image_review": [
+    {
+      "capture": "12",
+      "artifact_path": "entity-types/light_ct/smartlife-guest/12.png",
+      "sha256": "a0c81dedd301cef83fcbc2ee1f4979298c9b006f09fcd4e86e165f7224104ec9",
+      "review_method": "direct_image_viewer_inspection",
+      "observation": {
+        "state": "single_device_added_successfully",
+        "device_name": "Cyprus",
+        "done_button_visible": true
+      },
+      "live_accessibility_cache_cleared": true,
+      "focus_and_root_match_actual_app": true
+    },
+    {
+      "capture": "16",
+      "artifact_path": "entity-types/light_ct/smartlife-guest/16.png",
+      "sha256": "3456637be4f8e9852ee67d857ac2e969b83667562bbb6008fd0abffdf426fe15",
+      "review_method": "direct_image_viewer_inspection",
+      "observation": {
+        "state": "off",
+        "moon_visible": true
+      },
+      "live_accessibility_cache_cleared": true,
+      "focus_and_root_match_actual_app": true
+    },
+    {
+      "capture": "17",
+      "artifact_path": "entity-types/light_ct/smartlife-guest/17.png",
+      "sha256": "d2ebac439b538bfabcc4d7e91d8f77e306c9603ee4dca9735229121f1a589251",
+      "review_method": "direct_image_viewer_inspection",
+      "observation": {
+        "state": "on",
+        "white_tab_selected": true,
+        "temperature_percent": 44,
+        "brightness_percent": 71
+      },
+      "live_accessibility_cache_cleared": true,
+      "focus_and_root_match_actual_app": true
+    },
+    {
+      "capture": "19",
+      "artifact_path": "entity-types/light_ct/smartlife-guest/19.png",
+      "sha256": "c4d0d5b6428b65cc575fedc0577622d387abc581fa7d585b85ee510368904248",
+      "review_method": "direct_image_viewer_inspection",
+      "observation": {
+        "state": "on",
+        "white_tab_selected": true,
+        "temperature_percent": 44,
+        "brightness_percent": 50
+      },
+      "live_accessibility_cache_cleared": true,
+      "focus_and_root_match_actual_app": true
+    },
+    {
+      "capture": "21",
+      "artifact_path": "entity-types/light_ct/smartlife-guest/21.png",
+      "sha256": "2ba00b749a3cd39ff1bc5a1d1baeb87ff9101df2e9309acae62cfe1c5cfc43c8",
+      "review_method": "direct_image_viewer_inspection",
+      "observation": {
+        "state": "on",
+        "white_tab_selected": true,
+        "temperature_percent": 17,
+        "brightness_percent": 50,
+        "selector": "warm_side"
+      },
+      "live_accessibility_cache_cleared": true,
+      "focus_and_root_match_actual_app": true
+    },
+    {
+      "capture": "23",
+      "artifact_path": "entity-types/light_ct/smartlife-guest/23.png",
+      "sha256": "4410a4db2cb082af85b4518a5b2f976e5618f1fdb9ac5a52f0119ab389affe2e",
+      "review_method": "direct_image_viewer_inspection",
+      "observation": {
+        "state": "on",
+        "white_tab_selected": true,
+        "temperature_percent": 83,
+        "brightness_percent": 50,
+        "selector": "cool_side"
+      },
+      "live_accessibility_cache_cleared": true,
+      "focus_and_root_match_actual_app": true
+    },
+    {
+      "capture": "25",
+      "artifact_path": "entity-types/light_ct/smartlife-guest/25.png",
+      "sha256": "7d7ea14472dfc7f5273a081a0ba0f718a79f1b4a50550a928824b63c68351f12",
+      "review_method": "direct_image_viewer_inspection",
+      "observation": {
+        "state": "off",
+        "moon_visible": true
+      },
+      "live_accessibility_cache_cleared": true,
+      "focus_and_root_match_actual_app": true
+    },
+    {
+      "capture": "26",
+      "artifact_path": "entity-types/light_ct/smartlife-guest/26.png",
+      "sha256": "960b7921b2b0fafbd0faebe7cc17057027ccef329a33a93fae34bf1a94019abe",
+      "review_method": "direct_image_viewer_inspection",
+      "observation": {
+        "state": "on",
+        "white_tab_selected": true,
+        "temperature_percent": 66,
+        "brightness_percent": 26
+      },
+      "live_accessibility_cache_cleared": true,
+      "focus_and_root_match_actual_app": true
+    },
+    {
+      "capture": "27",
+      "artifact_path": "entity-types/light_ct/smartlife-guest/27.png",
+      "sha256": "960b7921b2b0fafbd0faebe7cc17057027ccef329a33a93fae34bf1a94019abe",
+      "review_method": "direct_image_viewer_inspection",
+      "observation": {
+        "state": "on",
+        "white_tab_selected": true,
+        "temperature_percent": 66,
+        "brightness_percent": 26
+      },
+      "live_accessibility_cache_cleared": true,
+      "focus_and_root_match_actual_app": true
+    },
+    {
+      "capture": "28",
+      "artifact_path": "entity-types/light_ct/smartlife-guest/28.png",
+      "sha256": "44c07f7f11124783bdebfb83b3b3f081c5888447fb7875a707bfa15b696aab6f",
+      "review_method": "direct_image_viewer_inspection",
+      "observation": {
+        "state": "off",
+        "moon_visible": true
+      },
+      "live_accessibility_cache_cleared": true,
+      "focus_and_root_match_actual_app": true
+    },
+    {
+      "capture": "29",
+      "artifact_path": "entity-types/light_ct/smartlife-guest/29.png",
+      "sha256": "44c07f7f11124783bdebfb83b3b3f081c5888447fb7875a707bfa15b696aab6f",
+      "review_method": "direct_image_viewer_inspection",
+      "observation": {
+        "state": "off",
+        "moon_visible": true
+      },
+      "live_accessibility_cache_cleared": true,
+      "focus_and_root_match_actual_app": true
+    }
+  ],
+  "causal_review": {
+    "app_commands_all_preceded_reverse_ha_services": true,
+    "ha_writes_during_app_commands": 0,
+    "reverse_app_inputs": 0,
+    "app_command_target_states_differed_from_before": true,
+    "reverse_target_states_differed_from_before": true,
+    "all_reviewed_images_matched_recorded_hashes": true,
+    "timing_note": "First matching HA observations are polling bounds, not exact wire-level command latency."
+  },
+  "cleanup": {
+    "verified": true,
+    "stack_exit_code": 0,
+    "stack_status": "stopped",
+    "guest_relay_process_exit_observed": true,
+    "adb_reverse_removed_verified": true
+  },
+  "limitations": [
+    "Only this single light_ct case and its five commands passed the reviewed functional scope; other 25 profiles are not covered.",
+    "This is not the legacy ten-command repeatability acceptance, SL04 restart persistence, or SL05 rapid interleaving acceptance.",
+    "Smart Life temperature percentages are UI scale positions, not kelvin. Observed 17/44/83 percent corresponded to HA 2754/4000/5780 K in this run.",
+    "Reverse 5000 K and brightness 64 were applied together. Both UI controls changed, but this is not independent calibration or proof of exact percentage rounding; displayed brightness was 26 percent.",
+    "The visible Color tab does not establish RGB support; only White-mode color-temperature controls were tested.",
+    "No physical lamp, physical phone, vendor account, remote/cloud control, or certification was tested.",
+    "ADB reverse bypassed the guest-to-host HTTP source route problem; it does not establish that the original 10.0.2.2 route defect was repaired.",
+    "Raw CI failure and pending-review acceptance are retained; this separate reviewed result does not rewrite them."
+  ],
+  "evidence": [
+    {
+      "artifact_path": "entity-types/light_ct/smartlife-guest/report.json",
+      "sha256": "beef32448b29ba3c15897e97d7feef43b920edbdefa9f017606b734e42881440"
+    },
+    {
+      "artifact_path": "entity-types/light_ct/entity-functional.json",
+      "sha256": "198c2d1ad2206060f70927a6a3c312f189f754d8f11c215e6037f229b4d9b81e"
+    },
+    {
+      "artifact_path": "entity-types/light_ct/guest-dns-relay.json",
+      "sha256": "fc55091b4626a22d5ca9834cd20de762a4f090c4d51c4ac0848c2503ca479e3b"
+    },
+    {
+      "artifact_path": "entity-types/light_ct/matter-final.json",
+      "sha256": "9d780f5a59b26e617597537ea8fd6ec0441d6def99d3c826ed9550487cf94c57"
+    },
+    {
+      "artifact_path": "entity-types/light_ct/matter-capture-status.json",
+      "sha256": "34868e69a7be7480d8e7e3d5412056eb2749ebf8cb163e9f5f3df8cc409df674"
+    },
+    {
+      "artifact_path": "entity-types/light_ct/matter-cleanup.json",
+      "sha256": "00f27ecf8de5a9c02210a265d58bc4a2b578656fe417990c9c168c4ad21fa5e0"
+    },
+    {
+      "artifact_path": "entity-types/light_ct/matter-network-host.json",
+      "sha256": "c621b06a7e8f75998b24308f296b8271ffcc711e86bb3d4fe353e54d15f7a847"
+    },
+    {
+      "artifact_path": "entity-types/light_ct/android-report.json",
+      "sha256": "0ecf7ee0e34a03d15157b174a959357c5f2ac142482970820c5fd7256718ae62"
+    }
+  ],
+  "publication": {
+    "allowlisted_summary_only": true,
+    "images_copied_to_repository": false,
+    "pairing_codes_tokens_and_keys_included": false,
+    "private_absolute_paths_included": false,
+    "raw_ci_results_rewritten": false
+  }
+}
