@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -119,7 +120,22 @@ def start():
     bridge_id = bridge['id']
     def ready():
         value = request('http://127.0.0.1:18482/api/matter/bridges/' + bridge_id)
-        return value if value.get('deviceCount') == 1 and value.get('commissioning', {}).get('manualPairingCode') else None
+        reason = str(value.get('statusReason') or '')
+        commissioning = value.get('commissioning', {})
+        for secret in [token, *[str(commissioning.get(key) or '') for key in
+                               ('passcode', 'manualPairingCode', 'qrPairingCode')]]:
+            if secret:
+                reason = reason.replace(secret, '[redacted]')
+        sockets = command('ss', '-H', '-lun')
+        listeners = [line for line in sockets.splitlines()
+                     if re.search(r':15540\s', line)]
+        (OUT / 'matter-startup-check.json').write_text(json.dumps({
+            'bridge_status': value.get('status'), 'status_reason': reason[:1000],
+            'configured_port': value.get('port'), 'device_count': value.get('deviceCount'),
+            'udp_listeners': listeners}, indent=2))
+        return value if (value.get('status') == 'running' and listeners
+                         and value.get('deviceCount') == 1
+                         and commissioning.get('manualPairingCode')) else None
     bridge = until(ready)
     code = bridge['commissioning']['manualPairingCode']
     print('::add-mask::' + code)
@@ -141,6 +157,7 @@ def snapshot():
     bridge = request('http://127.0.0.1:18482/api/matter/bridges/' + private['bridge_id'])
     state = request('http://127.0.0.1:18123/api/states/light.matter_lab', token=(ROOT / 'ha-token').read_text().strip())
     return {'at': time.time(), 'fabric_count': len(bridge.get('commissioning', {}).get('fabrics', [])),
+            'bridge_status': bridge.get('status'),
             'commissioned': bridge.get('commissioning', {}).get('isCommissioned', False),
             'ha_state': state['state'], 'brightness': state.get('attributes', {}).get('brightness')}
 

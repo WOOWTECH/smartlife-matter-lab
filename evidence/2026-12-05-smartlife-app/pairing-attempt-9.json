@@ -1,0 +1,41 @@
+{
+  "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47471755872",
+  "tested_commit": "8115f0f4fd99804fd6e5caef83a5d400780f741c",
+  "artifact_id": 15912885283,
+  "artifact_sha256": "86f303ce24f11a5d9543cbc9de466e61ff6976c708101d990f44fbf1dcfdc3b8",
+  "experiment": "Add real runner IPv6 ULA before starting RiDDiX; actual Android Matter DNS-SD and Smart Life pairing",
+  "acceptance": "NOT_ACCEPTED",
+  "matter-discovery-android": {
+    "completed": true,
+    "service_type": "_matterc._udp.",
+    "services": [],
+    "discovery_started": true
+  },
+  "matter-capture-status": {
+    "capture_started": true,
+    "packets_captured": 156,
+    "packets_dropped_by_kernel": 0
+  },
+  "matter-final": {
+    "at": 1796440741.2454772,
+    "fabric_count": 0,
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "matter-cleanup": {
+    "run": "47471755872",
+    "containers": [
+      "woow-smartlife-ha-47471755872",
+      "woow-smartlife-hub-47471755872"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "enp39s0",
+      "removed": true
+    },
+    "status": "stopped"
+  },
+  "app_error_code": "3007",
+  "matter_udp_packets": 0
+}

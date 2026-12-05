@@ -10,6 +10,10 @@ on:
         description: 'Assign a lab IPv6 ULA on the disposable runner for emulator routing experiment'
         type: boolean
         default: false
+      matter_mdns_reflector:
+        description: 'Compare real Matter discovery before/after runner mDNS reflection, then retry Smart Life'
+        type: boolean
+        default: false
       apk_url:
         description: 'Optional HTTPS URL for international com.tuya.smartlife APK; leave empty for Google Play setup'
         type: string
@@ -37,6 +41,7 @@ jobs:
       SMARTLIFE_CERT_SHA256: ${{ inputs.apk_certificate_sha256 }}
       SMARTLIFE_MATTER_PAIRING: ${{ inputs.matter_pairing }}
       SMARTLIFE_IPV6_ULA: ${{ inputs.matter_ipv6_ula }}
+      SMARTLIFE_MDNS_REFLECTOR: ${{ inputs.matter_mdns_reflector }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -75,6 +80,9 @@ jobs:
       - name: Stop task-owned HA and Matter containers
         if: always()
         run: python3 scripts/matter_stack.py stop
+      - name: Assert real Smart Life pairing evidence when requested
+        if: always() && inputs.matter_pairing
+        run: python3 scripts/acceptance.py
       - name: Upload task evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

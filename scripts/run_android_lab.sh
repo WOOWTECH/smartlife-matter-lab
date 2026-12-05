@@ -5,6 +5,8 @@ python3 scripts/build_probe.py
 python3 scripts/matter_stack.py start
 pids=()
 if [[ "${SMARTLIFE_MATTER_PAIRING:-false}" == "true" ]]; then
+  python3 scripts/matter_network.py >runtime/matter-network.log 2>&1 &
+  pids+=("$!")
   python3 scripts/matter_stack.py observe >runtime/matter-observer.log 2>&1 &
   pids+=("$!")
   if command -v tcpdump >/dev/null; then
