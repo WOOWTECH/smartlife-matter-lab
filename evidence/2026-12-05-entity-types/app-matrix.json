@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "snapshot_at_utc": "2026-12-05T17:09:29Z",
-  "snapshot_kind": "reviewed_standalone_baseline_plus_completed_bridgechild7_cover_followup_active",
-  "scope_zh_tw": "26 類選定 standalone 結果維持；納入已完成 bridgechild7 的獨立橋接診斷與 leak 清理未驗證。單 cover 新 workflow 執行中，尚不計結果。",
+  "snapshot_at_utc": "2026-12-05T17:14:37Z",
+  "snapshot_kind": "final_reviewed_evidence_snapshot_no_pending_runs",
+  "scope_zh_tw": "26 類選定 standalone 基準、bridge7/bridgechild7 與最後單 cover 補測均已覆核；pending為空。完成採證不代表全部功能通過，歷史失敗與清理缺口完整保留。",
   "source_publication_commit": "0e59ee046dbc227a52944411737e28bee5eda1f6",
   "environment": {
     "versions": {
@@ -79,15 +79,22 @@
         ],
         "observation_count": 7,
         "batch": "bridgechild7"
+      },
+      "47545652795": {
+        "countries": [
+          "Canada"
+        ],
+        "observation_count": 1,
+        "batch": "cover"
       }
     },
     "region_audit_evidence": "onboarding-region-audit.json",
-    "region_audit_sha256": "3439df22df8c7b91e7d6d06b174c5c6449e09fc023af4acfaec3478044259778",
+    "region_audit_sha256": "b2cb8e237822235468373ae3cf8d4a5c2c0a864cae7f0adf8708c42535e51c2e",
     "historical_9b_guest_region": "United States of America",
     "region_comparison_limit": "9b USA network block versus Canada run13 changed region and validation/preflight; cannot isolate either. Bridge7 and standalone9a/7c all show Canada; observed pairing difference still does not establish a topology root cause.",
-    "region_audit_observations": 60,
+    "region_audit_observations": 61,
     "region_audit_country_counts": {
-      "Canada": 51,
+      "Canada": 52,
       "United States of America": 9
     }
   },
@@ -99,8 +106,8 @@
     "baseline_selection": "Select the latest executed reviewed standalone device-level attempt for the seven target retry profiles, including negative/partial results; retain prior13 and precondition history. Other19 standalone selections remain. Bridge counts are separate.",
     "history_policy": "Do not silently retain only favorable results. Preserve every actual failure and success. Later executed same-topology device tests must be displayed with prior outcomes; an unexecuted precondition-blocked test is not a failed App command.",
     "topology_policy": "Standalone counts are mutually exclusive across 26 profiles. Bridge pairing/functional counts use only the seven diagnostic profiles and must not be added to the standalone total.",
-    "bridge_diagnostic_selection": "Latest bridge_diagnostic selects completed bridgechild7; bridge_diagnostic_history and attempt_history retain original bridge7. Standalone app fields and26-profile counts are unchanged.",
-    "bridge_functional_status": "Seven mutually exclusive bridgechild categories; none is full-profile PASS. Bridge counts are separate from standalone and do not increase the26-profile total."
+    "bridge_diagnostic_selection": "Latest completed bridge diagnostic per profile: cover selects sole follow-up run47545652795; other six select bridgechild7 run47539369597. Earlier bridge7/bridgechild7 remain in bridge_diagnostic_history and attempt_history. Standalone26 selections/counts are unchanged.",
+    "bridge_functional_status": "Bridgechild7 original seven-case categories remain historical per-run counts. Latest per-profile bridge diagnostics replace only cover collector gap with OFFLINE_DEVICE_NOT_RUN. No case is full-profile PASS and diagnostic runs are not added to standalone totals."
   },
   "counts": {
     "unique_profiles": 26,
@@ -364,12 +371,16 @@
     },
     "onboarding_regions": {
       "path": "onboarding-region-audit.json",
-      "sha256": "3439df22df8c7b91e7d6d06b174c5c6449e09fc023af4acfaec3478044259778",
-      "scope": "60 selected-country XML/PNG provenance records across eight batches with representative visual reviews; not backend geography.",
+      "sha256": "b2cb8e237822235468373ae3cf8d4a5c2c0a864cae7f0adf8708c42535e51c2e",
+      "scope": "61 selected-country XML/PNG provenance records across nine batches;52Canada and9USA. Covers final cover03 screenshot/XML; not backend geography.",
       "previous_report_revisions": [
         {
           "sha256": "5aabc9c48e9d319087ef609813a9086d586e8bfb8b084f62e3c5437390e13381",
           "reason": "Country audit extended53→60 including bridgechild7; previous observations preserved."
+        },
+        {
+          "sha256": "3439df22df8c7b91e7d6d06b174c5c6449e09fc023af4acfaec3478044259778",
+          "reason": "Country audit extended60→61 with final cover Canada observation; earlier evidence retained."
         }
       ]
     },
@@ -410,6 +421,20 @@
       "sha256": "aa09e7592f6bc534735f08ed92330cfb5c7407246c7c7b1b4dfc12a55f9d7f82",
       "run": 47539369597,
       "scope": "Host stop verified, guest relay cleanup unverified; final fallback/teardown audit."
+    },
+    "cover_followup": {
+      "path": "app-cover-followup.json",
+      "sha256": "017dec70f57291be79bc71e371f6361faa3fedae586a6933d6e1424a9def7992",
+      "run": {
+        "id": 47545652795,
+        "head": "0e59ee046dbc227a52944411737e28bee5eda1f6"
+      },
+      "artifact": {
+        "id": 15943084271,
+        "zip_sha256": "467bdd69a4ffe5ba3e1249c181ef24ecaf57a89aeff5b964a98489147d701642",
+        "bytes": 3354245
+      },
+      "scope": "Completed single cover bridge follow-up: actual Offline Device overlay, zero functional inputs/HA writes, selector not reached, cleanup verified."
     }
   },
   "profiles": [
@@ -1023,34 +1048,69 @@
           "guest_region": "Canada",
           "cleanup_verified": true,
           "raw_acceptance_preserved": true
+        },
+        {
+          "source": "cover_followup",
+          "run_id": "47545652795",
+          "topology": "bridge",
+          "outcome": "OFFLINE_DEVICE_NOT_RUN",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "017dec70f57291be79bc71e371f6361faa3fedae586a6933d6e1424a9def7992",
+          "current_source_file_sha256": "017dec70f57291be79bc71e371f6361faa3fedae586a6933d6e1424a9def7992",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "raw_acceptance_preserved": true,
+          "app_functional_inputs": 0,
+          "ha_service_writes": 0,
+          "selector_reached": false
         }
       ],
       "bridge_diagnostic": {
-        "run_id": "47539369597",
-        "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
+        "run_id": "47545652795",
+        "head": "0e59ee046dbc227a52944411737e28bee5eda1f6",
         "topology": "single_entity_bridge",
         "pairing": "COMPLETED_GATEWAY",
         "app_pairing_confirmed": true,
         "final_fabric_count": 1,
         "final_commissioned": true,
-        "functional_status": "CHILD_PANEL_IDENTIFIED_CONTROLS_NOT_TESTED_COLLECTOR_GAP",
+        "functional_status": "OFFLINE_DEVICE_NOT_RUN",
+        "raw_reviewed_status": "BLOCKED_ACTUAL_OFFLINE_DEVICE_NO_FUNCTIONAL_COMMANDS",
         "full_profile_pass": false,
         "child_navigation_recorded": true,
-        "child_panel_or_error_evidence": "original_PNG_and_XML",
+        "child_panel_or_error_evidence": "original14PNG_and_XML_Offline_Device_overlay",
+        "terminal_capture": "14",
+        "terminal_png_exists": true,
         "reverse_10_30_executed": false,
-        "source": "bridgechild7_actuators",
-        "evidence": "app-bridgechild-actuators.json",
-        "source_sha256": "fd0c6b4b5e4d27ae4f1d023a7aae63ee2afeca01a901d746bff4d5a63a76acd4",
-        "declared_hashes_verified": 51,
+        "source": "cover_followup",
+        "evidence": "app-cover-followup.json",
+        "source_sha256": "017dec70f57291be79bc71e371f6361faa3fedae586a6933d6e1424a9def7992",
+        "declared_hashes_verified": 46,
         "cleanup_verified": true,
         "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "已進窗簾面板，實圖有上下箭頭、暫停及位置Slider；舊collector未識別，零功能tap與零HA反向，不能稱不支援。",
+        "note_zh_tw": "實際14PNG/XML為Offline Device覆蓋窗簾面板；新frame guard已停止並保留畫面。零功能指令/HA寫入，cover selector未進入，不能稱App已驗證；原collectorGap保留歷史。",
         "guest_region": "Canada",
         "region_evidence": "onboarding-region-audit.json",
         "app_functional_inputs": 0,
         "ha_reverse_writes": 0,
-        "followup": "single_cover_bridge_fresh_workflow_in_progress_not_evaluated"
+        "new_cover_selector_reached_in_actual_app": false,
+        "offline_frame_guard_observed": true,
+        "independent_controller_substitution": false,
+        "original_frames_independently_reviewed": [
+          {
+            "capture": "03",
+            "png_sha256": "a74a4bd9a35904106d77c469e6c1e70a998e6d21b880021fd6ca9a379addf831",
+            "xml_sha256": "06735182cda6d1ee80268951d6ced54f44cec4bee95d3b6c571d8aef9e6fcf65",
+            "observation": "Canada selected-country dropdown."
+          },
+          {
+            "capture": "14",
+            "png_sha256": "4d1367fc1837aacda9f372b64345407b65e55149c5feccefc6be3d43b8c631b4",
+            "xml_sha256": "6d0dabe28a41f645c866d711f9bf02237a0dbb51ddfe53638e4d8e827b027735",
+            "observation": "Offline Device troubleshooting card covers curtain UI; router password prose, no credential field."
+          }
+        ]
       },
       "bridge_diagnostic_history": [
         {
@@ -1074,6 +1134,33 @@
           "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
           "guest_region": "Canada",
           "region_evidence": "onboarding-region-audit.json"
+        },
+        {
+          "run_id": "47539369597",
+          "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
+          "topology": "single_entity_bridge",
+          "pairing": "COMPLETED_GATEWAY",
+          "app_pairing_confirmed": true,
+          "final_fabric_count": 1,
+          "final_commissioned": true,
+          "functional_status": "CHILD_PANEL_IDENTIFIED_CONTROLS_NOT_TESTED_COLLECTOR_GAP",
+          "full_profile_pass": false,
+          "child_navigation_recorded": true,
+          "child_panel_or_error_evidence": "original_PNG_and_XML",
+          "reverse_10_30_executed": false,
+          "source": "bridgechild7_actuators",
+          "evidence": "app-bridgechild-actuators.json",
+          "source_sha256": "fd0c6b4b5e4d27ae4f1d023a7aae63ee2afeca01a901d746bff4d5a63a76acd4",
+          "declared_hashes_verified": 51,
+          "cleanup_verified": true,
+          "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+          "replaces_standalone_baseline": false,
+          "note_zh_tw": "已進窗簾面板，實圖有上下箭頭、暫停及位置Slider；舊collector未識別，零功能tap與零HA反向，不能稱不支援。",
+          "guest_region": "Canada",
+          "region_evidence": "onboarding-region-audit.json",
+          "app_functional_inputs": 0,
+          "ha_reverse_writes": 0,
+          "followup": "single_cover_bridge_fresh_workflow_in_progress_not_evaluated"
         }
       ]
     },
@@ -3089,26 +3176,7 @@
       }
     }
   ],
-  "pending_not_evaluated": [
-    {
-      "label": "single_cover_bridge_followup",
-      "run_id": "47545652795",
-      "head": "0e59ee046dbc227a52944411737e28bee5eda1f6",
-      "status_at_cutoff": "in_progress_reported_by_main",
-      "profiles": [
-        "cover"
-      ],
-      "topology": "bridge",
-      "included_in_results": false,
-      "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47545652795",
-      "new_workflow": true,
-      "runner": "GitHub-hosted ubuntu-24.04",
-      "scope": "One cover case with measured visible controls; other six bridgechild profiles are not rerun.",
-      "source_of_status": "Main reported in_progress; reviewer did not query CI.",
-      "cleanup_limit": "Fresh workflow isolation is not evidence previous guest relay cleanup succeeded.",
-      "root_cause_isolation": false
-    }
-  ],
+  "pending_not_evaluated": [],
   "limitations_zh_tw": [
     "native 26／155 通過僅代表所選 Matter 協議檢查，不能視為 App 全功能通過。",
     "CT 限本次5個App指令與2個HA反向轉態；onoff限單次App on/off及HA-only on/off各兩圖。不代表10次可靠度、SL04重啟、SL05交錯、multi-admin或實體HAOS。",
@@ -3126,7 +3194,8 @@
     "Bridgechild climate終態只有14.xml、無14.png，頂層smartlife.png是較早privacy畫面，不能當最後失敗圖；motion亦無13.png。",
     "Bridgechild清理6true/1false：leak host已停，但relay終態缺失、fallback failure及emu kill refused均未證明guest PID已消失；新workflow隔離不是舊清理成功證據。",
     "Contact兩態顯示更新但圖示極性語意未完整確認；presence只證明第二次顯示轉態，初始HAoff與HAon相同必須保留。",
-    "單cover新workflow47545652795由主線回報in_progress，只列pending，不計結果；其他六類不重跑。"
+    "最後單cover47545652795已完成，實際Offline Device覆蓋UI；frame guard已執行保圖，但selector未reached、功能commands/HAwrites皆0，原collectorGap不刪。",
+    "全部既定執行已收證、pending為空，不等於全部類型功能通過。最後cover清理true不能補證先前leak relay清理false。"
   ],
   "snapshot_history": [
     {
@@ -3323,6 +3392,123 @@
       "matrix_sha256": "9378016941ea6e36a86912254af7bb150de8523bf18626197f475d205aac5f4b",
       "documentation_sha256": "f6187e7e87210b64638d84946949971e8496850b94d59427b6c9fe8adf04650b",
       "note": "Prior published snapshot before bridgechild results; standalone selections and every historical attempt retained."
+    },
+    {
+      "snapshot_at_utc": "2026-12-05T17:09:29Z",
+      "snapshot_kind": "reviewed_standalone_baseline_plus_completed_bridgechild7_cover_followup_active",
+      "source_publication_commit": "0e59ee046dbc227a52944411737e28bee5eda1f6",
+      "counts": {
+        "unique_profiles": 26,
+        "native_profiles_passed": 26,
+        "native_checks_passed": 155,
+        "genuine_app_ui_attempted": 26,
+        "app_pairing_flow_reached": 26,
+        "app_pairing_completed": 17,
+        "app_rejected_3062": 8,
+        "app_generic_pairing_failed": 1,
+        "app_pre_pairing_network_blocked": 0,
+        "functional": {
+          "APP_COMMANDS_REVERSE_NUMERIC_PASS_MODE_INCONSISTENT": 2,
+          "AQI_PANEL_UNSUPPORTED": 1,
+          "BINARY_REVERSE_UNPROVEN": 4,
+          "CT_BASIC_VERIFIED": 1,
+          "DIMMABLE_ONOFF_VERIFIED_BRIGHTNESS_NOT_TESTED": 1,
+          "ONOFF_BASIC_VERIFIED": 1,
+          "PAIRED_PANEL_UNSUPPORTED": 4,
+          "PAIRING_FAILED_GENERIC": 1,
+          "PARTIAL_UNLOCK_LOCK_TIMEOUT": 1,
+          "REJECTED_3062": 8,
+          "SENSOR_REVERSE_UNPROVEN": 1,
+          "SWITCH_ONOFF_BASIC_VERIFIED": 1
+        },
+        "functional_grouped": {
+          "basic_bidirectional_verified_in_limited_scope": 4,
+          "app_commands_and_reverse_numbers_mode_inconsistent": 2,
+          "unlock_observed_lock_command_timeout": 1,
+          "sensor_reverse_unproven": 5,
+          "paired_explicit_unsupported_panel": 5,
+          "rejected_3062": 8,
+          "generic_pairing_failed": 1
+        },
+        "selected_app_cleanup_verified": 26,
+        "historical_9b_pre_pairing_network_blocked": 9,
+        "selected_app_guest_region_canada": 26
+      },
+      "diagnostic_counts": {
+        "bridge7": {
+          "profiles": 7,
+          "bridge_app_pairing_completed": 7,
+          "child_functional_not_tested": 7,
+          "child_functional_pass": 0,
+          "reverse_10_30_executed": 0,
+          "cleanup_verified": 7,
+          "source_hash_checks_by_main": 550,
+          "independent_binary_case_hash_checks": 314
+        },
+        "target7_original": {
+          "profiles_requested": 7,
+          "cases_started": 1,
+          "cases_not_started": 6,
+          "new_pairing_attempts": 0,
+          "new_functional_tests": 0,
+          "new_reverse_tests": 0,
+          "started_case_cleanup_verified": 1,
+          "status": "BLOCKED_COMMON_LAB_PRECONDITION"
+        },
+        "target7_retry": {
+          "profiles_requested": 7,
+          "cases_started": 7,
+          "app_pairing_completed": 6,
+          "generic_pairing_failed": 1,
+          "profiles_with_functional_attempts": 6,
+          "lock_command_timeout_cases": 1,
+          "cleanup_verified": 7,
+          "declared_hashes_verified": 404,
+          "main_review_hashes": 185,
+          "secondary_review_hashes": 219,
+          "all_raw_results_preserved": true
+        },
+        "bridgechild7": {
+          "status": "completed_reviewed",
+          "run_id": "47539369597",
+          "raw_batch_status": "BLOCKED_PREVIOUS_PROFILE_CLEANUP",
+          "profiles_requested": 7,
+          "cases_recorded": 7,
+          "bridge_app_pairing_completed": 7,
+          "full_profile_pass": 0,
+          "functional_categories": {
+            "APP_POWER_ON_TIMEOUT_30S": 1,
+            "CHILD_PANEL_IDENTIFIED_CONTROLS_NOT_TESTED_COLLECTOR_GAP": 1,
+            "CHILD_LOADING_FAILED_99999_FUNCTIONAL_NOT_RUN": 1,
+            "TWO_STATE_DISPLAY_UPDATES_OBSERVED_WITH_CONTACT_SEMANTICS_CAVEAT": 1,
+            "NOT_TESTED_OFFLINE_DEVICE_DIALOG_MISCLASSIFIED_AS_ACCOUNT_FORM": 1,
+            "OFF_TRANSITION_DISPLAY_CHANGE_OBSERVED_ON_TRANSITION_UNPROVEN": 1,
+            "NOT_TESTED_ADB_WINDOW_DUMP_TIMEOUT_WITH_RELAY_CLEANUP_UNVERIFIED": 1
+          },
+          "app_functional_command_attempts": 1,
+          "app_functional_command_timeouts": 1,
+          "reverse_profiles_executed": 2,
+          "ha_fixture_writes": 4,
+          "reverse_10_30_frames": 8,
+          "cleanup_verified": 6,
+          "cleanup_unverified": 1,
+          "cleanup_unverified_profiles": [
+            "leak"
+          ],
+          "declared_hashes_verified": 341,
+          "actuator_review_hashes": 151,
+          "binary_review_hashes": 190,
+          "host_stack_stop_verified_for_leak": true,
+          "guest_relay_stop_verified_for_leak": false,
+          "final_fallback_succeeded": false,
+          "emulator_termination_proven": false,
+          "country_canada": 7,
+          "standalone_counts_unchanged": true
+        }
+      },
+      "matrix_sha256": "83be796ee534bffd1117bd0b1f4530978b1047a7ba790bfc21722d1714e00d49",
+      "documentation_sha256": "210e6d4289ecae6c543cdec3c4be5bdae1202022b9abcfee0d9845c9e2aed313",
+      "note": "Prior snapshot while the one-cover follow-up was pending; original bridgechild results, cleanup failure and standalone selections preserved."
     }
   ],
   "source_publication_commit_form": "full_commit",
@@ -3396,7 +3582,31 @@
       "emulator_termination_proven": false,
       "country_canada": 7,
       "standalone_counts_unchanged": true
+    },
+    "cover_followup": {
+      "status": "completed_reviewed",
+      "run_id": "47545652795",
+      "profiles_requested": 1,
+      "cases_recorded": 1,
+      "bridge_app_pairing_completed": 1,
+      "functional_status": "OFFLINE_DEVICE_NOT_RUN",
+      "full_profile_pass": 0,
+      "app_functional_command_attempts": 0,
+      "ha_service_writes": 0,
+      "new_selector_reached": false,
+      "offline_guard_observed_in_actual_app": true,
+      "declared_hashes_verified": 46,
+      "cleanup_verified": 1,
+      "country_canada": 1,
+      "previous_leak_cleanup_retroactively_verified": false
     }
   },
-  "publication_note": "Main published five code/test files at this commit; updated matrix/docs are not claimed published."
+  "publication_note": "This final reviewed matrix/docs snapshot is prepared for main publication; no new execution or publication performed by this reviewer.",
+  "execution_status": {
+    "snapshot_final": true,
+    "pending_runs": 0,
+    "active_work_at_cutoff": false,
+    "status_source": "Main reports final sole run completed; reviewer inspected extracted evidence, did not query CI.",
+    "all_functions_passed": false
+  }
 }

@@ -14,7 +14,7 @@
 
 ## 本輪環境的國家欄位更正
 
-[60 次 onboarding 來源覆核](../evidence/2026-12-05-entity-types/onboarding-region-audit.json)發現，單 CT、9a、7c、13 類、第一次 bridge 七類及 targeted 七類重試均顯示 Canada；9b 九類顯示 United States of America。先前部分整理文件沿用 USA，現已更正，原始產物與 Git 歷史保留。這只是訪客 onboarding 的國家選單，不代表已辨識實際雲端服務區域，也與 HA fixture 的 TW 欄位不同。
+[61 次 onboarding 來源覆核](../evidence/2026-12-05-entity-types/onboarding-region-audit.json)發現，單 CT、9a、7c、13 類、第一次 bridge 七類及 targeted 七類重試均顯示 Canada；9b 九類顯示 United States of America。先前部分整理文件沿用 USA，現已更正，原始產物與 Git 歷史保留。這只是訪客 onboarding 的國家選單，不代表已辨識實際雲端服務區域，也與 HA fixture 的 TW 欄位不同。
 
 9b 的網路阻擋與後續 13 類成功進入配對，同時改變了國家選單與前置檢查，不能把改善只歸因於網路檢查。第一次 bridge 與 9a／7c 都是 Canada，但拓撲對照仍不能單獨定位 3062 根因。
 
@@ -57,6 +57,8 @@
 [後續真正子面板七類](../evidence/2026-12-05-entity-types/app-bridgechild-actuators.json)已完成，並有[四類二態獨立覆核](../evidence/2026-12-05-entity-types/app-bridgechild-binary.json)。RGB確實進入月亮／電源頁，但一次點擊後30筆HA狀態均off；停止後沒有補寫或重點。窗簾原生頁的箭頭、暫停、滑桿可見，舊selector未識別，這是待補測的採證缺口。溫控器子頁XML回報載入失敗99999；舊guard在存圖前停止，因此不能把啟動時的privacy PNG當作錯誤畫面。
 
 門磁兩態畫面確實改變，但「磁鐵靠近／分離」與HA door實體on=open的意義相反，不能只比對On／Off字樣就宣告完整語意正確。presence初始HAoff與之後HAon的三張完整PNG相同，只有最後HAoff改變Open高亮，故不能判兩值全通過。motion的Offline Device說明含router password，被舊guard誤分類為登入表單；修正後仍應停止於離線終態。leak在Done後ADB dumpsys逾時，尚未進子面板。
+
+[單一窗簾補測](../evidence/2026-12-05-entity-types/app-cover-followup.json)已完成：12圖為加入成功、13為Gateway、14實際PNG為Offline Device卡片遮住窗簾面板。新guard正確分類、保留畫面且完全不送功能指令；新箭頭／暫停／滑桿selector只有12項真實XML／PNG重播檢查，這次未在App執行到。46個指定hash一致，HA維持closed／position0，該新案例的host／guest relay與ADB reverse清理均已確認；它不會改寫前一輪漏水cleanup=false。
 
 [最後清理覆核](../evidence/2026-12-05-entity-types/bridgechild-cleanup-review.json)確認漏水案例主機stack已停、網路還原，但guest relay缺退出與ADB reverse移除的終態證據，仍保留cleanup=false。模擬器結束指令也回報TCP5554拒絕連線，不能據此補造guest PID已退出。舊fallback遇到relay stop非零時會提前raise，已改為仍執行本任務host stack stop，另列錯誤且維持失敗判定。後續單窗簾工作使用新GitHub-hosted Ubuntu VM；[GitHub文件](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners)的隔離保證不等於上一輪relay清理成功。
 

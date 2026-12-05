@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "status": "BLOCKED_ACTUAL_OFFLINE_DEVICE_NO_FUNCTIONAL_COMMANDS",
+  "scope": {
+    "profile": "cover",
+    "topology": "bridge",
+    "app": "Smart Life7.2.3 Android35 guest",
+    "guest_country_observed": "Canada",
+    "physical_devices": false,
+    "personal_account_login": false
+  },
+  "run": {
+    "id": 47545652795,
+    "head": "0e59ee046dbc227a52944411737e28bee5eda1f6"
+  },
+  "artifact": {
+    "id": 15943084271,
+    "zip_sha256": "467bdd69a4ffe5ba3e1249c181ef24ecaf57a89aeff5b964a98489147d701642",
+    "bytes": 3354245
+  },
+  "integrity": {
+    "batch_source_sha256": "057330e8098fbc551db849509e3cd305f49cbec9f855422ab34167fae23acc39",
+    "all_declared_case_hashes_verified": 46,
+    "cleanup_verified": true
+  },
+  "parent_gateway_pairing_confirmed": true,
+  "one_child_navigation": {
+    "name": "open_single_bridge_child",
+    "status": "NAVIGATION_ONLY",
+    "source_capture": "13",
+    "target": {
+      "label": "Wi-Fi Window Covering Motor",
+      "point": [
+        283,
+        905
+      ],
+      "bounds": [
+        42,
+        861,
+        525,
+        950
+      ],
+      "card_bounds": [
+        42,
+        619,
+        525,
+        1008
+      ],
+      "online_device_label": "Online device: 0 item",
+      "method": "reviewed_single_gateway_child_caption",
+      "accessibility_clickable": "false"
+    },
+    "ha_api_write": false
+  },
+  "actual_offline_frame": {
+    "capture": "14",
+    "png_sha256": "4d1367fc1837aacda9f372b64345407b65e55149c5feccefc6be3d43b8c631b4",
+    "xml_sha256": "6d0dabe28a41f645c866d711f9bf02237a0dbb51ddfe53638e4d8e827b027735",
+    "focus": {
+      "method": "own_probe_live_accessibility",
+      "instrumentation_finished": true,
+      "cache_cleared": true,
+      "focus_package": "com.tuya.smartlife",
+      "focus_stable": true,
+      "focus_matches_root": true,
+      "capture_attempt": 1,
+      "root_attempts": 1,
+      "node_count": 82,
+      "xml_bytes": 29662,
+      "elapsed_ms": 194
+    },
+    "ha_snapshot": {
+      "at": 1796490580.068685,
+      "fabric_count": 1,
+      "bridge_status": "running",
+      "commissioned": true,
+      "ha_state": "closed",
+      "brightness": null,
+      "friendly_name": null,
+      "entity_id": "cover.lab_curtain",
+      "ha_attributes": {
+        "is_closed": true,
+        "current_position": 0,
+        "current_tilt_position": 0,
+        "device_class": "curtain",
+        "supported_features": 255
+      }
+    },
+    "action": "stop_visible_panel_failure_without_input",
+    "visual_review": "Actual14PNG directly viewed: Offline Device troubleshooting card overlays curtain controls; router password sentence is explanatory prose, not a credential field."
+  },
+  "other_actual_pngs_viewed": [
+    "12:Added successfully and Done",
+    "13:Gateway Online device0 and one curtain card"
+  ],
+  "functional": {
+    "open": "NOT_RUN_OFFLINE_DEVICE",
+    "close": "NOT_RUN_OFFLINE_DEVICE",
+    "stop": "NOT_RUN_OFFLINE_DEVICE",
+    "position": "NOT_RUN_OFFLINE_DEVICE",
+    "ha_to_app": "NOT_RUN_OFFLINE_DEVICE",
+    "app_actuation_inputs": 0,
+    "ha_service_writes": 0,
+    "independent_controller_substitution": false,
+    "new_cover_selector_reached_in_actual_app": false
+  },
+  "final_snapshot": {
+    "at": 1796490582.3899155,
+    "fabric_count": 1,
+    "bridge_status": "running",
+    "commissioned": true,
+    "ha_state": "closed",
+    "brightness": null,
+    "friendly_name": null,
+    "entity_id": "cover.lab_curtain",
+    "ha_attributes": {
+      "is_closed": true,
+      "current_position": 0,
+      "current_tilt_position": 0,
+      "device_class": "curtain",
+      "supported_features": 255
+    }
+  },
+  "cleanup": {
+    "host_status": "stopped",
+    "lab_ipv6_removed": true,
+    "link_local_restored": true,
+    "guest_process_exit_observed": true,
+    "adb_reverse_removed_verified": true,
+    "source_sha256": "17e5976ff6125b9c8c145c42d710014be651916368ec832d56a7494873a7794e",
+    "relay_source_sha256": "18cf57ead9f8147c5dc20e53d162c1f9b703bdda7fa5582f7b464460739b6dc8"
+  },
+  "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+  "limitations": [
+    "The selector passed12 actual XML/PNG replay checks but the live attempt stopped before reaching it. No live curtain actuation success claimed.",
+    "Offline Device does not establish the root cause or prove all curtain products unsupported.",
+    "Previous cover standalone3062 and earlier bridge collector gap remain in history; no failed case rewritten.",
+    "This clean new case does not retroactively verify the earlier bridgechild leak relay cleanup."
+  ]
+}

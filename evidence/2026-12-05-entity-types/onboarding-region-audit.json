@@ -2,9 +2,9 @@
   "schema_version": 1,
   "status": "RAW_ONBOARDING_COUNTRY_AUDITED",
   "scope": "Country dropdown shown during guest onboarding, not an assertion about server/backend geography. HA fixture country TW is independent.",
-  "observations": 60,
+  "observations": 61,
   "country_counts": {
-    "Canada": 51,
+    "Canada": 52,
     "United States of America": 9
   },
   "batch_provenance": [
@@ -671,9 +671,27 @@
           "bounds": "[846,1734][1035,1783]"
         }
       ]
+    },
+    {
+      "batch": "cover",
+      "run": 47545652795,
+      "artifact": 15943084271,
+      "zip_sha256": "467bdd69a4ffe5ba3e1249c181ef24ecaf57a89aeff5b964a98489147d701642",
+      "observations": [
+        {
+          "profile": "cover",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/cover/smartlife-guest/03.xml",
+          "xml_sha256": "06735182cda6d1ee80268951d6ced54f44cec4bee95d3b6c571d8aef9e6fcf65",
+          "png": "entity-types/cover/smartlife-guest/03.png",
+          "png_sha256": "a74a4bd9a35904106d77c469e6c1e70a998e6d21b880021fd6ca9a379addf831",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        }
+      ]
     }
   ],
-  "visual_review": "Eight representative country crops from actual source PNGs directly reviewed; every XML/PNG hash listed.",
+  "visual_review": "Nine representative country crops from actual source PNGs directly reviewed; every XML/PNG hash listed.",
   "correction": "Earlier selected reports/documents incorrectly reused USA globally. Preserve original raw artifacts and Git history; corrected selected current reports to Canada. 9b was United States of America; its pre-App network failure versus Canada13 is confounded by region and changed preflight. Bridge7 versus 9a/7c share Canada; topology alone still not proven root cause.",
   "not_observed": [
     {
