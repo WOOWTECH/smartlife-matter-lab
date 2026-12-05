@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import cv2
 import numpy as np
+import time
 from camera_input import expected_payload, public_control
 
 
@@ -12,7 +13,8 @@ def inspect(adb):
                                       dtype=np.uint8), cv2.IMREAD_COLOR)
     report = {'source': 'Actual Smart Life scanner screen from adb screencap',
               'public_camera_control': public_control(),
-              'image_saved_or_uploaded': False,
+              'preview_image_saved_or_uploaded_by_decoder': False,
+              'public_preview_screenshots_saved_by_ui_driver': public_control(),
               'decoded_payload_saved_or_uploaded': False}
     if frame is None:
         report['status'] = 'screen_capture_decode_failed'
@@ -30,4 +32,53 @@ def inspect(adb):
     attempts.append(dict(report))
     report['attempts'] = attempts
     path.write_text(json.dumps(report, indent=2))
+    return report
+
+
+def independent_camera(adb):
+    """Read actual Camera API pixels only when the source is the public fixture."""
+    if not public_control():
+        raise ValueError('Independent camera artifacts require public camera control')
+    expected = expected_payload()
+    metadata = json.loads(Path('artifacts/qr-camera.json').read_text())
+    if metadata.get('public_camera_control') is not True:
+        raise ValueError('Public camera source was not prepared')
+    package = 'io.woowtech.matterlab.probe'
+    report = {'public_camera_control': True, 'source': 'Independent Android Camera NV21 preview callback'}
+    try:
+        adb('shell', 'am', 'force-stop', package)
+        adb('shell', 'run-as', package, 'rm', '-f', 'files/camera-probe.json', 'files/camera-frame.png')
+        adb('shell', 'pm', 'grant', package, 'android.permission.CAMERA')
+        adb('shell', 'am', 'start', '-n', package + '/.CameraProbe',
+            '--ez', 'camera_control', 'true')
+        deadline = time.monotonic() + 35
+        details = {}
+        while time.monotonic() < deadline:
+            raw = adb('shell', 'run-as', package, 'cat', 'files/camera-probe.json', check=False)
+            try:
+                details = json.loads(raw)
+            except ValueError:
+                pass
+            if details.get('completed'):
+                break
+            time.sleep(1)
+        report['camera_api'] = details
+        if details.get('completed') and not details.get('error'):
+            data = adb('exec-out', 'run-as', package, 'cat', 'files/camera-frame.png', binary=True)
+            frame = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
+            if frame is None:
+                raise ValueError('Camera frame PNG is invalid')
+            Path('artifacts/camera-independent-frame.png').write_bytes(data)
+            decoded, corners, _ = cv2.QRCodeDetector().detectAndDecode(frame)
+            report.update(qr_detected=corners is not None, matches_public_payload=decoded == expected,
+                          frame_uploaded=True, frame_resolution=[frame.shape[1], frame.shape[0]])
+            Path('artifacts/camera-independent-preview.png').write_bytes(
+                adb('exec-out', 'screencap', '-p', binary=True))
+        else:
+            report['status'] = 'camera_probe_failed_or_timed_out'
+    except Exception as exc:
+        report['diagnostic_error'] = type(exc).__name__
+    finally:
+        adb('shell', 'am', 'force-stop', package, check=False)
+        Path('artifacts/camera-independent.json').write_text(json.dumps(report, indent=2))
     return report

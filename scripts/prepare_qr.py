@@ -1,9 +1,10 @@
-"""Render the actual node QR for the emulator camera; never upload this image."""
+"""Render a real-node QR or an explicitly selected public camera fixture."""
 from pathlib import Path
 import json
 import png
 import qrcode
 import cv2
+import shutil
 from camera_input import expected_payload, public_control
 
 root = Path('runtime/matter')
@@ -33,11 +34,13 @@ image.chmod(0o600)
 decoded, _, _ = cv2.QRCodeDetector().detectAndDecode(cv2.imread(str(image)))
 if decoded != payload:
     raise RuntimeError('Rendered source QR does not decode to original node payload')
+if public_control():
+    shutil.copyfile(image, 'artifacts/camera-public-source.png')
 Path('artifacts/qr-camera.json').write_text(json.dumps({
     'source': 'Public non-Matter camera control' if public_control() else 'Actual RiDDiX commissioning.qrPairingCode, unchanged',
     'public_camera_control': public_control(),
     'camera': 'Android Emulator imagefile back camera',
     'resolution': [width, height], 'qr_square_pixels': size,
-    'source_image_decodes_to_expected_payload': True, 'qr_image_uploaded': False,
+    'source_image_decodes_to_expected_payload': True, 'qr_image_uploaded': public_control(),
     'scan_result': 'Must be observed in the real Smart Life UI'}, indent=2))
 print('Prepared and decoded camera input; source type is recorded in qr-camera.json.')

@@ -41,6 +41,9 @@ try:
  if apk.exists():
   verification=json.loads((OUT/'apk-verification.json').read_text())
   assert verification['status']=='signature_and_package_verified'
+  if os.environ.get('SMARTLIFE_CAMERA_CONTROL')=='true':
+   from camera_probe import independent_camera
+   independent_camera(adb)
   report['apk_certificate_sha256']=verification['apk_certificate_sha256'];report['apk_badging']=verification['apk_badging']
   if os.environ.get('SMARTLIFE_MATTER_PAIRING','').lower()=='true':
    adb('shell','svc','bluetooth','enable',check=False)

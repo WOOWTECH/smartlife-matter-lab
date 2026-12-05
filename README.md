@@ -12,6 +12,10 @@
 
 第十四輪已獨立解碼來源圖片，內容與節點原始 QR 相同；但首次相機預覽沒有偵測到 QR，App 仍停在 scanner、fabric 0。這定位到尚未驗證的相機呈現環節，不足以判定 QR 配對或 Smart Life 支援性。[第十四輪證據](evidence/2026-12-05-smartlife-app/pairing-attempt-14.json)。
 
+第十五輪以不含配對資料的公開文字 QR 做相機對照，沒有啟動 HA／Matter。來源圖片可解碼，但 Smart Life 相機預覽呈現白底、沒有 QR，三次獨立解碼皆失敗。[對照證據](evidence/2026-12-05-smartlife-app/camera-control-15.json)。這是相機輸入未通過，不能用來判定 Matter 配對相容性。
+
+<img src="evidence/2026-12-05-smartlife-app/camera-white-preview.png" width="200" alt="公開文字 QR 相機對照：Smart Life 掃碼預覽只有白底，沒有 QR">
+
 ## 較早的 App 配對紀錄
 
 [第八輪實測](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47470434605)已啟動 HA Core 2026.9.1 + RiDDiX 2.1.0，匯出一個測試燈，授予 App 必要藍牙／位置權限，並輸入節點實際產生的配對碼。Smart Life 開始搜尋，最後顯示 **Error 3007 / Device Pairing Timeout**；Matter fabric 仍為 0、HA 燈仍為 off。這輪未遇到帳號登入或裝置憑證警告。

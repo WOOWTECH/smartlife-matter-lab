@@ -1,0 +1,99 @@
+{
+  "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47479958518",
+  "tested_commit": "9402de81870cd1ef254144d73a5cb7f66ae49ad4",
+  "artifact_id": 15914709606,
+  "artifact_sha256": "1f414943b48d83d18a1651a4eafda0e36c2fdb49fc3e27bf08d416cc87cfd975",
+  "experiment": "Public non-Matter QR camera control; no HA/Matter node started",
+  "visual_finding": "Actual Smart Life scanner preview is white with no QR visible",
+  "pairing": "NOT_RUN",
+  "qr-camera": {
+    "source": "Public non-Matter camera control",
+    "public_camera_control": true,
+    "camera": "Android Emulator imagefile back camera",
+    "resolution": [
+      640,
+      480
+    ],
+    "qr_square_pixels": 165,
+    "source_image_decodes_to_expected_payload": true,
+    "qr_image_uploaded": false,
+    "scan_result": "Must be observed in the real Smart Life UI"
+  },
+  "qr-preview-check": {
+    "source": "Actual Smart Life scanner screen from adb screencap",
+    "public_camera_control": true,
+    "image_saved_or_uploaded": false,
+    "decoded_payload_saved_or_uploaded": false,
+    "status": "inspected",
+    "resolution": [
+      1080,
+      2400
+    ],
+    "qr_detected": false,
+    "qr_decoded": false,
+    "matches_expected_payload": false,
+    "matches_original_node_payload": null,
+    "qr_bounds": null,
+    "note": "An independent decoder seeing the preview does not prove Smart Life decoded it or paired a device.",
+    "attempts": [
+      {
+        "source": "Actual Smart Life scanner screen from adb screencap",
+        "public_camera_control": true,
+        "image_saved_or_uploaded": false,
+        "decoded_payload_saved_or_uploaded": false,
+        "status": "inspected",
+        "resolution": [
+          1080,
+          2400
+        ],
+        "qr_detected": false,
+        "qr_decoded": false,
+        "matches_expected_payload": false,
+        "matches_original_node_payload": null,
+        "qr_bounds": null,
+        "note": "An independent decoder seeing the preview does not prove Smart Life decoded it or paired a device."
+      },
+      {
+        "source": "Actual Smart Life scanner screen from adb screencap",
+        "public_camera_control": true,
+        "image_saved_or_uploaded": false,
+        "decoded_payload_saved_or_uploaded": false,
+        "status": "inspected",
+        "resolution": [
+          1080,
+          2400
+        ],
+        "qr_detected": false,
+        "qr_decoded": false,
+        "matches_expected_payload": false,
+        "matches_original_node_payload": null,
+        "qr_bounds": null,
+        "note": "An independent decoder seeing the preview does not prove Smart Life decoded it or paired a device."
+      },
+      {
+        "source": "Actual Smart Life scanner screen from adb screencap",
+        "public_camera_control": true,
+        "image_saved_or_uploaded": false,
+        "decoded_payload_saved_or_uploaded": false,
+        "status": "inspected",
+        "resolution": [
+          1080,
+          2400
+        ],
+        "qr_detected": false,
+        "qr_decoded": false,
+        "matches_expected_payload": false,
+        "matches_original_node_payload": null,
+        "qr_bounds": null,
+        "note": "An independent decoder seeing the preview does not prove Smart Life decoded it or paired a device."
+      }
+    ]
+  },
+  "camera-acceptance": {
+    "camera_control": "FAIL",
+    "smartlife_pairing": "NOT_RUN",
+    "full_path": "NOT_ACCEPTED",
+    "scope": "Public non-Matter QR visible in actual Smart Life camera preview"
+  },
+  "preview_report_note": "image_saved_or_uploaded=false in this run describes the decoder itself; the UI driver saved public-fixture screenshots as explicitly intended."
+}
