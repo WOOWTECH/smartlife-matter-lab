@@ -77,12 +77,19 @@ try:
      time.sleep(1)
     matter_discovery('dns-proxy')
   if os.environ.get('SMARTLIFE_PAIRING_METHOD') in ('qr_guest_dns_relay','manual_guest_dns_relay'):
-   from android_dns_relay import start as start_guest_relay
+   from android_dns_relay import start as start_guest_relay, ready_for_app as relay_ready_for_app, read_report as read_guest_relay
    start_guest_relay()
+   report['dns_relay_before_app']=json.loads((OUT/'guest-dns-relay.json').read_text())
+   if not relay_ready_for_app(report['dns_relay_before_app']):
+    raise RuntimeError('LabGenuineDnsRelayNotReadyBeforeApp')
   from wifi_preflight import wait_ready as wait_for_wifi
   report['wifi_before_app']=wait_for_wifi(adb, 'immediately_before_app')
   if not report['wifi_before_app'].get('ready'):
    raise RuntimeError('LabDefaultWifiTransportNotObservedBeforeApp')
+  if os.environ.get('SMARTLIFE_PAIRING_METHOD') in ('qr_guest_dns_relay','manual_guest_dns_relay'):
+   report['dns_relay_at_launch']={**report['dns_relay_before_app'],'guest':read_guest_relay()}
+   if not relay_ready_for_app(report['dns_relay_at_launch']):
+    raise RuntimeError('LabGenuineDnsRelayLostBeforeApp')
   adb('shell','monkey','-p','com.tuya.smartlife','-c','android.intent.category.LAUNCHER','1');time.sleep(15)
   from smartlife_guest import fresh_hierarchy, run as run_guest
   import xml.etree.ElementTree as ET

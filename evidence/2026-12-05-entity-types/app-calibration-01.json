@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "scope": "Actual Smart Life Android guest App calibration; standalone software HA entities",
+  "status": "LAB_DNS_RELAY_PRECONDITION_FAILED",
+  "run": {
+    "id": 47521454024,
+    "head_sha": "02894a93882227e878810d767df9c9b85d5bacbc",
+    "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47521454024"
+  },
+  "artifact": {
+    "id": 15932944095,
+    "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47521454024/artifacts/15932944095",
+    "archive_sha256": "9b0e5868231b99339b3994638e36ecca0391ebd6eebb5b25ab2969c3a7d56074",
+    "archive_bytes": 7099207,
+    "archive_hash_verified_locally": true
+  },
+  "pairing_method": "manual_guest_dns_relay",
+  "profiles": [
+    {
+      "profile": "light_ct",
+      "manual_setup_code_matches_generated": true,
+      "app_error_code": "3007",
+      "app_pairing_confirmed": false,
+      "fabric_count": 0,
+      "commissioned": false,
+      "relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "last_error": "LiveDnsSourceUnavailable",
+        "producer_report_present": false,
+        "genuine_target_services_observed": 1
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_DNS_RELAY_PRECONDITION_FAILED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/light_ct/smartlife-guest/report.json",
+          "sha256": "39e9dcfee3f2bc1266c0c3db35024a88605a65ed5e26e5811a02c014d9b1fbc0"
+        },
+        {
+          "artifact_path": "entity-types/light_ct/guest-dns-relay.json",
+          "sha256": "d35f3a00fed88b1a94e6758cd1f239730228d783927e29643ea115727ab096bb"
+        },
+        {
+          "artifact_path": "entity-types/light_ct/matter-network-host.json",
+          "sha256": "e3e24143838dc69fbc4ca2bf894da1b0c9dd18274acdc44a29249492eca0702a"
+        },
+        {
+          "artifact_path": "entity-types/light_ct/matter-final.json",
+          "sha256": "7e36a1b342ea7857f8925733f0274f4e8a302b7ff671662999257588d13f061c"
+        },
+        {
+          "artifact_path": "entity-types/light_ct/matter-cleanup.json",
+          "sha256": "9d1c25316d4ae7f77ef5945df06f23cf29c5d2faefb663230afa5fbabf7acbc5"
+        }
+      ]
+    },
+    {
+      "profile": "cover",
+      "manual_setup_code_matches_generated": true,
+      "app_error_code": "3007",
+      "app_pairing_confirmed": false,
+      "fabric_count": 0,
+      "commissioned": false,
+      "relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "last_error": "LiveDnsSourceUnavailable",
+        "producer_report_present": false,
+        "genuine_target_services_observed": 1
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_DNS_RELAY_PRECONDITION_FAILED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/cover/smartlife-guest/report.json",
+          "sha256": "248d8282d76ce8b617a39406220a25efbb838923eec85fe32b281cc83425d223"
+        },
+        {
+          "artifact_path": "entity-types/cover/guest-dns-relay.json",
+          "sha256": "01f04e2084b74e3c6d63c4edbc35a590e326f9794830affc4ecd3dcdf914ce48"
+        },
+        {
+          "artifact_path": "entity-types/cover/matter-network-host.json",
+          "sha256": "8edaa4580b7e1d85736b82b8d91c990a792b6f910596f1b14c8aa0f6f7efd7ef"
+        },
+        {
+          "artifact_path": "entity-types/cover/matter-final.json",
+          "sha256": "a2768c134ba361b7567cb7bdd1af0a92661c80867cc430db1b6ea112a679e171"
+        },
+        {
+          "artifact_path": "entity-types/cover/matter-cleanup.json",
+          "sha256": "9d1c25316d4ae7f77ef5945df06f23cf29c5d2faefb663230afa5fbabf7acbc5"
+        }
+      ]
+    },
+    {
+      "profile": "temperature",
+      "manual_setup_code_matches_generated": true,
+      "app_error_code": "3007",
+      "app_pairing_confirmed": false,
+      "fabric_count": 0,
+      "commissioned": false,
+      "relay": {
+        "startup_status": "not_ready",
+        "frames_sent": 0,
+        "loopback_frames_received": 0,
+        "last_error": "LiveDnsSourceUnavailable",
+        "producer_report_present": false,
+        "genuine_target_services_observed": 1
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "guest_relay_process_exit_observed": true
+      },
+      "device_support_conclusion": "NOT_ASSESSED_DNS_RELAY_PRECONDITION_FAILED",
+      "evidence": [
+        {
+          "artifact_path": "entity-types/temperature/smartlife-guest/report.json",
+          "sha256": "241fc18d7216824f125cccbf73453322610e880ebc2ee8c55e99d01024eea5b7"
+        },
+        {
+          "artifact_path": "entity-types/temperature/guest-dns-relay.json",
+          "sha256": "0fdafa68265fe9513d8064329a0db1fc55ff0a6c0ab512b57b44de7af7014502"
+        },
+        {
+          "artifact_path": "entity-types/temperature/matter-network-host.json",
+          "sha256": "b8e8ca9a95208fe375b90d5a3b4e8b07e8aae2f7f19d395fbb8636b780fd2303"
+        },
+        {
+          "artifact_path": "entity-types/temperature/matter-final.json",
+          "sha256": "325019693040c4ecbaa09fb78e55c68f37f5409d3e5f0395a13a23f116442f43"
+        },
+        {
+          "artifact_path": "entity-types/temperature/matter-cleanup.json",
+          "sha256": "9d1c25316d4ae7f77ef5945df06f23cf29c5d2faefb663230afa5fbabf7acbc5"
+        }
+      ]
+    }
+  ],
+  "diagnosis": {
+    "cause": "At the recorded head, the batch selected manual_guest_dns_relay but the host producer dispatch accepted only qr_guest_dns_relay. The guest relay started without a generated live DNS source.",
+    "source_references": [
+      "scripts/run_entity_app_batch.py:47",
+      "scripts/matter_network.py:262",
+      "scripts/host_probe.py:9",
+      "scripts/android_dns_relay.mjs:35"
+    ],
+    "observed": "All three cases observed the genuine target service, lacked the dns_relay producer report, sent zero guest relay frames and ended with LiveDnsSourceUnavailable.",
+    "http_status_observed": null,
+    "http_status_note": "The missing-file handler returns HTTP 503 by source inspection; the actual response status was not retained, so 503 is not claimed as captured evidence."
+  },
+  "interpretation": {
+    "device_type_support": "UNKNOWN",
+    "unsupported_device_claim_allowed": false,
+    "reason": "Error 3007 occurred with a failed discovery-source precondition. These attempts cannot establish Smart Life incompatibility with the three entity types.",
+    "functional_app_tests": "NOT_RUN",
+    "independent_controller_substituted": false,
+    "physical_devices_tested": false,
+    "corrected_real_app_retest_required": true
+  },
+  "publication": {
+    "allowlisted_summary_only": true,
+    "pairing_codes_tokens_and_keys_included": false,
+    "images_included": false,
+    "private_absolute_paths_included": false,
+    "raw_ci_results_rewritten": false
+  }
+}

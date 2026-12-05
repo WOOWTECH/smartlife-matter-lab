@@ -259,7 +259,7 @@ def main():
     browser = ServiceBrowser(zc, '_matterc._udp.local.', Listener())
     operational_browser = None
     workers = []
-    if os.environ.get('SMARTLIFE_PAIRING_METHOD') == 'qr_guest_dns_relay':
+    if os.environ.get('SMARTLIFE_PAIRING_METHOD') in ('qr_guest_dns_relay', 'manual_guest_dns_relay'):
         operational_browser = ServiceBrowser(zc, OPERATIONAL, OperationalListener())
         relay_worker = threading.Thread(target=relay, args=(zc,), daemon=True)
         relay_worker.start()

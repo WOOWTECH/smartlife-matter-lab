@@ -20,6 +20,20 @@ def read_report():
     try:return json.loads(adb('shell','cat',GUEST_ROOT+'/dns-relay-report.json').stdout)
     except (ValueError,subprocess.TimeoutExpired):return {}
 
+def ready_for_app(report, now=None):
+    """Require this launch's fresh genuine commissioning records and a send."""
+    guest=report.get('guest',{})
+    generated=guest.get('source_generated_at')
+    if not isinstance(generated,(int,float)):
+        return False
+    age=(time.time() if now is None else now)-generated
+    return (report.get('status')=='active' and guest.get('status')=='active'
+            and isinstance(report.get('launched_pid'),int)
+            and guest.get('pid')==report['launched_pid']
+            and guest.get('last_round_sent',0)>0 and guest.get('frames_sent',0)>0
+            and -1<=age<=8 and 'commissionable' in guest.get('source_kinds',[])
+            and bool(guest.get('source_packet_sha256')))
+
 def start():
     report={'requested':True,'status':'preparing'}
     try:
@@ -33,6 +47,7 @@ def start():
         launched=adb('shell',command)
         pid=launched.stdout.strip()
         if launched.returncode or not re.fullmatch('[1-9][0-9]*',pid):raise RuntimeError('RelayLaunchFailed')
+        report['launched_pid']=int(pid)
         MANIFEST.write_text(json.dumps({'owner_run':os.environ.get('GITHUB_RUN_ID','local'),'pid':int(pid),'guest_script':GUEST_ROOT+'/android_dns_relay.mjs'}));MANIFEST.chmod(0o600)
         deadline=time.monotonic()+35
         while time.monotonic()<deadline:
