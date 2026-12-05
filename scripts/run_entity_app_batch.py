@@ -198,6 +198,7 @@ def main():
         raise RuntimeError('BatchRequiresOwnedGithubRunner')
     repo = Path.cwd().resolve()
     if args.cleanup_only:
+        cleanup_results = []
         for profile in catalogue():
             work=repo/'runtime/entity-app-batch'/profile['id']
             if not (work/'runtime/matter/processes.json').exists():continue
@@ -211,15 +212,27 @@ def main():
             stack_done=done.exists() and json.loads(done.read_text()).get('status')=='stopped'
             if relay_done and stack_done:continue
             env={**os.environ,'SMARTLIFE_ENTITY_PROFILE':profile['id']}
+            item={'profile':profile['id'],'errors':[]}
             with (work/'runtime/final-cleanup-private.log').open('ab') as log:
-                subprocess.run([sys.executable,str(repo/'scripts/android_dns_relay.py'),'stop'],cwd=work,env=env,stdout=log,stderr=log,timeout=30,check=True)
-                if relay_manifest.exists():
-                    relay_final=json.loads(relay_report.read_text()) if relay_report.exists() else {}
-                    if (relay_final.get('process_exit_observed') is not True or
-                            relay_final.get('adb_reverse_removed_verified',True) is not True):
-                        raise RuntimeError('OwnedRelayCleanupNotVerified')
-                subprocess.run([sys.executable,str(repo/'scripts/matter_stack.py'),'stop'],cwd=work,env=env,stdout=log,stderr=log,timeout=90,check=True)
-        return 0
+                # Host resources must still be stopped when the emulator/ADB is lost.
+                for script,timeout in [('android_dns_relay.py',30),('matter_stack.py',90)]:
+                    try:
+                        subprocess.run([sys.executable,str(repo/'scripts'/script),'stop'],cwd=work,env=env,
+                                       stdout=log,stderr=log,timeout=timeout,check=True)
+                    except Exception as error:
+                        item['errors'].append({'script':script,'error_type':type(error).__name__})
+            relay_final=json.loads(relay_report.read_text()) if relay_report.exists() else {}
+            item['relay_verified']=(not relay_manifest.exists() or
+                    (relay_final.get('process_exit_observed') is True and
+                     relay_final.get('adb_reverse_removed_verified',True) is True))
+            item['stack_verified']=done.exists() and json.loads(done.read_text()).get('status')=='stopped'
+            item['verified']=item['relay_verified'] and item['stack_verified'] and not item['errors']
+            cleanup_results.append(item)
+        target=repo/'artifacts/entity-types/final-cleanup.json'
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_text(json.dumps({'profiles':cleanup_results,
+                'all_verified':all(x['verified'] for x in cleanup_results)},indent=2))
+        return 0 if all(x['verified'] for x in cleanup_results) else 2
     def interrupted(signum, frame):
         raise KeyboardInterrupt('OwnedBatchInterrupted')
     signal.signal(signal.SIGTERM, interrupted)

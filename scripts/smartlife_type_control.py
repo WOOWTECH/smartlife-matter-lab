@@ -13,6 +13,86 @@ from smartlife_visual import locate_power, _components, _box
 APP = 'com.tuya.smartlife'
 
 
+def reviewed_cover_control(root, png, purpose):
+    """Measured bridgechild cover16 layout; arrows/pause must match live pixels."""
+    if purpose not in ('open', 'close', 'stop', 'position'):
+        return None
+    nodes = [n for n in root.iter('node') if n.get('package') == APP
+             and n.get('enabled') == 'true' and n.get('visible-to-user') == 'true']
+    labels = {n.get('text') or n.get('content-desc') for n in nodes}
+    if not {'TopBar_Btn_Title', 'Wi-Fi Window Covering Motor', 'curtain1',
+            'Slider', 'allOff', 'AllOn'}.issubset(labels):
+        return None
+    def box(node):
+        return list(map(int, re.findall(r'\d+', node.get('bounds', ''))))
+    scrolls = [n for n in nodes if n.get('class') == 'android.widget.ScrollView']
+    sliders = [n for n in nodes if n.get('content-desc') == 'Slider']
+    if len(scrolls) != 1 or len(sliders) != 1:
+        return None
+    area, slider = box(scrolls[0]), box(sliders[0])
+    if (len(area) != 4 or len(slider) != 4
+            or not (370 <= area[0] < area[2] <= 710 and 600 <= area[1] < area[3] <= 1570
+                    and 270 <= area[2]-area[0] <= 310 and 840 <= area[3]-area[1] <= 900)
+            or not (190 <= slider[0] < slider[2] <= 850 and 1880 <= slider[1] < slider[3] <= 2070
+                    and 570 <= slider[2]-slider[0] <= 640 and 70 <= slider[3]-slider[1] <= 120)):
+        return None
+    if not isinstance(png, bytes) or len(png) > 16*1024*1024:
+        return None
+    with Image.open(BytesIO(png)) as source:
+        if source.size != (1080, 2400) or source.format != 'PNG':
+            return None
+        image = source.convert('RGB')
+    glyphs = {}
+    for node in scrolls[0].iter('node'):
+        if node not in nodes or node.get('class') != 'android.widget.ImageView':
+            continue
+        bounds = box(node)
+        if len(bounds) != 4:
+            continue
+        l, t, r, b = bounds
+        w, h = r-l, b-t
+        if not (area[0] <= l < r <= area[2] and area[1] <= t < b <= area[3]):
+            continue
+        icon = image.crop(bounds)
+        if 65 <= w <= 95 and 25 <= h <= 50:
+            pts = [(x, y) for y in range(h) for x in range(w)
+                   if min(icon.getpixel((x, y))) > 160
+                   and max(icon.getpixel((x, y)))-min(icon.getpixel((x, y))) < 35]
+            inner = [y for x, y in pts if .35*w < x < .65*w]
+            outer = [y for x, y in pts if x < .2*w or x > .8*w]
+            if not (200 <= len(pts) <= 1600 and len(inner) >= 60 and len(outer) >= 60):
+                continue
+            delta = sum(inner)/len(inner)-sum(outer)/len(outer)
+            key = 'open' if delta < -.3*h else 'close' if delta > .3*h else None
+            if key and ((t < area[1]+h*4) if key == 'open' else (b > area[3]-h*4)):
+                if key in glyphs:
+                    return None
+                glyphs[key] = bounds
+        elif 270 <= w <= 310 and 270 <= h <= 310:
+            # The actual center button contains two separate upright white bars.
+            crop = icon.crop((w//2-60, h//2-65, w//2+60, h//2+65))
+            mask = Image.new('L', crop.size)
+            mask.putdata([255 if min(p) > 160 and max(p)-min(p) < 35 else 0
+                          for p in crop.get_flattened_data()])
+            bars = [part for part in _components(mask) if len(part) > 400]
+            if len(bars) != 2:
+                continue
+            boxes = sorted(_box(part) for part in bars)
+            if (all(8 <= x2-x1 <= 24 and 60 <= y2-y1 <= 110 for x1,y1,x2,y2 in boxes)
+                    and 35 <= boxes[1][0]-boxes[0][2] <= 65
+                    and abs(boxes[0][1]-boxes[1][1]) < 8):
+                if 'stop' in glyphs:
+                    return None
+                glyphs['stop'] = bounds
+    if set(glyphs) != {'open', 'close', 'stop'}:
+        return None
+    bounds = slider if purpose == 'position' else glyphs[purpose]
+    return {'point': [(bounds[0]+bounds[2])//2, (bounds[1]+bounds[3])//2],
+            'bounds': bounds, 'method': 'reviewed_native_cover_' + purpose,
+            'image_sha256': hashlib.sha256(png).hexdigest(),
+            'glyphs_verified': ['up_chevron', 'two_pause_bars', 'down_chevron']}
+
+
 def reviewed_native_control(root, kind, purpose, names=()):
     """Reviewed 9a/13 native controls omit clickable even on their ancestors.
 
@@ -211,6 +291,10 @@ def run(report, result, frame, adb):
         return choices[0] if len(choices) == 1 else None
 
     def control(root, labels, image, purpose, names=()):
+        if profile['kind'] == 'cover':
+            reviewed = reviewed_cover_control(root, image, purpose)
+            if reviewed:
+                return reviewed
         target = named(root, names) if names else None
         if target:
             return target
@@ -394,8 +478,9 @@ def run(report, result, frame, adb):
             command('app_cover_stop','stop',lambda s,b:s['ha_state'] not in ('opening','closing'),('Stop','Pause'))
             command('app_cover_close','close',lambda s,b:s['ha_attributes'].get('current_position')==0,('Close','Fully Close'))
             command('app_cover_position_midpoint','position',lambda s,b:abs(s['ha_attributes'].get('current_position',-1000)-50)<=5)
-            reverse('cover.set_cover_position',{'position':75})
-            reverse('cover.set_cover_tilt_position',{'tilt_position':25})
+            # DemoCover rounds requested positions to tens; use exact fixture values.
+            reverse('cover.set_cover_position',{'position':70})
+            reverse('cover.set_cover_tilt_position',{'tilt_position':30})
         elif kind == 'climate':
             command('app_climate_heat','heat',lambda s,b:s['ha_state']=='heat',('Heat','Heating'))
             command('app_climate_setpoint_up','temperature',lambda s,b:s['ha_attributes'].get('temperature',0)>b['ha_attributes'].get('temperature',100),('+','Increase'))

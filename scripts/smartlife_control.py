@@ -29,6 +29,33 @@ def safe_failure_picture(root, labels, packages, meta):
             and not any(any(c in n.get('class', '') for c in ('EditText', 'SurfaceView', 'TextureView')) for n in root.iter('node')))
 
 
+def account_form(root, labels):
+    """Credential fields identify a form; router troubleshooting prose does not."""
+    folded = {s.strip().casefold() for s in labels}
+    return ({'log in', 'sign up'}.issubset(folded)
+            or any(n.get('password') == 'true'
+                   or ('EditText' in n.get('class', '') and 'password' in ' '.join(
+                       n.get(k, '') for k in ('text', 'content-desc', 'resource-id', 'hint')).casefold())
+                   for n in root.iter('node')))
+
+
+def terminal_panel_failure(labels):
+    if 'Offline Device' in labels:
+        return 'device_offline'
+    if 'Loading failed. Please try again later.(99999)' in labels and 'Retry' in labels:
+        return 'panel_loading_failed_99999'
+    return None
+
+
+def safe_panel_failure_picture(root, labels, packages, meta):
+    return (terminal_panel_failure(labels) is not None and set(packages) == {APP}
+            and meta.get('focus_package') == APP and meta.get('focus_stable') is True
+            and not account_form(root, labels)
+            and not any(any(s in label.casefold() for s in ('[redacted', 'qr', 'scan')) for label in labels)
+            and not any(any(c in n.get('class', '') for c in ('EditText', 'SurfaceView', 'TextureView'))
+                        for n in root.iter('node')))
+
+
 def identified_panel_loading(root, labels):
     """Observed empty/native loading destinations; this authorizes observation only."""
     return not labels or any(n.get('package') == APP and n.get('resource-id') in {
@@ -149,9 +176,17 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
             step['action'] = 'stop_visible_pairing_failure_without_input'
             result['status'] = 'app_error_after_fabric' if 'app_error_code' in failure else 'app_pairing_failed_after_fabric'
             raise RuntimeError('VisibleAppPairingFailureAfterFabric')
-        if any('password' in s.casefold() for s in labels):
+        if account_form(root, labels):
             result['status'] = 'account_login_required'
             raise RuntimeError('VisibleAccountForm')
+        panel_failure = terminal_panel_failure(labels)
+        if panel_failure:
+            if safe_panel_failure_picture(root, labels, packages, step['hierarchy_capture']):
+                (Path('artifacts/smartlife-guest') / (step['capture'] + '.png')).write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
+                step['screen_image'] = step['capture'] + '.png'
+            result['status'] = panel_failure
+            step['action'] = 'stop_visible_panel_failure_without_input'
+            raise RuntimeError('VisibleDevicePanelFailure')
         # No power operation behind an unknown dialog or another application's UI.
         if APP not in packages or any(s.casefold() in ('cancel', 'retry', 'try again', 'log in', 'sign up') for s in labels):
             result['status'] = 'foreground_or_dialog_requires_review'
@@ -186,7 +221,7 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
             report['matter_pairing'] = 'failed_app_error_' + report['app_error_code']
             result['status'] = 'app_error_after_fabric'
             return
-        if any('password' in s.casefold() for s in labels) or {'log in', 'sign up'}.issubset(folded):
+        if account_form(root, labels):
             result['status'] = 'account_login_required'
             return
         state = step['matter_snapshot']
