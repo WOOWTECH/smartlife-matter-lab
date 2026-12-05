@@ -38,6 +38,10 @@
 
 新的 `topology=bridge` 選項會使用現成 `featureFlags.serverMode=false`，保留原 fixture、VID/PID 及功能類型，另行記錄單實體 bridge 結果。預設仍為 standalone。這項對照測拓撲相容性，不能單獨隔離 HS、認證、雲端分類或其他原因，也不會覆寫原始 26 類結果。
 
+[第一次 bridge 七類](../evidence/2026-12-05-entity-types/app-bridge-actuators.json)全部完成 App 加入；RGB、窗簾、溫控器與先前 standalone 的 3062 有所不同。但七者均停在 Gateway 清單，顯示 `Online device: 0 item` 和唯一子卡片，尚未進入子裝置面板，因此沒有功能命令或 10／30 秒反向寫值。[四類二態的獨立覆核](../evidence/2026-12-05-entity-types/app-bridge-binary.json)亦保留此未測範圍。
+
+後續收集器只在本 case 已完成配對、明確 bridge 拓撲、唯一已覆核子卡片及穩定 App 前景下，點一次卡片文字位置，避開右上選單。若仍留在 Gateway 清單，不能因子名稱存在就視為已進控制面板，也不重點。子卡片的產品名稱（例如 Color Light）不代表 HA 感測器映射類型；仍須看實際子面板及 HA 因果結果。
+
 所有原始失敗、未測到的項目、清理與畫面雜湊均保留；覆核結論另存，不能將原始紅燈 CI 改寫為全套驗收成功。
 
 ## 感測器的短窗與接續觀察

@@ -35,6 +35,42 @@ def identified_panel_loading(root, labels):
         APP + ':id/panel_status_layout', APP + ':id/panel_loading_back'} for n in root.iter('node'))
 
 
+def gateway_child_card(root, profile_id):
+    """One reviewed Gateway card in an already commissioned single-entity lab."""
+    expected = {'light_rgb': 'cw7kinnselbesfp9', 'cover': 'Wi-Fi Window Covering Motor',
+                'climate': 'mts150', 'contact': 'Color Light', 'leak': 'Color Light',
+                'motion': 'Occupancy Sensor', 'presence': 'Occupancy Sensor'}.get(profile_id)
+    if expected is None:
+        return None
+    nodes = [n for n in root.iter('node') if n.get('package') == APP
+             and n.get('enabled') == 'true' and n.get('visible-to-user') == 'true']
+    labels = {n.get('text', '').strip() for n in nodes}
+    counters = [s for s in labels if s.startswith('Online device:')]
+    if not {'Home', 'Gateway'}.issubset(labels) or len(counters) != 1 or not re.fullmatch(r'Online device: [01] item', counters[0]):
+        return None
+    parents = {child: parent for parent in root.iter() for child in parent}
+    cards = []
+    for node in nodes:
+        parent = parents.get(node)
+        if node.get('class') != 'android.widget.TextView' or parent not in nodes or parent.get('class') != 'android.view.View':
+            continue
+        box = [int(n) for n in re.findall(r'\d+', parent.get('bounds', ''))]
+        caption = [int(n) for n in re.findall(r'\d+', node.get('bounds', ''))]
+        if (len(box) != 4 or len(caption) != 4
+                or not (0 <= box[0] < box[2] <= 1080 and 580 <= box[1] < box[3] <= 1100
+                        and 400 <= box[2]-box[0] <= 540 and 330 <= box[3]-box[1] <= 430)):
+            continue
+        if (box[0] <= caption[0] < caption[2] <= box[2] and box[1]+210 <= caption[1] < caption[3] <= box[3]-25):
+            cards.append((node, box, caption))
+    if len(cards) != 1 or cards[0][0].get('text', '').strip() != expected:
+        return None
+    node, box, caption = cards[0]
+    return {'label': expected, 'point': [(caption[0]+caption[2])//2, (caption[1]+caption[3])//2],
+            'bounds': caption, 'card_bounds': box, 'online_device_label': counters[0],
+            'method': 'reviewed_single_gateway_child_caption',
+            'accessibility_clickable': node.get('clickable')}
+
+
 def visible_switch(root, device_name=NAME):
     """An unambiguous native switch on the identified device's panel only."""
     labels = {n.get('text') or n.get('content-desc') for n in root.iter('node')}
@@ -127,7 +163,10 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
         safe_panel = report.get('app_completion_ui_observed') and result.get('device_name') in labels
         safe_completion = bool(completed_device(root, step['matter_snapshot']))
         miniapp_panel = report.get('app_completion_ui_observed') and any(n.get('resource-id') == APP + ':id/miniapp_container' for n in root.iter('node'))
-        if (safe_panel or safe_completion or miniapp_panel) and not unsafe:
+        child_destination = (result.get('gateway_child_navigation') and set(packages) == {APP}
+                             and step['hierarchy_capture'].get('focus_package') == APP
+                             and step['hierarchy_capture'].get('focus_stable') is True)
+        if (safe_panel or safe_completion or miniapp_panel or child_destination) and not unsafe:
             (Path('artifacts/smartlife-guest') / (step['capture'] + '.png')).write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
             step['screen_image'] = step['capture'] + '.png'
         return root, labels, step
@@ -151,6 +190,39 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
             result['status'] = 'account_login_required'
             return
         state = step['matter_snapshot']
+        from entity_profiles import selected as selected_profile, topology
+        profile = selected_profile()
+        if (profile and topology() == 'bridge' and report.get('app_pairing_confirmed') and result.get('device_name')
+                and not result.get('gateway_child_navigation') and state.get('fabric_count') == 1
+                and state.get('commissioned') is True and set(step['packages']) == {APP}
+                and step['hierarchy_capture'].get('focus_package') == APP
+                and step['hierarchy_capture'].get('focus_stable') is True and step.get('screen_image')):
+            child = gateway_child_card(root, profile['id'])
+            if child:
+                navigation = {'name': 'open_single_bridge_child', 'status': 'NAVIGATION_ONLY',
+                              'source_capture': step['capture'], 'target': child, 'ha_api_write': False}
+                result['checks'].append(navigation)
+                result['gateway_parent_name'] = result['device_name']
+                result['gateway_child_navigation'] = navigation
+                result['device_name'] = child['label']
+                result['identity_source'] = 'single_success_card_then_one_reviewed_gateway_child'
+                step['action'] = 'open_single_reviewed_gateway_child_once'
+                adb('shell', 'input', 'tap', *map(str, child['point']))
+                time.sleep(3)
+                panel_deadline = None
+                continue
+        gateway_surface = 'Gateway' in labels and any(s.startswith('Online device:') for s in labels)
+        if report.get('app_completion_ui_observed') and gateway_surface:
+            # The card caption is also visible on the parent page. It cannot
+            # identify the child's control panel before navigation succeeds.
+            if panel_deadline is None:
+                panel_deadline = time.monotonic() + 90
+            step['action'] = 'observe_gateway_without_repeating_child_navigation'
+            if time.monotonic() < panel_deadline:
+                time.sleep(4)
+                continue
+            result['status'] = 'gateway_child_destination_not_identified_within_90s'
+            return
         added_name = completed_device(root, state)
         if added_name:
             result['device_name'] = added_name
@@ -179,8 +251,7 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
                 continue
             result['status'] = 'native_panel_not_identified_within_90s'
             return
-        from entity_profiles import selected as selected_profile
-        if (selected_profile() and report.get('app_completion_ui_observed')
+        if (profile and report.get('app_completion_ui_observed')
                 and named and not home and not completion):
             from smartlife_type_control import run as run_type_control
             run_type_control(report, result, frame, adb)

@@ -1,0 +1,1737 @@
+{
+  "schema_version": 1,
+  "status": "FOUR_BINARY_BRIDGE_DIAGNOSTIC_REVIEW_COMPLETE_REVERSE_NOT_RUN",
+  "reviewed_at_utc": "2026-12-05T15:54:00.326053+00:00",
+  "scope": {
+    "profiles": [
+      "contact",
+      "motion",
+      "presence",
+      "leak"
+    ],
+    "other_three_profiles_reviewed_by_main": [
+      "light_rgb",
+      "cover",
+      "climate"
+    ],
+    "actual_app": "Smart Life 7.2.3",
+    "android_api": 35,
+    "guest_region": "United States of America",
+    "topology": "bridge",
+    "physical_devices_tested": false,
+    "independent_controller_substitution": false,
+    "not_a_standalone_replacement": true
+  },
+  "run": {
+    "id": "47533095696",
+    "head": "59fb741213cc42565ea07f03452f82f20f94fcfb"
+  },
+  "artifact": {
+    "id": "15940560561",
+    "zip_sha256": "0fee0c7c0c79cf6cc14b1b8297c3b125a0846c7caf8182a5ff60dbdee1e41600",
+    "zip_bytes": 144156165,
+    "zip_independently_verified": true,
+    "extracted_bytes_reported_by_main": 149780340,
+    "entries_reported_by_main": 562
+  },
+  "integrity": {
+    "batch_sha256": "1cc1e7d2ddd9c8ea440d00ffab237010e91642ef6c3ce91158a104ad8b7ac1c5",
+    "four_assigned_cases_declared_hashes_verified": 314,
+    "canonical_four_case_manifest_sha256": "bb5022a83df16fca53bcd8dc6da176025cbd81c47c8575fc51660af84ab9359a",
+    "all_seven_case_hash_verification_scope": "main reviewer; this report independently verifies only the four assigned binary cases",
+    "standalone_baseline_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a"
+  },
+  "counts": {
+    "profiles_reviewed": 4,
+    "bridge_app_pairing_completed": 4,
+    "gateway_list_observed": 4,
+    "sensor_detail_panel_entered": 0,
+    "long_window_reverse_tests_executed": 0,
+    "reviewed_reverse_pass": 0,
+    "reviewed_reverse_fail": 0,
+    "reviewed_reverse_not_tested": 4,
+    "cleanup_verified": 4
+  },
+  "profiles": [
+    {
+      "profile": "contact",
+      "topology": "bridge_single_entity_diagnostic",
+      "reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
+      "raw_app_status": "miniapp_panel_not_identified_within_90s",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "pairing": {
+        "app_completion_ui_observed": true,
+        "app_pairing_confirmed": true,
+        "completion_name": "Matter Gateway Fallback",
+        "completion_capture": "11",
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "manual_input_matched_generated": true
+      },
+      "functional": {
+        "entity_functional_file_present": false,
+        "raw_ha_control": "not_run",
+        "raw_reverse_sync": "not_run",
+        "planned_reverse_offsets_seconds": [
+          10,
+          30
+        ],
+        "actual_reverse_fixture_writes_recorded": 0,
+        "actual_reverse_captures": 0,
+        "planned_long_window_executed": false,
+        "sensor_detail_panel_entered": false,
+        "child_card_navigation_input_recorded": false,
+        "app_state_transition_pass": false
+      },
+      "visual_review": {
+        "original_png_captures_reviewed": [
+          "11",
+          "13",
+          "30"
+        ],
+        "resolution": [
+          1080,
+          2400
+        ],
+        "completion": "1 device(s) added successfully; Matter Gateway Fallback; Added successfully; Done",
+        "gateway_caption": "Gateway",
+        "online_count_text": "Online device: 0 item",
+        "child_card_caption": "Color Light",
+        "child_icon_description": "door/window magnetic contact illustration",
+        "gateway_captures": 18,
+        "first_capture": "13",
+        "last_capture": "30",
+        "observed_gateway_span_seconds": 85.65448,
+        "raw_collector_bound_seconds": 90,
+        "snapshot_span_is_not_reverse_window": true,
+        "all_gateway_xml_labels_identical": true,
+        "all_gateway_xml_unique_caption_and_geometry_checked": true,
+        "all_gateway_hierarchies_own_probe_cache_cleared_focus_stable": true,
+        "first_last_image_diff_bbox": [
+          131,
+          54,
+          963,
+          74
+        ],
+        "first_last_app_pixels_identical_excluding_status_bar_y0_to135": true,
+        "ha_states_in_gateway_snapshots": [
+          "off"
+        ],
+        "all_recorded_ha_observation_states": [
+          "off"
+        ],
+        "snapshots": [
+          {
+            "capture": "13",
+            "snapshot_at": 1796484815.6275692,
+            "seconds_since_first_gateway_snapshot": 0.0,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "460f3ac0bd10e4b616f3c8980f035554512dd8272b51756f60e30190f59fafb9",
+            "png_sha256": "1f2a4f3b77e80490355564e2ebc67d2ca4e79e414fbdcfabd13fdc101b41198b"
+          },
+          {
+            "capture": "14",
+            "snapshot_at": 1796484820.6931212,
+            "seconds_since_first_gateway_snapshot": 5.065552,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "672fbf6c70e6f938315613be628332462e26379302b9fb7c226b1b887eb3240c",
+            "png_sha256": "1f2a4f3b77e80490355564e2ebc67d2ca4e79e414fbdcfabd13fdc101b41198b"
+          },
+          {
+            "capture": "15",
+            "snapshot_at": 1796484825.6764562,
+            "seconds_since_first_gateway_snapshot": 10.048887,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "5d7ac74647d86c2843f9fb7c62171727fea09d4aa9e236998871f03da1e79d6f",
+            "png_sha256": "1f2a4f3b77e80490355564e2ebc67d2ca4e79e414fbdcfabd13fdc101b41198b"
+          },
+          {
+            "capture": "16",
+            "snapshot_at": 1796484830.754932,
+            "seconds_since_first_gateway_snapshot": 15.127363,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "0589ef4f2124bb2fb7c00d6a8cd55d1f4917ccc588064276cc82e43056783318",
+            "png_sha256": "1f2a4f3b77e80490355564e2ebc67d2ca4e79e414fbdcfabd13fdc101b41198b"
+          },
+          {
+            "capture": "17",
+            "snapshot_at": 1796484835.812901,
+            "seconds_since_first_gateway_snapshot": 20.185332,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "31b567873d381ac3698a7a4bba8cac293988bc7811662fb17747e9dcbdfac24e",
+            "png_sha256": "1f2a4f3b77e80490355564e2ebc67d2ca4e79e414fbdcfabd13fdc101b41198b"
+          },
+          {
+            "capture": "18",
+            "snapshot_at": 1796484840.8851366,
+            "seconds_since_first_gateway_snapshot": 25.257567,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "c8d6c108e1385180020ba96058a16a8d7f3f2c609f6787fab7ab376d78ab802e",
+            "png_sha256": "6c1c0831e1328d47052096788a542f71281733b1d40d6e5cdec983e6f1b393d8"
+          },
+          {
+            "capture": "19",
+            "snapshot_at": 1796484845.9509974,
+            "seconds_since_first_gateway_snapshot": 30.323428,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "914180659a7f98dabba35747283be6ffa55b53deaed9c8d1b99c9ffdddb402d9",
+            "png_sha256": "6c1c0831e1328d47052096788a542f71281733b1d40d6e5cdec983e6f1b393d8"
+          },
+          {
+            "capture": "20",
+            "snapshot_at": 1796484850.9386415,
+            "seconds_since_first_gateway_snapshot": 35.311072,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "90568512615f47fdc99ced442f74159e054024ae3dfe6be3538ef69e231ed13b",
+            "png_sha256": "6c1c0831e1328d47052096788a542f71281733b1d40d6e5cdec983e6f1b393d8"
+          },
+          {
+            "capture": "21",
+            "snapshot_at": 1796484856.0130434,
+            "seconds_since_first_gateway_snapshot": 40.385474,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "8225a2f778d28120c3e6560c26b55d980d24059e6807678221fa9a54a71e9a9c",
+            "png_sha256": "6c1c0831e1328d47052096788a542f71281733b1d40d6e5cdec983e6f1b393d8"
+          },
+          {
+            "capture": "22",
+            "snapshot_at": 1796484861.0729995,
+            "seconds_since_first_gateway_snapshot": 45.44543,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "a62c64da4ef2ced011fa0975b2c02623cf361591ae6a7a8f61187b68450cd47f",
+            "png_sha256": "6c1c0831e1328d47052096788a542f71281733b1d40d6e5cdec983e6f1b393d8"
+          },
+          {
+            "capture": "23",
+            "snapshot_at": 1796484866.124778,
+            "seconds_since_first_gateway_snapshot": 50.497209,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "b28f974d518faba31b5916b10201b4fddbe357c505216f1607b016503d3faf02",
+            "png_sha256": "6c1c0831e1328d47052096788a542f71281733b1d40d6e5cdec983e6f1b393d8"
+          },
+          {
+            "capture": "24",
+            "snapshot_at": 1796484871.1111572,
+            "seconds_since_first_gateway_snapshot": 55.483588,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "b2a14cdac880a2fa770f74389f22f04032e33946cbfcee55a2724a471c9091f1",
+            "png_sha256": "6c1c0831e1328d47052096788a542f71281733b1d40d6e5cdec983e6f1b393d8"
+          },
+          {
+            "capture": "25",
+            "snapshot_at": 1796484876.1088047,
+            "seconds_since_first_gateway_snapshot": 60.481236,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "f1dd9a9504ecee7b6e5b8edfc7aba3a8e76e3405d38b4c08736e37522ea82e4a",
+            "png_sha256": "6c1c0831e1328d47052096788a542f71281733b1d40d6e5cdec983e6f1b393d8"
+          },
+          {
+            "capture": "26",
+            "snapshot_at": 1796484881.162663,
+            "seconds_since_first_gateway_snapshot": 65.535094,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "b6bd44f91ec1d2ad5373c6c48f4fec458d40d7563c1e776b579e37debec8251e",
+            "png_sha256": "6c1c0831e1328d47052096788a542f71281733b1d40d6e5cdec983e6f1b393d8"
+          },
+          {
+            "capture": "27",
+            "snapshot_at": 1796484886.216633,
+            "seconds_since_first_gateway_snapshot": 70.589064,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "9220843aad5c41b75f7333c3626d01fd1cfd2f66fcc9e8618ed35f2e182538d3",
+            "png_sha256": "6c1c0831e1328d47052096788a542f71281733b1d40d6e5cdec983e6f1b393d8"
+          },
+          {
+            "capture": "28",
+            "snapshot_at": 1796484891.2796082,
+            "seconds_since_first_gateway_snapshot": 75.652039,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "4ee0f2a2bc1ee5b20477ea5433f785c81ac320431d62cb6cf32edd3f2d679a09",
+            "png_sha256": "6c1c0831e1328d47052096788a542f71281733b1d40d6e5cdec983e6f1b393d8"
+          },
+          {
+            "capture": "29",
+            "snapshot_at": 1796484896.2667875,
+            "seconds_since_first_gateway_snapshot": 80.639218,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "cad9151caa3e74b134ea71bf6f7a50fa9a72b77d79c66a7d2b720ce2c2b5d2e1",
+            "png_sha256": "6c1c0831e1328d47052096788a542f71281733b1d40d6e5cdec983e6f1b393d8"
+          },
+          {
+            "capture": "30",
+            "snapshot_at": 1796484901.2820487,
+            "seconds_since_first_gateway_snapshot": 85.65448,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "9878ccd63ba5bdfbd77685fef9537c8ab46f5d14423250f4807b948f85713876",
+            "png_sha256": "2aa441485ba4a0ced8be675c6340144e29cbeb96189f082514bd55193acc7418"
+          }
+        ]
+      },
+      "visible_child_card_geometry": {
+        "caption": "Color Light",
+        "caption_bounds": [
+          160,
+          882,
+          409,
+          929
+        ],
+        "caption_center": [
+          284,
+          905
+        ],
+        "caption_class": "android.widget.TextView",
+        "caption_count": 1,
+        "caption_enabled": true,
+        "caption_visible_to_user": true,
+        "caption_clickable": false,
+        "direct_parent_class": "android.view.View",
+        "direct_parent_bounds": [
+          42,
+          619,
+          525,
+          1008
+        ],
+        "parent_clickable": false,
+        "gateway_title_bounds": [
+          42,
+          370,
+          1039,
+          446
+        ],
+        "online_count_bounds": [
+          42,
+          464,
+          1039,
+          511
+        ],
+        "geometry_is_not_proof_of_navigation_success": true,
+        "identity_note": "Color Light is the actual App caption for contact/leak, not proof that the Matter child is a light. The selected profile and eventual detail-panel identity must be verified separately."
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 112,
+        "target_15540_udp_header_count": 112,
+        "kernel_dropped": 0,
+        "scope": "whole case, not reverse fixture windows; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_hashes_verified": 78,
+      "standalone_baseline_preserved": {
+        "source": "app-attempt-7c.json",
+        "source_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+        "run_id": "47529532899",
+        "outcome": "PAIRED_NO_APP_STATE_TRANSITION_OBSERVED_IN_SHORT_WINDOW",
+        "visual_finding": "Baseline HA off already shows Off with separated contacts. All four subsequent PNGs are byte-identical and still Off for HA on and off. HA on is Matter false/open, so a matching static Off frame alone is not evidence of a successful update; HA off requires Matter true/closed.",
+        "mapping_reference": {
+          "device_type": "ContactSensor",
+          "id": 21,
+          "attribute": "BooleanState.stateValue",
+          "expected_for_fixture_true": false,
+          "expected_for_fixture_false": true,
+          "meaning": "HA door on means open; Matter false means open. The contact mapping inverts the HA binary state."
+        },
+        "mapping_scope": "previous pinned native/standalone mapping; this App run did not independently read the bridge child Descriptor",
+        "overwritten_by_bridge_diagnostic": false
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/contact/smartlife-guest/report.json",
+          "sha256": "160d4ff108de95cd4627c21d81aa60e08bfff5493ff0cd6ab04f421892d7c8df",
+          "bytes": 32906
+        },
+        {
+          "artifact_path": "entity-types/contact/android-report.json",
+          "sha256": "ddd2c4089465bc026d3998474c60793033a11402645af969d6f4eb4f4c3f98d1",
+          "bytes": 8721
+        },
+        {
+          "artifact_path": "entity-types/contact/matter-final.json",
+          "sha256": "363ba022d79929ebdc3eef760a6b04e1ba3843ea4d70f0f9449b5653793cb6a6",
+          "bytes": 270
+        },
+        {
+          "artifact_path": "entity-types/contact/matter-observations.jsonl",
+          "sha256": "60ac0bba702739537ac1329ae9deb26d336fbe6980f883ca95dfb67f09762ca5",
+          "bytes": 730
+        },
+        {
+          "artifact_path": "entity-types/contact/matter-capture-status.json",
+          "sha256": "2a9d1e47146c7860f69627205763c477bf9c210e73eaa1bd1b70cf8ebc542702",
+          "bytes": 90
+        },
+        {
+          "artifact_path": "entity-types/contact/matter-udp.txt",
+          "sha256": "7eb5a55905b2b40ec47bcea35e4b89a3071d2e614885e3939d56b4d147d99232",
+          "bytes": 9336
+        },
+        {
+          "artifact_path": "entity-types/contact/matter-cleanup.json",
+          "sha256": "3f936d1ae8f00542d41c20bb1ad12cfbcb26f2ad0bb8db57582375962b0d5d0b",
+          "bytes": 393
+        },
+        {
+          "artifact_path": "entity-types/contact/guest-dns-relay.json",
+          "sha256": "eb7846d51d1250bdc0b92a1fec34f4eda265bb7d5d7b6fd5148103fd2f3e2d39",
+          "bytes": 2387
+        },
+        {
+          "artifact_path": "entity-types/contact/smartlife-guest/11.xml",
+          "sha256": "da8bde2e9232a23db7187a4ca7b9d01b4a82c8e2ad7da1bef127506e61d1a8b0",
+          "bytes": 11662
+        },
+        {
+          "artifact_path": "entity-types/contact/smartlife-guest/11.png",
+          "sha256": "a0bfa391b1f955c3b7bd05853dc120ffff4974024d52886d194a7da4d51e2aa0",
+          "bytes": 57052
+        },
+        {
+          "artifact_path": "entity-types/contact/smartlife-guest/13.xml",
+          "sha256": "460f3ac0bd10e4b616f3c8980f035554512dd8272b51756f60e30190f59fafb9",
+          "bytes": 14664
+        },
+        {
+          "artifact_path": "entity-types/contact/smartlife-guest/13.png",
+          "sha256": "1f2a4f3b77e80490355564e2ebc67d2ca4e79e414fbdcfabd13fdc101b41198b",
+          "bytes": 985019
+        },
+        {
+          "artifact_path": "entity-types/contact/smartlife-guest/30.xml",
+          "sha256": "9878ccd63ba5bdfbd77685fef9537c8ab46f5d14423250f4807b948f85713876",
+          "bytes": 14664
+        },
+        {
+          "artifact_path": "entity-types/contact/smartlife-guest/30.png",
+          "sha256": "2aa441485ba4a0ced8be675c6340144e29cbeb96189f082514bd55193acc7418",
+          "bytes": 985017
+        }
+      ]
+    },
+    {
+      "profile": "motion",
+      "topology": "bridge_single_entity_diagnostic",
+      "reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
+      "raw_app_status": "miniapp_panel_not_identified_within_90s",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "pairing": {
+        "app_completion_ui_observed": true,
+        "app_pairing_confirmed": true,
+        "completion_name": "Matter Gateway Fallback",
+        "completion_capture": "12",
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "manual_input_matched_generated": true
+      },
+      "functional": {
+        "entity_functional_file_present": false,
+        "raw_ha_control": "not_run",
+        "raw_reverse_sync": "not_run",
+        "planned_reverse_offsets_seconds": [
+          10,
+          30
+        ],
+        "actual_reverse_fixture_writes_recorded": 0,
+        "actual_reverse_captures": 0,
+        "planned_long_window_executed": false,
+        "sensor_detail_panel_entered": false,
+        "child_card_navigation_input_recorded": false,
+        "app_state_transition_pass": false
+      },
+      "visual_review": {
+        "original_png_captures_reviewed": [
+          "12",
+          "14",
+          "31"
+        ],
+        "resolution": [
+          1080,
+          2400
+        ],
+        "completion": "1 device(s) added successfully; Matter Gateway Fallback; Added successfully; Done",
+        "gateway_caption": "Gateway",
+        "online_count_text": "Online device: 0 item",
+        "child_card_caption": "Occupancy Sensor",
+        "child_icon_description": "occupancy detector illustration",
+        "gateway_captures": 18,
+        "first_capture": "14",
+        "last_capture": "31",
+        "observed_gateway_span_seconds": 85.924955,
+        "raw_collector_bound_seconds": 90,
+        "snapshot_span_is_not_reverse_window": true,
+        "all_gateway_xml_labels_identical": true,
+        "all_gateway_xml_unique_caption_and_geometry_checked": true,
+        "all_gateway_hierarchies_own_probe_cache_cleared_focus_stable": true,
+        "first_last_image_diff_bbox": [
+          131,
+          54,
+          150,
+          74
+        ],
+        "first_last_app_pixels_identical_excluding_status_bar_y0_to135": true,
+        "ha_states_in_gateway_snapshots": [
+          "off"
+        ],
+        "all_recorded_ha_observation_states": [
+          "off"
+        ],
+        "snapshots": [
+          {
+            "capture": "14",
+            "snapshot_at": 1796485027.4847236,
+            "seconds_since_first_gateway_snapshot": 0.0,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "baefdd5d5db19be1eb6e37c5a6ea4ebf72a9fa9e82017380a4394b05e6ecd722",
+            "png_sha256": "1d3a8a15ad6d207b77641c9248a5b87f6353550e38e723776547f26312bfc721"
+          },
+          {
+            "capture": "15",
+            "snapshot_at": 1796485032.473645,
+            "seconds_since_first_gateway_snapshot": 4.988921,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "a823e5197f4daf3aef0f4b13ea7e3992cf73dd65b1b3e16c314f272296665cd4",
+            "png_sha256": "1d3a8a15ad6d207b77641c9248a5b87f6353550e38e723776547f26312bfc721"
+          },
+          {
+            "capture": "16",
+            "snapshot_at": 1796485037.5028505,
+            "seconds_since_first_gateway_snapshot": 10.018127,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "6f8058d8a5ed84baff31b2b30c23faaedff6ef2332d2cae8e9e53f5a1cc39bbf",
+            "png_sha256": "1d3a8a15ad6d207b77641c9248a5b87f6353550e38e723776547f26312bfc721"
+          },
+          {
+            "capture": "17",
+            "snapshot_at": 1796485042.5502276,
+            "seconds_since_first_gateway_snapshot": 15.065504,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "9cc72f5b3a79c8718dd7466ddd6cad7892836bc7494bae46f8f38f8bb513722f",
+            "png_sha256": "1d3a8a15ad6d207b77641c9248a5b87f6353550e38e723776547f26312bfc721"
+          },
+          {
+            "capture": "18",
+            "snapshot_at": 1796485047.6122658,
+            "seconds_since_first_gateway_snapshot": 20.127542,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "ebf9aee3f9738e155ee752f7a477a6ec19f3dd8261165da7cf84b1f5c6d99fea",
+            "png_sha256": "1d3a8a15ad6d207b77641c9248a5b87f6353550e38e723776547f26312bfc721"
+          },
+          {
+            "capture": "19",
+            "snapshot_at": 1796485052.7171469,
+            "seconds_since_first_gateway_snapshot": 25.232423,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "aeadbc2be282fca66531007f2b4beeded82a29a780dbfa3ca1dda481dc39a672",
+            "png_sha256": "1d3a8a15ad6d207b77641c9248a5b87f6353550e38e723776547f26312bfc721"
+          },
+          {
+            "capture": "20",
+            "snapshot_at": 1796485057.7885547,
+            "seconds_since_first_gateway_snapshot": 30.303831,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "2690ade8a0862d7904b156f78a7e71203fd6ac92783118d645ccc3fe46ff151b",
+            "png_sha256": "1d3a8a15ad6d207b77641c9248a5b87f6353550e38e723776547f26312bfc721"
+          },
+          {
+            "capture": "21",
+            "snapshot_at": 1796485062.9001749,
+            "seconds_since_first_gateway_snapshot": 35.415451,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "6e76734fbfd055cfeefddbccb70569b9691fe522a409e24cafc2519eb6b86f67",
+            "png_sha256": "1d3a8a15ad6d207b77641c9248a5b87f6353550e38e723776547f26312bfc721"
+          },
+          {
+            "capture": "22",
+            "snapshot_at": 1796485067.955793,
+            "seconds_since_first_gateway_snapshot": 40.471069,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "064145312f15c05cf9e3a694267631eb28de2525e210eb6c24d2e215964c2e0e",
+            "png_sha256": "1d3a8a15ad6d207b77641c9248a5b87f6353550e38e723776547f26312bfc721"
+          },
+          {
+            "capture": "23",
+            "snapshot_at": 1796485073.0311916,
+            "seconds_since_first_gateway_snapshot": 45.546468,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "1bed63e5d008a761687c4e3ac9ec75d02fbd48db21f2c2cf76857e1b7ffca8fd",
+            "png_sha256": "dd7be41690a9cd52f78260afcc562cc74e497de7e84489c61e902ac451138bb8"
+          },
+          {
+            "capture": "24",
+            "snapshot_at": 1796485078.0401425,
+            "seconds_since_first_gateway_snapshot": 50.555419,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "223b4cc1895d2df49076810565912086b02166e7d7affd2ab62c70924e8c6bdc",
+            "png_sha256": "dd7be41690a9cd52f78260afcc562cc74e497de7e84489c61e902ac451138bb8"
+          },
+          {
+            "capture": "25",
+            "snapshot_at": 1796485083.1397576,
+            "seconds_since_first_gateway_snapshot": 55.655034,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "5b4018a3877b13cc497885e65440dd7061233d48d311312425e2595f7f3f03cb",
+            "png_sha256": "afc7b06c0d939fe13c70778324cb40a0b54462d7058b2ad847604b18b3691c8f"
+          },
+          {
+            "capture": "26",
+            "snapshot_at": 1796485088.2653172,
+            "seconds_since_first_gateway_snapshot": 60.780594,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "ef9bce36ca5214502b6d49b3be10ab01a48ea0dfb11c1be57998fe131439fb80",
+            "png_sha256": "afc7b06c0d939fe13c70778324cb40a0b54462d7058b2ad847604b18b3691c8f"
+          },
+          {
+            "capture": "27",
+            "snapshot_at": 1796485093.2778497,
+            "seconds_since_first_gateway_snapshot": 65.793126,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "0cd3b64c4ce662e0739ac586263eacc01b71612873bb15f80b85c51598985cb3",
+            "png_sha256": "afc7b06c0d939fe13c70778324cb40a0b54462d7058b2ad847604b18b3691c8f"
+          },
+          {
+            "capture": "28",
+            "snapshot_at": 1796485098.2816849,
+            "seconds_since_first_gateway_snapshot": 70.796961,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "ecd259fe10aabb6e801aaec3d884927adc579fa7674d1dde73c97aa9a2dc8729",
+            "png_sha256": "afc7b06c0d939fe13c70778324cb40a0b54462d7058b2ad847604b18b3691c8f"
+          },
+          {
+            "capture": "29",
+            "snapshot_at": 1796485103.2835581,
+            "seconds_since_first_gateway_snapshot": 75.798835,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "bd490d40f39728963d6b897da38feb16d3db278c3981d8ff324c21a2d48eff7e",
+            "png_sha256": "a506eb3704c18588ec00d7c30edc361478c208faac5b0a08059ef57356080613"
+          },
+          {
+            "capture": "30",
+            "snapshot_at": 1796485108.3445127,
+            "seconds_since_first_gateway_snapshot": 80.859789,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "399ffb897afd7cce06f4fbec3de99ee8a9fdd44a040fc60d87a7ae9926fde289",
+            "png_sha256": "a506eb3704c18588ec00d7c30edc361478c208faac5b0a08059ef57356080613"
+          },
+          {
+            "capture": "31",
+            "snapshot_at": 1796485113.4096782,
+            "seconds_since_first_gateway_snapshot": 85.924955,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "fd36220515f4a2fa8541745b20190ce34b25e778f55e6c929f5f37c44eb1550d",
+            "png_sha256": "a506eb3704c18588ec00d7c30edc361478c208faac5b0a08059ef57356080613"
+          }
+        ]
+      },
+      "visible_child_card_geometry": {
+        "caption": "Occupancy Sensor",
+        "caption_bounds": [
+          97,
+          882,
+          472,
+          929
+        ],
+        "caption_center": [
+          284,
+          905
+        ],
+        "caption_class": "android.widget.TextView",
+        "caption_count": 1,
+        "caption_enabled": true,
+        "caption_visible_to_user": true,
+        "caption_clickable": false,
+        "direct_parent_class": "android.view.View",
+        "direct_parent_bounds": [
+          42,
+          619,
+          525,
+          1008
+        ],
+        "parent_clickable": false,
+        "gateway_title_bounds": [
+          42,
+          370,
+          1039,
+          446
+        ],
+        "online_count_bounds": [
+          42,
+          464,
+          1039,
+          511
+        ],
+        "geometry_is_not_proof_of_navigation_success": true,
+        "identity_note": "Color Light is the actual App caption for contact/leak, not proof that the Matter child is a light. The selected profile and eventual detail-panel identity must be verified separately."
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 110,
+        "target_15540_udp_header_count": 110,
+        "kernel_dropped": 0,
+        "scope": "whole case, not reverse fixture windows; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_hashes_verified": 79,
+      "standalone_baseline_preserved": {
+        "source": "app-attempt-7c.json",
+        "source_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+        "run_id": "47529532899",
+        "outcome": "PAIRED_NO_APP_STATE_TRANSITION_OBSERVED_IN_SHORT_WINDOW",
+        "visual_finding": "Baseline HA off and all four subsequent frames show the same green Inductive status panel, with Open emphasized and Close grey. All four PNGs are byte-identical. Both HA values are observed, but no occupied/unoccupied display transition is demonstrated.",
+        "mapping_reference": {
+          "device_type": "OccupancySensor",
+          "id": 263,
+          "attribute": "OccupancySensing.occupancy.occupied",
+          "expected_for_fixture_true": true,
+          "expected_for_fixture_false": false
+        },
+        "mapping_scope": "previous pinned native/standalone mapping; this App run did not independently read the bridge child Descriptor",
+        "overwritten_by_bridge_diagnostic": false
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/motion/smartlife-guest/report.json",
+          "sha256": "712e6350c4b9004afd85fcf79cee59936e9db958fda8803f49fd02d8481a69a6",
+          "bytes": 33929
+        },
+        {
+          "artifact_path": "entity-types/motion/android-report.json",
+          "sha256": "64821ed18c9c962d2e7aae66af643cd429105ebce6e05f70d0611699cb4fc094",
+          "bytes": 8724
+        },
+        {
+          "artifact_path": "entity-types/motion/matter-final.json",
+          "sha256": "9e0ea05c67f4a5066d693d3c43a8f13233cdc14f1b30d841662c173e75e1ef6f",
+          "bytes": 271
+        },
+        {
+          "artifact_path": "entity-types/motion/matter-observations.jsonl",
+          "sha256": "9319dfa19784243f5c3f3f716e02fa16b339a8f00ca3d6a6627965c6b948fecd",
+          "bytes": 732
+        },
+        {
+          "artifact_path": "entity-types/motion/matter-capture-status.json",
+          "sha256": "6cd80077b67f3be65cf478762aba0162f62337337d45e161136fa03c2ae62f61",
+          "bytes": 90
+        },
+        {
+          "artifact_path": "entity-types/motion/matter-udp.txt",
+          "sha256": "4d89475dc895170be2849096925f1be3ed0ad7115f7d6355f6106bde16ad857c",
+          "bytes": 9169
+        },
+        {
+          "artifact_path": "entity-types/motion/matter-cleanup.json",
+          "sha256": "3f936d1ae8f00542d41c20bb1ad12cfbcb26f2ad0bb8db57582375962b0d5d0b",
+          "bytes": 393
+        },
+        {
+          "artifact_path": "entity-types/motion/guest-dns-relay.json",
+          "sha256": "a267c0fe651667daca0fa1e91f6afa9ebebc63ddbcbb32106857fa5713f4e5f9",
+          "bytes": 2291
+        },
+        {
+          "artifact_path": "entity-types/motion/smartlife-guest/12.xml",
+          "sha256": "8affb8ee8fc39659700c656c0b5366e1a6e9896e814547035e72c21dbf0d9342",
+          "bytes": 11663
+        },
+        {
+          "artifact_path": "entity-types/motion/smartlife-guest/12.png",
+          "sha256": "2f05ddfeb7be350d5e4f4242b79e79208ad7beda1eb0894188e1a3966f8968cc",
+          "bytes": 57539
+        },
+        {
+          "artifact_path": "entity-types/motion/smartlife-guest/14.xml",
+          "sha256": "baefdd5d5db19be1eb6e37c5a6ea4ebf72a9fa9e82017380a4394b05e6ecd722",
+          "bytes": 14669
+        },
+        {
+          "artifact_path": "entity-types/motion/smartlife-guest/14.png",
+          "sha256": "1d3a8a15ad6d207b77641c9248a5b87f6353550e38e723776547f26312bfc721",
+          "bytes": 989728
+        },
+        {
+          "artifact_path": "entity-types/motion/smartlife-guest/31.xml",
+          "sha256": "fd36220515f4a2fa8541745b20190ce34b25e778f55e6c929f5f37c44eb1550d",
+          "bytes": 14669
+        },
+        {
+          "artifact_path": "entity-types/motion/smartlife-guest/31.png",
+          "sha256": "a506eb3704c18588ec00d7c30edc361478c208faac5b0a08059ef57356080613",
+          "bytes": 990024
+        }
+      ]
+    },
+    {
+      "profile": "presence",
+      "topology": "bridge_single_entity_diagnostic",
+      "reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
+      "raw_app_status": "miniapp_panel_not_identified_within_90s",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "pairing": {
+        "app_completion_ui_observed": true,
+        "app_pairing_confirmed": true,
+        "completion_name": "Matter Gateway Fallback",
+        "completion_capture": "11",
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "manual_input_matched_generated": true
+      },
+      "functional": {
+        "entity_functional_file_present": false,
+        "raw_ha_control": "not_run",
+        "raw_reverse_sync": "not_run",
+        "planned_reverse_offsets_seconds": [
+          10,
+          30
+        ],
+        "actual_reverse_fixture_writes_recorded": 0,
+        "actual_reverse_captures": 0,
+        "planned_long_window_executed": false,
+        "sensor_detail_panel_entered": false,
+        "child_card_navigation_input_recorded": false,
+        "app_state_transition_pass": false
+      },
+      "visual_review": {
+        "original_png_captures_reviewed": [
+          "11",
+          "13",
+          "30"
+        ],
+        "resolution": [
+          1080,
+          2400
+        ],
+        "completion": "1 device(s) added successfully; Matter Gateway Fallback; Added successfully; Done",
+        "gateway_caption": "Gateway",
+        "online_count_text": "Online device: 0 item",
+        "child_card_caption": "Occupancy Sensor",
+        "child_icon_description": "occupancy detector illustration",
+        "gateway_captures": 18,
+        "first_capture": "13",
+        "last_capture": "30",
+        "observed_gateway_span_seconds": 85.951274,
+        "raw_collector_bound_seconds": 90,
+        "snapshot_span_is_not_reverse_window": true,
+        "all_gateway_xml_labels_identical": true,
+        "all_gateway_xml_unique_caption_and_geometry_checked": true,
+        "all_gateway_hierarchies_own_probe_cache_cleared_focus_stable": true,
+        "first_last_image_diff_bbox": [
+          131,
+          54,
+          149,
+          74
+        ],
+        "first_last_app_pixels_identical_excluding_status_bar_y0_to135": true,
+        "ha_states_in_gateway_snapshots": [
+          "off"
+        ],
+        "all_recorded_ha_observation_states": [
+          "off"
+        ],
+        "snapshots": [
+          {
+            "capture": "13",
+            "snapshot_at": 1796485236.68591,
+            "seconds_since_first_gateway_snapshot": 0.0,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "360d339ad7cf84464f32054d9f28f6b611a6aed5573bd3e26026801be6684e00",
+            "png_sha256": "ac1623ef502576702cc04ec56eb90e869eb30cc68c86cd52736c1af960dc5fc4"
+          },
+          {
+            "capture": "14",
+            "snapshot_at": 1796485241.7780752,
+            "seconds_since_first_gateway_snapshot": 5.092165,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "2b304cbfccfed600b16e61c01ba42b441098b56a4dc07508baf86afe49a552a8",
+            "png_sha256": "ac1623ef502576702cc04ec56eb90e869eb30cc68c86cd52736c1af960dc5fc4"
+          },
+          {
+            "capture": "15",
+            "snapshot_at": 1796485246.8789456,
+            "seconds_since_first_gateway_snapshot": 10.193036,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "8fd11a2475cbfa87d94da90b49ff82024238989fc5f7191ce79d9ed401cdfb88",
+            "png_sha256": "ac1623ef502576702cc04ec56eb90e869eb30cc68c86cd52736c1af960dc5fc4"
+          },
+          {
+            "capture": "16",
+            "snapshot_at": 1796485251.8894725,
+            "seconds_since_first_gateway_snapshot": 15.203562,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "fa74cd2e9dd08d8f10035e8100649219c80180bf3b25e1a46909e4c85524ecab",
+            "png_sha256": "ac1623ef502576702cc04ec56eb90e869eb30cc68c86cd52736c1af960dc5fc4"
+          },
+          {
+            "capture": "17",
+            "snapshot_at": 1796485256.88398,
+            "seconds_since_first_gateway_snapshot": 20.19807,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "394801b05fb685bf7597c73ee5351780a270a6aa5b1a0a1dcac92b6d5badde54",
+            "png_sha256": "ac1623ef502576702cc04ec56eb90e869eb30cc68c86cd52736c1af960dc5fc4"
+          },
+          {
+            "capture": "18",
+            "snapshot_at": 1796485261.890352,
+            "seconds_since_first_gateway_snapshot": 25.204442,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "5d1804494846ced2e33718b7fe4712cbbb058e98d67c98c29a35090020f72efe",
+            "png_sha256": "d4596cccec127f33efe6b5c9201e8062dd5c97487e90f4e37589f667f5fd6dee"
+          },
+          {
+            "capture": "19",
+            "snapshot_at": 1796485267.0133324,
+            "seconds_since_first_gateway_snapshot": 30.327422,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "ef1f24a34ac38b91c7aa1f349ac54381ee1171fa8269c73f582718b78ce7d2dd",
+            "png_sha256": "d4596cccec127f33efe6b5c9201e8062dd5c97487e90f4e37589f667f5fd6dee"
+          },
+          {
+            "capture": "20",
+            "snapshot_at": 1796485272.1018605,
+            "seconds_since_first_gateway_snapshot": 35.415951,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "63799578dc29be15053926b1699826d66c6ca78ea9733602c138e4530a6aa468",
+            "png_sha256": "d4596cccec127f33efe6b5c9201e8062dd5c97487e90f4e37589f667f5fd6dee"
+          },
+          {
+            "capture": "21",
+            "snapshot_at": 1796485277.1383119,
+            "seconds_since_first_gateway_snapshot": 40.452402,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "ce9a47ad0826525d350fac03af8399eff1226b1290b410d0df6e5334ad5c170a",
+            "png_sha256": "d4596cccec127f33efe6b5c9201e8062dd5c97487e90f4e37589f667f5fd6dee"
+          },
+          {
+            "capture": "22",
+            "snapshot_at": 1796485282.1358776,
+            "seconds_since_first_gateway_snapshot": 45.449968,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "4dd6c63b76267d34b40926716f1dc91e66ea438e0a0f534a71420fe5030daa6e",
+            "png_sha256": "d4596cccec127f33efe6b5c9201e8062dd5c97487e90f4e37589f667f5fd6dee"
+          },
+          {
+            "capture": "23",
+            "snapshot_at": 1796485287.2188785,
+            "seconds_since_first_gateway_snapshot": 50.532969,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "53de9ad66a7c86141d7408cdfc8d21a96c85e0b4560f0ab04943110535e91bd3",
+            "png_sha256": "d4596cccec127f33efe6b5c9201e8062dd5c97487e90f4e37589f667f5fd6dee"
+          },
+          {
+            "capture": "24",
+            "snapshot_at": 1796485292.3365016,
+            "seconds_since_first_gateway_snapshot": 55.650592,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "ed07ede506aee7933cbdaeedc737a11459ced8081fdf3c251447d6611193fa2c",
+            "png_sha256": "d4596cccec127f33efe6b5c9201e8062dd5c97487e90f4e37589f667f5fd6dee"
+          },
+          {
+            "capture": "25",
+            "snapshot_at": 1796485297.4327214,
+            "seconds_since_first_gateway_snapshot": 60.746811,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "9d51a85a6f055cdf7ff6a3d4c6312c530d6b1e587c7db8fb5a47ebb2d87ac9ca",
+            "png_sha256": "d4596cccec127f33efe6b5c9201e8062dd5c97487e90f4e37589f667f5fd6dee"
+          },
+          {
+            "capture": "26",
+            "snapshot_at": 1796485302.4813569,
+            "seconds_since_first_gateway_snapshot": 65.795447,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "b6e8d4a38947e0b770b630ade1a2e8d39e1e8c6a1c6469fb5b8a935981a4c8cb",
+            "png_sha256": "d4596cccec127f33efe6b5c9201e8062dd5c97487e90f4e37589f667f5fd6dee"
+          },
+          {
+            "capture": "27",
+            "snapshot_at": 1796485307.582569,
+            "seconds_since_first_gateway_snapshot": 70.896659,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "38925af5868a02f09696771932f0c1eaf942027920718b041883d967572992a6",
+            "png_sha256": "d4596cccec127f33efe6b5c9201e8062dd5c97487e90f4e37589f667f5fd6dee"
+          },
+          {
+            "capture": "28",
+            "snapshot_at": 1796485312.5751095,
+            "seconds_since_first_gateway_snapshot": 75.889199,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "47bcf23a303e1bf6d3940c680fa986cdc412f9de16111872c9a45cb0105e9c03",
+            "png_sha256": "d4596cccec127f33efe6b5c9201e8062dd5c97487e90f4e37589f667f5fd6dee"
+          },
+          {
+            "capture": "29",
+            "snapshot_at": 1796485317.5961926,
+            "seconds_since_first_gateway_snapshot": 80.910283,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "0adf53bfdecaf23441772a3a94b68eb8c11b071f297d24e5928e71ad9f28920b",
+            "png_sha256": "d4596cccec127f33efe6b5c9201e8062dd5c97487e90f4e37589f667f5fd6dee"
+          },
+          {
+            "capture": "30",
+            "snapshot_at": 1796485322.6371837,
+            "seconds_since_first_gateway_snapshot": 85.951274,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "f646ae29dc0539a6d7a05a849b74ce20e8879b0ee85efb97f97b9f702992d806",
+            "png_sha256": "eece10f2cdde850857f8420f46295e82678fda912da802c1d71d81af8f5c04f4"
+          }
+        ]
+      },
+      "visible_child_card_geometry": {
+        "caption": "Occupancy Sensor",
+        "caption_bounds": [
+          97,
+          882,
+          472,
+          929
+        ],
+        "caption_center": [
+          284,
+          905
+        ],
+        "caption_class": "android.widget.TextView",
+        "caption_count": 1,
+        "caption_enabled": true,
+        "caption_visible_to_user": true,
+        "caption_clickable": false,
+        "direct_parent_class": "android.view.View",
+        "direct_parent_bounds": [
+          42,
+          619,
+          525,
+          1008
+        ],
+        "parent_clickable": false,
+        "gateway_title_bounds": [
+          42,
+          370,
+          1039,
+          446
+        ],
+        "online_count_bounds": [
+          42,
+          464,
+          1039,
+          511
+        ],
+        "geometry_is_not_proof_of_navigation_success": true,
+        "identity_note": "Color Light is the actual App caption for contact/leak, not proof that the Matter child is a light. The selected profile and eventual detail-panel identity must be verified separately."
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 110,
+        "target_15540_udp_header_count": 110,
+        "kernel_dropped": 0,
+        "scope": "whole case, not reverse fixture windows; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_hashes_verified": 78,
+      "standalone_baseline_preserved": {
+        "source": "app-attempt-7c.json",
+        "source_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+        "run_id": "47529532899",
+        "outcome": "PAIRED_NO_APP_STATE_TRANSITION_OBSERVED_IN_SHORT_WINDOW",
+        "visual_finding": "Baseline HA off and all four subsequent frames show the same green Inductive status panel, with Open emphasized and Close grey. All four PNGs are byte-identical. Both HA values are observed, but no occupied/unoccupied display transition is demonstrated.",
+        "mapping_reference": {
+          "device_type": "OccupancySensor",
+          "id": 263,
+          "attribute": "OccupancySensing.occupancy.occupied",
+          "expected_for_fixture_true": true,
+          "expected_for_fixture_false": false
+        },
+        "mapping_scope": "previous pinned native/standalone mapping; this App run did not independently read the bridge child Descriptor",
+        "overwritten_by_bridge_diagnostic": false
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/presence/smartlife-guest/report.json",
+          "sha256": "e460b1f5a06ae22269eb052c38a47cf0e480eafb80453cc2460e177591cfcbc3",
+          "bytes": 32988
+        },
+        {
+          "artifact_path": "entity-types/presence/android-report.json",
+          "sha256": "aa3f58e7f1eca21c6980979b7d78130545238b58be4a32ef3b29893dcccdcb50",
+          "bytes": 8727
+        },
+        {
+          "artifact_path": "entity-types/presence/matter-final.json",
+          "sha256": "346a99c660b2544e4d1e51b9c1cf2a46a1732bb04bdcb500ddc32d5b4d9d3d97",
+          "bytes": 275
+        },
+        {
+          "artifact_path": "entity-types/presence/matter-observations.jsonl",
+          "sha256": "cb45f21f670f1ee357d653d6301a3bbff98b7e956a4edb8a3801648f3d99d49d",
+          "bytes": 744
+        },
+        {
+          "artifact_path": "entity-types/presence/matter-capture-status.json",
+          "sha256": "6cd80077b67f3be65cf478762aba0162f62337337d45e161136fa03c2ae62f61",
+          "bytes": 90
+        },
+        {
+          "artifact_path": "entity-types/presence/matter-udp.txt",
+          "sha256": "dede94b84e3355992a751f300f78a07682dc2cbb33b0ec906bc26539df094789",
+          "bytes": 9169
+        },
+        {
+          "artifact_path": "entity-types/presence/matter-cleanup.json",
+          "sha256": "3f936d1ae8f00542d41c20bb1ad12cfbcb26f2ad0bb8db57582375962b0d5d0b",
+          "bytes": 393
+        },
+        {
+          "artifact_path": "entity-types/presence/guest-dns-relay.json",
+          "sha256": "5e49552d76578d1cf30939170a110fd5998a7474fa92cbfd24c9ef5b44cb1c9d",
+          "bytes": 2291
+        },
+        {
+          "artifact_path": "entity-types/presence/smartlife-guest/11.xml",
+          "sha256": "15437c554fe0d0e5cfa83a7a3075063b931626be189983d49d8dad0850b3c197",
+          "bytes": 11663
+        },
+        {
+          "artifact_path": "entity-types/presence/smartlife-guest/11.png",
+          "sha256": "884fa335ca3d3b13b077ad75bedc0d090a75a377d792948c563228e39d45c834",
+          "bytes": 57864
+        },
+        {
+          "artifact_path": "entity-types/presence/smartlife-guest/13.xml",
+          "sha256": "360d339ad7cf84464f32054d9f28f6b611a6aed5573bd3e26026801be6684e00",
+          "bytes": 14669
+        },
+        {
+          "artifact_path": "entity-types/presence/smartlife-guest/13.png",
+          "sha256": "ac1623ef502576702cc04ec56eb90e869eb30cc68c86cd52736c1af960dc5fc4",
+          "bytes": 989825
+        },
+        {
+          "artifact_path": "entity-types/presence/smartlife-guest/30.xml",
+          "sha256": "f646ae29dc0539a6d7a05a849b74ce20e8879b0ee85efb97f97b9f702992d806",
+          "bytes": 14669
+        },
+        {
+          "artifact_path": "entity-types/presence/smartlife-guest/30.png",
+          "sha256": "eece10f2cdde850857f8420f46295e82678fda912da802c1d71d81af8f5c04f4",
+          "bytes": 989894
+        }
+      ]
+    },
+    {
+      "profile": "leak",
+      "topology": "bridge_single_entity_diagnostic",
+      "reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
+      "raw_app_status": "miniapp_panel_not_identified_within_90s",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "pairing": {
+        "app_completion_ui_observed": true,
+        "app_pairing_confirmed": true,
+        "completion_name": "Matter Gateway Fallback",
+        "completion_capture": "12",
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "manual_input_matched_generated": true
+      },
+      "functional": {
+        "entity_functional_file_present": false,
+        "raw_ha_control": "not_run",
+        "raw_reverse_sync": "not_run",
+        "planned_reverse_offsets_seconds": [
+          10,
+          30
+        ],
+        "actual_reverse_fixture_writes_recorded": 0,
+        "actual_reverse_captures": 0,
+        "planned_long_window_executed": false,
+        "sensor_detail_panel_entered": false,
+        "child_card_navigation_input_recorded": false,
+        "app_state_transition_pass": false
+      },
+      "visual_review": {
+        "original_png_captures_reviewed": [
+          "12",
+          "14",
+          "31"
+        ],
+        "resolution": [
+          1080,
+          2400
+        ],
+        "completion": "1 device(s) added successfully; Matter Gateway Fallback; Added successfully; Done",
+        "gateway_caption": "Gateway",
+        "online_count_text": "Online device: 0 item",
+        "child_card_caption": "Color Light",
+        "child_icon_description": "door/window magnetic contact illustration",
+        "gateway_captures": 18,
+        "first_capture": "14",
+        "last_capture": "31",
+        "observed_gateway_span_seconds": 85.211014,
+        "raw_collector_bound_seconds": 90,
+        "snapshot_span_is_not_reverse_window": true,
+        "all_gateway_xml_labels_identical": true,
+        "all_gateway_xml_unique_caption_and_geometry_checked": true,
+        "all_gateway_hierarchies_own_probe_cache_cleared_focus_stable": true,
+        "first_last_image_diff_bbox": [
+          130,
+          54,
+          150,
+          74
+        ],
+        "first_last_app_pixels_identical_excluding_status_bar_y0_to135": true,
+        "ha_states_in_gateway_snapshots": [
+          "off"
+        ],
+        "all_recorded_ha_observation_states": [
+          "off"
+        ],
+        "snapshots": [
+          {
+            "capture": "14",
+            "snapshot_at": 1796485448.3977249,
+            "seconds_since_first_gateway_snapshot": 0.0,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "33c880039b6fb8a1606b9d43d14f813f789add03b39d974feb5d9c3be92431f9",
+            "png_sha256": "624298209cae8c8ed7a56e4a16654559a3499af065fbc2472808195ca77f5b2e"
+          },
+          {
+            "capture": "15",
+            "snapshot_at": 1796485453.468574,
+            "seconds_since_first_gateway_snapshot": 5.070849,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "a143d15acba20fb94046431413abc33d30fed2f3289fce44b2ea8cebd084ea8e",
+            "png_sha256": "624298209cae8c8ed7a56e4a16654559a3499af065fbc2472808195ca77f5b2e"
+          },
+          {
+            "capture": "16",
+            "snapshot_at": 1796485458.445011,
+            "seconds_since_first_gateway_snapshot": 10.047286,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "9d66d0f0012b9af66fad216d3e096610c493c22c2b508c745ac36fce0a9ff2cf",
+            "png_sha256": "624298209cae8c8ed7a56e4a16654559a3499af065fbc2472808195ca77f5b2e"
+          },
+          {
+            "capture": "17",
+            "snapshot_at": 1796485463.4635909,
+            "seconds_since_first_gateway_snapshot": 15.065866,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "c6c25e56b794d54edb9e6578010e8954b7a73dce84c134c5956565c61c45fc8c",
+            "png_sha256": "b75039b97fdeee76603aa4b0793e1dee400bb628e3a0a3cbb2e24c584e070263"
+          },
+          {
+            "capture": "18",
+            "snapshot_at": 1796485468.4524405,
+            "seconds_since_first_gateway_snapshot": 20.054716,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "20365d36b55717b90ebbf9de6678dd39507014b3b0d1fd68f50e7eb2ecdcc986",
+            "png_sha256": "b75039b97fdeee76603aa4b0793e1dee400bb628e3a0a3cbb2e24c584e070263"
+          },
+          {
+            "capture": "19",
+            "snapshot_at": 1796485473.4231493,
+            "seconds_since_first_gateway_snapshot": 25.025424,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "a4136de19f1168bbc78488596c2197674d671c70ace2ada5c35a93f24e4dd36e",
+            "png_sha256": "b75039b97fdeee76603aa4b0793e1dee400bb628e3a0a3cbb2e24c584e070263"
+          },
+          {
+            "capture": "20",
+            "snapshot_at": 1796485478.4665036,
+            "seconds_since_first_gateway_snapshot": 30.068779,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "f675c86e987aa5cd034b5ff478bf93c86475cb3209db43456ea6b25cd188402f",
+            "png_sha256": "b75039b97fdeee76603aa4b0793e1dee400bb628e3a0a3cbb2e24c584e070263"
+          },
+          {
+            "capture": "21",
+            "snapshot_at": 1796485483.4499803,
+            "seconds_since_first_gateway_snapshot": 35.052255,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "eb84b6ce95fce5d63be49890aad060c8e2fbe666616a249016e0d0c3cc32170b",
+            "png_sha256": "b75039b97fdeee76603aa4b0793e1dee400bb628e3a0a3cbb2e24c584e070263"
+          },
+          {
+            "capture": "22",
+            "snapshot_at": 1796485488.417845,
+            "seconds_since_first_gateway_snapshot": 40.02012,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "dc042c3f3bf67d5e84a68f09d59ce906e786f1b7fb765a2c7aec12071aac18a2",
+            "png_sha256": "b75039b97fdeee76603aa4b0793e1dee400bb628e3a0a3cbb2e24c584e070263"
+          },
+          {
+            "capture": "23",
+            "snapshot_at": 1796485493.4760714,
+            "seconds_since_first_gateway_snapshot": 45.078346,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "5f06fc6cb9436ed8ced9ac161235dcb56cce01405f42286aa23b97915be7ee8d",
+            "png_sha256": "624298209cae8c8ed7a56e4a16654559a3499af065fbc2472808195ca77f5b2e"
+          },
+          {
+            "capture": "24",
+            "snapshot_at": 1796485498.434405,
+            "seconds_since_first_gateway_snapshot": 50.03668,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "06ff5d38aac14ecd7095f7dfbe50767d13ea425ac3079b901629e6846f639d5c",
+            "png_sha256": "624298209cae8c8ed7a56e4a16654559a3499af065fbc2472808195ca77f5b2e"
+          },
+          {
+            "capture": "25",
+            "snapshot_at": 1796485503.4836955,
+            "seconds_since_first_gateway_snapshot": 55.085971,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "794c24b6dcaac92e83e3a6af616c3e5ca50c86d9a86a0131c8336be22000a89f",
+            "png_sha256": "f6ab626bb4d3e95c202477d2ae23a5123fb843c768d50f712cb7743b78bd6579"
+          },
+          {
+            "capture": "26",
+            "snapshot_at": 1796485508.4858336,
+            "seconds_since_first_gateway_snapshot": 60.088109,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "d8d8c592a8e8bebb4614f30fa45c671eb7247dc795ade5a9da35a3c0a5669943",
+            "png_sha256": "f6ab626bb4d3e95c202477d2ae23a5123fb843c768d50f712cb7743b78bd6579"
+          },
+          {
+            "capture": "27",
+            "snapshot_at": 1796485513.4507728,
+            "seconds_since_first_gateway_snapshot": 65.053048,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "0c5b83d3a583433d14dfe60820053e9e195876df54c7352f2d6178b89bc7eb9b",
+            "png_sha256": "f6ab626bb4d3e95c202477d2ae23a5123fb843c768d50f712cb7743b78bd6579"
+          },
+          {
+            "capture": "28",
+            "snapshot_at": 1796485518.4902701,
+            "seconds_since_first_gateway_snapshot": 70.092545,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "2a457cbcc10f7e526cd80fc1c71dfac12b3280725bc1f5733ca85da53b16242e",
+            "png_sha256": "f6ab626bb4d3e95c202477d2ae23a5123fb843c768d50f712cb7743b78bd6579"
+          },
+          {
+            "capture": "29",
+            "snapshot_at": 1796485523.5177011,
+            "seconds_since_first_gateway_snapshot": 75.119976,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "5dafad93ef3f4a0ad878350df4ac50a64661e47f482d68ed6d9b697e36500f3c",
+            "png_sha256": "f6ab626bb4d3e95c202477d2ae23a5123fb843c768d50f712cb7743b78bd6579"
+          },
+          {
+            "capture": "30",
+            "snapshot_at": 1796485528.585332,
+            "seconds_since_first_gateway_snapshot": 80.187607,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "d9e157d823e891cd41cca4351f215e5ab04a247ba2846f868217432300d94d99",
+            "png_sha256": "f6ab626bb4d3e95c202477d2ae23a5123fb843c768d50f712cb7743b78bd6579"
+          },
+          {
+            "capture": "31",
+            "snapshot_at": 1796485533.6087387,
+            "seconds_since_first_gateway_snapshot": 85.211014,
+            "ha_state": "off",
+            "fabric_count": 1,
+            "commissioned": true,
+            "action": "observe_miniapp_loading_only",
+            "xml_sha256": "95a9796a05ea71c0f13fe5f329fba6e552b7cbf63ad346fd427783105a8c398f",
+            "png_sha256": "f6ab626bb4d3e95c202477d2ae23a5123fb843c768d50f712cb7743b78bd6579"
+          }
+        ]
+      },
+      "visible_child_card_geometry": {
+        "caption": "Color Light",
+        "caption_bounds": [
+          160,
+          882,
+          409,
+          929
+        ],
+        "caption_center": [
+          284,
+          905
+        ],
+        "caption_class": "android.widget.TextView",
+        "caption_count": 1,
+        "caption_enabled": true,
+        "caption_visible_to_user": true,
+        "caption_clickable": false,
+        "direct_parent_class": "android.view.View",
+        "direct_parent_bounds": [
+          42,
+          619,
+          525,
+          1008
+        ],
+        "parent_clickable": false,
+        "gateway_title_bounds": [
+          42,
+          370,
+          1039,
+          446
+        ],
+        "online_count_bounds": [
+          42,
+          464,
+          1039,
+          511
+        ],
+        "geometry_is_not_proof_of_navigation_success": true,
+        "identity_note": "Color Light is the actual App caption for contact/leak, not proof that the Matter child is a light. The selected profile and eventual detail-panel identity must be verified separately."
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 110,
+        "target_15540_udp_header_count": 110,
+        "kernel_dropped": 0,
+        "scope": "whole case, not reverse fixture windows; encrypted contents not decoded"
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "declared_case_hashes_verified": 79,
+      "standalone_baseline_preserved": {
+        "source": "app-attempt-7c.json",
+        "source_sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+        "run_id": "47529532899",
+        "outcome": "PAIRED_NO_APP_STATE_TRANSITION_OBSERVED_IN_SHORT_WINDOW",
+        "visual_finding": "Baseline HA off already shows On with adjacent contacts. HA on and subsequent HA off both still show On. The two PNG hashes differ only in the Android status bar; the entire App panel is pixel-identical. The first On observation is not a demonstrated transition and the second Off value is not reflected as a new state.",
+        "mapping_reference": {
+          "device_type": "ContactSensor",
+          "id": 21,
+          "attribute": "BooleanState.stateValue",
+          "expected_for_fixture_true": true,
+          "expected_for_fixture_false": false,
+          "meaning": "HA moisture on means wet; this mapping is not inverted and is not WaterLeakDetector."
+        },
+        "mapping_scope": "previous pinned native/standalone mapping; this App run did not independently read the bridge child Descriptor",
+        "overwritten_by_bridge_diagnostic": false
+      },
+      "source_evidence": [
+        {
+          "artifact_path": "entity-types/leak/smartlife-guest/report.json",
+          "sha256": "831bf1ccfa7c4ce8abdb1badc449256728cc16559e0c9ff5c67146b88aff7c27",
+          "bytes": 33836
+        },
+        {
+          "artifact_path": "entity-types/leak/android-report.json",
+          "sha256": "afad675e43b563c87b867fb8d038e7f595bce1aa17f54c4238fba802c54c48a6",
+          "bytes": 8724
+        },
+        {
+          "artifact_path": "entity-types/leak/matter-final.json",
+          "sha256": "3e585d73d0a0a799b870983279ffcdf66a7bf3aea09dbd5f4cd875c0f7b82681",
+          "bytes": 271
+        },
+        {
+          "artifact_path": "entity-types/leak/matter-observations.jsonl",
+          "sha256": "9b888542f319e944f569affd7c80d7cbda221a9513d5c49bbc1a081f36357b13",
+          "bytes": 734
+        },
+        {
+          "artifact_path": "entity-types/leak/matter-capture-status.json",
+          "sha256": "6cd80077b67f3be65cf478762aba0162f62337337d45e161136fa03c2ae62f61",
+          "bytes": 90
+        },
+        {
+          "artifact_path": "entity-types/leak/matter-udp.txt",
+          "sha256": "05111feed35c07ed405f842cb6ccd0be1f0b416a473911d1e1f49a114d87c9dd",
+          "bytes": 9169
+        },
+        {
+          "artifact_path": "entity-types/leak/matter-cleanup.json",
+          "sha256": "3f936d1ae8f00542d41c20bb1ad12cfbcb26f2ad0bb8db57582375962b0d5d0b",
+          "bytes": 393
+        },
+        {
+          "artifact_path": "entity-types/leak/guest-dns-relay.json",
+          "sha256": "135417f67e8ecda37f3a001fd79e3aae9acedecf8933f9e7dfde9454f47b68e4",
+          "bytes": 2288
+        },
+        {
+          "artifact_path": "entity-types/leak/smartlife-guest/12.xml",
+          "sha256": "92455f94971f3736ea91158d3eb82d0dd7ae279d01f5e6d954a1f41d89cf759a",
+          "bytes": 11663
+        },
+        {
+          "artifact_path": "entity-types/leak/smartlife-guest/12.png",
+          "sha256": "782722ac40b1c05cd49218b11cd9774976ad25477ebadcc9085b67dcaae4c61b",
+          "bytes": 57403
+        },
+        {
+          "artifact_path": "entity-types/leak/smartlife-guest/14.xml",
+          "sha256": "33c880039b6fb8a1606b9d43d14f813f789add03b39d974feb5d9c3be92431f9",
+          "bytes": 14665
+        },
+        {
+          "artifact_path": "entity-types/leak/smartlife-guest/14.png",
+          "sha256": "624298209cae8c8ed7a56e4a16654559a3499af065fbc2472808195ca77f5b2e",
+          "bytes": 985002
+        },
+        {
+          "artifact_path": "entity-types/leak/smartlife-guest/31.xml",
+          "sha256": "95a9796a05ea71c0f13fe5f329fba6e552b7cbf63ad346fd427783105a8c398f",
+          "bytes": 14665
+        },
+        {
+          "artifact_path": "entity-types/leak/smartlife-guest/31.png",
+          "sha256": "f6ab626bb4d3e95c202477d2ae23a5123fb843c768d50f712cb7743b78bd6579",
+          "bytes": 985024
+        }
+      ]
+    }
+  ],
+  "interpretation": [
+    "四者均完成Matter Gateway Fallback配對，最後fabric1/commissionedtrue；這只能證明bridge加入App，不能視為子裝置面板／功能完成。",
+    "已載入Gateway清單，並非單純空白loading畫面。四者在18次清單觀察、約85–86秒間都HAoff，沒有送出子卡片導航或進入functional collector。",
+    "原本計畫的10／30秒HA反向測試根本未跑；不能把這輪稱為較長窗口仍不同步，也不能據此推論訂閱或網路根因。",
+    "Online device: 0 item與可見卡片同時存在是原樣觀測，不足以判定Matter端點不存在或斷線。contact/leak顯示Color Light但圖示是門窗磁，文字不能替代Descriptor身份。",
+    "此為獨立bridge拓撲診斷；7c standalone配對與原短窗結果、contact極性及leak映射均保留，不因本輪未進面板而覆蓋原能力。"
+  ],
+  "bounded_collector_recommendation": {
+    "scope": "future authorized bridge-only visible navigation; not performed by this review",
+    "guard": [
+      "Current case explicitly uses single-entity bridge and App completion is already confirmed.",
+      "Current foreground/root is com.tuya.smartlife; fresh hierarchy and screenshot match Gateway plus Online device count and exactly one reviewed child card.",
+      "Require a profile-specific observed caption with the measured direct-parent card geometry; never use the top-right card ellipsis.",
+      "At most one visible card-caption navigation, then collect new screenshot/XML and revalidate child-panel identity before any function test.",
+      "Keep Color Light alias separate from actual contact/leak profile identity, and stop on unknown dialog or panel."
+    ],
+    "effect_on_this_result": "None: all four reverse tests remain NOT_TESTED."
+  },
+  "unchanged": {
+    "native_result_files": 30,
+    "standalone_matrix": true,
+    "entity_results_document": true,
+    "raw_ci_acceptance": true
+  },
+  "limitations": [
+    "No new CI, services, App inputs or HA writes were run by this reviewer.",
+    "No subscription request or encrypted Matter payload was decoded.",
+    "Topology and planned observation-window changes were combined; no isolated root-cause claim.",
+    "No private credentials, QR payloads, setup codes, raw private logs or absolute runtime paths are included; images remain original artifact-only references."
+  ]
+}

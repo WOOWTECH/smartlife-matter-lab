@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "status": "BRIDGE_THREE_PAIRED_CHILD_CONTROLS_NOT_TESTED",
+  "run": {
+    "id": 47533095696,
+    "head": "59fb741213cc42565ea07f03452f82f20f94fcfb"
+  },
+  "artifact": {
+    "id": 15940560561,
+    "sha256": "0fee0c7c0c79cf6cc14b1b8297c3b125a0846c7caf8182a5ff60dbdee1e41600",
+    "bytes": 144156165
+  },
+  "all_seven_case_file_hashes_verified": 550,
+  "all_seven_cleanup_verified": 7,
+  "profiles": [
+    {
+      "profile": "light_rgb",
+      "topology": "bridge",
+      "reviewed_status": "PAIRED_GATEWAY_ONLY_COLLECTOR_NAVIGATION_UNFINISHED",
+      "app_pairing_confirmed": true,
+      "completion_capture": "12",
+      "gateway_parent_name": "Matter Gateway Fallback",
+      "raw_status": "miniapp_panel_not_identified_within_90s",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "manual_code_matched_generated": true,
+      "independent_controller_used": false,
+      "gateway_observations_count": 18,
+      "directly_reviewed_final_gateway_png": "31",
+      "final_gateway_labels": [
+        "Home",
+        "Gateway",
+        "Online device: 0 item",
+        "cw7kinnselbesfp9"
+      ],
+      "functional_file_present": false,
+      "app_functional_commands": 0,
+      "ha_reverse_service_writes": 0,
+      "reverse_10_30_seconds": "NOT_TESTED_NO_CHILD_PANEL_ENTERED",
+      "final_before_cleanup": {
+        "at": 1796484266.203035,
+        "fabric_count": 1,
+        "commissioned": true,
+        "ha_state": "off",
+        "entity_id": "light.lab_rgb",
+        "ha_attributes": {
+          "supported_color_modes": [
+            "hs"
+          ],
+          "color_mode": null,
+          "brightness": null,
+          "hs_color": null,
+          "rgb_color": null,
+          "xy_color": null,
+          "supported_features": 0
+        }
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "relay_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 113,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_case_hashes_verified": 80,
+      "source_sha256": {
+        "smartlife-guest/report.json": "be46315d50dec95100af5d51dab9070fdc967eb592128c7156883f19f4be8c4f",
+        "android-report.json": "702f1f7c1f98ced9e39b2fd3eeecc8f13c1600816f29fd224c5a4d77d8ca7d8f",
+        "matter-final.json": "1436a04ca13db13e834c05c11b9cc92e84af3c7ff9c95520abd26ca080d37286",
+        "matter-cleanup.json": "3f936d1ae8f00542d41c20bb1ad12cfbcb26f2ad0bb8db57582375962b0d5d0b",
+        "guest-dns-relay.json": "8f715a48e2b7d9cf70b0c294fb5b19122b7d4265c2dfb7bd087444452ec9eba6",
+        "matter-capture-status.json": "3ace0a309db93d9fa00adb12ccc0bf77035413b61fce854ed0184ca5169dc858",
+        "smartlife-guest/31.xml": "19d5f8bcc7c795bd0e8ee4b73f8d6d7104dfc69d89779db9a677b5704e16045f",
+        "smartlife-guest/31.png": "a8fc8a2457b72994af360fc4d59857868e1bd78da010b0402e03c8bc54571d85"
+      }
+    },
+    {
+      "profile": "cover",
+      "topology": "bridge",
+      "reviewed_status": "PAIRED_GATEWAY_ONLY_COLLECTOR_NAVIGATION_UNFINISHED",
+      "app_pairing_confirmed": true,
+      "completion_capture": "11",
+      "gateway_parent_name": "Matter Gateway Fallback",
+      "raw_status": "miniapp_panel_not_identified_within_90s",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "manual_code_matched_generated": true,
+      "independent_controller_used": false,
+      "gateway_observations_count": 18,
+      "directly_reviewed_final_gateway_png": "30",
+      "final_gateway_labels": [
+        "Home",
+        "Gateway",
+        "Online device: 0 item",
+        "Wi-Fi Window Covering Motor"
+      ],
+      "functional_file_present": false,
+      "app_functional_commands": 0,
+      "ha_reverse_service_writes": 0,
+      "reverse_10_30_seconds": "NOT_TESTED_NO_CHILD_PANEL_ENTERED",
+      "final_before_cleanup": {
+        "at": 1796484482.2489357,
+        "fabric_count": 1,
+        "commissioned": true,
+        "ha_state": "closed",
+        "entity_id": "cover.lab_curtain",
+        "ha_attributes": {
+          "is_closed": true,
+          "current_position": 0,
+          "current_tilt_position": 0,
+          "device_class": "curtain",
+          "supported_features": 255
+        }
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "relay_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 109,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_case_hashes_verified": 78,
+      "source_sha256": {
+        "smartlife-guest/report.json": "abd2dfdaeb8395415f5dc4a797add832eefca9e366b92de4289ccf573f4078ab",
+        "android-report.json": "1913bb310359fc1e95c1684a9d54dd024cf1fb3170f15a3d7dbaf6e312c47e54",
+        "matter-final.json": "706de90ea52b4de04b4237dc679b1c5b6fa067c7c52251af772f1e8df783b5c1",
+        "matter-cleanup.json": "3f936d1ae8f00542d41c20bb1ad12cfbcb26f2ad0bb8db57582375962b0d5d0b",
+        "guest-dns-relay.json": "e145c236f26c0850fd51dfd7227dabe78c8187e4f93bb5166d981ca7e10614c6",
+        "matter-capture-status.json": "8f179d4bd1f95c2a78a66be95bb54d486ab84a76c8b487154ada6c9cff32e12e",
+        "smartlife-guest/30.xml": "2616f71777685642f318e373bf5587eefce672babd39d64728f93b27f9a0525c",
+        "smartlife-guest/30.png": "29fe2fcee374217cd78459420208720b91874faf9c44384cb259c69dce79245f"
+      }
+    },
+    {
+      "profile": "climate",
+      "topology": "bridge",
+      "reviewed_status": "PAIRED_GATEWAY_ONLY_COLLECTOR_NAVIGATION_UNFINISHED",
+      "app_pairing_confirmed": true,
+      "completion_capture": "11",
+      "gateway_parent_name": "Matter Gateway Fallback",
+      "raw_status": "miniapp_panel_not_identified_within_90s",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "manual_code_matched_generated": true,
+      "independent_controller_used": false,
+      "gateway_observations_count": 18,
+      "directly_reviewed_final_gateway_png": "30",
+      "final_gateway_labels": [
+        "Home",
+        "Gateway",
+        "Online device: 0 item",
+        "mts150"
+      ],
+      "functional_file_present": false,
+      "app_functional_commands": 0,
+      "ha_reverse_service_writes": 0,
+      "reverse_10_30_seconds": "NOT_TESTED_NO_CHILD_PANEL_ENTERED",
+      "final_before_cleanup": {
+        "at": 1796484694.0122318,
+        "fabric_count": 1,
+        "commissioned": true,
+        "ha_state": "off",
+        "entity_id": "climate.lab_thermostat",
+        "ha_attributes": {
+          "hvac_modes": [
+            "off",
+            "heat",
+            "cool",
+            "heat_cool"
+          ],
+          "min_temp": 7,
+          "max_temp": 35,
+          "current_temperature": 21.5,
+          "temperature": 22,
+          "target_temp_high": 25,
+          "target_temp_low": 19,
+          "current_humidity": 40,
+          "hvac_action": "off",
+          "supported_features": 387
+        }
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "relay_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 112,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_case_hashes_verified": 78,
+      "source_sha256": {
+        "smartlife-guest/report.json": "0ca52bbc00753127781b6082429a2e8daac0701e6c11da6b943b3dc0e1c0325c",
+        "android-report.json": "f07bca9f8d284b6f6049401571d7d592630354d9290c8701c624794eea6c66b5",
+        "matter-final.json": "bd846d36ae244421afa24c6bad2a1ebab1895a1470b14b126b087ea74141da2a",
+        "matter-cleanup.json": "3f936d1ae8f00542d41c20bb1ad12cfbcb26f2ad0bb8db57582375962b0d5d0b",
+        "guest-dns-relay.json": "d0a4b213618986b74131ab3e6e5f398ad318b8e460a2bd07b1a38b4ade0579f7",
+        "matter-capture-status.json": "2a9d1e47146c7860f69627205763c477bf9c210e73eaa1bd1b70cf8ebc542702",
+        "smartlife-guest/30.xml": "c94ab9818fce562b56cdcc2ccc56c781ead7a0290bf525bb1a74a2700b9a6f1d",
+        "smartlife-guest/30.png": "5213208ef1569ef20ed0eec6e82996026d6632cd123777e4a27a58ae3ef44c84"
+      }
+    }
+  ],
+  "interpretation": [
+    "RGB, cover and climate completed actual App bridge pairing, unlike their previous standalone Error3062. This establishes a topology-dependent pairing difference in this lab, not the root cause.",
+    "The UI is a Gateway list with one visible child card and Online device:0 item. The original collector did not open that card. No actuator or reverse functional test ran.",
+    "Online0 is an App label; the visible card and retained fabric alone do not prove child reachability or type-specific functionality.",
+    "The unchanged default VID/PID and same fixture were retained. No physical HAOS hardware, personal account, vendor login or independent commissioner substitution.",
+    "The four binary profiles are reviewed separately in app-bridge-binary.json. Original standalone results and red CI remain unchanged."
+  ]
+}
