@@ -152,8 +152,10 @@ def start():
     bridge = until(ready)
     code = bridge['commissioning']['manualPairingCode']
     print('::add-mask::' + code)
+    qr = bridge['commissioning']['qrPairingCode']
+    print('::add-mask::' + qr)
     private = ROOT / 'pairing.json'
-    private.write_text(json.dumps({'bridge_id': bridge_id, 'manual_code': code}))
+    private.write_text(json.dumps({'bridge_id': bridge_id, 'manual_code': code, 'qr_code': qr}))
     private.chmod(0o600)
     report = {'status': 'ready', 'ha_core': '2026.9.1', 'hub': 'RiDDiX 2.1.0',
               'entity': 'light.matter_lab', 'entity_state': 'off', 'device_count': 1,
@@ -191,6 +193,13 @@ def observe():
             except Exception as exc:
                 file.write(json.dumps({'error_type': type(exc).__name__}) + '\n')
             time.sleep(1)
+
+
+def verify():
+    value = snapshot()
+    if value.get('bridge_status') != 'running':
+        raise RuntimeError('Pre-boot Matter node is no longer running')
+    print(json.dumps(value))
 
 
 def stop():
@@ -234,4 +243,4 @@ def stop():
 
 
 if __name__ == '__main__':
-    {'prepare': prepare, 'start': start, 'observe': observe, 'stop': stop}[sys.argv[1]]()
+    {'prepare': prepare, 'start': start, 'verify': verify, 'observe': observe, 'stop': stop}[sys.argv[1]]()

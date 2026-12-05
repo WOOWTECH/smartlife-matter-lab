@@ -5,6 +5,7 @@ hidden activity launches, fabricated pairing results, or app-data extraction.
 """
 from pathlib import Path
 import json
+import os
 import re
 import subprocess
 import time
@@ -21,7 +22,7 @@ def adb(*args, check=True, binary=False):
     return result.stdout
 
 
-def capture(index, secret_values=()):
+def capture(index, secret_values=(), screenshot=True):
     name = f'{index:02d}'
     adb('shell', 'uiautomator', 'dump', '/sdcard/guest-window.xml')
     xml = adb('shell', 'cat', '/sdcard/guest-window.xml')
@@ -31,11 +32,11 @@ def capture(index, secret_values=()):
         for key in ('text', 'content-desc'):
             value = node.get(key, '')
             if value and (('EditText' in node.get('class', '') and key == 'text') or
-                          any(secret and secret in re.sub(r'\D', '', value) for secret in secret_values)):
+                          any(secret and (secret in value or secret in re.sub(r'\D', '', value)) for secret in secret_values)):
                 node.set(key, '[redacted input]')
                 sensitive = True
     (OUT / (name + '.xml')).write_text(ET.tostring(root, encoding='unicode'))
-    if not sensitive:
+    if not sensitive and screenshot:
         (OUT / (name + '.png')).write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
     labels = list(dict.fromkeys(
         n.get('text') or n.get('content-desc') for n in root.iter('node')
@@ -75,6 +76,11 @@ def run():
     scan_requested = False
     pairing_path = Path('runtime/matter/pairing.json')
     setup_code = json.loads(pairing_path.read_text())['manual_code'] if pairing_path.exists() else None
+    qr_mode = os.environ.get('SMARTLIFE_PAIRING_METHOD') == 'qr'
+    secrets = [setup_code] if setup_code else []
+    if qr_mode and pairing_path.exists():
+        secrets.append(json.loads(pairing_path.read_text())['qr_code'])
+    report['pairing_method'] = 'real_camera_qr' if qr_mode else 'manual_code'
     if setup_code and not re.fullmatch(r'\d{11}|\d{21}', setup_code):
         raise ValueError('Unexpected generated Matter setup-code format')
     code_submitted = False
@@ -83,18 +89,24 @@ def run():
     previous = None
     try:
         for index in range(40 if setup_code else 20):
-            root, labels = capture(index, [setup_code] if setup_code else [])
+            # Camera preview contains a real pairing credential, so no screenshots
+            # are retained after entering Scan in QR mode (including overlays).
+            root, labels = capture(index, secrets, screenshot=not (qr_mode and scan_requested))
             packages = sorted({n.get('package') for n in root.iter('node') if n.get('package')})
             step = {'capture': f'{index:02d}', 'labels': labels, 'packages': packages}
             report['steps'].append(step)
             if 'com.tuya.smartlife' in packages:
                 report['app_ui_observed'] = True
             folded = {s.casefold() for s in labels}
+            if qr_mode and scan_requested and not code_submitted and any('Searching for devices' in label for label in labels):
+                code_submitted = True
+                report['qr_scan_search_observed'] = True
+                report['matter_pairing'] = 'real_camera_qr_search_observed_not_confirmed'
             if guest_requested and ('add device' in folded or 'no devices' in folded or {'home', 'smart', 'me'}.issubset(folded)):
                 report['guest_home_observed'] = True
             if any('HMS Core' in label for label in labels):
                 report['hms_core_warning_observed'] = True
-            if scan_requested and any('EditText' in n.get('class', '') for n in root.iter('node')) and any('setup code' in label.casefold() for label in labels):
+            if not qr_mode and scan_requested and any('EditText' in n.get('class', '') for n in root.iter('node')) and any('setup code' in label.casefold() for label in labels):
                 report['matter_code_entry_observed'] = True
                 if not setup_code:
                     report['status'] = 'matter_setup_code_required'
@@ -109,6 +121,10 @@ def run():
                     # Inspect in memory; do not retain the populated setup-code screen.
                     adb('shell', 'uiautomator', 'dump', '/sdcard/guest-window.xml')
                     populated = ET.fromstring(adb('shell', 'cat', '/sdcard/guest-window.xml'))
+                    entered = next(n for n in populated.iter('node') if 'EditText' in n.get('class', ''))
+                    report['setup_code_input_matches_generated'] = re.sub(r'\D', '', entered.get('text', '')) == setup_code
+                    if not report['setup_code_input_matches_generated']:
+                        raise RuntimeError('App input does not match generated setup code')
                     next_button = choose(populated, ['Next'])
                     if not next_button:
                         raise RuntimeError('Next button unavailable after entering real setup code')
@@ -118,7 +134,8 @@ def run():
                     step['action'] = 'submit_generated_lab_setup_code'
                     time.sleep(5)
                     continue
-            if code_submitted:
+            pairing_active = code_submitted or (qr_mode and scan_requested)
+            if pairing_active:
                 if any('Searching for devices' in label for label in labels) and not report.get('discovery_diagnostics_collected'):
                     from smartlife_diagnostics import discovery
                     discovery(adb)
@@ -130,7 +147,7 @@ def run():
                     report['status'] = 'fabric_observed_app_result_requires_review'
                     break
             error_label = next((label for label in labels if re.fullmatch(r'Error \d+', label)), None)
-            if code_submitted and error_label:
+            if pairing_active and error_label:
                 report['app_error_code'] = error_label.split()[-1]
                 report['matter_pairing'] = 'failed_app_error_' + report['app_error_code']
                 report['status'] = 'pairing_failed'
@@ -144,11 +161,11 @@ def run():
             target = choose(root, ['Agree', 'Agree and Continue', 'Accept',
                                    'While using the app', 'Only this time', 'Allow',
                                    'Continue', 'Got it', 'OK'])
-            if not target and code_submitted:
+            if not target and pairing_active:
                 target = choose(root, ['Next', 'Done', 'Add Anyway', 'Add anyway'])
                 if target and target[0].get('text', '').casefold() == 'add anyway':
                     report['development_attestation_warning_accepted'] = True
-            if not target and code_submitted and any('Grant the following permissions' in label for label in labels):
+            if not target and pairing_active and any('Grant the following permissions' in label for label in labels):
                 for label in ['Turn on Bluetooth', 'Location']:
                     if label not in permission_rows_selected:
                         target = choose(root, [label])
@@ -178,7 +195,7 @@ def run():
                 if target:
                     menu_requested = True
                     report['home_plus_menu_requested'] = True
-            if not target and scan_requested:
+            if not target and scan_requested and not qr_mode:
                 target = choose(root, ['Enter Setup Code', 'Enter Setup Code of Matter Device', 'Enter Code', 'Input setup code'])
             if not target and add_requested and not matter_requested:
                 target = choose(root, ['Matter', 'Matter Device', 'Matter devices'])
@@ -191,7 +208,7 @@ def run():
                 unchanged = 0
             else:
                 unchanged = unchanged + 1 if labels == previous else 0
-                if unchanged >= (12 if code_submitted else 2):
+                if unchanged >= (12 if code_submitted or (qr_mode and scan_requested) else 2):
                     report['status'] = 'ui_checkpoint_requires_review'
                     break
             previous = labels

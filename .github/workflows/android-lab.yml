@@ -22,6 +22,11 @@ on:
         description: 'With ULA enabled, temporarily remove runner link-local address so Hub advertises reachable addresses only'
         type: boolean
         default: false
+      pairing_method:
+        description: 'Real App manual setup code or real camera scan of the node QR payload'
+        type: choice
+        options: [manual, qr]
+        default: manual
       apk_url:
         description: 'Optional HTTPS URL for international com.tuya.smartlife APK; leave empty for Google Play setup'
         type: string
@@ -52,6 +57,7 @@ jobs:
       SMARTLIFE_MDNS_REFLECTOR: ${{ inputs.matter_mdns_reflector }}
       SMARTLIFE_DNS_PROXY: ${{ inputs.matter_dns_proxy }}
       SMARTLIFE_ROUTABLE_ONLY: ${{ inputs.matter_routable_only }}
+      SMARTLIFE_PAIRING_METHOD: ${{ inputs.pairing_method }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -66,6 +72,9 @@ jobs:
           sudo chmod a+rw /dev/kvm
           python3 -m venv runtime/tools
           runtime/tools/bin/pip install 'zeroconf==0.148.0'
+          if [[ "$SMARTLIFE_PAIRING_METHOD" == "qr" ]]; then
+            runtime/tools/bin/pip install 'qrcode==8.2' 'pypng==0.20220715.0'
+          fi
           echo "$PWD/runtime/tools/bin" >> "$GITHUB_PATH"
       - name: Resolve official distribution or verify supplied APK hash
         run: python3 scripts/distribution.py
@@ -73,6 +82,11 @@ jobs:
         run: python3 scripts/verify_apk.py
       - name: Prepare isolated HA and Matter images when requested
         run: python3 scripts/matter_stack.py prepare
+      - name: Prepare real Matter node and private QR before camera boot
+        if: inputs.matter_pairing && inputs.pairing_method == 'qr'
+        run: |
+          python3 scripts/matter_stack.py start
+          python3 scripts/prepare_qr.py
       - name: Boot Play Store Android and collect evidence
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
@@ -85,7 +99,9 @@ jobs:
           disk-size: 4G
           disable-linux-hw-accel: false
           emulator-boot-timeout: 600
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          emulator-options: >-
+            -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+            ${{ inputs.pairing_method == 'qr' && format('-camera-back imagefile:{0}/runtime/matter/pairing.png', github.workspace) || '' }}
           script: bash scripts/run_android_lab.sh
       - name: Stop task-owned HA and Matter containers
         if: always()

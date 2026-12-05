@@ -1,0 +1,111 @@
+{
+  "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47476405126",
+  "tested_commit": "1c98d8b0cbce183a2edd45d19e682a0895543179",
+  "artifact_id": 15913364942,
+  "artifact_sha256": "dd732114210256d27d7429be9ada73534fd0e172789461a31bcd7dcbd6641eda",
+  "experiment": "Same DNS-SD proxy with only reachable IPv4 and ULA advertised",
+  "matter-startup-check": {
+    "bridge_status": "running",
+    "status_reason": "",
+    "configured_port": 15540,
+    "device_count": 1,
+    "udp_listeners": [
+      "UNCONN 0      0                                 0.0.0.0:15540 0.0.0.0:*",
+      "UNCONN 0      0                                    [::]:15540    [::]:*"
+    ]
+  },
+  "matter-discovery-dns-proxy": {
+    "completed": true,
+    "service_type": "_matterc._udp.",
+    "services": [
+      {
+        "name": "E945038A2ABE1FF0",
+        "port": 15540,
+        "public_discovery_txt": {
+          "CM": "1",
+          "D": "3547",
+          "VP": "65521+32768",
+          "DT": "269"
+        },
+        "addresses": [
+          {
+            "address": "10.0.128.195",
+            "link_local": false,
+            "ipv6": false,
+            "host_udp_echo": true
+          },
+          {
+            "address": "fd00:574f:4f57::1",
+            "link_local": false,
+            "ipv6": true,
+            "host_udp_echo": true
+          }
+        ]
+      }
+    ],
+    "discovery_started": true,
+    "service_found": true,
+    "stage": "dns-proxy"
+  },
+  "matter-final": {
+    "at": 1796443776.152661,
+    "fabric_count": 0,
+    "bridge_status": "running",
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "matter-cleanup": {
+    "run": "47476405126",
+    "containers": [
+      "woow-smartlife-ha-47476405126",
+      "woow-smartlife-hub-47476405126"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "enp39s0",
+      "removed": true
+    },
+    "removed_link_local": [
+      {
+        "address": "fe80::4ff:ceff:fe18:c497/64",
+        "interface": "enp39s0",
+        "restored": true
+      }
+    ],
+    "status": "stopped"
+  },
+  "smartlife-discovery-requests": {
+    "raw_dump_uploaded": false,
+    "captured_during": "Smart Life Searching for devices",
+    "matter_service_type_mentions": 36,
+    "app_package_mentions": 0,
+    "note": "NSD counters do not identify raw UDP discovery implemented outside NsdManager."
+  },
+  "smartlife-diagnostic-counts": {
+    "raw_log_uploaded": false,
+    "scope": "Disposable emulator, all processes; counters cannot be attributed to Smart Life alone.",
+    "note": "Counters alone do not establish the cause of pairing failure.",
+    "signals": {
+      "network_unreachable": 1,
+      "no_route_to_host": 0,
+      "pase_mentions": 0,
+      "mdns_mentions": 2,
+      "attestation_mentions": 30,
+      "ble_connection_failure": 105,
+      "error_3007": 0,
+      "error_3004": 0
+    }
+  },
+  "acceptance": {
+    "SL-01": "FAIL",
+    "app_pairing": "failed_app_error_3007",
+    "app_error": "3007",
+    "fabric_count": 0,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "matter_udp_packets": 0
+}

@@ -6,7 +6,7 @@
 
 ## 最新真實配對結果
 
-[第十一輪](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47475356339)取得進展：一般 UDP 服務可發現且 echo 通過；原始 Matter 廣播仍不可見，改由 DNS-SD proxy 發布**同一真實節點**後，Android 能發現 Matter 服務，解析出的 IPv4 與 IPv6 ULA 均 echo 通過，link-local 則逾時。Smart Life 本身仍回報 3007，沒有 Matter 配對封包、fabric=0。[原始對照結果](evidence/2026-12-05-smartlife-app/pairing-attempt-11.json)。下一個對照只排除已確認不可達的 link-local 廣播位址；不能先認定它就是 App 逾時原因。
+[第十一輪](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47475356339)取得進展：一般 UDP 服務可發現且 echo 通過；原始 Matter 廣播仍不可見，改由 DNS-SD proxy 發布**同一真實節點**後，Android 能發現 Matter 服務，解析出的 IPv4 與 IPv6 ULA 均 echo 通過，link-local 則逾時。Smart Life 本身仍回報 3007，沒有 Matter 配對封包、fabric=0。[原始對照結果](evidence/2026-12-05-smartlife-app/pairing-attempt-11.json)。第十二輪已排除 link-local 廣播，只剩 Android echo 確認可達的 IPv4 與 ULA，但 App 仍是 3007、fabric 0、Matter 配對 UDP 封包為 0。[第十二輪證據](evidence/2026-12-05-smartlife-app/pairing-attempt-12.json)。因此「混有不可達位址」不足以解釋這次 App 逾時。
 
 ## 較早的 App 配對紀錄
 
@@ -122,3 +122,5 @@ IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節�
 `matter_dns_proxy` 使用不同的 DNS-SD 回應器重新發布主機已發現的**同一真實節點**；保留服務名稱、SRV port、TXT 與 IPv4/IPv6 位址，並由真實 discriminator 產生標準 discovery subtype。它只改廣播回應方式，沒有替換 Matter 裝置或完成任何配對。在此前另測 `_matterlab._udp` 作為一般 UDP 服務對照。
 
 `matter_routable_only` 必須搭配 ULA，在這台拋棄式 runner 的 Hub 啟動前暫移 link-local 位址，使真實節點只廣播可路由位址；結束時先停容器，再恢復原 link-local、移除新增 ULA。此選項僅供 CI 診斷，未對任何個人手機或正式網路執行。
+
+`pairing_method=qr` 使用節點原始 QR payload，預先產生只存於 runtime 的圖片，以 Android 官方 `-camera-back imagefile:...` 餵給真正相機，讓 Smart Life 自己掃碼。這與手動碼對照發現方式資訊的差異，不注入或偽造 App 配對回應。進入 Scan 後不保存任何截圖，避免相機預覽洩漏 QR；文字仍做輸入遮蔽，配對結果以 App UI XML、fabric 及 HA 狀態判定。

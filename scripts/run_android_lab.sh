@@ -2,7 +2,11 @@
 set -euo pipefail
 mkdir -p artifacts runtime
 python3 scripts/build_probe.py
-python3 scripts/matter_stack.py start
+if [[ "${SMARTLIFE_PAIRING_METHOD:-manual}" == "qr" && "${SMARTLIFE_MATTER_PAIRING:-false}" == "true" ]]; then
+  python3 scripts/matter_stack.py verify
+else
+  python3 scripts/matter_stack.py start
+fi
 pids=()
 if [[ "${SMARTLIFE_MATTER_PAIRING:-false}" == "true" ]]; then
   python3 scripts/matter_network.py >runtime/matter-network.log 2>&1 &
