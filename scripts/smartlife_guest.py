@@ -125,6 +125,12 @@ def run():
                     report['matter_pairing'] = 'fabric_observed_after_app_submission'
                     report['status'] = 'fabric_observed_app_result_requires_review'
                     break
+            error_label = next((label for label in labels if re.fullmatch(r'Error \d+', label)), None)
+            if code_submitted and error_label:
+                report['app_error_code'] = error_label.split()[-1]
+                report['matter_pairing'] = 'failed_app_error_' + report['app_error_code']
+                report['status'] = 'pairing_failed'
+                break
             if add_requested and any('matter' in s.casefold() for s in labels):
                 report['matter_option_observed'] = True
             # Stop on account forms; this public job never handles passwords/OTP.

@@ -2,7 +2,15 @@
 
 用 GitHub Actions 建立可重跑的 Android 測試環境，目標是實際驗證 **Smart Life → Matter → HA**，以及 HA 狀態回傳 App。
 
-**已實測真正 Smart Life 的安裝、訪客首頁及 Matter 配對碼輸入頁。完整配對與 HA 控制仍須另外驗證。** Workflow 綠燈代表證據收集程式完成；每份 JSON 分開記錄 App 操作、配對、控制與反向同步。
+**已實測真正 Smart Life 提交 HA 節點配對碼；目前 App 回報 Error 3007 配對逾時，fabric 為 0。完整配對與 HA 控制尚未通過。** Workflow 綠燈代表證據收集程式完成；每份 JSON 分開記錄 App 操作、配對、控制與反向同步。
+
+## 最新真實配對結果
+
+[第八輪實測](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47470434605)已啟動 HA Core 2026.9.1 + RiDDiX 2.1.0，匯出一個測試燈，授予 App 必要藍牙／位置權限，並輸入節點實際產生的配對碼。Smart Life 開始搜尋，最後顯示 **Error 3007 / Device Pairing Timeout**；Matter fabric 仍為 0、HA 燈仍為 off。這輪未遇到帳號登入或裝置憑證警告。
+
+<img src="evidence/2026-12-05-smartlife-app/pairing-timeout-3007.png" width="250" alt="實際 Smart Life Error 3007 配對逾時畫面">
+
+[完整操作與結果證據](evidence/2026-12-05-smartlife-app/pairing-attempt-8.json)。[Tuya SDK 文件](https://developer.tuya.com/en/docs/app-development/matter_device_pair?id=Kcr7qt6rp3hi6)將 3007 定義為建立 PASE session 逾時，不能單憑它認定是帳號、憑證或橋接器不支援。runner 僅有 IPv6 link-local 位址；正在驗證模擬器到節點廣播位址的路由，以及加入測試 ULA 後是否改善。
 
 ## 真正 Smart Life App 的進展
 
@@ -14,7 +22,7 @@
 
 [逐步操作與雜湊證據](evidence/2026-12-05-smartlife-app/guest-matter-entry.json)。這證明訪客模式可到達 Matter 輸入頁，**不等於訪客能完成配對**。App 曾提示缺少 HMS Core，關閉提示後仍能進首頁；其對後續配對的影響尚未判定。APK 來自 Aptoide 鏡像，憑證與獨立公開記錄一致，版本較舊；不代表目前 Google Play 最新版本或實體手機的行為。
 
-## 已執行的實測：2026-12-05
+## 前置網路實測（第二輪歷史紀錄）
 
 [第二輪 Actions 執行成功](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47463572014)。在 GitHub 的真實 Android 15 模擬器執行網路探針，結果如下；未使用模擬的 Smart Life 回應。
 
@@ -30,7 +38,7 @@
 
 原始 [Android 報告](evidence/2026-12-05/android-report.json)、[主機報告](evidence/2026-12-05/host-probe.json)及 [run / commit / artifact 雜湊](evidence/2026-12-05/provenance.json)已保存在 repo。[完整截圖與產物](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47463572014/artifacts/15908677091)保留至 2026-12-12 UTC；需登入有權限的 GitHub 帳號。
 
-IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節點位址可達或認證／配對成功。此輪沒有啟動 HA 或 Matter 裝置。下一步需要合法取得且可核對簽章的 Smart Life APK，再加入帳號持有人可操作的登入方式及 HA / Matter 節點。目前 workflow 沒有遠端互動登入介面，也不會自動完成配對。
+IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節點位址可達或認證／配對成功。此輪沒有啟動 HA 或 Matter 裝置。這是第二輪的歷史紀錄；後續已安裝簽章驗證過的 Smart Life，並加入真實 HA / Matter 節點與訪客配對操作。最新進度見上方 App 實測段落。
 
 ## 啟動環境
 
@@ -52,7 +60,7 @@ IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節�
 
 勾選 `matter_pairing` 時會嘗試在同一 runner 啟動隔離的 HA Core 2026.9.1（官方 DemoLight）與 RiDDiX 2.1.0 Standalone 節點，將它即時產生的真實配對碼輸入 App。只保存 fabric 數量與該測試燈的 HA 狀態；Token、配對碼、fabric 私鑰及原始服務日誌保留在不會上傳的 `runtime/`。含配對碼的文字會遮蔽，輸入欄位非空時不截圖。這個選項正在實測，不能把提交配對碼視為配對成功。
 
-配對實驗會在這台拋棄式模擬器預先授予 App 的藍牙掃描／連線／廣播與前景位置權限，並記錄 Android 回報的權限狀態。若 runner 有 tcpdump，僅記錄 Matter UDP 15540 / 5540 的封包標頭及長度，不保存封包內容。這些都是測試環境設定，沒有操作個人手機或正式 HA。
+配對實驗會在這台拋棄式模擬器預先授予 App 的藍牙掃描／連線／廣播與前景位置權限，並記錄 Android 回報的權限狀態。若 runner 有 tcpdump，僅記錄 Matter UDP 15540 / 5540 / mDNS 5353 的封包標頭及長度，不保存封包內容。這些都是測試環境設定，沒有操作個人手機或正式 HA。
 
 ## 會真正量測什麼
 
@@ -74,7 +82,7 @@ IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節�
 | `transport_status` | Host TCP 與 mDNS 的實際觀察 |
 | `smart_life_app` | 尚缺安裝、已安裝或 UI 已啟動 |
 | `smart_life_login` | 尚未登入時明確為 `not_run` |
-| `smart_life_matter_pairing` | 真正配對前維持 `not_run` |
+| `smart_life_matter_pairing` | 區分尚未執行、已提交真實配對碼及觀察到 fabric；不能單憑提交就判定成功 |
 | `ha_control` / `reverse_sync` | 沒有證據前維持 `not_run` |
 
 另保存 `distribution.json`、主機探針紀錄、Play Store 或 Smart Life 截圖與 UI XML。全新 emulator 不使用使用者帳號；未來加入帳號測試時，需先檢視畫面／日誌是否含個人資料，再決定產物範圍。
@@ -98,3 +106,5 @@ IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節�
 - [Android Emulator 36.5 多裝置網路變更](https://developer.android.com/blog/posts/test-multi-device-interactions-with-the-android-emulator)
 - [Android Emulator Runner](https://github.com/ReactiveCircus/android-emulator-runner)
 - [GitHub runner 規格](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+
+`matter_ipv6_ula` 是隔離 runner 的可選路由實驗：在 Hub 啟動前加入 `fd00:574f:4f57::1/128`，讓節點真的廣播該位址；結束時移除。Android 額外探針直接發現 `_matterc._udp`，對解析出的每個位址量測同主機專用 UDP echo，結果保存為 `matter-discovery-android.json`。這不會修改 Smart Life 或代替它配對。

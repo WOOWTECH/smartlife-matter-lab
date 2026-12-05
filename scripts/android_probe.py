@@ -38,11 +38,22 @@ try:
    package_state=adb('shell','dumpsys','package','com.tuya.smartlife')
    report['pregranted_lab_permissions']={permission:bool(re.search(re.escape(permission)+r': granted=true',package_state)) for permission in required}
    report['location_setting']=adb('shell','cmd','location','is-location-enabled',check=False).strip()
+  if os.environ.get('SMARTLIFE_MATTER_PAIRING','').lower()=='true':
+   adb('shell','am','start','-n','io.woowtech.matterlab.probe/.MatterProbe')
+   matter_probe={}; deadline=time.monotonic()+60
+   while time.monotonic()<deadline:
+    try:matter_probe=json.loads(adb('shell','run-as','io.woowtech.matterlab.probe','cat','files/matter-probe.json',check=False))
+    except ValueError:pass
+    if matter_probe.get('completed'):break
+    time.sleep(2)
+   (OUT/'matter-discovery-android.json').write_text(json.dumps(matter_probe,indent=2))
   adb('shell','monkey','-p','com.tuya.smartlife','-c','android.intent.category.LAUNCHER','1');time.sleep(15)
   adb('shell','uiautomator','dump','/sdcard/lab-window.xml');adb('pull','/sdcard/lab-window.xml',str(OUT/'smartlife-ui.xml'))
   (OUT/'smartlife.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
   from smartlife_guest import run as run_guest
   guest=run_guest()
+  from smartlife_diagnostics import collect
+  collect(adb)
   report['smart_life_guest']={k:v for k,v in guest.items() if k!='steps'}
   report['smart_life_matter_pairing']=guest.get('matter_pairing','not_run')
   if guest.get('app_ui_observed'):report['smart_life_app']='launched_ui_visible'

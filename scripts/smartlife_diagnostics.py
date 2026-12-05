@@ -1,0 +1,46 @@
+"""Keep raw app logs private; publish only fixed diagnostic counters."""
+from pathlib import Path
+import json
+import re
+
+
+def collect(adb):
+    pid = adb('shell', 'pidof', 'com.tuya.smartlife', check=False).strip().split()
+    if not pid or not pid[0].isdigit():
+        return
+    raw = adb('logcat', '-d', '--pid=' + pid[0], '-v', 'brief', check=False)
+    private = Path('runtime/smartlife-logcat.txt')
+    private.write_text(raw)
+    private.chmod(0o600)
+    patterns = {
+        'network_unreachable': r'network is unreachable',
+        'no_route_to_host': r'no route to host',
+        'pase_mentions': r'\bPASE\b',
+        'mdns_mentions': r'\bmDNS\b|\bDnssd\b',
+        'attestation_mentions': r'attestation',
+        'ble_connection_failure': r'BLE.*(?:fail|timeout)|Bluetooth.*(?:fail|timeout)',
+        'error_3007': r'\b3007\b',
+        'error_3004': r'\b3004\b',
+    }
+    report = {'raw_log_uploaded': False,
+              'note': 'Counters alone do not establish the cause of pairing failure.',
+              'signals': {key: len(re.findall(pattern, raw, re.IGNORECASE))
+                          for key, pattern in patterns.items()}}
+    Path('artifacts/smartlife-diagnostic-counts.json').write_text(json.dumps(report, indent=2))
+
+
+def capture_status():
+    source = Path('runtime/matter-tcpdump.log')
+    raw = source.read_text() if source.exists() else ''
+    report = {'capture_started': 'listening on ' in raw,
+              'packets_captured': None, 'packets_dropped_by_kernel': None}
+    for key, pattern in [('packets_captured', r'(\d+) packets captured'),
+                         ('packets_dropped_by_kernel', r'(\d+) packets dropped by kernel')]:
+        match = re.search(pattern, raw)
+        if match:
+            report[key] = int(match.group(1))
+    Path('artifacts/matter-capture-status.json').write_text(json.dumps(report, indent=2))
+
+
+if __name__ == '__main__':
+    capture_status()

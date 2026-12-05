@@ -6,6 +6,10 @@ on:
         description: 'Start isolated HA Core and RiDDiX, then submit its real Matter setup code in guest mode'
         type: boolean
         default: false
+      matter_ipv6_ula:
+        description: 'Assign a lab IPv6 ULA on the disposable runner for emulator routing experiment'
+        type: boolean
+        default: false
       apk_url:
         description: 'Optional HTTPS URL for international com.tuya.smartlife APK; leave empty for Google Play setup'
         type: string
@@ -32,6 +36,7 @@ jobs:
       SMARTLIFE_APK_SHA256: ${{ inputs.apk_sha256 }}
       SMARTLIFE_CERT_SHA256: ${{ inputs.apk_certificate_sha256 }}
       SMARTLIFE_MATTER_PAIRING: ${{ inputs.matter_pairing }}
+      SMARTLIFE_IPV6_ULA: ${{ inputs.matter_ipv6_ula }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

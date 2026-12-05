@@ -89,6 +89,12 @@ def start():
     until(lambda: request('http://127.0.0.1:18123/api/states/light.matter_lab', token=token))
     route = json.loads(command('ip', '-j', 'route', 'show', 'default'))
     interface = route[0]['dev']
+    ula = None
+    if os.environ.get('SMARTLIFE_IPV6_ULA', '').lower() == 'true':
+        ula = 'fd00:574f:4f57::1/128'
+        command('sudo', '-n', 'ip', '-6', 'addr', 'add', ula, 'dev', interface, 'nodad')
+        manifest['lab_ipv6'] = {'address': ula, 'interface': interface}
+        manifest_path.write_text(json.dumps(manifest))
     envfile = ROOT / 'hub.env'
     envfile.write_text('\n'.join([
         'HAMH_HOME_ASSISTANT_URL=http://127.0.0.1:18123',
@@ -123,6 +129,7 @@ def start():
     report = {'status': 'ready', 'ha_core': '2026.9.1', 'hub': 'RiDDiX 2.1.0',
               'entity': 'light.matter_lab', 'entity_state': 'off', 'device_count': 1,
               'server_mode': True, 'matter_port': 15540, 'interface': interface,
+              'lab_ipv6_ula': ula, 'network_change': 'Assign real runner IPv6 ULA before starting Hub' if ula else 'none',
               'initial_fabric_count': len(bridge['commissioning'].get('fabrics', [])),
               'attestation': 'Development/test certificates; Smart Life acceptance is unverified.'}
     (OUT / 'matter-stack.json').write_text(json.dumps(report, indent=2))
@@ -183,6 +190,10 @@ def stop():
                             'exit_code': item['State']['ExitCode'], 'startup_errors': errors[-5:]})
         command('docker', 'stop', '--time', '20', name)
         command('docker', 'rm', name)
+    if manifest.get('lab_ipv6'):
+        config = manifest['lab_ipv6']
+        command('sudo', '-n', 'ip', '-6', 'addr', 'del', config['address'], 'dev', config['interface'])
+        manifest['lab_ipv6']['removed'] = True
     manifest['status'] = 'stopped'
     (OUT / 'matter-cleanup.json').write_text(json.dumps(manifest, indent=2))
     (OUT / 'matter-container-status.json').write_text(json.dumps(diagnostics, indent=2))

@@ -1,0 +1,532 @@
+{
+  "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47470434605",
+  "tested_commit": "3ecc8a1c46814e9cb8df511524deab9d2e76d733",
+  "artifact_id": 15911932546,
+  "artifact_sha256": "cdd1f2088a6d70b607e85f863d2dac7ce76b950d2420d3aec3ea3f16c6581889",
+  "app_error_code": "3007",
+  "app_message": "Device Pairing Timeout",
+  "app_steps": [
+    {
+      "capture": "00",
+      "labels": [
+        "Viewing full screen",
+        "To exit, swipe down from the top of your screen",
+        "Got it"
+      ],
+      "packages": [
+        "android"
+      ],
+      "action": "tap_visible_label",
+      "target": "Got it"
+    },
+    {
+      "capture": "01",
+      "labels": [
+        "User Agreement and Privacy Policy",
+        "We understand the importance of your privacy protection. To fully present the way of collection and use of your personal information, we have revised our \"Privacy Policy\", \"User Agreement\" in detail in accordance with the latest laws and regulations. \nIf you are a child, please make your guardian or parent to fully comprehend our \"Children's Privacy Protection Statement\" and seek their consent and guidance before you use our products. \nWhen you tap [Agree], it means that you have fully read, understand, and accept the updated content. \nIf you have any questions, please feel free to contact us. \nThank you for your support and understanding!",
+        "Privacy Policy  User Agreement and Children's Privacy Statement",
+        "Agree",
+        "Disagree"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "Agree"
+    },
+    {
+      "capture": "02",
+      "labels": [
+        "Log In",
+        "Sign Up",
+        "Try as Guest"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "Try as Guest"
+    },
+    {
+      "capture": "03",
+      "labels": [
+        "Canada",
+        "Some app features may not be available without login",
+        "Continue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "Continue"
+    },
+    {
+      "capture": "04",
+      "labels": [
+        "Some features in SmartLife may not work properly without HMS Core, which is not installed on your device.",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "05",
+      "labels": [
+        "Allow SmartLife to send you notifications?",
+        "Allow",
+        "Don’t allow"
+      ],
+      "packages": [
+        "com.google.android.permissioncontroller"
+      ],
+      "action": "tap_visible_label",
+      "target": "Allow"
+    },
+    {
+      "capture": "06",
+      "labels": [
+        "AI Assistant",
+        "More manipulate menu",
+        "Favorites",
+        "How can I help?",
+        "📝 Try out AI notes on the go!",
+        "AI Protect",
+        "24/7 Smart Security Diagnosis, Accurate Potential Risk Identification",
+        "Today",
+        "0.00",
+        "kWh",
+        "Edit",
+        "Home",
+        "Smart",
+        "Explore",
+        "Me",
+        "Hey Tuya, your AI assistant",
+        "Can operate devices, answer questions, take notes for reminders, and much more. Feel free to ask anything at any time.",
+        "Got It"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "Got It"
+    },
+    {
+      "capture": "07",
+      "labels": [
+        "AI Assistant",
+        "More manipulate menu",
+        "Favorites",
+        "How can I help?",
+        "📝 Try out AI notes on the go!",
+        "AI Protect",
+        "24/7 Smart Security Diagnosis, Accurate Potential Risk Identification",
+        "Today",
+        "0.00",
+        "kWh",
+        "Edit",
+        "Home",
+        "Smart",
+        "Explore",
+        "Me"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "More manipulate menu"
+    },
+    {
+      "capture": "08",
+      "labels": [
+        "Add Device",
+        "Create Scene",
+        "Add Card",
+        "Scan"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "Scan"
+    },
+    {
+      "capture": "09",
+      "labels": [
+        "Allow SmartLife to take pictures and record video?",
+        "While using the app",
+        "Only this time",
+        "Don’t allow"
+      ],
+      "packages": [
+        "com.google.android.permissioncontroller"
+      ],
+      "action": "tap_visible_label",
+      "target": "While using the app"
+    },
+    {
+      "capture": "10",
+      "labels": [
+        "Align the QR code/barcode for identification.",
+        "No QR code found, add manually",
+        "Enter Setup Code",
+        "Touch On"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "Enter Setup Code"
+    },
+    {
+      "capture": "11",
+      "labels": [
+        "Enter Setup Code of Matter Device",
+        "Applicable to a Matter device only. Find the setup code on the device, packaging, or manual.",
+        "[redacted input]",
+        "Next"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "submit_generated_lab_setup_code"
+    },
+    {
+      "capture": "12",
+      "labels": [
+        "Searching for devices …",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "13",
+      "labels": [
+        "Searching for devices …",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "14",
+      "labels": [
+        "Searching for devices …",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "15",
+      "labels": [
+        "Searching for devices …",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "16",
+      "labels": [
+        "Searching for devices …",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "17",
+      "labels": [
+        "Searching for devices …",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "18",
+      "labels": [
+        "Searching for devices …",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "19",
+      "labels": [
+        "Searching for devices …",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "20",
+      "labels": [
+        "Searching for devices …",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "21",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "22",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "23",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "24",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "25",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "26",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "27",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "28",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "29",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "30",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "31",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "32",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "33",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    }
+  ],
+  "permissions": {
+    "android.permission.ACCESS_COARSE_LOCATION": true,
+    "android.permission.ACCESS_FINE_LOCATION": true,
+    "android.permission.BLUETOOTH_SCAN": true,
+    "android.permission.BLUETOOTH_CONNECT": true,
+    "android.permission.BLUETOOTH_ADVERTISE": true
+  },
+  "matter_stack": {
+    "status": "ready",
+    "ha_core": "2026.9.1",
+    "hub": "RiDDiX 2.1.0",
+    "entity": "light.matter_lab",
+    "entity_state": "off",
+    "device_count": 1,
+    "server_mode": true,
+    "matter_port": 15540,
+    "interface": "eth0",
+    "initial_fabric_count": 0,
+    "attestation": "Development/test certificates; Smart Life acceptance is unverified."
+  },
+  "matter_final": {
+    "at": 1796439913.3080764,
+    "fabric_count": 0,
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "cleanup": {
+    "run": "47470434605",
+    "containers": [
+      "woow-smartlife-ha-47470434605",
+      "woow-smartlife-hub-47470434605"
+    ],
+    "status": "stopped"
+  },
+  "capture_note": "No Matter UDP headers observed in this artifact; capture process health was not separately recorded. Next run adds capture health and actual Matter DNS-SD checks.",
+  "acceptance": "NOT_ACCEPTED"
+}
