@@ -98,6 +98,12 @@ def run():
             if 'com.tuya.smartlife' in packages:
                 report['app_ui_observed'] = True
             folded = {s.casefold() for s in labels}
+            if (qr_mode and scan_requested and not report.get('camera_preview_checked') and
+                    any('Align the QR code/barcode' in label for label in labels)):
+                from camera_probe import inspect
+                preview = inspect(adb)
+                report['camera_preview_checked'] = True
+                report['camera_preview_matches_original_payload'] = preview.get('matches_original_node_payload', False)
             if qr_mode and scan_requested and not code_submitted and any('Searching for devices' in label for label in labels):
                 code_submitted = True
                 report['qr_scan_search_observed'] = True

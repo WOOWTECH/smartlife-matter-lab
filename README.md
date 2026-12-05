@@ -8,6 +8,8 @@
 
 [第十一輪](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47475356339)取得進展：一般 UDP 服務可發現且 echo 通過；原始 Matter 廣播仍不可見，改由 DNS-SD proxy 發布**同一真實節點**後，Android 能發現 Matter 服務，解析出的 IPv4 與 IPv6 ULA 均 echo 通過，link-local 則逾時。Smart Life 本身仍回報 3007，沒有 Matter 配對封包、fabric=0。[原始對照結果](evidence/2026-12-05-smartlife-app/pairing-attempt-11.json)。第十二輪已排除 link-local 廣播，只剩 Android echo 確認可達的 IPv4 與 ULA，但 App 仍是 3007、fabric 0、Matter 配對 UDP 封包為 0。[第十二輪證據](evidence/2026-12-05-smartlife-app/pairing-attempt-12.json)。因此「混有不可達位址」不足以解釋這次 App 逾時。
 
+第十三輪改用原始 QR 相機輸入，Smart Life 一直停在掃碼頁，沒有開始配對；fabric 0。日誌確認相機已初始化，但這輪未量測預覽能否解碼，因此不能判定 QR 配對本身失敗。[第十三輪證據](evidence/2026-12-05-smartlife-app/pairing-attempt-13.json)。後續縮小 QR 留白，並增加來源圖片與實際相機預覽的獨立解碼檢查，只保存布林結果與座標，不保存預覽影像或配對內容。
+
 ## 較早的 App 配對紀錄
 
 [第八輪實測](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47470434605)已啟動 HA Core 2026.9.1 + RiDDiX 2.1.0，匯出一個測試燈，授予 App 必要藍牙／位置權限，並輸入節點實際產生的配對碼。Smart Life 開始搜尋，最後顯示 **Error 3007 / Device Pairing Timeout**；Matter fabric 仍為 0、HA 燈仍為 off。這輪未遇到帳號登入或裝置憑證警告。

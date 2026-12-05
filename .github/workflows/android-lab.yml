@@ -73,7 +73,7 @@ jobs:
           python3 -m venv runtime/tools
           runtime/tools/bin/pip install 'zeroconf==0.148.0'
           if [[ "$SMARTLIFE_PAIRING_METHOD" == "qr" ]]; then
-            runtime/tools/bin/pip install 'qrcode==8.2' 'pypng==0.20220715.0'
+            runtime/tools/bin/pip install 'qrcode==8.2' 'pypng==0.20220715.0' 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6'
           fi
           echo "$PWD/runtime/tools/bin" >> "$GITHUB_PATH"
       - name: Resolve official distribution or verify supplied APK hash

@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import png
 import qrcode
+import cv2
 
 root = Path('runtime/matter')
 payload = json.loads((root / 'pairing.json').read_text())['qr_code']
@@ -13,7 +14,8 @@ qr.add_data(payload)
 qr.make(fit=True)
 matrix = qr.get_matrix()
 width, height = 640, 480
-scale = min(10, 400 // len(matrix))
+# Leave room for the portrait camera's center crop and Smart Life viewfinder.
+scale = min(5, 180 // len(matrix))
 size = len(matrix) * scale
 left, top = (width-size)//2, (height-size)//2
 rows = [[255] * width for _ in range(height)]
@@ -26,9 +28,13 @@ image = root / 'pairing.png'
 with image.open('wb') as file:
     png.Writer(width, height, greyscale=True, bitdepth=8).write(file, rows)
 image.chmod(0o600)
+decoded, _, _ = cv2.QRCodeDetector().detectAndDecode(cv2.imread(str(image)))
+if decoded != payload:
+    raise RuntimeError('Rendered source QR does not decode to original node payload')
 Path('artifacts/qr-camera.json').write_text(json.dumps({
     'source': 'Actual RiDDiX commissioning.qrPairingCode, unchanged',
     'camera': 'Android Emulator imagefile back camera',
-    'resolution': [width, height], 'qr_image_uploaded': False,
+    'resolution': [width, height], 'qr_square_pixels': size,
+    'source_image_decodes_to_original_payload': True, 'qr_image_uploaded': False,
     'scan_result': 'Must be observed in the real Smart Life UI'}, indent=2))
 print('Prepared private real-node QR image for emulator camera.')

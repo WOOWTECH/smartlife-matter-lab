@@ -1,0 +1,135 @@
+{
+  "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47477418203",
+  "tested_commit": "9974c4cff9addc4c42fd66992b51fc259b5ef320",
+  "artifact_id": 15915690105,
+  "artifact_sha256": "89ff5f4d982e369f0136103e16bc7412cf0e88a349b5ef2e2cafe9b60de65847",
+  "experiment": "Original node QR supplied to real emulator camera; Smart Life remained at scanner, no pairing search observed",
+  "matter-startup-check": {
+    "bridge_status": "running",
+    "status_reason": "",
+    "configured_port": 15540,
+    "device_count": 1,
+    "udp_listeners": [
+      "UNCONN 0      0                               0.0.0.0:15540 0.0.0.0:*",
+      "UNCONN 0      0                                  [::]:15540    [::]:*"
+    ]
+  },
+  "matter-discovery-dns-proxy": {
+    "completed": true,
+    "service_type": "_matterc._udp.",
+    "services": [
+      {
+        "name": "62C3C4E5759555DD",
+        "port": 15540,
+        "public_discovery_txt": {
+          "CM": "1",
+          "D": "3452",
+          "VP": "65521+32768",
+          "DT": "269"
+        },
+        "addresses": [
+          {
+            "address": "10.0.133.161",
+            "link_local": false,
+            "ipv6": false,
+            "host_udp_echo": true
+          },
+          {
+            "address": "fd00:574f:4f57::1",
+            "link_local": false,
+            "ipv6": true,
+            "host_udp_echo": true
+          }
+        ]
+      }
+    ],
+    "discovery_started": true,
+    "service_found": true,
+    "stage": "dns-proxy"
+  },
+  "matter-final": {
+    "at": 1796444549.2801807,
+    "fabric_count": 0,
+    "bridge_status": "running",
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "matter-cleanup": {
+    "run": "47477418203",
+    "containers": [
+      "woow-smartlife-ha-47477418203",
+      "woow-smartlife-hub-47477418203"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "enp39s0",
+      "removed": true
+    },
+    "removed_link_local": [
+      {
+        "address": "fe80::ff:ddff:fe40:6c9/64",
+        "interface": "enp39s0",
+        "restored": true
+      }
+    ],
+    "status": "stopped"
+  },
+  "qr-camera": {
+    "source": "Actual RiDDiX commissioning.qrPairingCode, unchanged",
+    "camera": "Android Emulator imagefile back camera",
+    "resolution": [
+      640,
+      480
+    ],
+    "qr_image_uploaded": false,
+    "scan_result": "Must be observed in the real Smart Life UI"
+  },
+  "matter-capture-status": {
+    "capture_started": true,
+    "packets_captured": 261,
+    "packets_dropped_by_kernel": 0
+  },
+  "acceptance": {
+    "SL-01": "FAIL",
+    "app_pairing": "not_run",
+    "app_error": null,
+    "fabric_count": 0,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "smartlife_guest": {
+    "app": "com.tuya.smartlife",
+    "mode": "guest_only",
+    "personal_account_login": "not_run",
+    "guest_home_observed": true,
+    "matter_pairing": "not_run",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "status": "ui_checkpoint_requires_review",
+    "pairing_method": "real_camera_qr",
+    "app_ui_observed": true,
+    "guest_requested": true,
+    "hms_core_warning_observed": true,
+    "home_plus_menu_requested": true,
+    "scan_requested": true,
+    "matter_snapshot": {
+      "at": 1796444543.1324165,
+      "fabric_count": 0,
+      "bridge_status": "running",
+      "commissioned": false,
+      "ha_state": "off",
+      "brightness": null
+    },
+    "acceptance": "NOT_ACCEPTED: no Smart Life Matter pairing or HA control evidence"
+  },
+  "final_visible_labels": [
+    "Align the QR code/barcode for identification.",
+    "No QR code found, add manually",
+    "Enter Setup Code",
+    "Touch On"
+  ],
+  "matter_udp_packets": 0
+}
