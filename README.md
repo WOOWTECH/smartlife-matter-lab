@@ -4,7 +4,15 @@
 
 **Smart Life 的實際配對驗收 SL-01 已通過；完整 App → Matter → HA 開關與反向同步仍未通過。**
 
-## 最新實測結果：第二十七輪
+## 最新實測結果：第二十八輪
+
+[第二十八輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47501081443)再次遇到 Wi-Fi 提示，尚未到電源按鈕。這次探針與設定頁提供一致線索：Wi-Fi 已開啟，AndroidWifi 顯示「Connected / No internet access」；App 提示當時預設連線為模擬行動網路，T-Mobile 顯示 Connected / 3G。[完整證據](evidence/2026-12-05-smartlife-app/pairing-attempt-28.json)。
+
+此輪舊的 `ready=true` 只要求 Wi-Fi 已開啟、存在網路及宣告 Internet capability，沒有確認預設連線或驗證成功。下一輪會在拋棄式模擬器關閉行動數據，等待並核對 `active_wifi=true`；Internet 驗證布林仍保留原值，不修改 captive portal 或驗證結果。這是待驗證的連線選擇修正，不先宣告它解決根因。
+
+App 階段 fabric 0、指定 Matter UDP 0；之後獨立控制器透過 mDNS 配對與五項 HA 開關檢查皆 PASS，仍排除於 App 驗收。App SL-01 FAIL、完整路徑 NOT_ACCEPTED。日誌收集與 App 快照這輪正常完成；測試容器、轉播程序及臨時網路均清理。
+
+## 最近確認的 App 面板：第二十七輪
 
 [第二十七輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47499540113)再次完成真正 App 配對，SL-01 PASS。本輪沒有 Wi-Fi 提示；自有探針確認 Wi-Fi 已開啟且存在通過網路驗證的 Wi-Fi 連線，但預設連線布林值全為 false，不能據此推論 Smart Life 自己的連線選擇。[完整證據、畫面雜湊及限制](evidence/2026-12-05-smartlife-app/pairing-attempt-27.json)。
 

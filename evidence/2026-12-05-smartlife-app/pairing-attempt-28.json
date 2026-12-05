@@ -1,0 +1,945 @@
+{
+  "run": 47501081443,
+  "job": 145615032817,
+  "ci_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47501081443",
+  "tested_commit": "7ff9b340f8abd48be58d44556e69ae795cd1c7d0",
+  "artifact_id": 15924089964,
+  "artifact_sha256": "034c35124abf0f5580e7ef974dccb8883a038cb22e15c483e23a3a095d9f73db",
+  "artifact_expires_at": "2026-12-12T08:59:00Z",
+  "conclusion": "App blocked at Wi-Fi prerequisite. Own probe observed active cellular while available Wi-Fi was unvalidated; visible Settings reports AndroidWifi connected/noInternet and T-Mobileconnected3G. No power-control attempt. Independent mDNS commissioning+all5HAchecks PASS, excluded.",
+  "app": {
+    "app": "com.tuya.smartlife",
+    "mode": "guest_only",
+    "personal_account_login": "not_run",
+    "guest_home_observed": true,
+    "matter_pairing": "not_run",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "steps": [
+      {
+        "capture": "00",
+        "labels": [
+          "Viewing full screen",
+          "To exit, swipe down from the top of your screen",
+          "Got it"
+        ],
+        "packages": [
+          "android"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Got it"
+      },
+      {
+        "capture": "01",
+        "labels": [
+          "User Agreement and Privacy Policy",
+          "We understand the importance of your privacy protection. To fully present the way of collection and use of your personal information, we have revised our \"Privacy Policy\", \"User Agreement\" in detail in accordance with the latest laws and regulations. \nIf you are a child, please make your guardian or parent to fully comprehend our \"Children's Privacy Protection Statement\" and seek their consent and guidance before you use our products. \nWhen you tap [Agree], it means that you have fully read, understand, and accept the updated content. \nIf you have any questions, please feel free to contact us. \nThank you for your support and understanding!",
+          "Privacy Policy  User Agreement and Children's Privacy Statement",
+          "Agree",
+          "Disagree"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Agree"
+      },
+      {
+        "capture": "02",
+        "labels": [
+          "Log In",
+          "Sign Up",
+          "Try as Guest"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Try as Guest"
+      },
+      {
+        "capture": "03",
+        "labels": [
+          "Canada",
+          "Some app features may not be available without login",
+          "Continue"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Continue"
+      },
+      {
+        "capture": "04",
+        "labels": [
+          "Some features in SmartLife may not work properly without HMS Core, which is not installed on your device.",
+          "OK"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "own_probe_live_accessibility",
+          "uiautomator_idle_error": false,
+          "legacy_empty_webview": false,
+          "instrumentation_finished": true,
+          "root_attempts": 7,
+          "node_count": 10,
+          "xml_bytes": 3916,
+          "elapsed_ms": 983,
+          "cache_cleared": true
+        },
+        "action": "tap_visible_label",
+        "target": "OK"
+      },
+      {
+        "capture": "05",
+        "labels": [
+          "Allow SmartLife to send you notifications?",
+          "Allow",
+          "Don’t allow"
+        ],
+        "packages": [
+          "com.google.android.permissioncontroller"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Allow"
+      },
+      {
+        "capture": "06",
+        "labels": [
+          "AI Assistant",
+          "More manipulate menu",
+          "Favorites",
+          "How can I help?",
+          "📝 Try out AI notes on the go!",
+          "AI Protect",
+          "24/7 Smart Security Diagnosis, Accurate Potential Risk Identification",
+          "Today",
+          "0.00",
+          "kWh",
+          "Edit",
+          "Home",
+          "Smart",
+          "Explore",
+          "Me",
+          "Hey Tuya, your AI assistant",
+          "Can operate devices, answer questions, take notes for reminders, and much more. Feel free to ask anything at any time.",
+          "Got It"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Got It"
+      },
+      {
+        "capture": "07",
+        "labels": [
+          "AI Assistant",
+          "More manipulate menu",
+          "Favorites",
+          "How can I help?",
+          "📝 Try out AI notes on the go!",
+          "AI Protect",
+          "24/7 Smart Security Diagnosis, Accurate Potential Risk Identification",
+          "Today",
+          "0.00",
+          "kWh",
+          "Edit",
+          "Home",
+          "Smart",
+          "Explore",
+          "Me"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "More manipulate menu"
+      },
+      {
+        "capture": "08",
+        "labels": [
+          "Add Device",
+          "Create Scene",
+          "Add Card",
+          "Scan"
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Scan"
+      },
+      {
+        "capture": "09",
+        "labels": [
+          "Allow SmartLife to take pictures and record video?",
+          "While using the app",
+          "Only this time",
+          "Don’t allow"
+        ],
+        "packages": [
+          "com.google.android.permissioncontroller"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "While using the app"
+      },
+      {
+        "capture": "10",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "tap_visible_label",
+        "target": "Turn on Wi-Fi"
+      },
+      {
+        "capture": "11",
+        "labels": [
+          "Internet",
+          "Navigate up",
+          "Fix connectivity",
+          "T-Mobile",
+          "Connected / 3G",
+          "Settings",
+          "Wi-Fi",
+          "AndroidWifi,Connected / No internet access,Wifi signal full.,Open network",
+          "AndroidWifi",
+          "Connected / No internet access",
+          "Searching for networks…",
+          "Add network",
+          "Network preferences",
+          "Wi‑Fi doesn't turn back on automatically",
+          "Saved networks",
+          "1 network",
+          "Non-carrier data usage",
+          "154 kB used Nov 7 – Dec 5"
+        ],
+        "packages": [
+          "com.android.settings"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        },
+        "action": "return_from_wifi_settings_after_observed_connection"
+      },
+      {
+        "capture": "12",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "13",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "14",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "15",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "16",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "17",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "18",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "19",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "20",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "21",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "22",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      },
+      {
+        "capture": "23",
+        "labels": [
+          "Grant the following permissions to connect to the device:",
+          "Turn on Wi-Fi",
+          "Wi-Fi is required to search for devices.",
+          ""
+        ],
+        "packages": [
+          "com.tuya.smartlife"
+        ],
+        "hierarchy_capture": {
+          "method": "fresh_uiautomator_file"
+        }
+      }
+    ],
+    "status": "ui_checkpoint_requires_review",
+    "pairing_method": "real_camera_qr",
+    "app_ui_observed": true,
+    "guest_requested": true,
+    "hms_core_warning_observed": true,
+    "home_plus_menu_requested": true,
+    "scan_requested": true,
+    "matter_snapshot": {
+      "at": 1796461104.0826907,
+      "fabric_count": 0,
+      "bridge_status": "running",
+      "commissioned": false,
+      "ha_state": "off",
+      "brightness": null,
+      "friendly_name": null
+    },
+    "wifi_gate_observed": true,
+    "wifi_gate_probe": {
+      "at": 1796461022.7907176,
+      "stage": "app_wifi_gate_after_1",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": false,
+      "active_ethernet": false,
+      "active_cellular": true,
+      "active_vpn": false,
+      "active_internet": true,
+      "active_validated": true,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": false,
+      "completed": true,
+      "status": "observed",
+      "ready": true
+    },
+    "acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified"
+  },
+  "app_snapshot": {
+    "at": 1796461105.8002696,
+    "fabric_count": 0,
+    "bridge_status": "running",
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null,
+    "friendly_name": null
+  },
+  "wifi": {
+    "samples": [
+      {
+        "at": 1796460826.154382,
+        "stage": "before_network_baseline_before",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": false,
+        "active_validated": false,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": false,
+        "completed": true,
+        "status": "observed",
+        "ready": true
+      },
+      {
+        "at": 1796460830.1557035,
+        "stage": "before_network_baseline_after_1",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": false,
+        "active_vpn": false,
+        "active_internet": false,
+        "active_validated": false,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": false,
+        "completed": true,
+        "status": "observed",
+        "ready": true
+      },
+      {
+        "at": 1796461020.5314832,
+        "stage": "app_wifi_gate_before",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": true,
+        "active_vpn": false,
+        "active_internet": true,
+        "active_validated": true,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": false,
+        "completed": true,
+        "status": "observed",
+        "ready": true
+      },
+      {
+        "at": 1796461022.7907176,
+        "stage": "app_wifi_gate_after_1",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": true,
+        "active_vpn": false,
+        "active_internet": true,
+        "active_validated": true,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": false,
+        "completed": true,
+        "status": "observed",
+        "ready": true
+      },
+      {
+        "at": 1796461032.598207,
+        "stage": "visible_wifi_settings",
+        "identity": "own_probe_not_vendor_app",
+        "wifi_enabled": true,
+        "active_wifi": false,
+        "active_ethernet": false,
+        "active_cellular": true,
+        "active_vpn": false,
+        "active_internet": true,
+        "active_validated": true,
+        "any_wifi": true,
+        "wifi_internet": true,
+        "wifi_validated": false,
+        "completed": true,
+        "status": "observed",
+        "ready": true
+      }
+    ]
+  },
+  "independent_control": {
+    "commissioning_source": "independent_android_matterjs_controller",
+    "status": "completed_control",
+    "attempts": [
+      {
+        "commissioning_source": "independent_android_matterjs_controller",
+        "controller": "matter.js 0.18.0",
+        "mode": "mdns",
+        "status": "passed",
+        "commissioning_completed": true,
+        "checks": [
+          {
+            "name": "baseline_ha_off",
+            "status": "PASS"
+          },
+          {
+            "name": "android_matter_on_updates_ha",
+            "status": "PASS"
+          },
+          {
+            "name": "android_matter_off_updates_ha",
+            "status": "PASS"
+          },
+          {
+            "name": "ha_on_reports_to_android_matter",
+            "status": "PASS"
+          },
+          {
+            "name": "ha_off_reports_to_android_matter",
+            "status": "PASS"
+          }
+        ],
+        "limitations": [
+          "Android adb shell identity differs from Smart Life app sandbox.",
+          "This controller is native x86_64; the tested Smart Life CHIP library is ARM via native bridge.",
+          "Default development controller attestation policy; this does not test Smart Life certificate acceptance.",
+          "Known-address mode bypasses mDNS discovery only; PASE and commissioning remain real.",
+          "Home Assistant DemoLight is software; physical hardware is not tested."
+        ],
+        "stage": "ha_off_reports_to_android_matter",
+        "network_preflight": {
+          "interface_inventory": {
+            "lo": [
+              {
+                "address": "127.0.0.1",
+                "netmask": "255.0.0.0",
+                "family": "IPv4",
+                "internal": true
+              },
+              {
+                "address": "::1",
+                "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+                "family": "IPv6",
+                "internal": true
+              }
+            ],
+            "eth0": [
+              {
+                "address": "10.0.2.15",
+                "netmask": "255.255.255.0",
+                "family": "IPv4",
+                "internal": false
+              },
+              {
+                "address": "fec0::5054:ff:fe12:3456",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              },
+              {
+                "address": "fe80::5054:ff:fe12:3456",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              }
+            ],
+            "wlan0": [
+              {
+                "address": "10.0.2.16",
+                "netmask": "255.255.255.0",
+                "family": "IPv4",
+                "internal": false
+              },
+              {
+                "address": "fec0::ca19:fd3f:8b26:86c5",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              },
+              {
+                "address": "fec0::f525:d53d:d9a1:cfd",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              },
+              {
+                "address": "fe80::86f5:6f2e:8b6d:8732",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              }
+            ],
+            "dummy0": [
+              {
+                "address": "fe80::50f2:6dff:fe18:3b14",
+                "netmask": "ffff:ffff:ffff:ffff::",
+                "family": "IPv6",
+                "internal": false
+              }
+            ]
+          },
+          "os_network_interfaces": "PASS",
+          "udp_echo": [
+            {
+              "address": "10.1.0.79",
+              "echo": true
+            },
+            {
+              "address": "fd00:574f:4f57::1",
+              "echo": true
+            }
+          ],
+          "multicast": {
+            "bind": true,
+            "join": true
+          }
+        },
+        "light_endpoint": 1,
+        "controller_closed": true,
+        "process_exit_code": 0,
+        "node_after": {
+          "at": 1796461136.6119106,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "off",
+          "brightness": null,
+          "friendly_name": null
+        },
+        "private_log_signals": {
+          "module_missing": false,
+          "permission_denied": true,
+          "network_unreachable": false,
+          "discovery_timeout": false,
+          "pase_mentioned": false,
+          "add_noc_mentioned": false,
+          "operational_discovery_timeout": false
+        }
+      }
+    ],
+    "smartlife_success_claimed": false,
+    "started_at": 1796461105.776803,
+    "app_phase_matter_packets": 0,
+    "app_phase_fabric_count": 0,
+    "runtime": {
+      "completed": true,
+      "ok": true,
+      "status": "node_version_smoke_passed",
+      "stage": "guest_node_version",
+      "host_node_version": "v22.23.5",
+      "guest_node_version": "v22.23.5",
+      "dependency_count": 7,
+      "total_bytes": 131032016,
+      "cleanup_required": true,
+      "privateguestroot": "/data/local/tmp/woow-matter-controller",
+      "scope": "node_version_only",
+      "policy_changed": false
+    },
+    "private_input_removed": true,
+    "finished_at": 1796461136.6276665,
+    "all_phase_matter_packets": 93
+  },
+  "guest_dns_relay": {
+    "requested": true,
+    "status": "active",
+    "runtime": {
+      "completed": true,
+      "ok": true,
+      "status": "node_version_smoke_passed",
+      "stage": "guest_node_version",
+      "host_node_version": "v22.23.5",
+      "guest_node_version": "v22.23.5",
+      "dependency_count": 7,
+      "total_bytes": 131032016,
+      "cleanup_required": true,
+      "privateguestroot": "/data/local/tmp/woow-matter-controller",
+      "scope": "node_version_only",
+      "policy_changed": false
+    },
+    "guest": {
+      "status": "active",
+      "pid": 5394,
+      "role": "guest_relay_of_genuine_lab_dns_records",
+      "source_url": "http://10.0.2.2:18888/matter-dns/v1.json",
+      "policy_changed": false,
+      "frames_sent": 2,
+      "loopback_frames_received": 0,
+      "source_packet_sha256": [
+        "364b8c3f32060e60b1f95971e8f33d0fb1202ef28ab664be5ac3504c5a1a6885"
+      ],
+      "interfaces": [
+        {
+          "name": "eth0",
+          "address": "10.0.2.15",
+          "bind": true,
+          "join": true,
+          "sent": 1,
+          "loopback": 0
+        },
+        {
+          "name": "wlan0",
+          "address": "10.0.2.16",
+          "bind": true,
+          "join": true,
+          "sent": 1,
+          "loopback": 0
+        }
+      ],
+      "errors": [],
+      "source_age_seconds": 1.7741236686706543,
+      "expired_packets_skipped": 0,
+      "source_kinds": [
+        "commissionable"
+      ],
+      "source_generated_at": 1796460930.3738763,
+      "last_round_sent": 2
+    },
+    "guest_final": {
+      "status": "stopped",
+      "pid": 5394,
+      "role": "guest_relay_of_genuine_lab_dns_records",
+      "source_url": "http://10.0.2.2:18888/matter-dns/v1.json",
+      "policy_changed": false,
+      "frames_sent": 274,
+      "loopback_frames_received": 548,
+      "source_packet_sha256": [
+        "07ca7a7342fa1bcc74f413a0300a291eb2d01486411c453de09097b3bebbd2cf"
+      ],
+      "interfaces": [
+        {
+          "name": "eth0",
+          "address": "10.0.2.15",
+          "bind": true,
+          "join": true,
+          "sent": 137,
+          "loopback": 274
+        },
+        {
+          "name": "wlan0",
+          "address": "10.0.2.16",
+          "bind": true,
+          "join": true,
+          "sent": 137,
+          "loopback": 274
+        }
+      ],
+      "errors": [],
+      "source_age_seconds": 1.2739176750183105,
+      "expired_packets_skipped": 0,
+      "source_kinds": [
+        "operational"
+      ],
+      "source_generated_at": 1796461134.3920822,
+      "last_round_sent": 2
+    },
+    "process_exit_observed": true,
+    "force_killed": false
+  },
+  "qr_source": {
+    "source": "Actual RiDDiX commissioning.qrPairingCode, unchanged",
+    "public_camera_control": false,
+    "camera": "Android Emulator imagefile back camera",
+    "resolution": [
+      640,
+      480
+    ],
+    "source_orientation": "landscape",
+    "qr_center": [
+      110,
+      240
+    ],
+    "qr_square_pixels": 165,
+    "placement_note": "Emulator rotation-crop compensation; public camera control must verify actual App visibility",
+    "source_image_decodes_to_expected_payload": true,
+    "qr_image_uploaded": false,
+    "scan_result": "Must be observed in the real Smart Life UI"
+  },
+  "capture": {
+    "capture_started": true,
+    "packets_captured": 2622,
+    "packets_dropped_by_kernel": 0
+  },
+  "diagnostics": {
+    "raw_log_uploaded": false,
+    "decode_replacements": 0,
+    "scope": "Disposable emulator, all processes; counters cannot be attributed to Smart Life alone.",
+    "note": "Counters alone do not establish the cause of pairing failure.",
+    "signals": {
+      "network_unreachable": 4,
+      "no_route_to_host": 0,
+      "pase_mentions": 0,
+      "mdns_mentions": 6,
+      "attestation_mentions": 21,
+      "ble_connection_failure": 73,
+      "error_3007": 0,
+      "error_3004": 3
+    },
+    "current_app_process": {
+      "scope": "Current com.tuya.smartlife primary PID(s), parsed from logcat brief; other/restarted processes excluded.",
+      "matched_lines": 1285,
+      "signals": {
+        "network_unreachable": 0,
+        "no_route_to_host": 0,
+        "pase_mentions": 0,
+        "mdns_mentions": 0,
+        "attestation_mentions": 0,
+        "ble_connection_failure": 0,
+        "error_3007": 0,
+        "error_3004": 0
+      }
+    }
+  },
+  "acceptance": {
+    "SL-01": "FAIL",
+    "app_pairing": "not_run",
+    "app_error": null,
+    "fabric_count": 0,
+    "snapshot_source": "matter-app-final.json",
+    "independent_controller_excluded": true,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "cleanup": {
+    "run": "47501081443",
+    "containers": [
+      "woow-smartlife-ha-47501081443",
+      "woow-smartlife-hub-47501081443"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "eth0",
+      "removed": true
+    },
+    "removed_link_local": [
+      {
+        "address": "fe80::20d:3aff:fe94:a2be/64",
+        "interface": "eth0",
+        "restored": true
+      }
+    ],
+    "status": "stopped"
+  },
+  "limitations": [
+    "Run28 ready=true used old rule: enabled+availableWiFi+Internet capability, not default transport or successful Internet validation.",
+    "Active cellular and noInternet Wi-Fi align with the App gate; causality of disabling virtual mobile data is not yet tested.",
+    "No post-pairing panel or visual power operation occurred in run28.",
+    "All independent controller results remain excluded from App acceptance; software-only lab."
+  ]
+}

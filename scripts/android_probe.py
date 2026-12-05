@@ -77,6 +77,10 @@ try:
   if os.environ.get('SMARTLIFE_PAIRING_METHOD')=='qr_guest_dns_relay':
    from android_dns_relay import start as start_guest_relay
    start_guest_relay()
+  from wifi_preflight import observe as observe_wifi
+  report['wifi_before_app']=observe_wifi(adb, 'immediately_before_app')
+  if not report['wifi_before_app'].get('ready'):
+   raise RuntimeError('LabDefaultWifiTransportNotObservedBeforeApp')
   adb('shell','monkey','-p','com.tuya.smartlife','-c','android.intent.category.LAUNCHER','1');time.sleep(15)
   adb('shell','uiautomator','dump','/sdcard/lab-window.xml');adb('pull','/sdcard/lab-window.xml',str(OUT/'smartlife-ui.xml'))
   (OUT/'smartlife.png').write_bytes(adb('exec-out','screencap','-p',binary=True))

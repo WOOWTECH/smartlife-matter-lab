@@ -24,8 +24,9 @@ def parse(output):
 
 
 def ready(state):
-    return (state.get('status') == 'observed' and state.get('completed') is True
-            and all(state.get(k) is True for k in ('wifi_enabled', 'any_wifi', 'wifi_internet')))
+    # Transport selection only; Internet validation remains a separate observation.
+    return (state.get('status') == 'observed' and state.get('completed') is True and state.get('active_cellular') is False
+            and all(state.get(k) is True for k in ('wifi_enabled', 'any_wifi', 'wifi_internet', 'active_wifi')))
 
 
 def observe(adb, stage):
@@ -33,6 +34,8 @@ def observe(adb, stage):
                  'io.woowtech.matterlab.probe/.NetworkState', check=False, timeout=15)
     result = {'at': time.time(), 'stage': stage, 'identity': 'own_probe_not_vendor_app', **parse(output)}
     result['ready'] = ready(result)
+    mobile = adb('shell', 'settings', 'get', 'global', 'mobile_data', check=False, timeout=15).strip()
+    result['mobile_data_setting'] = mobile if mobile in ('0', '1') else 'unknown'
     history = json.loads(OUT.read_text()) if OUT.exists() else {'samples': []}
     history['samples'].append(result)
     OUT.write_text(json.dumps(history, indent=2))
@@ -44,11 +47,18 @@ def enable(adb, stage):
     if adb('shell', 'getprop', 'ro.kernel.qemu').strip() != '1':
         raise RuntimeError('WiFiSetupRequiresLabEmulator')
     observe(adb, stage + '_before')
-    adb('shell', 'svc', 'wifi', 'enable')
+    # Run28 selected validated virtual cellular data while Wi-Fi was unvalidated.
+    # Change only this disposable emulator; do not alter Internet-validation results.
+    adb('shell', 'svc', 'data', 'disable', timeout=15)
+    adb('shell', 'svc', 'wifi', 'enable', timeout=15)
     state = {}
-    for attempt in range(6):
+    stable = 0
+    deadline = time.monotonic() + 45
+    for attempt in range(12):
         time.sleep(2)
         state = observe(adb, stage + '_after_' + str(attempt + 1))
-        if ready(state):
+        stable = stable + 1 if ready(state) else 0
+        if stable >= 2 or time.monotonic() >= deadline:
             break
+    state['consecutive_ready_samples'] = stable
     return state

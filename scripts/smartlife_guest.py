@@ -156,6 +156,9 @@ def run():
                 report['app_ui_observed'] = True
             folded = {s.casefold() for s in labels}
             if wifi_settings_requested and 'com.android.settings' in packages:
+                if any(any(text in label.casefold() for text in ('stay connected', 'has no internet', 'use this network')) for label in labels):
+                    report['status'] = 'wifi_no_internet_dialog_requires_review'
+                    break
                 from wifi_preflight import observe as observe_wifi, ready as wifi_ready
                 wifi = observe_wifi(adb, 'visible_wifi_settings')
                 if wifi_ready(wifi) and any('wi-fi' in label.casefold() or label.casefold() == 'internet' for label in labels):
