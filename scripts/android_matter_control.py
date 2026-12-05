@@ -75,6 +75,7 @@ def run():
         secret.chmod(0o600)
         for local,remote in ((node_modules,guestroot+'/node_modules'),
                              (Path('scripts/android_commissioner.mjs'),guestroot+'/controller.mjs'),
+                             (Path('scripts/diagnostic_errors.mjs'),guestroot+'/diagnostic_errors.mjs'),
                              (secret,guestroot+'/input.json')):
             pushed=adb('push',str(local),remote,timeout=180)
             if pushed.returncode:raise RuntimeError('ControllerPushFailed')

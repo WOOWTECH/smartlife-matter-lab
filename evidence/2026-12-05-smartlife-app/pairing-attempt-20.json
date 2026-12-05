@@ -1,0 +1,179 @@
+{
+  "provenance": {
+    "run": 47487766668,
+    "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47487766668",
+    "tested_commit": "a3c8b107ae55ec98786c16656c1a92be54bc550a",
+    "artifact_id": 15918958970,
+    "artifact_sha256": "c7de7fdca48b8684bc0e4a907af72b4ecf48a5b62603ce00ce04af527fca2afd",
+    "artifact_expires_at": "2026-12-12T06:23:40Z"
+  },
+  "conclusion": "Smart Life QR scan reached search, then Error3007/fabric0. Independent Android Node runtime works, but commissioning control fails before observed target Matter UDP. No Smart Life or independent commissioning success claimed.",
+  "app": {
+    "app": "com.tuya.smartlife",
+    "mode": "guest_only",
+    "personal_account_login": "not_run",
+    "guest_home_observed": true,
+    "matter_pairing": "failed_app_error_3007",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "status": "pairing_failed",
+    "pairing_method": "real_camera_qr",
+    "app_ui_observed": true,
+    "guest_requested": true,
+    "hms_core_warning_observed": true,
+    "home_plus_menu_requested": true,
+    "scan_requested": true,
+    "matter_snapshot": {
+      "at": 1796451759.0028331,
+      "fabric_count": 0,
+      "bridge_status": "running",
+      "commissioned": false,
+      "ha_state": "off",
+      "brightness": null
+    },
+    "qr_scan_search_observed": true,
+    "discovery_diagnostics_collected": true,
+    "app_error_code": "3007",
+    "acceptance": "NOT_ACCEPTED: no Smart Life Matter pairing or HA control evidence"
+  },
+  "app_snapshot": {
+    "at": 1796451760.4577641,
+    "fabric_count": 0,
+    "bridge_status": "running",
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "independent_control": {
+    "commissioning_source": "independent_android_matterjs_controller",
+    "status": "control_failed",
+    "attempts": [
+      {
+        "commissioning_source": "independent_android_matterjs_controller",
+        "controller": "matter.js 0.18.0",
+        "mode": "mdns",
+        "status": "failed",
+        "commissioning_completed": false,
+        "checks": [],
+        "limitations": [
+          "Android adb shell identity differs from Smart Life app sandbox.",
+          "This controller is native x86_64; the tested Smart Life CHIP library is ARM via native bridge.",
+          "Default development controller attestation policy; this does not test Smart Life certificate acceptance.",
+          "Known-address mode bypasses mDNS discovery only; PASE and commissioning remain real.",
+          "Home Assistant DemoLight is software; physical hardware is not tested."
+        ],
+        "stage": "commission",
+        "error_type": "Error",
+        "controller_closed": true,
+        "process_exit_code": 1,
+        "node_after": {
+          "at": 1796451814.7968545,
+          "fabric_count": 0,
+          "bridge_status": "running",
+          "commissioned": false,
+          "ha_state": "off",
+          "brightness": null
+        },
+        "private_log_signals": {
+          "module_missing": false,
+          "permission_denied": true,
+          "network_unreachable": false,
+          "discovery_timeout": false,
+          "pase_mentioned": false,
+          "add_noc_mentioned": false,
+          "operational_discovery_timeout": false
+        }
+      },
+      {
+        "commissioning_source": "independent_android_matterjs_controller",
+        "controller": "matter.js 0.18.0",
+        "mode": "known_address",
+        "status": "failed",
+        "commissioning_completed": false,
+        "checks": [],
+        "limitations": [
+          "Android adb shell identity differs from Smart Life app sandbox.",
+          "This controller is native x86_64; the tested Smart Life CHIP library is ARM via native bridge.",
+          "Default development controller attestation policy; this does not test Smart Life certificate acceptance.",
+          "Known-address mode bypasses mDNS discovery only; PASE and commissioning remain real.",
+          "Home Assistant DemoLight is software; physical hardware is not tested."
+        ],
+        "stage": "commission",
+        "error_type": "Error",
+        "controller_closed": true,
+        "process_exit_code": 1,
+        "node_after": {
+          "at": 1796451815.9316895,
+          "fabric_count": 0,
+          "bridge_status": "running",
+          "commissioned": false,
+          "ha_state": "off",
+          "brightness": null
+        },
+        "private_log_signals": {
+          "module_missing": false,
+          "permission_denied": false,
+          "network_unreachable": false,
+          "discovery_timeout": false,
+          "pase_mentioned": false,
+          "add_noc_mentioned": false,
+          "operational_discovery_timeout": false
+        }
+      }
+    ],
+    "smartlife_success_claimed": false,
+    "started_at": 1796451760.4399211,
+    "app_phase_matter_packets": 0,
+    "app_phase_fabric_count": 0,
+    "runtime": {
+      "completed": true,
+      "ok": true,
+      "status": "node_version_smoke_passed",
+      "stage": "guest_node_version",
+      "host_node_version": "v22.23.5",
+      "guest_node_version": "v22.23.5",
+      "dependency_count": 7,
+      "total_bytes": 131032016,
+      "cleanup_required": true,
+      "privateguestroot": "/data/local/tmp/woow-matter-controller",
+      "scope": "node_version_only",
+      "policy_changed": false
+    },
+    "private_input_removed": true,
+    "finished_at": 1796451815.9434674,
+    "all_phase_matter_packets": 0
+  },
+  "acceptance": {
+    "SL-01": "FAIL",
+    "app_pairing": "failed_app_error_3007",
+    "app_error": "3007",
+    "fabric_count": 0,
+    "snapshot_source": "matter-app-final.json",
+    "independent_controller_excluded": true,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "cleanup": {
+    "run": "47487766668",
+    "containers": [
+      "woow-smartlife-ha-47487766668",
+      "woow-smartlife-hub-47487766668"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "eth0",
+      "removed": true
+    },
+    "removed_link_local": [
+      {
+        "address": "fe80::7eed:8dff:fed4:9481/64",
+        "interface": "eth0",
+        "restored": true
+      }
+    ],
+    "status": "stopped"
+  },
+  "followup": "Known-address client factory requires controller behavior initialization; next run adds it and safe error chains/socket preflight. Permission-denied signal alone does not identify an Android policy or syscall."
+}

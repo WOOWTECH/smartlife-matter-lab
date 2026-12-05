@@ -4,7 +4,13 @@
 
 **完整 Smart Life → Matter → HA 控制路徑仍未通過。第十九輪已讓真正 Smart Life 掃描節點原始 QR 並開始搜尋，最後回報 Error 3007；Matter fabric 為 0。** 目前停止點在讀碼後的配對流程，已不是 Google Play 登入或 QR 白畫面。
 
-## 最新實測結果：第十九輪
+## 最新實測結果：第二十輪
+
+[第二十輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47487766668)保留了 App 與獨立控制器的分開快照。Smart Life 再次讀碼、搜尋後出現 3007；App 階段 fabric=0、指定 Matter UDP=0。Linux Node 22.23.5 已在同一 Android guest 成功執行，Matter.js 也完成建立／啟動；但自動發現與已知 IP 配對兩模式都在配對階段拋錯，未建立 fabric，尚未形成有效的 Matter 配對對照。自動發現日誌有權限拒絕訊號，具體 syscall 尚未確認。[完整證據](evidence/2026-12-05-smartlife-app/pairing-attempt-20.json)。
+
+已知 IP 測試程式需先初始化 `ControllerBehavior`，下一輪補上，並記錄遮罩後錯誤鏈、`os.networkInterfaces()`、UDP echo 與 multicast bind/join。這是獨立控制器的診斷修正，不代表 Smart Life 已成功，也不推論它受同一權限限制。第二十輪的測試容器與臨時網路均已清理。
+
+## QR 配對重現：第十九輪
 
 [CI 執行](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47485364131)使用 Smart Life 7.2.3 訪客模式、Android 15 x86_64 模擬器、HA Core 2026.9.1 與 RiDDiX 2.1.0 Standalone。修正相機裁切後，App 從掃碼頁進入「Searching for devices」，最後顯示「Error 3007 / Device Pairing Timeout」。[完整證據、提交與產物雜湊](evidence/2026-12-05-smartlife-app/pairing-attempt-19.json)。
 
@@ -20,7 +26,7 @@
 
 通訊探針不等於 Smart Life 原生配對堆疊；全程序日誌計數也不能歸因到 App。訪客模式、ARM 原生碼轉譯、模擬網路與 App 行為尚未分離，不能由這些結果推論「一定需要登入」或「實體手機不支援」。真正配對 QR 與輸入內容未公開。
 
-可選 `pairing_method=qr_then_android_control` 會先完成 App 嘗試、保存 `matter-app-final.json`，再停止 App，於**同一 Android guest、同一節點**執行 Matter.js 0.18.0 控制器。先測 mDNS 配對；若 fabric 仍為 0，才測已知 IP 配對。結果另存 `android-matter-control.json`，包含配對、開關與反向同步；驗收始終使用 App 階段快照，不能把獨立控制器建立的 fabric 算給 Smart Life。此模式目前待遠端實測，Android 啟動相容性也必須先通過 smoke check。
+可選 `pairing_method=qr_then_android_control` 會先完成 App 嘗試、保存 `matter-app-final.json`，再停止 App，於**同一 Android guest、同一節點**執行 Matter.js 0.18.0 控制器。先測 mDNS 配對；若 fabric 仍為 0，才測已知 IP 配對。結果另存 `android-matter-control.json`，包含配對、開關與反向同步；驗收始終使用 App 階段快照，不能把獨立控制器建立的 fabric 算給 Smart Life。第二十輪已通過 Android Node 啟動 smoke check；真正配對與控制尚未通過。
 
 ## 前期網路對照與相機修正
 

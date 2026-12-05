@@ -92,8 +92,9 @@ jobs:
           test "$SMARTLIFE_CAMERA_CONTROL" == "false"
           python3 -c 'import shutil; assert shutil.disk_usage(".").free >= 2 * 1024**3'
           mkdir -p runtime/android-controller
+          cp controller/package*.json runtime/android-controller/
           cd runtime/android-controller
-          npm install --ignore-scripts --no-audit --no-fund --save-exact @matter/main@0.18.0
+          npm ci --ignore-scripts --no-audit --no-fund
           cp package-lock.json ../../artifacts/android-controller-package-lock.json
       - name: Resolve official distribution or verify supplied APK hash
         run: python3 scripts/distribution.py
