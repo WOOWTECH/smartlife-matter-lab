@@ -42,6 +42,33 @@ def observe(adb, stage):
     return result
 
 
+def wait_ready(adb, stage):
+    """Read-only stability check; an in-flight observe may take up to 30s.
+
+    At most twelve samples with a 45s observation deadline. A late sample is
+    retained but cannot pass, even if it is the second consecutive ready sample.
+    """
+    state = {}
+    stable = 0
+    deadline = time.monotonic() + 45
+    for attempt in range(12):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        time.sleep(min(2, remaining))
+        if time.monotonic() >= deadline:
+            break
+        state = observe(adb, stage + '_after_' + str(attempt + 1))
+        stable = stable + 1 if ready(state) else 0
+        if stable >= 2 or time.monotonic() >= deadline:
+            break
+    state['latest_sample_ready'] = ready(state)
+    state['consecutive_ready_samples'] = stable
+    state['deadline_reached'] = time.monotonic() >= deadline
+    state['ready'] = stable >= 2 and not state['deadline_reached']
+    return state
+
+
 def enable(adb, stage):
     # This function is used only on the disposable emulator from this workflow.
     if adb('shell', 'getprop', 'ro.kernel.qemu').strip() != '1':
@@ -51,14 +78,4 @@ def enable(adb, stage):
     # Change only this disposable emulator; do not alter Internet-validation results.
     adb('shell', 'svc', 'data', 'disable', timeout=15)
     adb('shell', 'svc', 'wifi', 'enable', timeout=15)
-    state = {}
-    stable = 0
-    deadline = time.monotonic() + 45
-    for attempt in range(12):
-        time.sleep(2)
-        state = observe(adb, stage + '_after_' + str(attempt + 1))
-        stable = stable + 1 if ready(state) else 0
-        if stable >= 2 or time.monotonic() >= deadline:
-            break
-    state['consecutive_ready_samples'] = stable
-    return state
+    return wait_ready(adb, stage)

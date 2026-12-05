@@ -4,6 +4,14 @@
 
 **第三十三輪曾完成 10／10 次 Smart Life → Matter → HA Core 開／關與反向同步；第三十五輪卻在第三次指令未轉態。核心路徑已證明可行，跨輪穩定性、重啟與交錯驗收尚未通過。**
 
+## 最新執行：第三十六輪停在 App 前網路條件
+
+[第三十六輪原始證據](evidence/2026-12-05-smartlife-app/pairing-attempt-36.json)顯示 Wi-Fi 已開啟且有通過驗證的 Wi-Fi network，但啟動 App 前的當次觀測 `active_wifi=false`。收集器依既有條件停止；App 尚未啟動，配對、控制、逾時畫面、重啟與交錯皆未測到。**這輪是環境前置失敗，不能列為已觀察到的 App 控制失敗。** App 階段 fabric 0、目標 Matter UDP 0；後續獨立控制器五項檢查通過，仍完全排除於 App 驗收。
+
+先前啟用網路時也曾反覆出現 ready／not-ready。接續讓 App 啟動前重新唯讀取樣，只有連續兩筆符合原本 `ready()` 才放行；保留全部失敗與成功樣本。不重新設定網路、不操作 App、不更改網路驗證結果。最多 12 筆、觀測期限 45 秒，單筆執行中兩個 adb 呼叫各有 15 秒上限；晚於期限返回的樣本不能通過。這是前置等待調整，尚未確認 Android 波動根因，也不保證之後 App 網路全程穩定。
+
+本輪原始 CI 為 failure／NOT_ACCEPTED；測試容器停止、臨時 ULA 移除、link-local 還原，最終 HA off。已核對原團隊、工作樹及 CI，沿用 Helmholtz 審查，沒有建立第二個團隊或重跑執行中的工作。
+
 ## 最新限制：第三十五輪第三次開燈未轉態
 
 [第三十五輪 CI 與原始證據](evidence/2026-12-05-smartlife-app/pairing-attempt-35.json)在新的 runner 成功配對，前兩次開／關通過；第三次開燈等待 30 秒仍未觀察到 HA on。第三次 tap 後直到 capture 結束沒有新增目標 Matter UDP，kernel drop 為 0。不能據此判定指令已到達 Hub；目前無法分辨觸控未被 App 接收，或 App 收到後未送出命令。
@@ -289,6 +297,26 @@ flowchart LR
 原始 [Android 報告](evidence/2026-12-05/android-report.json)、[主機報告](evidence/2026-12-05/host-probe.json)及 [run / commit / artifact 雜湊](evidence/2026-12-05/provenance.json)已保存在 repo。[完整截圖與產物](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47463572014/artifacts/15908677091)保留至 2026-12-12 UTC；需登入有權限的 GitHub 帳號。
 
 IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節點位址可達或認證／配對成功。此輪沒有啟動 HA 或 Matter 裝置。這是第二輪的歷史紀錄；後續已安裝簽章驗證過的 Smart Life，並加入真實 HA / Matter 節點與訪客配對操作。最新進度見上方 App 實測段落。
+
+## 重現已成功的軟體核心路徑
+
+```mermaid
+flowchart LR
+  HA[HA Core DemoLight] <--> HUB[RiDDiX Standalone]
+  HUB <--> MATTER[真正 Matter 節點]
+  MATTER <--> APP[Smart Life 訪客 App]
+```
+
+第三十三輪已實測的組合：HA Core 2026.9.1、RiDDiX 2.1.0 Standalone、國際版 Smart Life 7.2.3、Android 15 模擬器。單一 `light.matter_lab` 透過 serverMode 匯出；App 中顯示 Cyprus，對應關係由實際點擊造成這盞 HA 燈的狀態變化確認。
+
+1. 在本 repo 的 Actions 選擇 **Android Smart Life lab readiness → Run workflow**。
+2. 填入自己已核對來源、檔案 SHA-256 與發行者憑證 SHA-256 的國際版單一 APK。工作流程會先核對 package、簽章與檔案，再安裝。
+3. 設定 `matter_pairing=true`、`matter_ipv6_ula=true`、`matter_routable_only=true`、`pairing_method=qr_guest_dns_relay`；`matter_mdns_reflector=false`、`matter_dns_proxy=false`、`camera_control=false`。
+4. 工作流程自動產生本輪真正節點 QR，讓真正 App 以訪客模式掃碼；開發憑證會出現可見的 Uncertified Device／Add Anyway。QR 與 HA Token 留在私有 runtime，掃碼畫面不保留。
+5. 檢查 `smartlife-guest/report.json` 的每次操作、`matter-app-final.json` 的 App 階段快照，以及獨立控制器是否跳過。App 點擊階段只能讀 HA；反向同步階段只寫 HA、不操作 App。
+6. 依各輪證據評估結果：第三十三輪 10／10 通過不抵銷第三十五輪的未轉態。fabric 增加、獨立控制器成功或 CI 前置環境成功，都不能單獨代表 Smart Life 完整通過。
+
+這個設定包含模擬器內的真實 DNS 記錄轉播、預授予權限與臨時 IPv6 路由調整；結果限於該隔離環境。HAOS add-on、實體設備、一般區域網路與 Tuya hub 遠端控制另列為未測項目。
 
 ## 啟動環境
 

@@ -1,0 +1,350 @@
+{
+  "run": 47514093046,
+  "job": 145655641715,
+  "ci_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47514093046",
+  "tested_commit": "41f38505680bdb2002bfe448dcea0df8b519123b",
+  "artifact_id": 15929839330,
+  "artifact_sha256": "dc0002413f8fa4f4aee5b1a30c42f9f93611583035d7013171a45383bd529e48",
+  "artifact_expires_at": "2026-12-12T11:29:09Z",
+  "raw_ci_conclusion": "failure",
+  "conclusion": "App was installed but not launched: immediately-before-App default Wi-Fi check failed. Pairing, App controls, timeout evidence collector, persistence and races were not exercised. This run is an environment precondition failure, not an observed Smart Life command failure.",
+  "app": {
+    "smart_life_app": "installed",
+    "smart_life_login": "not_run",
+    "smart_life_matter_pairing": "not_run",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "error": "LabDefaultWifiTransportNotObservedBeforeApp"
+  },
+  "wifi_preflight": {
+    "at": 1796470017.2576413,
+    "stage": "before_network_baseline_after_8",
+    "identity": "own_probe_not_vendor_app",
+    "wifi_enabled": true,
+    "active_wifi": true,
+    "active_ethernet": false,
+    "active_cellular": false,
+    "active_vpn": false,
+    "active_internet": true,
+    "active_validated": true,
+    "any_wifi": true,
+    "wifi_internet": true,
+    "wifi_validated": true,
+    "completed": true,
+    "status": "observed",
+    "ready": true,
+    "mobile_data_setting": "0",
+    "consecutive_ready_samples": 2
+  },
+  "wifi_before_app": {
+    "at": 1796470116.8473523,
+    "stage": "immediately_before_app",
+    "identity": "own_probe_not_vendor_app",
+    "wifi_enabled": true,
+    "active_wifi": false,
+    "active_ethernet": false,
+    "active_cellular": false,
+    "active_vpn": false,
+    "active_internet": false,
+    "active_validated": false,
+    "any_wifi": true,
+    "wifi_internet": true,
+    "wifi_validated": true,
+    "completed": true,
+    "status": "observed",
+    "ready": false,
+    "mobile_data_setting": "0"
+  },
+  "wifi_samples": [
+    {
+      "at": 1796469994.742368,
+      "stage": "before_network_baseline_before",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": false,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": false,
+      "active_validated": false,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": false,
+      "mobile_data_setting": "1"
+    },
+    {
+      "at": 1796469997.9397864,
+      "stage": "before_network_baseline_after_1",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": true,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": true,
+      "active_validated": true,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": true,
+      "mobile_data_setting": "0"
+    },
+    {
+      "at": 1796470000.674342,
+      "stage": "before_network_baseline_after_2",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": false,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": false,
+      "active_validated": false,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": false,
+      "mobile_data_setting": "0"
+    },
+    {
+      "at": 1796470003.4042234,
+      "stage": "before_network_baseline_after_3",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": true,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": true,
+      "active_validated": true,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": true,
+      "mobile_data_setting": "0"
+    },
+    {
+      "at": 1796470006.349313,
+      "stage": "before_network_baseline_after_4",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": false,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": false,
+      "active_validated": false,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": false,
+      "mobile_data_setting": "0"
+    },
+    {
+      "at": 1796470009.1919224,
+      "stage": "before_network_baseline_after_5",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": false,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": false,
+      "active_validated": false,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": false,
+      "mobile_data_setting": "0"
+    },
+    {
+      "at": 1796470011.7277718,
+      "stage": "before_network_baseline_after_6",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": false,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": false,
+      "active_validated": false,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": false,
+      "mobile_data_setting": "0"
+    },
+    {
+      "at": 1796470014.2669554,
+      "stage": "before_network_baseline_after_7",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": true,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": true,
+      "active_validated": true,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": true,
+      "mobile_data_setting": "0"
+    },
+    {
+      "at": 1796470017.2576413,
+      "stage": "before_network_baseline_after_8",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": true,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": true,
+      "active_validated": true,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": true,
+      "mobile_data_setting": "0"
+    },
+    {
+      "at": 1796470116.8473523,
+      "stage": "immediately_before_app",
+      "identity": "own_probe_not_vendor_app",
+      "wifi_enabled": true,
+      "active_wifi": false,
+      "active_ethernet": false,
+      "active_cellular": false,
+      "active_vpn": false,
+      "active_internet": false,
+      "active_validated": false,
+      "any_wifi": true,
+      "wifi_internet": true,
+      "wifi_validated": true,
+      "completed": true,
+      "status": "observed",
+      "ready": false,
+      "mobile_data_setting": "0"
+    }
+  ],
+  "observation_limits": [
+    "Own probe identity, not vendor App identity.",
+    "Active network and all-network queries are not an atomic snapshot.",
+    "Available validated Wi-Fi does not establish default Wi-Fi.",
+    "Observed fluctuations do not establish an Android or vendor App root cause."
+  ],
+  "app_phase_final": {
+    "at": 1796470117.0047522,
+    "fabric_count": 0,
+    "bridge_status": "running",
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null,
+    "friendly_name": null
+  },
+  "raw_acceptance": {
+    "SL-01": "FAIL",
+    "app_pairing": "not_run",
+    "app_error": null,
+    "fabric_count": 0,
+    "snapshot_source": "matter-app-final.json",
+    "independent_controller_excluded": true,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "independent_controller": {
+    "excluded_from_app_acceptance": true,
+    "status": "completed_control",
+    "checks": [
+      {
+        "name": "baseline_ha_off",
+        "status": "PASS"
+      },
+      {
+        "name": "android_matter_on_updates_ha",
+        "status": "PASS"
+      },
+      {
+        "name": "android_matter_off_updates_ha",
+        "status": "PASS"
+      },
+      {
+        "name": "ha_on_reports_to_android_matter",
+        "status": "PASS"
+      },
+      {
+        "name": "ha_off_reports_to_android_matter",
+        "status": "PASS"
+      }
+    ],
+    "app_phase_matter_packets": 0,
+    "all_phase_matter_packets": 93
+  },
+  "capture": {
+    "capture_started": true,
+    "packets_captured": 765,
+    "packets_dropped_by_kernel": 0
+  },
+  "cleanup": {
+    "run": "47514093046",
+    "containers": [
+      "woow-smartlife-ha-47514093046",
+      "woow-smartlife-hub-47514093046"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "enp39s0",
+      "removed": true
+    },
+    "removed_link_local": [
+      {
+        "address": "fe80::ff:fdff:fe3b:8b97/64",
+        "interface": "enp39s0",
+        "restored": true
+      }
+    ],
+    "status": "stopped"
+  },
+  "relay_cleanup": {
+    "process_exit_observed": true,
+    "force_killed": false,
+    "guest_final_status": "stopped"
+  },
+  "evidence_file_sha256": {
+    "android-report.json": "b47db62946c8379a517849dd53181a7649dd21d73bb1710fea61423a7ad42d44",
+    "wifi-state.json": "3fc09c9606f0bd04a5ca1a873de109a0cd5f137dea4bd5920bd6e893d8551fe9",
+    "matter-app-final.json": "da6b79c4a3b90e39135a965d89ae62db4cf9d703f395abf3399aaf0bbef9e1ed",
+    "acceptance.json": "b494d3416f8d68a448008788f21181a165fa62094a89c4c2802544063671f6a5",
+    "matter-cleanup.json": "28d482879eb988a8906085de3278cf8fada938bec24e271b1420fd3c2e6ae102",
+    "android-matter-control.json": "8451bf3fa19a89a64652f4ca0b52d9d1440c5af9a64e0cb13b8a883cc23450b6"
+  },
+  "followup": {
+    "change": "Use bounded read-only readiness wait immediately before App; require two consecutive samples under unchanged ready() criteria. Preserve all observations and reject late or singly-ready final samples. No automatic App retry or HA success writes.",
+    "bounds": "At most 12 samples, 45s observation deadline; an in-flight observe has two adb calls of at most 15s each. Late observations are preserved but never pass.",
+    "root_cause_claimed": false,
+    "original_team_review": "Helmholtz read-only review supports bounded wait with explicit limits; no duplicate team or CI."
+  },
+  "remaining": "Run33 proved 10/10 and reverse UI once; Run35 limits cross-run repeatability. SL04/05 incomplete; physical phone, HAOS and physical devices untested."
+}
