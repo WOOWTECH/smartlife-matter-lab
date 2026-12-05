@@ -23,6 +23,10 @@
 
 App 重開後的實際 XML 為唯一 `Skip / tv_skip` 與 `Your AI Assistant for Living / tv_subTitle`，當次焦點屬於 Smart Life，沒有輸入欄位。下一輪只在這個精確頁面點一次可見 Skip，再重新辨識既有裝置，不把跳過引導當成重連成功。測試容器與轉播程序已停止，臨時網路還原，最終 HA 為 off。
 
+## 後續重啟實驗：第三十四輪環境故障
+
+[第三十四輪](evidence/2026-12-05-smartlife-app/pairing-attempt-34.json)在真正 Android「Pixel Launcher isn't responding」對話框停止。實際截圖與 XML 一致，尚未開始 App 配對；不是已觀察到 Smart Life 控制失敗。十次開關的既有第三十三輪證據保留，重啟與交錯仍未完成。接續使用相同程式於新的拋棄式 runner 重試一次。
+
 ## 前次核心路徑：第三十輪
 
 
