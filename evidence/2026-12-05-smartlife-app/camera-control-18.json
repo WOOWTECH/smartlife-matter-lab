@@ -1,0 +1,196 @@
+{
+  "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47484480039",
+  "tested_commit": "47e59575fe225a25fa9c120e0a25b0d90f84dc62",
+  "artifact_id": 15918485867,
+  "artifact_sha256": "4e2139da809bb2f2bf717e1380741592ecf857ad349688a11dfa92548704e055",
+  "experiment": "Public QR shifted into emulator rotation crop; no HA/Matter runtime",
+  "pairing": "NOT_RUN",
+  "visual_finding": "Independent Camera API decodes the exact public payload. Smart Life now visibly contains the whole QR but its center is covered by a dialog: Scan the device's QR code. The UI driver repeatedly dismissed the dialog.",
+  "ci_result": "FAIL: strict preview-decoder artifact was not produced after the dialog appeared; not a Matter pairing failure",
+  "app_decoded_exact_payload": "not directly measured",
+  "camera-independent": {
+    "public_camera_control": true,
+    "source": "Independent Android Camera NV21 preview callback",
+    "camera_api": {
+      "completed": true,
+      "status": "success",
+      "camera_control": true,
+      "camera_id": 0,
+      "preview_width": 640,
+      "preview_height": 480,
+      "preview_format": "NV21",
+      "frame_count": 15,
+      "y_min": 16,
+      "y_max": 233,
+      "elapsed_ms": 2821,
+      "frame_saved": true,
+      "error": null
+    },
+    "qr_detected": true,
+    "matches_public_payload": true,
+    "frame_uploaded": true,
+    "frame_resolution": [
+      640,
+      480
+    ]
+  },
+  "camera-acceptance": {
+    "camera_control": "FAIL",
+    "smartlife_pairing": "NOT_RUN",
+    "full_path": "NOT_ACCEPTED",
+    "scope": "Public non-Matter QR visible in actual Smart Life camera preview"
+  },
+  "qr-camera": {
+    "source": "Public non-Matter camera control",
+    "public_camera_control": true,
+    "camera": "Android Emulator imagefile back camera",
+    "resolution": [
+      640,
+      480
+    ],
+    "source_orientation": "landscape",
+    "qr_center": [
+      110,
+      240
+    ],
+    "qr_square_pixels": 165,
+    "placement_note": "Emulator rotation-crop compensation; public camera control must verify actual App visibility",
+    "source_image_decodes_to_expected_payload": true,
+    "qr_image_uploaded": true,
+    "scan_result": "Must be observed in the real Smart Life UI"
+  },
+  "app_dialog_steps": [
+    {
+      "capture": "09",
+      "labels": [
+        "Scan the device's QR code",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "10",
+      "labels": [
+        "Scan the device's QR code",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "11",
+      "labels": [
+        "Scan the device's QR code",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "12",
+      "labels": [
+        "Scan the device's QR code",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "13",
+      "labels": [
+        "Scan the device's QR code",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "14",
+      "labels": [
+        "Scan the device's QR code",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "15",
+      "labels": [
+        "Scan the device's QR code",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "16",
+      "labels": [
+        "Scan the device's QR code",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "17",
+      "labels": [
+        "Scan the device's QR code",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "18",
+      "labels": [
+        "Scan the device's QR code",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "19",
+      "labels": [
+        "Scan the device's QR code",
+        "OK"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ],
+      "action": "tap_visible_label",
+      "target": "OK"
+    }
+  ]
+}
