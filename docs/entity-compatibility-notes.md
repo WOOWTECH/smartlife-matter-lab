@@ -22,6 +22,8 @@
 
 涂鴉的 [Supported Matter Device Types](https://developer.tuya.com/en/docs/iot-device-dev/Matter_Product_Feature_List?id=Kd2wjfpuhgmrw) 列有 Extended Color Light 與 Window Covering 的 App 映射，但頁面更新日期為 2024-08-19。文件列表不能替代固定 App 版本的結果。[互通文件](https://developer.tuya.com/en/docs/iot/interoperability?id=Kd5alaz2qujgj)另說明第三方產品可透過 QR 或手動設定碼加入；本實驗使用當次真正節點的手動碼。
 
+涂鴉公開的 [iOS Matter SDK error enum](https://tuya.github.io/tuyasmart_home_ios_sdk_api_reference/ios-arm64_2_thing_smart_matter_kit_8framework_2_headers_2_thing_smart_matter_kit_errors_8h_source.html) 將 `3062` 命名為 `kThingSmartMatterPidNotExist`，註解是 matter pid not exist。這是產品識別／分類映射值得檢查的線索；來源是 iOS SDK，不能直接證明 Android 7.2.3 使用相同路徑，也不能單憑名稱定位本次拒絕原因。實驗保留原開發 VID/PID，不以其他廠商身分繞過。
+
 原團隊檢查實際安裝的 [RiDDiX 2.1.0](https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v2.1.0) bundle：有色彩能力時會同時加入 XY、ColorTemperature 與 HueSaturation。改用 XY fixture 仍會加入 HS，因此不是移除 HS 的有效對照。這也排除「建構程式漏加 CT」這個特定猜測；尚未證明全部實際屬性回應正確或定位 3062。
 
 來源檔 `dist/backend/cli.js` SHA256：`ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82`。相關 bundle 行為位於 190044–190050、190101–190109；standalone／bridge 分派位於 204307 起。
@@ -29,3 +31,11 @@
 新的 `topology=bridge` 選項會使用現成 `featureFlags.serverMode=false`，保留原 fixture、VID/PID 及功能類型，另行記錄單實體 bridge 結果。預設仍為 standalone。這項對照測拓撲相容性，不能單獨隔離 HS、認證、雲端分類或其他原因，也不會覆寫原始 26 類結果。
 
 所有原始失敗、未測到的項目、清理與畫面雜湊均保留；覆核結論另存，不能將原始紅燈 CI 改寫為全套驗收成功。
+
+## 感測器的短窗與接續觀察
+
+[最後七類原始覆核](../evidence/2026-12-05-entity-types/app-attempt-7c.json)中，四個二態感測器配對完成，但在每次 HA 改值後約 7 秒的原採證窗內，面板沒有相應變化，目標 UDP 標頭也為 0。漏水截圖的差異僅在狀態列，不能算狀態同步。這些結果尚未證明反向同步，也不足以定位是否訂閱、連線或其他原因。
+
+後續版本會在 HA 服務連續兩筆穩定後的第 10／30 秒各取得一張新畫面，全程不送 App 輸入。bridge 感測器對照同時改變拓撲與觀察時間，因此即使成功，也不能將改善單獨歸因於其中一項。
+
+遇到網路前置失敗時，新增探針只透過既有 shell Node 對兩個固定公開 HTTPS 端點做唯讀 GET，丟棄 body／headers，不重試、不跟隨 redirect、不修改 Android 設定。此 Node 使用 GNU glibc lookup，並未配置 Android netd resolver；其 DNS 失敗不能直接稱為 Android 或 Smart Life 的 DNS 故障。它也不能證明 vendor App 的連線情況。

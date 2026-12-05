@@ -101,6 +101,7 @@ assert report['ha_control']!='PASS'
 _,data,trace,_=case(sensor=True,missing=True)
 assert len(trace)==2 and all(t[1].endswith('/matter_lab/set_fixture') for t in trace)
 assert all(len(c['captures'])==2 for c in data['checks'])
+assert all([p['seconds_after_ha_stable'] for p in c['captures']]==[10,30] for c in data['checks'])
 assert data['status']=='SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW'
 _,data,trace,_=case(sensor=True,missing=True,reverse_already=True)
 assert trace==[] and len(data['checks'])==1,'Reverse no-op continued or wrote to HA'

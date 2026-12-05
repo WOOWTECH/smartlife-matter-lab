@@ -170,6 +170,9 @@ def run():
             if any('unable to use the current network' in s for s in folded):
                 report['status'] = 'vendor_network_unavailable_before_pairing' if not code_submitted else 'vendor_network_unavailable_after_submission'
                 step['action'] = 'stop_visible_vendor_network_error_without_input'
+                if os.environ.get('SMARTLIFE_ENTITY_BATCH') == 'true':
+                    from android_internet_probe import run as observe_internet
+                    report['internet_diagnostic'] = observe_internet('vendor_network_error')
                 break
             if wifi_settings_requested and 'com.android.settings' in packages:
                 if any(any(text in label.casefold() for text in ('stay connected', 'has no internet', 'use this network')) for label in labels):

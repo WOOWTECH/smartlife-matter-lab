@@ -85,6 +85,9 @@ try:
   from wifi_preflight import wait_ready as wait_for_wifi
   report['wifi_before_app']=wait_for_wifi(adb, 'immediately_before_app', require_validated=BATCH)
   if not report['wifi_before_app'].get('ready'):
+   if BATCH:
+    from android_internet_probe import run as observe_internet
+    report['internet_diagnostic']=observe_internet('wifi_before_app_failure')
    raise RuntimeError('LabDefaultWifiTransportNotObservedBeforeApp')
   if os.environ.get('SMARTLIFE_PAIRING_METHOD') in ('qr_guest_dns_relay','manual_guest_dns_relay'):
    report['dns_relay_at_launch']={**report['dns_relay_before_app'],'guest':read_guest_relay()}

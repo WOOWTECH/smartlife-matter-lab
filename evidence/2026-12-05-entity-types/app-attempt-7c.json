@@ -1,0 +1,1096 @@
+{
+  "schema_version": 1,
+  "scope": "Independent review of existing software-lab App evidence; no new CI, runtime test, or source change. Safe whitelist summary only.",
+  "status": "REVIEWED_NO_SENSOR_SYNC_PASS",
+  "run": {
+    "id": "47529532899",
+    "head": "2f1cc6d5b1b0119161a2109a8884879ad8bf411c"
+  },
+  "artifact": {
+    "id": "15938060936",
+    "zip_sha256": "4aa0eaafc7153f237f9d0a2fc011ae12727bfc2eb92bcc5c1eb582121ca11219",
+    "zip_bytes": 20593617,
+    "sha256_verified": true
+  },
+  "batch_source_sha256": "279b631ced868a2b82fc18c727ec274758a854aa7ca0504047bfe66e00a747c5",
+  "all_declared_case_file_hashes_verified": 358,
+  "raw_acceptance_preserved": true,
+  "environment_scope": {
+    "app": "Smart Life 7.2.3 Android 35 guest",
+    "hub": "RiDDiX home-assistant-matter-hub 2.1.0",
+    "source_bundle_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "topology": "standalone single entity",
+    "physical_devices": "not_tested",
+    "independent_controller_substitution": false,
+    "mapping_reference": "../../docs/entity-mapping-limitations.md",
+    "native_reference": "native/summary.json"
+  },
+  "counts": {
+    "attempts": 7,
+    "app_completion_and_final_fabric": 5,
+    "paired_app_explicit_unsupported_panel": 1,
+    "paired_binary_panels_without_observed_updates": 4,
+    "app_error_3062_after_transient_fabric": 2,
+    "reviewed_sensor_sync_pass": 0,
+    "cleanup_verified": 7
+  },
+  "profiles": [
+    {
+      "profile": "air_quality",
+      "topology": "standalone",
+      "mapping": {
+        "device_type": "AirQualitySensor",
+        "id": 44,
+        "attribute": "AirQuality.airQuality",
+        "expected_for_fixture_125": "3 (Moderate)",
+        "expected_for_fixture_40": "1 (Good)",
+        "meaning": "This is a category, not the raw numerical AQI."
+      },
+      "raw_app_pairing": "app_completion_and_commissioned_node_observed",
+      "raw_app_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "manual_input_matched_generated_code": true,
+      "app_pairing_confirmed": true,
+      "independent_controller_used": false,
+      "personal_account_login": "not_run",
+      "guest_isolation": "package_not_yet_installed",
+      "final_before_cleanup": {
+        "fabric_count": 1,
+        "commissioned": true,
+        "ha_state": "40"
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 80,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_declared_case_file_hashes_verified": 57,
+      "source_sha256": {
+        "entity-functional.json": "5d5e78bc4827536f31da46f0faa1558582c1e9f9a7a3a828553e30d8edea397a",
+        "guest-dns-relay.json": "4c0074bf91443baf75306491872011c1daafc69e4e1c33f324b6b2565034bb63",
+        "matter-capture-status.json": "cb33a743c6980776a6432a90f02fb19a1f52a1d6059e6031acbf4d0318b63e9b",
+        "matter-cleanup.json": "071609e65b1bfd0ec301b6c17ed2664a2893d6d7dee8e78751cedd8cdecaf28a",
+        "matter-final.json": "fb0d9e85fad1ae848337fa5c07adaaf07a791b9203c2749d6c01a6503026fa65",
+        "matter-udp.txt": "8dbe6adc3a25bd66d1d599662b5e6f2fe865cc471ed494c59cc18cfa3c7ba360",
+        "smartlife-guest/16.png": "afeaffcbdd18352cb0f2b0044752a1d7e4b086a8d2a385a6ed31b83417b1bbdb",
+        "smartlife-guest/16.xml": "8a20285ca18078d93dd946af9263e472b4476c8e9159e9624b01744195defc2a",
+        "smartlife-guest/17.png": "afeaffcbdd18352cb0f2b0044752a1d7e4b086a8d2a385a6ed31b83417b1bbdb",
+        "smartlife-guest/17.xml": "0b53c70297616c183a99eeeea70144dc1da724064cb003b67c32ce5489ed7647",
+        "smartlife-guest/18.png": "afeaffcbdd18352cb0f2b0044752a1d7e4b086a8d2a385a6ed31b83417b1bbdb",
+        "smartlife-guest/18.xml": "b868f533676afdafca0d2a25dda269b94fac87dcd77efca0d645b4e4c379b10f",
+        "smartlife-guest/19.png": "afeaffcbdd18352cb0f2b0044752a1d7e4b086a8d2a385a6ed31b83417b1bbdb",
+        "smartlife-guest/19.xml": "34f53fb9b771ac465e1b9ff4a6574a2d57afb8a06d074f48f47bf234644eaa54",
+        "smartlife-guest/report.json": "7cbaa163edcd81636536dac2980d7da4af68acfe0b91da62caf7f0f45bcf147c"
+      },
+      "ha_fixture_checks": [
+        {
+          "value": 125,
+          "before_ha_state": "25",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "started_at": 1796480859.6086457,
+          "stable_ha_states": [
+            "125",
+            "125"
+          ],
+          "capture_snapshots": [
+            {
+              "capture": "16",
+              "ha_state": "125",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796480864.2752674,
+              "snapshot_seconds_after_second_stable_ha_read": 3.652354,
+              "image_sha256": "afeaffcbdd18352cb0f2b0044752a1d7e4b086a8d2a385a6ed31b83417b1bbdb",
+              "visible_labels": [
+                "The device type is not supported temporarily"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            },
+            {
+              "capture": "17",
+              "ha_state": "125",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796480867.0848148,
+              "snapshot_seconds_after_second_stable_ha_read": 6.461902,
+              "image_sha256": "afeaffcbdd18352cb0f2b0044752a1d7e4b086a8d2a385a6ed31b83417b1bbdb",
+              "visible_labels": [
+                "The device type is not supported temporarily"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            }
+          ],
+          "last_capture_snapshot_seconds_after_started_at": 7.476169,
+          "target_udp_headers_in_started_at_to_last_snapshot": 0,
+          "reviewed_app_update_pass": false
+        },
+        {
+          "value": 40,
+          "before_ha_state": "125",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "started_at": 1796480869.3840609,
+          "stable_ha_states": [
+            "40",
+            "40"
+          ],
+          "capture_snapshots": [
+            {
+              "capture": "18",
+              "ha_state": "40",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796480874.0824404,
+              "snapshot_seconds_after_second_stable_ha_read": 3.683732,
+              "image_sha256": "afeaffcbdd18352cb0f2b0044752a1d7e4b086a8d2a385a6ed31b83417b1bbdb",
+              "visible_labels": [
+                "The device type is not supported temporarily"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            },
+            {
+              "capture": "19",
+              "ha_state": "40",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796480877.0319493,
+              "snapshot_seconds_after_second_stable_ha_read": 6.633241,
+              "image_sha256": "afeaffcbdd18352cb0f2b0044752a1d7e4b086a8d2a385a6ed31b83417b1bbdb",
+              "visible_labels": [
+                "The device type is not supported temporarily"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            }
+          ],
+          "last_capture_snapshot_seconds_after_started_at": 7.647888,
+          "target_udp_headers_in_started_at_to_last_snapshot": 0,
+          "reviewed_app_update_pass": false
+        }
+      ],
+      "reviewed_app_update_pass": false,
+      "reviewed_outcome": "PAIRED_APP_PANEL_EXPLICITLY_UNSUPPORTED",
+      "visual_finding": "Actual panel says The device type is not supported temporarily for both values. HA changes alone do not demonstrate App display or synchronization.",
+      "images_visually_reviewed": [
+        "16"
+      ],
+      "same_png_sha256_all_value_captures": true
+    },
+    {
+      "profile": "contact",
+      "topology": "standalone",
+      "mapping": {
+        "device_type": "ContactSensor",
+        "id": 21,
+        "attribute": "BooleanState.stateValue",
+        "expected_for_fixture_true": false,
+        "expected_for_fixture_false": true,
+        "meaning": "HA door on means open; Matter false means open. The contact mapping inverts the HA binary state."
+      },
+      "raw_app_pairing": "app_completion_and_commissioned_node_observed",
+      "raw_app_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "manual_input_matched_generated_code": true,
+      "app_pairing_confirmed": true,
+      "independent_controller_used": false,
+      "personal_account_login": "not_run",
+      "guest_isolation": "package_data_cleared",
+      "final_before_cleanup": {
+        "fabric_count": 1,
+        "commissioned": true,
+        "ha_state": "off"
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 89,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_declared_case_file_hashes_verified": 54,
+      "source_sha256": {
+        "entity-functional.json": "70414b4710f22e99921718b90dc78adb16f0c8a5b6af313707f46951b6ba0fd9",
+        "guest-dns-relay.json": "d64319441b0d734f165d49b3e32b3335bbe77daac8a251109b7f0b97df3bae82",
+        "matter-capture-status.json": "f59c29a4c25456e2ac465e60e6e48b5a3c4d7f63fa9148ff6a43a36ffba65d18",
+        "matter-cleanup.json": "071609e65b1bfd0ec301b6c17ed2664a2893d6d7dee8e78751cedd8cdecaf28a",
+        "matter-final.json": "a8e73c1aac87b78a2462d8b0a11b7f5ce3f9f4bb9f73e48b6e14f46d1b6634f8",
+        "matter-udp.txt": "b9de51e439c97aed4a8725a73c8118b574cfadbf72f53deb92d0129f8d826189",
+        "smartlife-guest/13.png": "42af5b529fb9baa8bfa75549adf298959744d7921b91af5f8de385f7c2f71ca0",
+        "smartlife-guest/13.xml": "b7700d203585c56530b63445ca791f71c1219d208830cf90815f2fdcca00d7f7",
+        "smartlife-guest/14.png": "42af5b529fb9baa8bfa75549adf298959744d7921b91af5f8de385f7c2f71ca0",
+        "smartlife-guest/14.xml": "6f35b95ae38b123f0b8caaa0dad7d0a6b462b8338368f7738c6e0acb69a90906",
+        "smartlife-guest/15.png": "42af5b529fb9baa8bfa75549adf298959744d7921b91af5f8de385f7c2f71ca0",
+        "smartlife-guest/15.xml": "bf0f2120a3915b44725adc49c9a2d0afc507cab160b82e0453340d2e971d21c5",
+        "smartlife-guest/16.png": "42af5b529fb9baa8bfa75549adf298959744d7921b91af5f8de385f7c2f71ca0",
+        "smartlife-guest/16.xml": "f2f0105a1048049ae8e5aba8e413fcdaa421aa3a30eb4e4cf4a10784cab91ff6",
+        "smartlife-guest/17.png": "42af5b529fb9baa8bfa75549adf298959744d7921b91af5f8de385f7c2f71ca0",
+        "smartlife-guest/17.xml": "eddddb1a2a9860201daea7283537edcc9f762a3e5894f29773b026afcb181798",
+        "smartlife-guest/18.png": "42af5b529fb9baa8bfa75549adf298959744d7921b91af5f8de385f7c2f71ca0",
+        "smartlife-guest/18.xml": "10e959176e910243f73888491305ebed27db844254710b97f052b157e6a9a5a4",
+        "smartlife-guest/report.json": "765919fc22600fcb0329560ac44635791ba40f10394a9f0ff098bed50fb5f1d3"
+      },
+      "ha_fixture_checks": [
+        {
+          "value": true,
+          "before_ha_state": "off",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "started_at": 1796481012.7427824,
+          "stable_ha_states": [
+            "on",
+            "on"
+          ],
+          "capture_snapshots": [
+            {
+              "capture": "15",
+              "ha_state": "on",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481017.282005,
+              "snapshot_seconds_after_second_stable_ha_read": 3.52717,
+              "image_sha256": "42af5b529fb9baa8bfa75549adf298959744d7921b91af5f8de385f7c2f71ca0",
+              "visible_labels": [
+                "Off",
+                "Contact Status"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            },
+            {
+              "capture": "16",
+              "ha_state": "on",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481020.1941922,
+              "snapshot_seconds_after_second_stable_ha_read": 6.439357,
+              "image_sha256": "42af5b529fb9baa8bfa75549adf298959744d7921b91af5f8de385f7c2f71ca0",
+              "visible_labels": [
+                "Off",
+                "Contact Status"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            }
+          ],
+          "last_capture_snapshot_seconds_after_started_at": 7.45141,
+          "target_udp_headers_in_started_at_to_last_snapshot": 0,
+          "reviewed_app_update_pass": false
+        },
+        {
+          "value": false,
+          "before_ha_state": "on",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "started_at": 1796481022.5799162,
+          "stable_ha_states": [
+            "off",
+            "off"
+          ],
+          "capture_snapshots": [
+            {
+              "capture": "17",
+              "ha_state": "off",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481027.1120806,
+              "snapshot_seconds_after_second_stable_ha_read": 3.519413,
+              "image_sha256": "42af5b529fb9baa8bfa75549adf298959744d7921b91af5f8de385f7c2f71ca0",
+              "visible_labels": [
+                "Off",
+                "Contact Status"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            },
+            {
+              "capture": "18",
+              "ha_state": "off",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481030.0120964,
+              "snapshot_seconds_after_second_stable_ha_read": 6.419429,
+              "image_sha256": "42af5b529fb9baa8bfa75549adf298959744d7921b91af5f8de385f7c2f71ca0",
+              "visible_labels": [
+                "Off",
+                "Contact Status"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            }
+          ],
+          "last_capture_snapshot_seconds_after_started_at": 7.43218,
+          "target_udp_headers_in_started_at_to_last_snapshot": 0,
+          "reviewed_app_update_pass": false
+        }
+      ],
+      "reviewed_app_update_pass": false,
+      "baseline_before_first_fixture_write": [
+        {
+          "capture": "13",
+          "ha_state": "off",
+          "image_sha256": "42af5b529fb9baa8bfa75549adf298959744d7921b91af5f8de385f7c2f71ca0"
+        },
+        {
+          "capture": "14",
+          "ha_state": "off",
+          "image_sha256": "42af5b529fb9baa8bfa75549adf298959744d7921b91af5f8de385f7c2f71ca0"
+        }
+      ],
+      "images_visually_reviewed": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "reviewed_outcome": "PAIRED_NO_APP_STATE_TRANSITION_OBSERVED_IN_SHORT_WINDOW",
+      "visual_finding": "Baseline HA off already shows Off with separated contacts. All four subsequent PNGs are byte-identical and still Off for HA on and off. HA on is Matter false/open, so a matching static Off frame alone is not evidence of a successful update; HA off requires Matter true/closed.",
+      "same_png_sha256_all_value_captures": true
+    },
+    {
+      "profile": "motion",
+      "topology": "standalone",
+      "mapping": {
+        "device_type": "OccupancySensor",
+        "id": 263,
+        "attribute": "OccupancySensing.occupancy.occupied",
+        "expected_for_fixture_true": true,
+        "expected_for_fixture_false": false
+      },
+      "raw_app_pairing": "app_completion_and_commissioned_node_observed",
+      "raw_app_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "manual_input_matched_generated_code": true,
+      "app_pairing_confirmed": true,
+      "independent_controller_used": false,
+      "personal_account_login": "not_run",
+      "guest_isolation": "package_data_cleared",
+      "final_before_cleanup": {
+        "fabric_count": 1,
+        "commissioned": true,
+        "ha_state": "off"
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 89,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_declared_case_file_hashes_verified": 54,
+      "source_sha256": {
+        "entity-functional.json": "ba69724d2489ccfddb377522f2ac626057240948468dbda699e2adce285593c9",
+        "guest-dns-relay.json": "d76f2cc7ae91e7ea296267b7fbc79c7025af7438ba59f0679983277cde88bbf7",
+        "matter-capture-status.json": "f59c29a4c25456e2ac465e60e6e48b5a3c4d7f63fa9148ff6a43a36ffba65d18",
+        "matter-cleanup.json": "071609e65b1bfd0ec301b6c17ed2664a2893d6d7dee8e78751cedd8cdecaf28a",
+        "matter-final.json": "b75f69554d55b774cb47369e94750598ce3fc45d951d66410c90745b2b2a9e14",
+        "matter-udp.txt": "b4221d7ebda29473207407b0a85e5ff5460111ca19e52320457a65b3b880d570",
+        "smartlife-guest/13.png": "1b2c68a96fcc8eb2cc2958b2d7e2c9ce0aff758cfac66691de2d20df75070e76",
+        "smartlife-guest/13.xml": "65779909c29e96f8dee03777c87184c43d02af822520cb7fa743b22b516decfc",
+        "smartlife-guest/14.png": "1b2c68a96fcc8eb2cc2958b2d7e2c9ce0aff758cfac66691de2d20df75070e76",
+        "smartlife-guest/14.xml": "299f676cef389e3a1652c459af510f5d4f7ea3950b33444572255522560b1182",
+        "smartlife-guest/15.png": "1b2c68a96fcc8eb2cc2958b2d7e2c9ce0aff758cfac66691de2d20df75070e76",
+        "smartlife-guest/15.xml": "23012f18bfa09a6b4ad46860316013c47f35b685b452ffc9a4a7acf7ac43f485",
+        "smartlife-guest/16.png": "1b2c68a96fcc8eb2cc2958b2d7e2c9ce0aff758cfac66691de2d20df75070e76",
+        "smartlife-guest/16.xml": "6661bdbd9079678b72bc6716df880ed6eeaa06dfdf2a7cb98368a141d0ded9a6",
+        "smartlife-guest/17.png": "1b2c68a96fcc8eb2cc2958b2d7e2c9ce0aff758cfac66691de2d20df75070e76",
+        "smartlife-guest/17.xml": "2a1584c20f4f7bedc8f38c5040faf71968c1699356133e6a57bee1d3fca16d34",
+        "smartlife-guest/18.png": "1b2c68a96fcc8eb2cc2958b2d7e2c9ce0aff758cfac66691de2d20df75070e76",
+        "smartlife-guest/18.xml": "f46fa7b4ec3795f8aacf83c819dc4d490f91d0a858a3540879730f62f903cead",
+        "smartlife-guest/report.json": "f4286b44f3b4d86a80e08de1aba0c968a68dc2f350ead2edfc5eae4654f587b1"
+      },
+      "ha_fixture_checks": [
+        {
+          "value": true,
+          "before_ha_state": "off",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "started_at": 1796481161.2277331,
+          "stable_ha_states": [
+            "on",
+            "on"
+          ],
+          "capture_snapshots": [
+            {
+              "capture": "15",
+              "ha_state": "on",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481165.6865945,
+              "snapshot_seconds_after_second_stable_ha_read": 3.446663,
+              "image_sha256": "1b2c68a96fcc8eb2cc2958b2d7e2c9ce0aff758cfac66691de2d20df75070e76",
+              "visible_labels": [
+                "Inductive status",
+                "Close",
+                "Open"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            },
+            {
+              "capture": "16",
+              "ha_state": "on",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481168.4569156,
+              "snapshot_seconds_after_second_stable_ha_read": 6.216984,
+              "image_sha256": "1b2c68a96fcc8eb2cc2958b2d7e2c9ce0aff758cfac66691de2d20df75070e76",
+              "visible_labels": [
+                "Inductive status",
+                "Close",
+                "Open"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            }
+          ],
+          "last_capture_snapshot_seconds_after_started_at": 7.229182,
+          "target_udp_headers_in_started_at_to_last_snapshot": 0,
+          "reviewed_app_update_pass": false
+        },
+        {
+          "value": false,
+          "before_ha_state": "on",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "started_at": 1796481170.7125957,
+          "stable_ha_states": [
+            "off",
+            "off"
+          ],
+          "capture_snapshots": [
+            {
+              "capture": "17",
+              "ha_state": "off",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481175.2226179,
+              "snapshot_seconds_after_second_stable_ha_read": 3.499084,
+              "image_sha256": "1b2c68a96fcc8eb2cc2958b2d7e2c9ce0aff758cfac66691de2d20df75070e76",
+              "visible_labels": [
+                "Inductive status",
+                "Close",
+                "Open"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            },
+            {
+              "capture": "18",
+              "ha_state": "off",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481177.9883945,
+              "snapshot_seconds_after_second_stable_ha_read": 6.264861,
+              "image_sha256": "1b2c68a96fcc8eb2cc2958b2d7e2c9ce0aff758cfac66691de2d20df75070e76",
+              "visible_labels": [
+                "Inductive status",
+                "Close",
+                "Open"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            }
+          ],
+          "last_capture_snapshot_seconds_after_started_at": 7.275799,
+          "target_udp_headers_in_started_at_to_last_snapshot": 0,
+          "reviewed_app_update_pass": false
+        }
+      ],
+      "reviewed_app_update_pass": false,
+      "baseline_before_first_fixture_write": [
+        {
+          "capture": "13",
+          "ha_state": "off",
+          "image_sha256": "1b2c68a96fcc8eb2cc2958b2d7e2c9ce0aff758cfac66691de2d20df75070e76"
+        },
+        {
+          "capture": "14",
+          "ha_state": "off",
+          "image_sha256": "1b2c68a96fcc8eb2cc2958b2d7e2c9ce0aff758cfac66691de2d20df75070e76"
+        }
+      ],
+      "images_visually_reviewed": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "reviewed_outcome": "PAIRED_NO_APP_STATE_TRANSITION_OBSERVED_IN_SHORT_WINDOW",
+      "visual_finding": "Baseline HA off and all four subsequent frames show the same green Inductive status panel, with Open emphasized and Close grey. All four PNGs are byte-identical. Both HA values are observed, but no occupied/unoccupied display transition is demonstrated.",
+      "same_png_sha256_all_value_captures": true
+    },
+    {
+      "profile": "presence",
+      "topology": "standalone",
+      "mapping": {
+        "device_type": "OccupancySensor",
+        "id": 263,
+        "attribute": "OccupancySensing.occupancy.occupied",
+        "expected_for_fixture_true": true,
+        "expected_for_fixture_false": false
+      },
+      "raw_app_pairing": "app_completion_and_commissioned_node_observed",
+      "raw_app_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "manual_input_matched_generated_code": true,
+      "app_pairing_confirmed": true,
+      "independent_controller_used": false,
+      "personal_account_login": "not_run",
+      "guest_isolation": "package_data_cleared",
+      "final_before_cleanup": {
+        "fabric_count": 1,
+        "commissioned": true,
+        "ha_state": "off"
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 89,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_declared_case_file_hashes_verified": 55,
+      "source_sha256": {
+        "entity-functional.json": "3ef757550ac324c1f9e7158042ea6d84673b5fbce0a68f112c6f3b6ae6a33c31",
+        "guest-dns-relay.json": "b3e4507887da5402f29ac26ac71f4abb48d2e655e0a89eae4537609a7100ead9",
+        "matter-capture-status.json": "f59c29a4c25456e2ac465e60e6e48b5a3c4d7f63fa9148ff6a43a36ffba65d18",
+        "matter-cleanup.json": "071609e65b1bfd0ec301b6c17ed2664a2893d6d7dee8e78751cedd8cdecaf28a",
+        "matter-final.json": "e9268f0b3d035b6088e810782117faeda1f2e5e087b58a528b3a15b150d1c788",
+        "matter-udp.txt": "7be6d275c373f4ff75ab415fe90d89e3794ee1a4950ad454ba43ea502382c951",
+        "smartlife-guest/14.png": "4ad13c40b19bb19a03162968b1ac453850a1f2d25c7d38b65e50e781771722dc",
+        "smartlife-guest/14.xml": "98728e330d07c54b9eec6e0fddf2ae6314c3b7a11174604b3af3a023ee8f293b",
+        "smartlife-guest/15.png": "4ad13c40b19bb19a03162968b1ac453850a1f2d25c7d38b65e50e781771722dc",
+        "smartlife-guest/15.xml": "fb83f5aeb66a0c8b53e734f152a9c0286ce4f504435d2652b1db2333ea94bec4",
+        "smartlife-guest/16.png": "4ad13c40b19bb19a03162968b1ac453850a1f2d25c7d38b65e50e781771722dc",
+        "smartlife-guest/16.xml": "45bf9f0b572c103e0dfaf7028a061788901d56dea44ac6fa0333f837ec1a58de",
+        "smartlife-guest/17.png": "4ad13c40b19bb19a03162968b1ac453850a1f2d25c7d38b65e50e781771722dc",
+        "smartlife-guest/17.xml": "06a40be36500dc520124a82fec86093d002d62bc12fd6fc4585f82065bb2b928",
+        "smartlife-guest/18.png": "4ad13c40b19bb19a03162968b1ac453850a1f2d25c7d38b65e50e781771722dc",
+        "smartlife-guest/18.xml": "da609874a3f1b9383344cf91ee5dba89944e0fb035f1a9cefc26cfe2dc31dc68",
+        "smartlife-guest/19.png": "4ad13c40b19bb19a03162968b1ac453850a1f2d25c7d38b65e50e781771722dc",
+        "smartlife-guest/19.xml": "b21ab25ca6bf3402b23465ba8c53f15a08c14eaca0b812c12961a7de997778cc",
+        "smartlife-guest/report.json": "719750402e33f2d901e332498d4525efa6d475e78e7002bc14b6c414f7590005"
+      },
+      "ha_fixture_checks": [
+        {
+          "value": true,
+          "before_ha_state": "off",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "started_at": 1796481312.6854758,
+          "stable_ha_states": [
+            "on",
+            "on"
+          ],
+          "capture_snapshots": [
+            {
+              "capture": "16",
+              "ha_state": "on",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481317.137175,
+              "snapshot_seconds_after_second_stable_ha_read": 3.438637,
+              "image_sha256": "4ad13c40b19bb19a03162968b1ac453850a1f2d25c7d38b65e50e781771722dc",
+              "visible_labels": [
+                "Inductive status",
+                "Close",
+                "Open"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            },
+            {
+              "capture": "17",
+              "ha_state": "on",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481319.9078226,
+              "snapshot_seconds_after_second_stable_ha_read": 6.209285,
+              "image_sha256": "4ad13c40b19bb19a03162968b1ac453850a1f2d25c7d38b65e50e781771722dc",
+              "visible_labels": [
+                "Inductive status",
+                "Close",
+                "Open"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            }
+          ],
+          "last_capture_snapshot_seconds_after_started_at": 7.222347,
+          "target_udp_headers_in_started_at_to_last_snapshot": 0,
+          "reviewed_app_update_pass": false
+        },
+        {
+          "value": false,
+          "before_ha_state": "on",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "started_at": 1796481322.1550245,
+          "stable_ha_states": [
+            "off",
+            "off"
+          ],
+          "capture_snapshots": [
+            {
+              "capture": "18",
+              "ha_state": "off",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481326.5847964,
+              "snapshot_seconds_after_second_stable_ha_read": 3.417702,
+              "image_sha256": "4ad13c40b19bb19a03162968b1ac453850a1f2d25c7d38b65e50e781771722dc",
+              "visible_labels": [
+                "Inductive status",
+                "Close",
+                "Open"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            },
+            {
+              "capture": "19",
+              "ha_state": "off",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481329.30362,
+              "snapshot_seconds_after_second_stable_ha_read": 6.136526,
+              "image_sha256": "4ad13c40b19bb19a03162968b1ac453850a1f2d25c7d38b65e50e781771722dc",
+              "visible_labels": [
+                "Inductive status",
+                "Close",
+                "Open"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            }
+          ],
+          "last_capture_snapshot_seconds_after_started_at": 7.148596,
+          "target_udp_headers_in_started_at_to_last_snapshot": 0,
+          "reviewed_app_update_pass": false
+        }
+      ],
+      "reviewed_app_update_pass": false,
+      "baseline_before_first_fixture_write": [
+        {
+          "capture": "14",
+          "ha_state": "off",
+          "image_sha256": "4ad13c40b19bb19a03162968b1ac453850a1f2d25c7d38b65e50e781771722dc"
+        },
+        {
+          "capture": "15",
+          "ha_state": "off",
+          "image_sha256": "4ad13c40b19bb19a03162968b1ac453850a1f2d25c7d38b65e50e781771722dc"
+        }
+      ],
+      "images_visually_reviewed": [
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "reviewed_outcome": "PAIRED_NO_APP_STATE_TRANSITION_OBSERVED_IN_SHORT_WINDOW",
+      "visual_finding": "Baseline HA off and all four subsequent frames show the same green Inductive status panel, with Open emphasized and Close grey. All four PNGs are byte-identical. Both HA values are observed, but no occupied/unoccupied display transition is demonstrated.",
+      "same_png_sha256_all_value_captures": true
+    },
+    {
+      "profile": "leak",
+      "topology": "standalone",
+      "mapping": {
+        "device_type": "ContactSensor",
+        "id": 21,
+        "attribute": "BooleanState.stateValue",
+        "expected_for_fixture_true": true,
+        "expected_for_fixture_false": false,
+        "meaning": "HA moisture on means wet; this mapping is not inverted and is not WaterLeakDetector."
+      },
+      "raw_app_pairing": "app_completion_and_commissioned_node_observed",
+      "raw_app_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "manual_input_matched_generated_code": true,
+      "app_pairing_confirmed": true,
+      "independent_controller_used": false,
+      "personal_account_login": "not_run",
+      "guest_isolation": "package_data_cleared",
+      "final_before_cleanup": {
+        "fabric_count": 1,
+        "commissioned": true,
+        "ha_state": "off"
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 89,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_declared_case_file_hashes_verified": 54,
+      "source_sha256": {
+        "entity-functional.json": "c3dc6939159fa374910a131677e01da665921f86a8946c030d28df0f587254a3",
+        "guest-dns-relay.json": "27ca462079d81cfaebd8707cd41c6be26331b5f4fb455ad1c2a1e9e0a8ef711b",
+        "matter-capture-status.json": "f59c29a4c25456e2ac465e60e6e48b5a3c4d7f63fa9148ff6a43a36ffba65d18",
+        "matter-cleanup.json": "071609e65b1bfd0ec301b6c17ed2664a2893d6d7dee8e78751cedd8cdecaf28a",
+        "matter-final.json": "991f4f64bbbb10305c7998016f9528f38e1d0e6b5215b1ad6c62656fa118d6b3",
+        "matter-udp.txt": "374b1b2195ae1a5caf86d4baa7ce0bbb3b5777dd11171ce260e267c50aceb277",
+        "smartlife-guest/13.png": "4634f836490cf00ecd666c299f3ae40e21fbd89b0ef418d7cf6e037c2f027004",
+        "smartlife-guest/13.xml": "2702faf938d5e6195a0738963d3767e460f46a3faf43120ce8900f3f7fc38733",
+        "smartlife-guest/14.png": "4634f836490cf00ecd666c299f3ae40e21fbd89b0ef418d7cf6e037c2f027004",
+        "smartlife-guest/14.xml": "9c079e423cce11870d666b1e3e5a34c96dac5ce4aa1c11602ab2e9a3a6af3ada",
+        "smartlife-guest/15.png": "4634f836490cf00ecd666c299f3ae40e21fbd89b0ef418d7cf6e037c2f027004",
+        "smartlife-guest/15.xml": "62f4a6a5c408132ac0d3422db7ee661fbf3e59e2591b992c89a5f916bcc54291",
+        "smartlife-guest/16.png": "4634f836490cf00ecd666c299f3ae40e21fbd89b0ef418d7cf6e037c2f027004",
+        "smartlife-guest/16.xml": "ec2288686d7e1d0127dcc83452cfd6ddc8320c518567aa997fa7d3759c20154b",
+        "smartlife-guest/17.png": "be5fce696df44df3dcd114b3ae1d1974602b8f1ecec2bb61e78d2fd2b84932ce",
+        "smartlife-guest/17.xml": "052209ef8753b597a028a3abf1216adeb0e6f4063b2b518495de16b34d9a17ec",
+        "smartlife-guest/18.png": "be5fce696df44df3dcd114b3ae1d1974602b8f1ecec2bb61e78d2fd2b84932ce",
+        "smartlife-guest/18.xml": "b326c8f848c804cb589815cfe11d9ccfe8126e86471169aca27e241d88fe52ab",
+        "smartlife-guest/report.json": "dccbe36b803a5726d11d6c16d3faa1e3f6b3e4177248d1dcf8548b667b674cd7"
+      },
+      "ha_fixture_checks": [
+        {
+          "value": true,
+          "before_ha_state": "off",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "started_at": 1796481457.4794016,
+          "stable_ha_states": [
+            "on",
+            "on"
+          ],
+          "capture_snapshots": [
+            {
+              "capture": "15",
+              "ha_state": "on",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481462.001149,
+              "snapshot_seconds_after_second_stable_ha_read": 3.50928,
+              "image_sha256": "4634f836490cf00ecd666c299f3ae40e21fbd89b0ef418d7cf6e037c2f027004",
+              "visible_labels": [
+                "On",
+                "Contact Status"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            },
+            {
+              "capture": "16",
+              "ha_state": "on",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481464.8393488,
+              "snapshot_seconds_after_second_stable_ha_read": 6.34748,
+              "image_sha256": "4634f836490cf00ecd666c299f3ae40e21fbd89b0ef418d7cf6e037c2f027004",
+              "visible_labels": [
+                "On",
+                "Contact Status"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            }
+          ],
+          "last_capture_snapshot_seconds_after_started_at": 7.359947,
+          "target_udp_headers_in_started_at_to_last_snapshot": 0,
+          "reviewed_app_update_pass": false
+        },
+        {
+          "value": false,
+          "before_ha_state": "on",
+          "ha_service_transition": "PASS",
+          "app_inputs": 0,
+          "started_at": 1796481467.2239323,
+          "stable_ha_states": [
+            "off",
+            "off"
+          ],
+          "capture_snapshots": [
+            {
+              "capture": "17",
+              "ha_state": "off",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481471.6777918,
+              "snapshot_seconds_after_second_stable_ha_read": 3.441296,
+              "image_sha256": "be5fce696df44df3dcd114b3ae1d1974602b8f1ecec2bb61e78d2fd2b84932ce",
+              "visible_labels": [
+                "On",
+                "Contact Status"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            },
+            {
+              "capture": "18",
+              "ha_state": "off",
+              "fabric_count": 1,
+              "commissioned": true,
+              "snapshot_at": 1796481474.5742574,
+              "snapshot_seconds_after_second_stable_ha_read": 6.337761,
+              "image_sha256": "be5fce696df44df3dcd114b3ae1d1974602b8f1ecec2bb61e78d2fd2b84932ce",
+              "visible_labels": [
+                "On",
+                "Contact Status"
+              ],
+              "hierarchy_method": "own_probe_live_accessibility",
+              "cache_cleared": true,
+              "focus_stable_and_matches_root": true
+            }
+          ],
+          "last_capture_snapshot_seconds_after_started_at": 7.350325,
+          "target_udp_headers_in_started_at_to_last_snapshot": 0,
+          "reviewed_app_update_pass": false
+        }
+      ],
+      "reviewed_app_update_pass": false,
+      "baseline_before_first_fixture_write": [
+        {
+          "capture": "13",
+          "ha_state": "off",
+          "image_sha256": "4634f836490cf00ecd666c299f3ae40e21fbd89b0ef418d7cf6e037c2f027004"
+        },
+        {
+          "capture": "14",
+          "ha_state": "off",
+          "image_sha256": "4634f836490cf00ecd666c299f3ae40e21fbd89b0ef418d7cf6e037c2f027004"
+        }
+      ],
+      "images_visually_reviewed": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "14"
+      ],
+      "reviewed_outcome": "PAIRED_NO_APP_STATE_TRANSITION_OBSERVED_IN_SHORT_WINDOW",
+      "visual_finding": "Baseline HA off already shows On with adjacent contacts. HA on and subsequent HA off both still show On. The two PNG hashes differ only in the Android status bar; the entire App panel is pixel-identical. The first On observation is not a demonstrated transition and the second Off value is not reflected as a new state.",
+      "pixel_comparison": {
+        "first": "15.png",
+        "second": "17.png",
+        "size": [
+          1080,
+          2400
+        ],
+        "changed_pixels": 44,
+        "difference_bbox_exclusive": [
+          933,
+          51,
+          966,
+          84
+        ],
+        "maximum_channel_delta": 60,
+        "app_region_y136_to2399_identical": true,
+        "meaning": "Only the system status-bar cellular indicator differs; no App content change."
+      },
+      "same_png_sha256_all_value_captures": false
+    },
+    {
+      "profile": "smoke",
+      "topology": "standalone",
+      "mapping": {
+        "device_type": "SmokeCoAlarm",
+        "id": 118,
+        "additional_device_type": 17
+      },
+      "raw_app_pairing": "failed_app_error_3062",
+      "raw_app_status": "ui_probe_error",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "manual_input_matched_generated_code": true,
+      "app_pairing_confirmed": false,
+      "independent_controller_used": false,
+      "personal_account_login": "not_run",
+      "guest_isolation": "package_data_cleared",
+      "final_before_cleanup": {
+        "fabric_count": 0,
+        "commissioned": false,
+        "ha_state": "off"
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 71,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_declared_case_file_hashes_verified": 42,
+      "source_sha256": {
+        "guest-dns-relay.json": "aae6605bea040418c032b65a374a99645382d4e0fd8181a1ac9dda4fd6908868",
+        "matter-capture-status.json": "78257186dd88852d8bc6064d57e507db45e399019a03f4ae3f06d1310c081cc4",
+        "matter-cleanup.json": "071609e65b1bfd0ec301b6c17ed2664a2893d6d7dee8e78751cedd8cdecaf28a",
+        "matter-final.json": "94556052be2e21b5f9200b49385085b3ee0c59ad5fdd3b48d414bbdcb7a50500",
+        "matter-udp.txt": "456fb3c40e422638b415262ef6a672363a474898e7f5b119d905b57f0c6b4a55",
+        "smartlife-guest/11.xml": "e4565521eda08858c664f650fae4104cd23d16ae1c3ee3d22604f0afdae0dc4c",
+        "smartlife-guest/12.xml": "1edd780bb84256e3267c4db34200d59d45ab94430df0223b001820b813429890",
+        "smartlife-guest/13.xml": "7ec617447b246a741169a921af41d5d0c7d1686988f7d1c2b821f9d2be6b0ba9",
+        "smartlife-guest/14.xml": "7f16db399cf66c29d7a453a27f52b97d190e70bf06bcf6f2b1669dcf68d22acd",
+        "smartlife-guest/report.json": "e66cb881022e77174a65fbd82a96a0ea531a174cd2206e926235789e180b0112"
+      },
+      "reviewed_outcome": "APP_ERROR_3062_AFTER_TRANSIENT_FABRIC",
+      "error_code": 3062,
+      "error_text": "This Matter device is not supported.",
+      "controls_and_sensor_updates": "NOT_RUN",
+      "error_xml": "smartlife-guest/14.xml",
+      "error_screenshot_retained": false,
+      "transient_fabric_observations": [
+        {
+          "capture": "11",
+          "fabric_count": 1,
+          "commissioned": true
+        },
+        {
+          "capture": "12",
+          "fabric_count": 1,
+          "commissioned": true
+        },
+        {
+          "capture": "13",
+          "fabric_count": 1,
+          "commissioned": true
+        },
+        {
+          "capture": "14",
+          "fabric_count": 0,
+          "commissioned": false
+        }
+      ],
+      "scope_note": "Observed for this pinned standalone mapping and App guest run only; does not establish that all physical devices or all HA implementations of this class are unsupported."
+    },
+    {
+      "profile": "carbon_monoxide",
+      "topology": "standalone",
+      "mapping": {
+        "device_type": "SmokeCoAlarm",
+        "id": 118,
+        "additional_device_type": 17
+      },
+      "raw_app_pairing": "failed_app_error_3062",
+      "raw_app_status": "ui_probe_error",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "manual_input_matched_generated_code": true,
+      "app_pairing_confirmed": false,
+      "independent_controller_used": false,
+      "personal_account_login": "not_run",
+      "guest_isolation": "package_data_cleared",
+      "final_before_cleanup": {
+        "fabric_count": 0,
+        "commissioned": false,
+        "ha_state": "off"
+      },
+      "cleanup": {
+        "verified": true,
+        "stack_exit_code": 0,
+        "stack_status": "stopped",
+        "relay_process_exit_observed": true,
+        "owned_adb_reverse_removed_verified": true
+      },
+      "packet_capture": {
+        "capture_started": true,
+        "packets_captured": 71,
+        "packets_dropped_by_kernel": 0
+      },
+      "all_declared_case_file_hashes_verified": 42,
+      "source_sha256": {
+        "guest-dns-relay.json": "da8a8d2cca68fd8a9c34fb6ca482f0c9f49c816ab66eb64a2e62bbe0f9912105",
+        "matter-capture-status.json": "78257186dd88852d8bc6064d57e507db45e399019a03f4ae3f06d1310c081cc4",
+        "matter-cleanup.json": "071609e65b1bfd0ec301b6c17ed2664a2893d6d7dee8e78751cedd8cdecaf28a",
+        "matter-final.json": "c149ae403b2b0f3ef676316c90c91c425f0547ffe77130374e1b82fea8abbc97",
+        "matter-udp.txt": "27bdb61e6b992e1d351931e811dd823208f518cc505945df45a7792c1c0a8d45",
+        "smartlife-guest/11.xml": "2955ecfe6a96487ab23e73f30209d286d2a1fd9ca565036535f2c6fd6bdf11b8",
+        "smartlife-guest/12.xml": "fa7882193dce19933a73003291c4d88507441dade856d8a09bd2d6972f07500b",
+        "smartlife-guest/13.xml": "8e54daf71d74b3366fc54f18fe29b40213c2e76733b204e60fe636521d4de233",
+        "smartlife-guest/14.xml": "1da2e20f88950b29f49ae75ed8b8cef33c049c3647c17fe69e9c0e9daeaa9602",
+        "smartlife-guest/report.json": "b3b52048e47040b363f2a5bb942be9876d11fe5cd041dcbfb460472f6444aaef"
+      },
+      "reviewed_outcome": "APP_ERROR_3062_AFTER_TRANSIENT_FABRIC",
+      "error_code": 3062,
+      "error_text": "This Matter device is not supported.",
+      "controls_and_sensor_updates": "NOT_RUN",
+      "error_xml": "smartlife-guest/14.xml",
+      "error_screenshot_retained": false,
+      "transient_fabric_observations": [
+        {
+          "capture": "11",
+          "fabric_count": 1,
+          "commissioned": true
+        },
+        {
+          "capture": "12",
+          "fabric_count": 1,
+          "commissioned": true
+        },
+        {
+          "capture": "13",
+          "fabric_count": 1,
+          "commissioned": true
+        },
+        {
+          "capture": "14",
+          "fabric_count": 0,
+          "commissioned": false
+        }
+      ],
+      "scope_note": "Observed for this pinned standalone mapping and App guest run only; does not establish that all physical devices or all HA implementations of this class are unsupported."
+    }
+  ],
+  "interpretation": [
+    "All five paired sensor cases performed two real HA fixture service changes; those service passes are not App synchronization passes.",
+    "For the four binary sensors, each write was followed by two captures. Capture-associated snapshots were approximately 3.4 and 6.1–6.4 seconds after the second stable HA read, not a 30-second observation. Exact screenshot acquisition instants are not separately timestamped.",
+    "All eight binary write-start to last-capture-snapshot windows contain zero target-port 15540 UDP header lines, with zero kernel drops reported. This does not prove absent subscriptions, identify a root cause, or exclude delayed updates beyond the short window.",
+    "Identical panels include the pre-write baseline; apparent agreement for one value is insufficient to establish a causal transition.",
+    "The raw CI acceptance remains NOT_ACCEPTED. No blanket conclusion about all HA entities, physical devices, other topology or Smart Life versions is drawn."
+  ],
+  "follow_up_note": "The proposed bridge topology plus longer 10/30-second observations changes two variables. Any future improvement is new evidence, not an isolated diagnosis of the cause of this standalone result."
+}

@@ -102,6 +102,7 @@ for mode in ['manual', 'qr', 'qr_guest_dns_relay', 'manual_guest_dns_relay']:
             return {'ready': is_ready}
 
         modules = {'wifi_preflight': SimpleNamespace(wait_ready=wait),
+                   'android_internet_probe': SimpleNamespace(run=lambda stage: calls.append(('internet',stage)) or {'identity':'offline_fixture'}),
                    'android_dns_relay': SimpleNamespace(start=lambda: calls.append(('relay',)) or {'status':'fixture'}, read_report=lambda:{}, ready_for_app=lambda value:True)}
         scope = {'os': SimpleNamespace(environ={'SMARTLIFE_PAIRING_METHOD': mode}),
                  'adb': object(), 'report': {}, 'BATCH': mode == 'manual_guest_dns_relay', 'OUT':relay_out, 'json':json}
@@ -114,5 +115,6 @@ for mode in ['manual', 'qr', 'qr_guest_dns_relay', 'manual_guest_dns_relay']:
                 assert is_ready, 'Not-ready caller was allowed to start App'
         assert calls.count(('wait', 'immediately_before_app')) == 1
         assert (('relay',) in calls) == (mode in ('qr_guest_dns_relay','manual_guest_dns_relay'))
+        assert (('internet','wifi_before_app_failure') in calls) == (mode=='manual_guest_dns_relay' and not is_ready)
 relay_temp.cleanup()
 print('PASS: actual caller waits and rejects not-ready samples in every pairing mode')

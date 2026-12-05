@@ -288,12 +288,18 @@ def run(report, result, frame, adb):
         check['ha_service_transition']='PASS' if stable>=2 else 'FAIL_TIMEOUT_30S'
         if stable<2:
             check['status']='FAIL_HA_SERVICE_TRANSITION';save();raise RuntimeError('ReverseHaTransitionTimeout')
-        time.sleep(3)
-        for _ in range(2):
+        # Keep HA-only reverse tests open long enough to observe slow App panels.
+        # Both captures are fresh; there are still zero App inputs in this phase.
+        settled_at = time.monotonic()
+        for offset in (10, 30):
+            remaining = offset - (time.monotonic() - settled_at)
+            if remaining > 0:
+                time.sleep(remaining)
             _, labels, step, _ = observe()
             check['captures'].append({'capture': step['capture'], 'labels': labels,
-                                      'snapshot': step['matter_snapshot'], 'image_sha256': step['image_sha256']})
-            save(); time.sleep(2)
+                                      'snapshot': step['matter_snapshot'], 'image_sha256': step['image_sha256'],
+                                      'seconds_after_ha_stable': round(time.monotonic()-settled_at, 3)})
+            save()
 
     save()
     try:
