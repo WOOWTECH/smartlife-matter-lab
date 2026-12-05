@@ -21,13 +21,22 @@ def adb(*args, check=True, binary=False):
     return result.stdout
 
 
-def capture(index):
+def capture(index, secret_values=()):
     name = f'{index:02d}'
     adb('shell', 'uiautomator', 'dump', '/sdcard/guest-window.xml')
     xml = adb('shell', 'cat', '/sdcard/guest-window.xml')
-    (OUT / (name + '.xml')).write_text(xml)
-    (OUT / (name + '.png')).write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
     root = ET.fromstring(xml)
+    sensitive = False
+    for node in root.iter('node'):
+        for key in ('text', 'content-desc'):
+            value = node.get(key, '')
+            if value and (('EditText' in node.get('class', '') and key == 'text') or
+                          any(secret and secret in re.sub(r'\D', '', value) for secret in secret_values)):
+                node.set(key, '[redacted input]')
+                sensitive = True
+    (OUT / (name + '.xml')).write_text(ET.tostring(root, encoding='unicode'))
+    if not sensitive:
+        (OUT / (name + '.png')).write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
     labels = list(dict.fromkeys(
         n.get('text') or n.get('content-desc') for n in root.iter('node')
         if n.get('text') or n.get('content-desc')))
@@ -64,11 +73,16 @@ def run():
     matter_requested = False
     menu_requested = False
     scan_requested = False
+    pairing_path = Path('runtime/matter/pairing.json')
+    setup_code = json.loads(pairing_path.read_text())['manual_code'] if pairing_path.exists() else None
+    if setup_code and not re.fullmatch(r'\d{11}|\d{21}', setup_code):
+        raise ValueError('Unexpected generated Matter setup-code format')
+    code_submitted = False
     unchanged = 0
     previous = None
     try:
-        for index in range(20):
-            root, labels = capture(index)
+        for index in range(40 if setup_code else 20):
+            root, labels = capture(index, [setup_code] if setup_code else [])
             packages = sorted({n.get('package') for n in root.iter('node') if n.get('package')})
             step = {'capture': f'{index:02d}', 'labels': labels, 'packages': packages}
             report['steps'].append(step)
@@ -81,8 +95,35 @@ def run():
                 report['hms_core_warning_observed'] = True
             if scan_requested and any('EditText' in n.get('class', '') for n in root.iter('node')) and any('setup code' in label.casefold() for label in labels):
                 report['matter_code_entry_observed'] = True
-                report['status'] = 'matter_setup_code_required'
-                break
+                if not setup_code:
+                    report['status'] = 'matter_setup_code_required'
+                    break
+                if not code_submitted:
+                    field = next(n for n in root.iter('node') if 'EditText' in n.get('class', ''))
+                    bounds = [int(v) for v in re.findall(r'\d+', field.get('bounds', ''))]
+                    tap((field, bounds))
+                    adb('shell', 'input', 'text', setup_code)
+                    adb('shell', 'input', 'keyevent', '4')
+                    time.sleep(1)
+                    # Inspect in memory; do not retain the populated setup-code screen.
+                    adb('shell', 'uiautomator', 'dump', '/sdcard/guest-window.xml')
+                    populated = ET.fromstring(adb('shell', 'cat', '/sdcard/guest-window.xml'))
+                    next_button = choose(populated, ['Next'])
+                    if not next_button:
+                        raise RuntimeError('Next button unavailable after entering real setup code')
+                    tap(next_button)
+                    code_submitted = True
+                    report['matter_pairing'] = 'real_setup_code_submitted_not_confirmed'
+                    step['action'] = 'submit_generated_lab_setup_code'
+                    time.sleep(5)
+                    continue
+            if code_submitted:
+                from matter_stack import snapshot
+                report['matter_snapshot'] = snapshot()
+                if report['matter_snapshot']['fabric_count'] > 0:
+                    report['matter_pairing'] = 'fabric_observed_after_app_submission'
+                    report['status'] = 'fabric_observed_app_result_requires_review'
+                    break
             if add_requested and any('matter' in s.casefold() for s in labels):
                 report['matter_option_observed'] = True
             # Stop on account forms; this public job never handles passwords/OTP.
@@ -92,6 +133,10 @@ def run():
             target = choose(root, ['Agree', 'Agree and Continue', 'Accept',
                                    'While using the app', 'Only this time', 'Allow',
                                    'Continue', 'Got it', 'OK'])
+            if not target and code_submitted:
+                target = choose(root, ['Next', 'Done', 'Add Anyway', 'Add anyway'])
+                if target and target[0].get('text', '').casefold() == 'add anyway':
+                    report['development_attestation_warning_accepted'] = True
             if not target and guest_requested:
                 target = choose(root, ['Continue as Guest'])
             if not target and not guest_requested:
@@ -128,7 +173,7 @@ def run():
                 unchanged = 0
             else:
                 unchanged = unchanged + 1 if labels == previous else 0
-                if unchanged >= 2:
+                if unchanged >= (12 if code_submitted else 2):
                     report['status'] = 'ui_checkpoint_requires_review'
                     break
             previous = labels

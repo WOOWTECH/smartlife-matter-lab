@@ -40,6 +40,8 @@ IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節�
 
 提供 APK 後會進一步執行 `scripts/smartlife_guest.py`，依畫面上可見的按鈕操作訪客模式與新增裝置，保存逐步 UI XML 和截圖。遇到帳號表單或未識別的畫面時停止並記錄；這個公開 workflow 不接收個人帳號或密碼。[Tuya 官方文件列有訪客模式](https://developer.tuya.com/en/docs/iot/user-manual-for-tuya-smart-v3177?id=K9obrofrfk4sk)，但是否能操作 Matter 必須由實測判定。
 
+勾選 `matter_pairing` 時會嘗試在同一 runner 啟動隔離的 HA Core 2026.9.1（官方 DemoLight）與 RiDDiX 2.1.0 Standalone 節點，將它即時產生的真實配對碼輸入 App。只保存 fabric 數量與該測試燈的 HA 狀態；Token、配對碼、fabric 私鑰及原始服務日誌保留在不會上傳的 `runtime/`。含配對碼的文字會遮蔽，輸入欄位非空時不截圖。這個選項正在實測，不能把提交配對碼視為配對成功。
+
 ## 會真正量測什麼
 
 `probe/` 是小型 Android App，使用 Android 的網路 API 執行：

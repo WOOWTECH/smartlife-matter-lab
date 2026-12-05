@@ -1,0 +1,192 @@
+"""Task-owned HA and RiDDiX containers. Secrets stay in ignored runtime/."""
+from pathlib import Path
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+
+ROOT = Path('runtime/matter').resolve()
+OUT = Path('artifacts')
+HA_IMAGE = 'ghcr.io/home-assistant/home-assistant:2026.9.1'
+HUB_IMAGE = 'ghcr.io/riddix/home-assistant-matter-hub@sha256:1deaeaff8c1c687de41772c2dcb4ba2b92cd12116bfcfa0318c31f5dafed5380'
+RUN = os.environ.get('GITHUB_RUN_ID', 'local')
+
+
+def command(*args):
+    result = subprocess.run(list(args), capture_output=True, text=True, timeout=900)
+    if result.returncode:
+        # No container env or application log is emitted to public job logs.
+        raise RuntimeError('Command failed: ' + ' '.join(args[:2]) + '; ' + result.stderr[-600:])
+    return result.stdout
+
+
+def request(url, body=None, token=None):
+    headers = {'Content-Type': 'application/json'}
+    if token:
+        headers['Authorization'] = 'Bearer ' + token
+    req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None,
+                                 headers=headers)
+    with urllib.request.urlopen(req, timeout=10) as response:
+        return json.load(response)
+
+
+def until(callback, seconds=120):
+    deadline = time.monotonic() + seconds
+    last = None
+    while time.monotonic() < deadline:
+        try:
+            result = callback()
+            if result:
+                return result
+        except Exception as exc:
+            last = type(exc).__name__
+        time.sleep(2)
+    raise RuntimeError('Lab readiness timeout; last error type: ' + str(last))
+
+
+def enabled():
+    return os.environ.get('SMARTLIFE_MATTER_PAIRING', '').lower() == 'true'
+
+
+def prepare():
+    if not enabled():
+        return
+    ROOT.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(exist_ok=True)
+    free = shutil.disk_usage(ROOT).free
+    if free < 12 * 1024 ** 3:
+        raise RuntimeError('Less than 12 GiB free for container images and subsequent Android runtime')
+    images = []
+    for image in (HA_IMAGE, HUB_IMAGE):
+        print('Pulling isolated lab image: ' + image, flush=True)
+        command('docker', 'pull', image)
+        detail = json.loads(command('docker', 'image', 'inspect', image))[0]
+        images.append({'reference': image, 'id': detail['Id'], 'repo_digests': detail.get('RepoDigests', [])})
+    (OUT / 'matter-images.json').write_text(json.dumps({'images': images, 'preflight_free_bytes': free}, indent=2))
+
+
+def start():
+    if not enabled():
+        return
+    ROOT.mkdir(parents=True, exist_ok=True)
+    manifest = {'run': RUN, 'containers': []}
+    manifest_path = ROOT / 'processes.json'
+    manifest_path.write_text(json.dumps(manifest))
+    owner = f'{os.getuid()}:{os.getgid()}'
+    name = 'woow-smartlife-ha-' + RUN
+    manifest['containers'].append(name)
+    manifest_path.write_text(json.dumps(manifest))
+    command('docker', 'run', '-d', '--name', name, '--label', 'woow.smartlife.run=' + RUN,
+            '--network', 'host', '--user', owner, '--workdir', '/lab',
+            '-v', str(ROOT) + ':/lab', '-v', str(Path('scripts').resolve()) + ':/scripts:ro',
+            '-e', 'SMARTLIFE_LAB_ROOT=/lab', '--entrypoint', 'python3', HA_IMAGE,
+            '-u', '/scripts/start_lab_ha.py')
+    token = until(lambda: (ROOT / 'ha-token').read_text().strip())
+    print('::add-mask::' + token)
+    until(lambda: request('http://127.0.0.1:18123/api/states/light.matter_lab', token=token))
+    route = json.loads(command('ip', '-j', 'route', 'show', 'default'))
+    interface = route[0]['dev']
+    envfile = ROOT / 'hub.env'
+    envfile.write_text('\n'.join([
+        'HAMH_HOME_ASSISTANT_URL=http://127.0.0.1:18123',
+        'HAMH_HOME_ASSISTANT_ACCESS_TOKEN=' + token,
+        'HAMH_STORAGE_LOCATION=/lab/hub-data', 'HAMH_HTTP_PORT=18482',
+        'HAMH_HTTP_IP_WHITELIST=127.0.0.1', 'HAMH_MDNS_NETWORK_INTERFACE=' + interface,
+        'HAMH_DISABLE_LOG_COLORS=true', 'APP_VERSION=2.1.0',
+        'NODE_OPTIONS=--max-old-space-size=512']) + '\n')
+    envfile.chmod(0o600)
+    name = 'woow-smartlife-hub-' + RUN
+    manifest['containers'].append(name)
+    manifest_path.write_text(json.dumps(manifest))
+    command('docker', 'run', '-d', '--name', name, '--label', 'woow.smartlife.run=' + RUN,
+            '--network', 'host', '--user', owner, '-v', str(ROOT) + ':/lab',
+            '--env-file', str(envfile), '--entrypoint', 'node', HUB_IMAGE,
+            '/install/node_modules/home-assistant-matter-hub/dist/backend/cli.js', 'start')
+    until(lambda: request('http://127.0.0.1:18482/api/matter') is not None)
+    bridge = request('http://127.0.0.1:18482/api/matter/bridges', {
+        'name': 'WOOW Lab Light', 'port': 15540,
+        'filter': {'include': [{'type': 'pattern', 'value': 'light.matter_lab'}], 'exclude': []},
+        'featureFlags': {'serverMode': True}})
+    bridge_id = bridge['id']
+    def ready():
+        value = request('http://127.0.0.1:18482/api/matter/bridges/' + bridge_id)
+        return value if value.get('deviceCount') == 1 and value.get('commissioning', {}).get('manualPairingCode') else None
+    bridge = until(ready)
+    code = bridge['commissioning']['manualPairingCode']
+    print('::add-mask::' + code)
+    private = ROOT / 'pairing.json'
+    private.write_text(json.dumps({'bridge_id': bridge_id, 'manual_code': code}))
+    private.chmod(0o600)
+    report = {'status': 'ready', 'ha_core': '2026.9.1', 'hub': 'RiDDiX 2.1.0',
+              'entity': 'light.matter_lab', 'entity_state': 'off', 'device_count': 1,
+              'server_mode': True, 'matter_port': 15540, 'interface': interface,
+              'initial_fabric_count': len(bridge['commissioning'].get('fabrics', [])),
+              'attestation': 'Development/test certificates; Smart Life acceptance is unverified.'}
+    (OUT / 'matter-stack.json').write_text(json.dumps(report, indent=2))
+    print(json.dumps(report), flush=True)
+
+
+def snapshot():
+    private = json.loads((ROOT / 'pairing.json').read_text())
+    bridge = request('http://127.0.0.1:18482/api/matter/bridges/' + private['bridge_id'])
+    state = request('http://127.0.0.1:18123/api/states/light.matter_lab', token=(ROOT / 'ha-token').read_text().strip())
+    return {'at': time.time(), 'fabric_count': len(bridge.get('commissioning', {}).get('fabrics', [])),
+            'commissioned': bridge.get('commissioning', {}).get('isCommissioned', False),
+            'ha_state': state['state'], 'brightness': state.get('attributes', {}).get('brightness')}
+
+
+def observe():
+    if not enabled():
+        return
+    previous = None
+    with (OUT / 'matter-observations.jsonl').open('a', buffering=1) as file:
+        while True:
+            try:
+                item = snapshot()
+                state = {k: v for k, v in item.items() if k != 'at'}
+                if state != previous:
+                    file.write(json.dumps(item) + '\n')
+                    previous = state
+            except Exception as exc:
+                file.write(json.dumps({'error_type': type(exc).__name__}) + '\n')
+            time.sleep(1)
+
+
+def stop():
+    manifest_path = ROOT / 'processes.json'
+    if not manifest_path.exists():
+        return
+    try:
+        (OUT / 'matter-final.json').write_text(json.dumps(snapshot(), indent=2))
+    except Exception:
+        pass
+    manifest = json.loads(manifest_path.read_text())
+    diagnostics = []
+    for name in reversed(manifest['containers']):
+        details = subprocess.run(['docker', 'inspect', name], capture_output=True, text=True)
+        if details.returncode:
+            continue
+        item = json.loads(details.stdout)[0]
+        assert item['Config']['Labels']['woow.smartlife.run'] == RUN
+        # Application logs can contain pairing material: keep them in runtime only.
+        logs = subprocess.run(['docker', 'logs', name], capture_output=True, text=True)
+        (ROOT / (name + '.log')).write_text(logs.stdout + logs.stderr)
+        errors = []
+        if not (OUT / 'matter-stack.json').exists():
+            for line in (logs.stdout + logs.stderr).splitlines():
+                if any(word in line for word in ('ModuleNotFoundError:', 'ImportError:', 'TypeError:', 'PermissionError:')):
+                    errors.append(line[:500])
+        diagnostics.append({'container': name, 'running_before_cleanup': item['State']['Running'],
+                            'exit_code': item['State']['ExitCode'], 'startup_errors': errors[-5:]})
+        command('docker', 'stop', '--time', '20', name)
+        command('docker', 'rm', name)
+    manifest['status'] = 'stopped'
+    (OUT / 'matter-cleanup.json').write_text(json.dumps(manifest, indent=2))
+    (OUT / 'matter-container-status.json').write_text(json.dumps(diagnostics, indent=2))
+
+
+if __name__ == '__main__':
+    {'prepare': prepare, 'start': start, 'observe': observe, 'stop': stop}[sys.argv[1]]()

@@ -27,6 +27,10 @@ try:
   verification=json.loads((OUT/'apk-verification.json').read_text())
   assert verification['status']=='signature_and_package_verified'
   report['apk_certificate_sha256']=verification['apk_certificate_sha256'];report['apk_badging']=verification['apk_badging']
+  if os.environ.get('SMARTLIFE_MATTER_PAIRING','').lower()=='true':
+   adb('shell','svc','bluetooth','enable',check=False)
+   adb('shell','cmd','location','set-location-enabled','true',check=False)
+   report['bluetooth_setting']=adb('shell','settings','get','global','bluetooth_on',check=False).strip()
   adb('install','-r',str(apk));report['smart_life_app']='installed'
   adb('shell','monkey','-p','com.tuya.smartlife','-c','android.intent.category.LAUNCHER','1');time.sleep(15)
   adb('shell','uiautomator','dump','/sdcard/lab-window.xml');adb('pull','/sdcard/lab-window.xml',str(OUT/'smartlife-ui.xml'))
