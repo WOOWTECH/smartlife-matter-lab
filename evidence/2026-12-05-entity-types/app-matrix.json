@@ -1,0 +1,1372 @@
+{
+  "schema_version": 1,
+  "snapshot_at_utc": "2026-12-05T14:55:31Z",
+  "snapshot_kind": "curated_completed_evidence_before_13_and_bridge7",
+  "scope_zh_tw": "26 類軟體實驗室實體的已完成證據快照；native 協議檢查與真正 App 配對／功能審閱分開，沒有實體裝置或整套端到端驗收宣告。",
+  "source_publication_commit": "59fb741213cc42565ea07f03452f82f20f94fcfb",
+  "environment": {
+    "versions": {
+      "home_assistant": "2026.9.1",
+      "home-assistant-matter-hub": "2.1.0",
+      "@matter/main": "0.18.0",
+      "node": "v22.23.5"
+    },
+    "app": "Smart Life 7.2.3",
+    "android_api": 35,
+    "app_mode": "guest",
+    "app_guest_region": "United States of America",
+    "app_region_basis": "Observed onboarding for current cases, confirmed by main reviewer; not inferred from HA configuration.",
+    "ha_fixture_country": "TW",
+    "ha_fixture_country_is_app_region": false,
+    "selected_completed_app_topology": "standalone_single_entity",
+    "physical_devices_tested": false,
+    "physical_phone_tested": false,
+    "vendor_account_tested": false,
+    "independent_controller_is_app_substitute": false
+  },
+  "count_definitions": {
+    "ui_attempted": "Unique profiles for which genuine App UI was reached, including the 9 welcome-screen network blocks; not 26 completed pairing or control tests.",
+    "paired": "App completion UI plus commissioned final fabric; transient fabric before Error 3062 is excluded.",
+    "functional_status": "Exactly one current evidence category per profile; prior attempts remain linked."
+  },
+  "counts": {
+    "unique_profiles": 26,
+    "native_profiles_passed": 26,
+    "native_checks_passed": 155,
+    "genuine_app_ui_attempted": 26,
+    "app_pairing_flow_reached": 17,
+    "app_pairing_completed": 10,
+    "app_rejected_3062": 7,
+    "app_pre_pairing_network_blocked": 9,
+    "functional": {
+      "UI_COLLECTOR_UNFINISHED": 4,
+      "CT_BASIC_VERIFIED": 1,
+      "REJECTED_3062": 7,
+      "PREPAIR_NETWORK_BLOCKED": 9,
+      "AQI_PANEL_UNSUPPORTED": 1,
+      "BINARY_REVERSE_UNPROVEN": 4
+    },
+    "selected_app_cleanup_verified": 26
+  },
+  "sources": {
+    "native": {
+      "path": "native/summary.json",
+      "sha256": "539973511538fd9a07524df43be7712b2bb49c5a5147da356de9c44022cbf51e"
+    },
+    "calibration01": {
+      "path": "app-calibration-01.json",
+      "sha256": "8ef54b6a337a8f743695760a1a2d910d405eb15de8659e8747bab12435c3c112",
+      "run": {
+        "id": 47521454024,
+        "head_sha": "02894a93882227e878810d767df9c9b85d5bacbc",
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47521454024"
+      },
+      "artifact": {
+        "id": 15932944095,
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47521454024/artifacts/15932944095",
+        "archive_sha256": "9b0e5868231b99339b3994638e36ecca0391ebd6eebb5b25ab2969c3a7d56074",
+        "archive_bytes": 7099207,
+        "archive_hash_verified_locally": true
+      }
+    },
+    "calibration02": {
+      "path": "app-calibration-02.json",
+      "sha256": "f3bed96da7e3d9004376a7cabee02897d746e60d939a82a488a0f52c3af41f62",
+      "run": {
+        "id": 47523456740,
+        "head_sha": "51a2bdcbacf2ba2300348a96b350868898293ca5",
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47523456740"
+      },
+      "artifact": {
+        "id": 15934438002,
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47523456740/artifacts/15934438002",
+        "archive_sha256": "17b2d6fd705043704500e011d1fb2bd320efa5eb6b5d412c0f2839f4132200f9",
+        "archive_bytes": 88549,
+        "archive_hash_verified_locally": true
+      }
+    },
+    "ct": {
+      "path": "reviewed-app-single-ct.json",
+      "sha256": "d69124adda3b4bfdd09c876674d8a26736e900736a4111959f4d4752c1ba364b",
+      "run": {
+        "id": 47525709987,
+        "head_sha": "46fb84cf8cbcf864616106b7671bfaced61a881d",
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47525709987"
+      },
+      "artifact": {
+        "id": 15935795158,
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47525709987/artifacts/15935795158",
+        "archive_sha256": "0cbf6d30b2fe910982f1804636df79e790c7f6f3ef8641fd0ab2eb88f1c6b20f",
+        "archive_bytes": 5798871,
+        "archive_hash_verified_locally": true
+      }
+    },
+    "9a": {
+      "path": "app-attempt-9a.json",
+      "sha256": "063586201da27ad0a5b60883cff9a969149d9003bbbda788db14eebb3061ae53",
+      "run": {
+        "id": 47526543971,
+        "head_sha": "46fb84cf8cbcf864616106b7671bfaced61a881d",
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47526543971"
+      },
+      "artifact": {
+        "id": 15936316606,
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47526543971/artifacts/15936316606",
+        "archive_sha256": "e45a13074f48f75dfb06070742816fff6a6c5b782a55d454269cc4e7a92d73db",
+        "archive_bytes": 19256257,
+        "archive_hash_verified_locally": true
+      }
+    },
+    "9b": {
+      "path": "app-attempt-9b.json",
+      "sha256": "a5a5c04edac5d3c5f20dfe39fda784c76cae7ae7b591db326e52a799e020ec57",
+      "run": {
+        "id": 47526630657,
+        "head_sha": "46fb84cf8cbcf864616106b7671bfaced61a881d",
+        "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47526630657"
+      },
+      "artifact": {
+        "id": 15936484194,
+        "archive_sha256": "373c208658cd9c1504111f95d44566b5c4b8128276b1740cf03d25dda7b14a34",
+        "archive_bytes": 22769586,
+        "archive_hash_verified_locally": true
+      }
+    },
+    "7c": {
+      "path": "app-attempt-7c.json",
+      "sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a",
+      "run": {
+        "id": "47529532899",
+        "head": "2f1cc6d5b1b0119161a2109a8884879ad8bf411c"
+      },
+      "artifact": {
+        "id": "15938060936",
+        "zip_sha256": "4aa0eaafc7153f237f9d0a2fc011ae12727bfc2eb92bcc5c1eb582121ca11219",
+        "zip_bytes": 20593617,
+        "sha256_verified": true
+      }
+    }
+  },
+  "profiles": [
+    {
+      "profile": "light_onoff",
+      "name_zh_tw": "開關燈",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 6,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 256,
+                "revision": 4
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/light_onoff.json",
+        "sha256": "c8217f928ecb31993945ccde4176ae5ce668421a10aa3efd307a51e1876e564c",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "COMPLETED",
+        "functional_status": "UI_COLLECTOR_UNFINISHED",
+        "functional_label_zh_tw": "UI 採集未完成，功能未驗證",
+        "functional_verified_in_stated_scope": false,
+        "source": "9a",
+        "run_id": "47526543971",
+        "evidence": "app-attempt-9a.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "已配對 Light123；原採集器未完成原生開關控件識別，沒有已驗證操作。"
+      },
+      "attempt_history": [
+        {
+          "source": "calibration02",
+          "run_id": "47523456740",
+          "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "9a",
+          "run_id": "47526543971",
+          "outcome": "UI_COLLECTOR_UNFINISHED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "light_dimmable",
+      "name_zh_tw": "可調光燈",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 8,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 257,
+                "revision": 4
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/light_dimmable.json",
+        "sha256": "6749e5ad6b41ffaead754886f3f77eb064742c728cd096984a1aff33ca2e0119",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "COMPLETED",
+        "functional_status": "UI_COLLECTOR_UNFINISHED",
+        "functional_label_zh_tw": "UI 採集未完成，功能未驗證",
+        "functional_verified_in_stated_scope": false,
+        "source": "9a",
+        "run_id": "47526543971",
+        "evidence": "app-attempt-9a.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "已配對 Light123；原採集器未完成原生面板識別，沒有已驗證調光操作。"
+      },
+      "attempt_history": [
+        {
+          "source": "calibration02",
+          "run_id": "47523456740",
+          "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "9a",
+          "run_id": "47526543971",
+          "outcome": "UI_COLLECTOR_UNFINISHED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "light_ct",
+      "name_zh_tw": "雙色溫燈",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 10,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 269,
+                "revision": 5
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/light_ct.json",
+        "sha256": "edeff830872d8f6cdc7f9a5466f44b3c5657b4b908bc479e772640dc73e3943b",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "COMPLETED",
+        "functional_status": "CT_BASIC_VERIFIED",
+        "functional_label_zh_tw": "本次 5 指令與反向已審閱",
+        "functional_verified_in_stated_scope": true,
+        "source": "ct",
+        "run_id": "47525709987",
+        "evidence": "reviewed-app-single-ct.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "單次 genuine guest 配對，5 個 App 指令（on、亮度、暖色、冷色、off）各有 HA 因果轉態；HA 反向 on 同時改亮度／色溫、再 off，各 2 張畫面經審閱。不是 10 次重複性、重啟或交錯驗收。"
+      },
+      "attempt_history": [
+        {
+          "source": "calibration01",
+          "run_id": "47521454024",
+          "outcome": "ENVIRONMENT_RELAY_UNAVAILABLE_APP_3007",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "calibration02",
+          "run_id": "47523456740",
+          "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "ct",
+          "run_id": "47525709987",
+          "outcome": "CT_BASIC_VERIFIED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "light_rgb",
+      "name_zh_tw": "RGB 全彩燈",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 10,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 269,
+                "revision": 5
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/light_rgb.json",
+        "sha256": "0e11ddd9128f80ef845d6fe254075b8e42b862b0918e5fadeeda33b76905714f",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "REJECTED_3062",
+        "functional_status": "REJECTED_3062",
+        "functional_label_zh_tw": "App 3062，功能未執行",
+        "functional_verified_in_stated_scope": false,
+        "source": "9a",
+        "run_id": "47526543971",
+        "evidence": "app-attempt-9a.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。"
+      },
+      "attempt_history": [
+        {
+          "source": "calibration02",
+          "run_id": "47523456740",
+          "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "9a",
+          "run_id": "47526543971",
+          "outcome": "REJECTED_3062",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "light_rgbw",
+      "name_zh_tw": "RGBW 燈",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 10,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 269,
+                "revision": 5
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/light_rgbw.json",
+        "sha256": "de3e3fc1d087eb79cd9aba7f0fda3afa6ee2d91c91561428b329646408642ce1",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "REJECTED_3062",
+        "functional_status": "REJECTED_3062",
+        "functional_label_zh_tw": "App 3062，功能未執行",
+        "functional_verified_in_stated_scope": false,
+        "source": "9a",
+        "run_id": "47526543971",
+        "evidence": "app-attempt-9a.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。"
+      },
+      "attempt_history": [
+        {
+          "source": "calibration02",
+          "run_id": "47523456740",
+          "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "9a",
+          "run_id": "47526543971",
+          "outcome": "REJECTED_3062",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "light_rgbww",
+      "name_zh_tw": "RGBWW 燈",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 10,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 269,
+                "revision": 5
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/light_rgbww.json",
+        "sha256": "fe3dec5cf68bb942630e9d4bca360f2cd23eddf9be9dec357558b602e9114a94",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "REJECTED_3062",
+        "functional_status": "REJECTED_3062",
+        "functional_label_zh_tw": "App 3062，功能未執行",
+        "functional_verified_in_stated_scope": false,
+        "source": "9a",
+        "run_id": "47526543971",
+        "evidence": "app-attempt-9a.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。"
+      },
+      "attempt_history": [
+        {
+          "source": "calibration02",
+          "run_id": "47523456740",
+          "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "9a",
+          "run_id": "47526543971",
+          "outcome": "REJECTED_3062",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "cover",
+      "name_zh_tw": "窗簾",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 6,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 514,
+                "revision": 7
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/cover.json",
+        "sha256": "572281cc92941fbec35d50374cd6254e8c02dc8c6991aea761b7d5fea755df2a",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "REJECTED_3062",
+        "functional_status": "REJECTED_3062",
+        "functional_label_zh_tw": "App 3062，功能未執行",
+        "functional_verified_in_stated_scope": false,
+        "source": "9a",
+        "run_id": "47526543971",
+        "evidence": "app-attempt-9a.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。"
+      },
+      "attempt_history": [
+        {
+          "source": "calibration01",
+          "run_id": "47521454024",
+          "outcome": "ENVIRONMENT_RELAY_UNAVAILABLE_APP_3007",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "calibration02",
+          "run_id": "47523456740",
+          "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "9a",
+          "run_id": "47526543971",
+          "outcome": "REJECTED_3062",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "climate",
+      "name_zh_tw": "溫控器",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 7,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 769,
+                "revision": 7
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/climate.json",
+        "sha256": "730ccd114860cbf3c7047dee1896b324ced1d566a236071f8ba3f8a1197a2f73",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "REJECTED_3062",
+        "functional_status": "REJECTED_3062",
+        "functional_label_zh_tw": "App 3062，功能未執行",
+        "functional_verified_in_stated_scope": false,
+        "source": "9a",
+        "run_id": "47526543971",
+        "evidence": "app-attempt-9a.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "曾有 fabric，隨後 App 報 Error 3062 / This Matter device is not supported，最終 fabric 為 0；此輪未執行功能操作。"
+      },
+      "attempt_history": [
+        {
+          "source": "calibration02",
+          "run_id": "47523456740",
+          "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "9a",
+          "run_id": "47526543971",
+          "outcome": "REJECTED_3062",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "fan",
+      "name_zh_tw": "風扇",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 8,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 43,
+                "revision": 5
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/fan.json",
+        "sha256": "030ac1c24c019f669b2ee2b4d05eabaefead6d519448e865329a5f0adc787b13",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "COMPLETED",
+        "functional_status": "UI_COLLECTOR_UNFINISHED",
+        "functional_label_zh_tw": "UI 採集未完成，功能未驗證",
+        "functional_verified_in_stated_scope": false,
+        "source": "9a",
+        "run_id": "47526543971",
+        "evidence": "app-attempt-9a.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "已配對 TEST_PRODUCT；FanMode 與 SpeedSetting 可見，原採集器未完成操作。"
+      },
+      "attempt_history": [
+        {
+          "source": "calibration02",
+          "run_id": "47523456740",
+          "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "9a",
+          "run_id": "47526543971",
+          "outcome": "UI_COLLECTOR_UNFINISHED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "switch",
+      "name_zh_tw": "開關／插座",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 6,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 266,
+                "revision": 5
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/switch.json",
+        "sha256": "030b0c57a55f208a59211eae04af64b72ee67950c536e564e283222166bb191c",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "NOT_REACHED_NETWORK",
+        "functional_status": "PREPAIR_NETWORK_BLOCKED",
+        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "functional_verified_in_stated_scope": false,
+        "source": "9b",
+        "run_id": "47526630657",
+        "evidence": "app-attempt-9b.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+      },
+      "attempt_history": [
+        {
+          "source": "9b",
+          "run_id": "47526630657",
+          "outcome": "PREPAIR_NETWORK_BLOCKED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "temperature",
+      "name_zh_tw": "溫度",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 770,
+                "revision": 3
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/temperature.json",
+        "sha256": "6450297d08438f7c8073c34b57c514940bbad382d61b63cad75db1ba61f9d379",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "COMPLETED",
+        "functional_status": "UI_COLLECTOR_UNFINISHED",
+        "functional_label_zh_tw": "UI 採集未完成，功能未驗證",
+        "functional_verified_in_stated_scope": false,
+        "source": "9a",
+        "run_id": "47526543971",
+        "evidence": "app-attempt-9a.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "已配對；Done 後空標籤／未知面板使原採集流程停止，數值同步未驗證。"
+      },
+      "attempt_history": [
+        {
+          "source": "calibration01",
+          "run_id": "47521454024",
+          "outcome": "ENVIRONMENT_RELAY_UNAVAILABLE_APP_3007",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "calibration02",
+          "run_id": "47523456740",
+          "outcome": "ENVIRONMENT_HTTP_ROUTE_BLOCKED_APP_NOT_STARTED",
+          "included_in_current_app_result": false
+        },
+        {
+          "source": "9a",
+          "run_id": "47526543971",
+          "outcome": "UI_COLLECTOR_UNFINISHED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "humidity",
+      "name_zh_tw": "濕度",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 775,
+                "revision": 3
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/humidity.json",
+        "sha256": "2b1dc8b77e0cf908f36610d0886a6ab4f34767da0e58b33216a506296830d294",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "NOT_REACHED_NETWORK",
+        "functional_status": "PREPAIR_NETWORK_BLOCKED",
+        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "functional_verified_in_stated_scope": false,
+        "source": "9b",
+        "run_id": "47526630657",
+        "evidence": "app-attempt-9b.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+      },
+      "attempt_history": [
+        {
+          "source": "9b",
+          "run_id": "47526630657",
+          "outcome": "PREPAIR_NETWORK_BLOCKED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "illuminance",
+      "name_zh_tw": "照度",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 262,
+                "revision": 4
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/illuminance.json",
+        "sha256": "15805a54e5ea65bae0ba3215ad0f1512d9f14f666735d18ab95fab10209898e5",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "NOT_REACHED_NETWORK",
+        "functional_status": "PREPAIR_NETWORK_BLOCKED",
+        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "functional_verified_in_stated_scope": false,
+        "source": "9b",
+        "run_id": "47526630657",
+        "evidence": "app-attempt-9b.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+      },
+      "attempt_history": [
+        {
+          "source": "9b",
+          "run_id": "47526630657",
+          "outcome": "PREPAIR_NETWORK_BLOCKED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "pressure",
+      "name_zh_tw": "氣壓",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 773,
+                "revision": 3
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/pressure.json",
+        "sha256": "3a5ebe17a11e8496fcbae2b9e86387514804373ed2f8c06662e163bdfbf9d880",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "NOT_REACHED_NETWORK",
+        "functional_status": "PREPAIR_NETWORK_BLOCKED",
+        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "functional_verified_in_stated_scope": false,
+        "source": "9b",
+        "run_id": "47526630657",
+        "evidence": "app-attempt-9b.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+      },
+      "attempt_history": [
+        {
+          "source": "9b",
+          "run_id": "47526630657",
+          "outcome": "PREPAIR_NETWORK_BLOCKED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "co2",
+      "name_zh_tw": "二氧化碳",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 44,
+                "revision": 1
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/co2.json",
+        "sha256": "b7ef3f9b3b5f33e56b85cb872af43a192f0e65e6518ee8b9e062bab55c50d0fa",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "NOT_REACHED_NETWORK",
+        "functional_status": "PREPAIR_NETWORK_BLOCKED",
+        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "functional_verified_in_stated_scope": false,
+        "source": "9b",
+        "run_id": "47526630657",
+        "evidence": "app-attempt-9b.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+      },
+      "attempt_history": [
+        {
+          "source": "9b",
+          "run_id": "47526630657",
+          "outcome": "PREPAIR_NETWORK_BLOCKED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "pm25",
+      "name_zh_tw": "PM2.5",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 44,
+                "revision": 1
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/pm25.json",
+        "sha256": "004a34d5275abea1251b7e4f154aeb28c282a758dc98bda40d18f668f0f6b26f",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "NOT_REACHED_NETWORK",
+        "functional_status": "PREPAIR_NETWORK_BLOCKED",
+        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "functional_verified_in_stated_scope": false,
+        "source": "9b",
+        "run_id": "47526630657",
+        "evidence": "app-attempt-9b.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+      },
+      "attempt_history": [
+        {
+          "source": "9b",
+          "run_id": "47526630657",
+          "outcome": "PREPAIR_NETWORK_BLOCKED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "air_quality",
+      "name_zh_tw": "空氣品質分類",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 44,
+                "revision": 1
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/air_quality.json",
+        "sha256": "af963ca9bef18195b9a1d9ed06bde3ca2e1e4757a76f96785cc3a3f5592acc08",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "COMPLETED",
+        "functional_status": "AQI_PANEL_UNSUPPORTED",
+        "functional_label_zh_tw": "面板明示暫不支援",
+        "functional_verified_in_stated_scope": false,
+        "source": "7c",
+        "run_id": "47529532899",
+        "evidence": "app-attempt-7c.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "完成配對且 fabric 1；兩值畫面皆顯示 The device type is not supported temporarily，沒有 AQI 類別同步證據。"
+      },
+      "attempt_history": [
+        {
+          "source": "7c",
+          "run_id": "47529532899",
+          "outcome": "AQI_PANEL_UNSUPPORTED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "contact",
+      "name_zh_tw": "門窗接觸",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 21,
+                "revision": 2
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/contact.json",
+        "sha256": "cb54287467b72ab60a671bee2242d4b6aa0d90288758b6030a2bb1da80834915",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "COMPLETED",
+        "functional_status": "BINARY_REVERSE_UNPROVEN",
+        "functional_label_zh_tw": "兩值畫面未證明同步",
+        "functional_verified_in_stated_scope": false,
+        "source": "7c",
+        "run_id": "47529532899",
+        "evidence": "app-attempt-7c.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "HA 兩值均已生效；App 基準與四張後續畫面皆為 Off，沒有可歸因的轉態。"
+      },
+      "attempt_history": [
+        {
+          "source": "7c",
+          "run_id": "47529532899",
+          "outcome": "BINARY_REVERSE_UNPROVEN",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "motion",
+      "name_zh_tw": "動作",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 263,
+                "revision": 4
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/motion.json",
+        "sha256": "5d21f8787055e8afab5f9762de4ee74967d7e734b2ba99fd80987e9fbb055a27",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "COMPLETED",
+        "functional_status": "BINARY_REVERSE_UNPROVEN",
+        "functional_label_zh_tw": "兩值畫面未證明同步",
+        "functional_verified_in_stated_scope": false,
+        "source": "7c",
+        "run_id": "47529532899",
+        "evidence": "app-attempt-7c.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "HA 兩值均已生效；基準與四張後續畫面皆為同一個 Open 面板。"
+      },
+      "attempt_history": [
+        {
+          "source": "7c",
+          "run_id": "47529532899",
+          "outcome": "BINARY_REVERSE_UNPROVEN",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "presence",
+      "name_zh_tw": "存在",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 263,
+                "revision": 4
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/presence.json",
+        "sha256": "ec3a9116555d6246e531f7dd6373714d3191390c78a57f0bb2d8bd484d221613",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "COMPLETED",
+        "functional_status": "BINARY_REVERSE_UNPROVEN",
+        "functional_label_zh_tw": "兩值畫面未證明同步",
+        "functional_verified_in_stated_scope": false,
+        "source": "7c",
+        "run_id": "47529532899",
+        "evidence": "app-attempt-7c.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "HA 兩值均已生效；面板載入後基準與四張後續畫面皆為同一個 Open 面板。"
+      },
+      "attempt_history": [
+        {
+          "source": "7c",
+          "run_id": "47529532899",
+          "outcome": "BINARY_REVERSE_UNPROVEN",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "leak",
+      "name_zh_tw": "漏水",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 21,
+                "revision": 2
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/leak.json",
+        "sha256": "b80e336b3e5e97b5efc1db696a801898e483592942ad3e333034d94a4ce77aa2",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "COMPLETED",
+        "functional_status": "BINARY_REVERSE_UNPROVEN",
+        "functional_label_zh_tw": "兩值畫面未證明同步",
+        "functional_verified_in_stated_scope": false,
+        "source": "7c",
+        "run_id": "47529532899",
+        "evidence": "app-attempt-7c.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "基準 HA off 時已顯示 On；兩值後仍 On。兩組 PNG 僅狀態列 44 像素不同，App 面板完全相同。"
+      },
+      "attempt_history": [
+        {
+          "source": "7c",
+          "run_id": "47529532899",
+          "outcome": "BINARY_REVERSE_UNPROVEN",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "smoke",
+      "name_zh_tw": "煙霧",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 118,
+                "revision": 2
+              },
+              {
+                "deviceType": 17,
+                "revision": 1
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/smoke.json",
+        "sha256": "83c0990b8fcad7acc810ea1d782fd1e3e84c02ada1964b9505ca11339e913fc2",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "REJECTED_3062",
+        "functional_status": "REJECTED_3062",
+        "functional_label_zh_tw": "App 3062，功能未執行",
+        "functional_verified_in_stated_scope": false,
+        "source": "7c",
+        "run_id": "47529532899",
+        "evidence": "app-attempt-7c.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "曾有 fabric 1／commissioned，之後 Error 3062，最終 fabric 0。此實作還包含 PowerSource device type；不可泛化為所有實體煙霧／CO 裝置不支援。"
+      },
+      "attempt_history": [
+        {
+          "source": "7c",
+          "run_id": "47529532899",
+          "outcome": "REJECTED_3062",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "carbon_monoxide",
+      "name_zh_tw": "一氧化碳",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 4,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 118,
+                "revision": 2
+              },
+              {
+                "deviceType": 17,
+                "revision": 1
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/carbon_monoxide.json",
+        "sha256": "6f570433df653dbe01bb5de14b71aaa586b87eeabab30ad885c74cfb38361919",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "REJECTED_3062",
+        "functional_status": "REJECTED_3062",
+        "functional_label_zh_tw": "App 3062，功能未執行",
+        "functional_verified_in_stated_scope": false,
+        "source": "7c",
+        "run_id": "47529532899",
+        "evidence": "app-attempt-7c.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "曾有 fabric 1／commissioned，之後 Error 3062，最終 fabric 0。此實作還包含 PowerSource device type；不可泛化為所有實體煙霧／CO 裝置不支援。"
+      },
+      "attempt_history": [
+        {
+          "source": "7c",
+          "run_id": "47529532899",
+          "outcome": "REJECTED_3062",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "lock",
+      "name_zh_tw": "門鎖",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 8,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 10,
+                "revision": 4
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/lock.json",
+        "sha256": "06458d496a0f9a3307a91e103f41422c1b1db4a069035621e78851719512aee0",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "NOT_REACHED_NETWORK",
+        "functional_status": "PREPAIR_NETWORK_BLOCKED",
+        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "functional_verified_in_stated_scope": false,
+        "source": "9b",
+        "run_id": "47526630657",
+        "evidence": "app-attempt-9b.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+      },
+      "attempt_history": [
+        {
+          "source": "9b",
+          "run_id": "47526630657",
+          "outcome": "PREPAIR_NETWORK_BLOCKED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "valve",
+      "name_zh_tw": "閥門",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 6,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 66,
+                "revision": 1
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/valve.json",
+        "sha256": "4fe40ed34e06118dad0f19b1b8af1108c31721b64ea53b0b7508250166d732ea",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "NOT_REACHED_NETWORK",
+        "functional_status": "PREPAIR_NETWORK_BLOCKED",
+        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "functional_verified_in_stated_scope": false,
+        "source": "9b",
+        "run_id": "47526630657",
+        "evidence": "app-attempt-9b.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+      },
+      "attempt_history": [
+        {
+          "source": "9b",
+          "run_id": "47526630657",
+          "outcome": "PREPAIR_NETWORK_BLOCKED",
+          "included_in_current_app_result": true
+        }
+      ]
+    },
+    {
+      "profile": "humidifier",
+      "name_zh_tw": "加濕器",
+      "native": {
+        "status": "PASS_SELECTED_PROTOCOL_CHECKS",
+        "checks_passed": 8,
+        "device_types": [
+          {
+            "endpoint": 1,
+            "device_types": [
+              {
+                "deviceType": 43,
+                "revision": 5
+              }
+            ]
+          }
+        ],
+        "evidence": "native/results/humidifier.json",
+        "sha256": "786876f10a4c0947bf8e697bf1ca621c4b90d26b494e99859408c1e5a6b46278",
+        "smartlife_app_evidence": false
+      },
+      "app": {
+        "ui_attempted": true,
+        "pairing": "NOT_REACHED_NETWORK",
+        "functional_status": "PREPAIR_NETWORK_BLOCKED",
+        "functional_label_zh_tw": "App 網路阻擋，未配對",
+        "functional_verified_in_stated_scope": false,
+        "source": "9b",
+        "run_id": "47526630657",
+        "evidence": "app-attempt-9b.json",
+        "cleanup_verified": true,
+        "note_zh_tw": "真正 App 歡迎頁顯示 Unable to use the current network；未到 guest home／配對，fabric 0、Matter UDP 0，不能判定此類裝置不受支援。"
+      },
+      "attempt_history": [
+        {
+          "source": "9b",
+          "run_id": "47526630657",
+          "outcome": "PREPAIR_NETWORK_BLOCKED",
+          "included_in_current_app_result": true
+        }
+      ]
+    }
+  ],
+  "pending_not_evaluated": [
+    {
+      "label": "13",
+      "run_id": "47530710193",
+      "head_prefix": "f72",
+      "status_at_cutoff": "running_reported_by_main",
+      "included_in_results": false,
+      "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47530710193"
+    },
+    {
+      "label": "bridge7",
+      "run_id": "47533095696",
+      "head": "59fb741213cc42565ea07f03452f82f20f94fcfb",
+      "status_at_cutoff": "pending_reported_by_main",
+      "included_in_results": false,
+      "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47533095696",
+      "profiles": [
+        "light_rgb",
+        "cover",
+        "climate",
+        "contact",
+        "motion",
+        "presence",
+        "leak"
+      ],
+      "variables_changed": [
+        "single_entity_bridge_topology",
+        "longer_10_and_30_second_reverse_observation"
+      ],
+      "root_cause_isolation": false
+    }
+  ],
+  "limitations_zh_tw": [
+    "native 的 26／155 通過僅代表所選真實 Matter 協議檢查，不代表 Smart Life 已全部支援。",
+    "CT 的已審閱結果只涵蓋本次 5 個 App 指令與 2 個 HA 反向轉態；不代表 legacy 10 次重複性、SL04 重啟或 SL05 交錯通過。",
+    "7c 二態感測器最後一張相關 snapshot 距 HA write started_at 僅 7.15–7.45 秒；沒有 30 秒觀察。零目標 UDP 與靜止畫面不能單獨判定訂閱／網路／App 根因。",
+    "3062 與 AQI 面板文字只描述固定版本、guest 地區與本輪 mapping；不能概括所有同類 HA 或實體裝置。",
+    "9b 的 9 類是配對前 App 網路阻擋，不是裝置不支援。",
+    "原始 CI NOT_ACCEPTED／failure 與各輪報告不被這份審閱矩陣改寫。",
+    "完整映射限制另見 docs/entity-mapping-limitations.md；contact 極性、leak ContactSensor、humidifier Fan、白光通道與數值單位不可只按 HA 名稱推論。",
+    "待 13 與 bridge7 證據完成審閱後，新增歷史引用再更新目前分類；目前排程狀態只是截止時間的主線回報。"
+  ]
+}

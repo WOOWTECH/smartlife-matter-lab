@@ -6,6 +6,8 @@
 
 ## 擴充中的 26 類型實測
 
+**[查看 26 類逐項結果表](docs/entity-results.md)**（配對、功能、阻塞及原始證據分開列出）。
+
 依使用者指示，新增 [26 個具體軟體實體設定](fixtures/entity-types.json)與 [逐項實測計畫](docs/plans/2026-12-05-entity-type-matrix.md)。舊的 Smart Life 證據只涵蓋單一雙色溫燈的開關及反向同步，不能當作其他類型通過。
 
 **獨立原生 Matter 已實跑 26/26 類、155 項檢查通過**；[逐類原始結果、實際 DeviceType、雜湊與重測說明](evidence/2026-12-05-entity-types/native/README.txt)均保留。這是 HA Core 官方 Demo 實體與真正 RiDDiX／Matter 控制器測試，未涉及實體硬體，也不是 Smart Life App 的 26 類驗收。
