@@ -2,9 +2,29 @@
 
 用 GitHub Actions 建立可重跑的 Android 測試環境，目標是實際驗證 **Smart Life → Matter → HA**，以及 HA 狀態回傳 App。
 
-**第三十輪已驗證真正 Smart Life → Matter → HA Core 開／關，以及 HA → Smart Life 畫面同步；單次雙向可行性經證據審閱通過，整套驗收尚未完成。實體手機、實體設備與 HAOS 部署尚未測試。**
+**第三十三輪已完成 10／10 次 Smart Life → Matter → HA Core 開／關，以及 HA → Smart Life 畫面同步。核心路徑經證據審閱通過；重啟、交錯與實體部署尚未完成。**
 
-## 最新實測結果：第三十輪
+## 最新實測結果：第三十三輪
+
+[第三十三輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47511180135)已完成 **10／10 次真正 App 開／關**：每次只點 App 電源按鈕、唯讀查 HA，HA 狀態皆連續兩次符合預期。HA 反向開、關期間完全不操作 App，各兩張實際畫面均確認對應開啟控制頁／關閉月亮頁。獨立控制器整輪跳過，App 階段有 213 個指定 Matter UDP 封包。
+
+| 驗收 | 本輪結果 |
+|---|---|
+| SL-01 真正 Smart Life 配對 | PASS |
+| SL-02 十次 App 控制 HA | 10／10 PASS |
+| SL-03 HA 狀態回傳 App | 開／關各兩張畫面，審閱 PASS |
+| SL-04 App／Hub 重啟保留配對 | 尚未完成：App 重開出現 AI 引導／Skip，收集器停止 |
+| SL-05 快速交錯 | 尚未執行 |
+| SL-06 Tuya hub 遠端控制 | 缺實際 Tuya hub，未測 |
+
+[完整原始操作](evidence/2026-12-05-smartlife-app/pairing-attempt-33.json)與[逐次檢查、畫面雜湊及審閱範圍](evidence/2026-12-05-smartlife-app/reviewed-acceptance-33.json)已保存。原始 CI 仍為 failure／NOT_ACCEPTED，畫面審閱結果另列；沒有改寫原始判定。**核心雙向控制路徑已實測通過，整套驗收仍待重啟與交錯結果。**
+
+本輪條件包含通知、相機、位置、藍牙權限預授予並確認生效，避開前輪系統權限對話不同步；不涵蓋首次系統授權流程，也不代表 framework 快取根因已解決。仍為單一軟體燈、Smart Life 訪客、Android 15 模擬器、HA Core 與 RiDDiX Standalone，尚未測實體手機、HAOS 或實體設備。
+
+App 重開後的實際 XML 為唯一 `Skip / tv_skip` 與 `Your AI Assistant for Living / tv_subTitle`，當次焦點屬於 Smart Life，沒有輸入欄位。下一輪只在這個精確頁面點一次可見 Skip，再重新辨識既有裝置，不把跳過引導當成重連成功。測試容器與轉播程序已停止，臨時網路還原，最終 HA 為 off。
+
+## 前次核心路徑：第三十輪
+
 
 [第三十輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47503971526)使用真正簽章的 Smart Life 7.2.3 訪客模式、Android 15 模擬器、HA Core 2026.9.1 DemoLight 與 RiDDiX 2.1.0 Standalone，完成以下實測。
 

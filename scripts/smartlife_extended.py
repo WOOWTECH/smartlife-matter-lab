@@ -66,12 +66,30 @@ def run(report, result, observe, frame, adb, stable_ha):
         time.sleep(10)
         from smartlife_guest import choose, tap
         selected = False
+        intro_skipped = False
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline:
             root, labels, step = frame()
             if any(n.get('resource-id') == APP + ':id/miniapp_container' for n in root.iter('node')):
                 if result['device_name'] in labels:
                     break
+            elif {'Skip', 'Your AI Assistant for Living'}.issubset(set(labels)):
+                skips = [n for n in root.iter('node') if n.get('text') == 'Skip']
+                subtitles = [n for n in root.iter('node')
+                             if n.get('resource-id') == APP + ':id/tv_subTitle'
+                             and n.get('text') == 'Your AI Assistant for Living']
+                target = choose(root, ['Skip'])
+                if (step['packages'] != [APP] or intro_skipped or len(skips) != 1 or len(subtitles) != 1 or target is None
+                        or target[0] is not skips[0]
+                        or target[0].get('resource-id') != APP + ':id/tv_skip'
+                        or target[0].get('clickable') != 'true'
+                        or target[0].get('visible-to-user') != 'true'
+                        or target[0].get('class') != 'android.widget.TextView'
+                        or any('EditText' in n.get('class', '') for n in root.iter('node'))):
+                    raise RuntimeError('ExtendedRelaunchIntroRequiresReview')
+                step.update(action='skip_observed_startup_ai_intro', target=tap(target))
+                restart['intro_skip_capture'] = step['capture']
+                intro_skipped = True
             elif {'home', 'smart', 'me'}.issubset({label.casefold() for label in labels}):
                 targets = [n for n in root.iter('node') if (n.get('text') or n.get('content-desc')) == result['device_name']]
                 target = choose(root, [result['device_name']])

@@ -1,0 +1,497 @@
+{
+  "result": "PASS_REPEATED_SOFTWARE_CORE_PATH_REVIEWED",
+  "full_acceptance_suite": "NOT_COMPLETE",
+  "requirements": {
+    "SL-01": "PASS",
+    "SL-02": "PASS_10_OF_10_APP_COMMANDS",
+    "SL-03": "PASS_REVIEWED_HA_ON_OFF_APP_PANELS",
+    "SL-04": "INCOMPLETE_APP_RELAUNCH_AI_INTRO_CHECKPOINT",
+    "SL-05": "NOT_RUN",
+    "SL-06": "NOT_RUN_CONDITIONAL_TUYA_HUB_REQUIRED"
+  },
+  "review_kind": "Codex code/causal/image review; not owner approval",
+  "artifact_sha256": "7eca536a5caf29a5427e4d1efab2b156fafc842a253bb8b05af07616539460cc",
+  "run": 47511180135,
+  "tested_commit": "0c8b14afe75d891c64dba881e373c8b4f0e2be34",
+  "raw_ci_result_modified": false,
+  "raw_ci_acceptance": {
+    "SL-01": "PASS",
+    "app_pairing": "app_completion_and_commissioned_node_observed",
+    "app_error": null,
+    "fabric_count": 1,
+    "snapshot_source": "matter-app-final.json",
+    "independent_controller_excluded": true,
+    "ha_control": "PASS",
+    "reverse_sync": "visual_evidence_requires_review",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "conditions": [
+    "Actual SmartLife7.2.3 guest Canada, Android15 emulator",
+    "HACore2026.9.1 DemoLight light.matter_lab via RiDDiX2.1.0 Standalone",
+    "Standardnotification/camera/location/BLEpermissions pregrantedandverifiedtrue",
+    "DefaultvalidatedWiFi,virtualcellulardatadisabled,genuine guestDNSrelay",
+    "No physicalphone,physicaldevice,HAOSdeployment tested"
+  ],
+  "app_commands": [
+    {
+      "index": 1,
+      "expected": "on",
+      "before_capture": "15",
+      "after_capture": "16",
+      "status": "PASS",
+      "ha_api_write": false,
+      "observed_seconds_after_tap": 1.04
+    },
+    {
+      "index": 2,
+      "expected": "off",
+      "before_capture": "17",
+      "after_capture": "18",
+      "status": "PASS",
+      "ha_api_write": false,
+      "observed_seconds_after_tap": 1.035
+    },
+    {
+      "index": 3,
+      "expected": "on",
+      "before_capture": "19",
+      "after_capture": "20",
+      "status": "PASS",
+      "ha_api_write": false,
+      "observed_seconds_after_tap": 1.035
+    },
+    {
+      "index": 4,
+      "expected": "off",
+      "before_capture": "21",
+      "after_capture": "22",
+      "status": "PASS",
+      "ha_api_write": false,
+      "observed_seconds_after_tap": 1.038
+    },
+    {
+      "index": 5,
+      "expected": "on",
+      "before_capture": "23",
+      "after_capture": "24",
+      "status": "PASS",
+      "ha_api_write": false,
+      "observed_seconds_after_tap": 1.046
+    },
+    {
+      "index": 6,
+      "expected": "off",
+      "before_capture": "25",
+      "after_capture": "26",
+      "status": "PASS",
+      "ha_api_write": false,
+      "observed_seconds_after_tap": 1.034
+    },
+    {
+      "index": 7,
+      "expected": "on",
+      "before_capture": "27",
+      "after_capture": "28",
+      "status": "PASS",
+      "ha_api_write": false,
+      "observed_seconds_after_tap": 1.036
+    },
+    {
+      "index": 8,
+      "expected": "off",
+      "before_capture": "29",
+      "after_capture": "30",
+      "status": "PASS",
+      "ha_api_write": false,
+      "observed_seconds_after_tap": 1.036
+    },
+    {
+      "index": 9,
+      "expected": "on",
+      "before_capture": "31",
+      "after_capture": "32",
+      "status": "PASS",
+      "ha_api_write": false,
+      "observed_seconds_after_tap": 1.035
+    },
+    {
+      "index": 10,
+      "expected": "off",
+      "before_capture": "33",
+      "after_capture": "34",
+      "status": "PASS",
+      "ha_api_write": false,
+      "observed_seconds_after_tap": 1.038
+    }
+  ],
+  "reverse_sync": [
+    {
+      "expected": "on",
+      "app_inputs": 0,
+      "captures": [
+        {
+          "capture": "36",
+          "snapshot": {
+            "at": 1796468208.3752692,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          "image_sha256": "d3c2bdde8fb7a102dd3ef4365b70d7ca18cfe876326d9a90472d3bf264b6d5d9",
+          "reviewed_panel": {
+            "state": "on",
+            "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+            "method": "exact_reviewed_run30_rgb_content",
+            "crop": [
+              0,
+              450,
+              1080,
+              2320
+            ],
+            "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+          }
+        },
+        {
+          "capture": "37",
+          "snapshot": {
+            "at": 1796468211.4036453,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "on",
+            "brightness": 180,
+            "friendly_name": null
+          },
+          "image_sha256": "d3c2bdde8fb7a102dd3ef4365b70d7ca18cfe876326d9a90472d3bf264b6d5d9",
+          "reviewed_panel": {
+            "state": "on",
+            "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+            "method": "exact_reviewed_run30_rgb_content",
+            "crop": [
+              0,
+              450,
+              1080,
+              2320
+            ],
+            "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+          }
+        }
+      ],
+      "status": "PASS_REVIEWED"
+    },
+    {
+      "expected": "off",
+      "app_inputs": 0,
+      "captures": [
+        {
+          "capture": "39",
+          "snapshot": {
+            "at": 1796468221.429103,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": null
+          },
+          "image_sha256": "a19d9ee9f9c38408d4ec7f37dbdf9237752b2f600e5826deb41617d6963aefa6",
+          "reviewed_panel": {
+            "state": "off",
+            "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+            "method": "exact_reviewed_run30_rgb_content",
+            "crop": [
+              0,
+              450,
+              1080,
+              2320
+            ],
+            "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+          }
+        },
+        {
+          "capture": "40",
+          "snapshot": {
+            "at": 1796468224.4421055,
+            "fabric_count": 1,
+            "bridge_status": "running",
+            "commissioned": true,
+            "ha_state": "off",
+            "brightness": null,
+            "friendly_name": null
+          },
+          "image_sha256": "a19d9ee9f9c38408d4ec7f37dbdf9237752b2f600e5826deb41617d6963aefa6",
+          "reviewed_panel": {
+            "state": "off",
+            "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+            "method": "exact_reviewed_run30_rgb_content",
+            "crop": [
+              0,
+              450,
+              1080,
+              2320
+            ],
+            "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+          }
+        }
+      ],
+      "status": "PASS_REVIEWED"
+    }
+  ],
+  "image_review": {
+    "visually_viewed_captures": [
+      "36",
+      "37",
+      "39",
+      "40"
+    ],
+    "all10command_after_captures": "Exact functionalRGB hash verified against visually reviewedRun30 references",
+    "functional_crop": [
+      0,
+      450,
+      1080,
+      2320
+    ],
+    "reference": "reviewed-acceptance-30.json",
+    "images": [
+      {
+        "capture": "16",
+        "sha256": "15a932d796aacada49a61eb1675ce51dab2aad5e20b902b98bb91e22e94c6d01",
+        "state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "18",
+        "sha256": "3bbe4aca458aaef3b788e2c9b96d2091ce2f575f682c6bea9f895406c5d6d9c4",
+        "state": {
+          "state": "off",
+          "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "20",
+        "sha256": "15a932d796aacada49a61eb1675ce51dab2aad5e20b902b98bb91e22e94c6d01",
+        "state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "22",
+        "sha256": "3bbe4aca458aaef3b788e2c9b96d2091ce2f575f682c6bea9f895406c5d6d9c4",
+        "state": {
+          "state": "off",
+          "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "24",
+        "sha256": "aa069e517bc2bbe59ab49d50c44ba089dc6046725ecfa59dc2040e9d84894a5b",
+        "state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "26",
+        "sha256": "b90af75ecf8dedcbd89c8ff33d3e940a33014fb26c348a259153ec276ab3eec4",
+        "state": {
+          "state": "off",
+          "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "28",
+        "sha256": "aa069e517bc2bbe59ab49d50c44ba089dc6046725ecfa59dc2040e9d84894a5b",
+        "state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "30",
+        "sha256": "a778aacd9b7a123981d806373a26c0c639ac9088b949ac9ceba480089491626d",
+        "state": {
+          "state": "off",
+          "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "32",
+        "sha256": "d3c2bdde8fb7a102dd3ef4365b70d7ca18cfe876326d9a90472d3bf264b6d5d9",
+        "state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "34",
+        "sha256": "a778aacd9b7a123981d806373a26c0c639ac9088b949ac9ceba480089491626d",
+        "state": {
+          "state": "off",
+          "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "36",
+        "sha256": "d3c2bdde8fb7a102dd3ef4365b70d7ca18cfe876326d9a90472d3bf264b6d5d9",
+        "state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "37",
+        "sha256": "d3c2bdde8fb7a102dd3ef4365b70d7ca18cfe876326d9a90472d3bf264b6d5d9",
+        "state": {
+          "state": "on",
+          "content_sha256": "1ab0c697848613b4b81996405993845802678893b8ce96952d7739ba0a7d73b0",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "39",
+        "sha256": "a19d9ee9f9c38408d4ec7f37dbdf9237752b2f600e5826deb41617d6963aefa6",
+        "state": {
+          "state": "off",
+          "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      },
+      {
+        "capture": "40",
+        "sha256": "a19d9ee9f9c38408d4ec7f37dbdf9237752b2f600e5826deb41617d6963aefa6",
+        "state": {
+          "state": "off",
+          "content_sha256": "e370043c752ec598d1cd40af202d43d4209ece51113cd29e7d4ff8d2b2c01f3b",
+          "method": "exact_reviewed_run30_rgb_content",
+          "crop": [
+            0,
+            450,
+            1080,
+            2320
+          ],
+          "review_source": "evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json"
+        }
+      }
+    ]
+  },
+  "independent_controller_attempts": [],
+  "app_phase_matter_packets": 213,
+  "final_ha_state": "off",
+  "cleanup": "ownedcontainersstopped,relayexited,ULAremoved,linklocalrestored",
+  "limitations": [
+    "Doesnotcoverfirstnotification/camerapermissiondialogs",
+    "Apprelaunchsuccessnotproven: AIintro first appears afterreopen; nohiddenloginorcleardata",
+    "Hubrestart/racesnotreached; noformal fullsuite PASS",
+    "RawCI is failure/NOT_ACCEPTED, preserved separately from reviewed corepath result",
+    "Onlysoftwarelighton/off;brightness/coloradjustments,longtermstability,andphysicaldeploymentnotverified"
+  ]
+}
