@@ -1,6 +1,6 @@
 **HA → Matter → Smart Life：26 類實測結果**
 
-證據截止：2026-12-05 16:42:06 UTC。本版納入已覆核 target retry 七類，保留原 13 批與前置阻擋歷史；bridgechild7 仍在執行，尚未計入結果。機器可讀版本為 [app-matrix.json](../evidence/2026-12-05-entity-types/app-matrix.json)。
+證據截止：2026-12-05 17:09:29 UTC。本版納入已完成 bridgechild7 覆核；standalone 基準及歷史保留。單 cover 新 workflow 執行中，尚不計結果。機器可讀版本為 [app-matrix.json](../evidence/2026-12-05-entity-types/app-matrix.json)。
 
 **Native 26／26 類、155／155 個所選協議檢查通過。最新選定 standalone App 案例：26 類進入配對流程，17 類完成、8 類 3062、1 類無數字碼的一般失敗。** 選定案例均已驗證清理；暫時 fabric1 不能代替 App 完成配對。
 
@@ -8,7 +8,7 @@
 
 固定軟體：HA Core 2026.9.1、RiDDiX 2.1.0、Matter.js 0.18.0、Smart Life 7.2.3、Android API 35、guest。**選定 26 類的 App onboarding 都是 Canada。** 歷史 9b 九類為 United States of America；HA fixture country=TW 與 App 地區獨立。這裡記錄畫面所選國家，不推定後端機房地理位置。
 
-| Profile／類型 | Native | App 配對 | 最新功能審閱 | 證據 |
+| Profile／類型 | Native | Standalone App 配對 | Standalone 最新功能審閱 | 證據 |
 | --- | --- | --- | --- | --- |
 | `light_onoff` 開關燈 | 6 項通過 | 完成 | 本次單次 on/off 與反向已審閱 | [native](../evidence/2026-12-05-entity-types/native/results/light_onoff.json) · [App 13_main](../evidence/2026-12-05-entity-types/app-attempt-13-main.json) |
 | `light_dimmable` 可調光燈 | 8 項通過 | 完成 | 基本 on/off 雙向通過；亮度未測 | [native](../evidence/2026-12-05-entity-types/native/results/light_dimmable.json) · [App target7_secondary](../evidence/2026-12-05-entity-types/app-target7-secondary.json) |
@@ -53,16 +53,32 @@ Temperature：HA fixture 23.5／18.5 各自穩定，App 約 11／31 秒的兩組
 
 7c 的 contact／motion／presence 在兩值後維持同一畫面；leak 基準 HA off 已顯示 On，兩值後仍 On，PNG 差異僅狀態列。這四類 standalone 基準仍選 7c，當時末幀約在 HA 寫入後 7 秒。新 temperature 長窗仍未觀察到更新，也不能從零／非零 UDP 標頭推斷無訂閱；encrypted payload 未解碼，source 的 min2／max60 不是 App 實際協商值。見[映射與回報限制](entity-mapping-limitations.md)。
 
-地區更正依 [onboarding-region-audit.json](../evidence/2026-12-05-entity-types/onboarding-region-audit.json) 的 53 組 XML／PNG 雜湊與七批代表圖：CT 單輪 1、9a 9、7c 7、第 13 批 13、bridge7 7、target retry 7 都是 Canada（44 個歷史案例）；9b 九類為 United States of America。先前全域 USA 說法已更正。9b 網路阻擋與第 13 批成功進面板之間，同時改了地區與 validation／preflight，不能歸因單一因素。未進 App 的原 target7 不假設地區；未審舊 legacy run 不在本次更正範圍。
+地區更正依 [onboarding-region-audit.json](../evidence/2026-12-05-entity-types/onboarding-region-audit.json) 的 60 組 XML／PNG 雜湊與八批代表圖：CT 單輪 1、9a 9、7c 7、第 13 批 13、bridge7 7、target retry 7、bridgechild7 7 都是 Canada（51 個歷史案例）；9b 九類為 United States of America。先前全域 USA 說法已更正。9b 網路阻擋與第 13 批成功進面板之間，同時改了地區與 validation／preflight，不能歸因單一因素。未進 App 的原 target7 不假設地區；未審舊 legacy run 不在本次更正範圍。
 
 其餘環境失敗也保留：[校準01](../evidence/2026-12-05-entity-types/app-calibration-01.json)的 relay 未公告造成 3007；[校準02](../evidence/2026-12-05-entity-types/app-calibration-02.json)的來源 HTTP 路由在 App 前 gate 停止；[9b](../evidence/2026-12-05-entity-types/app-attempt-9b.json)九類停歡迎頁網路門檻。這些不是類型不支援證據。Native 原始失敗／重測仍見 [retests.json](../evidence/2026-12-05-entity-types/native/retests.json)，本版沒有修改 native 結果。
 
 原 [target7／47536864807](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47536864807) 為 BLOCKED_COMMON_LAB_PRECONDITION：只啟動 switch，在 wifi_before_app_failure 停止且清理成功，其餘六類未建 case，七類新功能均未測。[前置阻擋報告](../evidence/2026-12-05-entity-types/app-target7-precondition.json)保留 20,505-byte ZIP 與 14 個 hash。25 個 Wi-Fi 樣本皆未 validated；Node HTTPS 診斷在 GNU glibc lookup 回 EAI_AGAIN，沒有 HTTP 回應，不能稱 Android Bionic/netd 或 Smart Life DNS 故障。
 
-Bridge 是獨立診斷，絕不混入 standalone 的 17／8／1 統計。已完成 [bridge7／47533095696](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47533095696)：7／7 配對 Matter Gateway Fallback，但 7／7 子功能 NOT_TESTED、10／30 秒反向 0 次；collector 未點入唯一可見子卡片。主線核對 550 hash／7 cleanup，binary 獨立核對 314。[三類 actuator](../evidence/2026-12-05-entity-types/app-bridge-actuators.json)／[四類 binary](../evidence/2026-12-05-entity-types/app-bridge-binary.json)。
+Bridge 診斷另外統計，不混入 standalone 的 17／8／1。原 [bridge7／47533095696](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47533095696) 七類都加入 Gateway，但 collector 未點子卡：7／7 子功能 NOT_TESTED、10／30 秒反向零次，550 hash／7 cleanup 通過。[原 actuator](../evidence/2026-12-05-entity-types/app-bridge-actuators.json)／[原 binary](../evidence/2026-12-05-entity-types/app-bridge-binary.json)與全部歷史保留。
 
-Bridge7、9a、7c onboarding 都是 Canada。RGB／cover／climate 確有 standalone 3062 與 bridge 配對成功的觀察差異，但尚無子功能成功或根因證明。Gateway 的 Online device: 0 item 與子卡片 caption 不能替代 Descriptor 或證明 reachable=false；[另一次 fresh bridge 實讀](../evidence/2026-12-05-entity-types/bridge-reachability-native.json)的 cover／contact reachable=true，也不能解釋先前 App 標籤根因。
+後續 [bridgechild7／47539369597](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47539369597) 已完成，head `74f8caf354f68b89c43a2400f82df1cfe7a32c65`，artifact 15943125040，ZIP SHA256 `176e9ec2e87bf1458725e5578d5a163979e0b38d653945e784e1e0d1f72e90ce`。341 宣告 hash 通過：actuator 覆核151、binary覆核190。**7／7 配對，完整功能通過0；清理已驗證6，未驗證1（leak）。** 本輪加入單次可見子卡導航及較長觀察，不取代 standalone 基準。[三類 actuator 報告](../evidence/2026-12-05-entity-types/app-bridgechild-actuators.json)／[四類 binary 報告](../evidence/2026-12-05-entity-types/app-bridgechild-binary.json)。
 
-截至本快照，主線回報 [bridgechild7／47539369597](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47539369597) **仍 active**，head `74f8caf354f68b89c43a2400f82df1cfe7a32c65`。它加入單次可見 child-card 導覽與較長觀察，尚無本表採用的結果；本次審閱未查詢或派送 CI。**本版是中間快照，不宣告整輪工作完成。**
+| Bridgechild profile | 實際子功能證據 | 未證明／停止點 | 清理 |
+| --- | --- | --- | --- |
+| `light_rgb` | 進 RGB 面板並點一次可見 Power | 30 個 HA 樣本仍 off，FAIL_TIMEOUT_30S；指令窗目標 UDP 標頭0，原因未定；顏色／亮度／反向未跑 | 已驗證 |
+| `cover` | 已進面板，實圖有上下箭頭、暫停、位置 Slider | 舊 collector 未識別，零功能 tap／HA 反向；屬採集器缺口 | 已驗證 |
+| `climate` | 導航後 14.xml 明示 Loading failed.(99999)、Retry | 無14.png；錯誤為 XML 證據，舊頂層 privacy 圖不是終態；未 Retry／未跑功能 | 已驗證 |
+| `contact` | HA on/off 後各10／30秒分別 On／Off，兩態更新可見 | 磁鐵靠近／分離與 door 開閉極性有語意疑點，不是完整感測器正確性通過 | 已驗證 |
+| `motion` | 導航後13.xml為 Offline Device | router password 說明被誤判登入表單；無13.png，功能未跑 | 已驗證 |
+| `presence` | 最後 HA off 後 Close→Open，10／30秒一致 | 初始 HA off 與 HA on 三張完整PNG hash相同；on方向未證明，Close/Open語意未定 | 已驗證 |
+| `leak` | 已加入 Gateway，最後保存 Done 成功頁 | dumpsys window15秒逾時；無子導航／functional，guest relay清理未驗證 | **未驗證** |
+
+Contact 初始 HA off 的13圖先顯示 On，14圖才穩定 Off；之後兩次 HA fixture 寫入才分別產生 On／Off，初始延遲不可省略。Pinned door mapping 為 HA on/open→Matter BooleanState false、HA off/closed→true；面板磁鐵近／遠方向不能直接當成正確實體開／閉。Presence 基準 off 已顯示 Close，on 後不變，最後 off 才顯示 Open；不能只取最後兩組值宣稱雙向完整通過。兩類反向期間 App inputs 都為0；UDP非零不揭示加密attribute／subscription內容。
+
+[清理覆核](../evidence/2026-12-05-entity-types/bridgechild-cleanup-review.json)保留原始 `BLOCKED_PREVIOUS_PROFILE_CLEANUP` 與 leak `cleanup=false`。Leak HA／Hub 的 case host stop 已exit0；guest report缺relay結束及ADB reverse移除驗證。Workflow最後fallback自身failure，relay stop非零先raise，未走到其後host stop；這不取消較早host已停的證據。Emulator kill遭TCP5554 Connection refused、job記錄終止adb PID，都不能證明guest relay PID已消失。**不得宣稱七類都清理成功。**
+
+Bridge7、bridgechild7、9a、7c onboarding 都是Canada。RGB／cover／climate有standalone3062與bridge配對成功的觀察差異，但不能宣稱完整子功能成功或根因已定。Gateway的Online device:0 item不證明reachable=false；[另一次fresh bridge實讀](../evidence/2026-12-05-entity-types/bridge-reachability-native.json)的cover／contact reachable=true，也不能解釋App標籤根因。
+
+主線已發布五個code／test檔至 `0e59ee046dbc227a52944411737e28bee5eda1f6`；cover selector與相關防護的fixture回歸不計為App成功。單cover bridge fresh workflow [47545652795](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47545652795) 由主線回報 **in_progress**，尚無本表採用的結果，其他六類不重跑。新GitHub-hosted Ubuntu24.04 workflow是後續隔離安排，不能補證舊guest cleanup成功。此審閱未查詢／派送CI；仍等待cover實測，沒有宣告整輪驗收完成。
 
 以上皆為官方 HA Demo 類實體的軟體實驗室結果，不包含實體手機／設備、個人供應商帳號、HAOS、遠端／雲端控制驗收主張。

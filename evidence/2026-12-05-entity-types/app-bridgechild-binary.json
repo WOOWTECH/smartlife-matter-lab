@@ -1,0 +1,1327 @@
+{
+  "schema_version": 1,
+  "status": "REVIEWED_BOUNDED_BINARY_EVIDENCE_NOT_FULL_ACCEPTANCE",
+  "reviewed_at_utc": "2026-12-05T16:56:29.652392+00:00",
+  "scope": {
+    "profiles": [
+      "contact",
+      "motion",
+      "presence",
+      "leak"
+    ],
+    "actual_app": "Smart Life 7.2.3 Android35 guest",
+    "topology": "single-entity bridge",
+    "app_country": "Canada, individually observed in all four original02 PNG/XML",
+    "physical_devices_tested": false,
+    "new_tests_or_services_started_for_review": false,
+    "independent_controller_used_for_app_result": false,
+    "native_reports_changed": false,
+    "raw_ci_acceptance_preserved": true,
+    "matrix_not_updated": true
+  },
+  "run": {
+    "id": 47539369597,
+    "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
+    "head_source": "Provided by main orchestration; artifact review does not reconstruct unpublished source."
+  },
+  "artifact": {
+    "id": 15943125040,
+    "zip_sha256": "176e9ec2e87bf1458725e5578d5a163979e0b38d653945e784e1e0d1f72e90ce",
+    "zip_bytes": 28307310,
+    "entries": 353,
+    "uncompressed_bytes": 31717339,
+    "zip_metadata_source": "Main download and extraction audit; this review independently verifies the190 assigned declared case files."
+  },
+  "integrity": {
+    "batch_json_sha256": "d2fc3ea883b0501f42d4d2bdaf77d8b541022730929c96f2611a0dab72df3cbf",
+    "declared_files_in_assigned_cases": 190,
+    "verified_files": 190,
+    "mismatches": 0,
+    "all_batch_declared_files": 341,
+    "all_batch_verification_scope": "341/341 previously verified by main; independent reviewer scope is190/190."
+  },
+  "counts": {
+    "profiles": 4,
+    "app_paired": 4,
+    "reverse_profiles_executed": 2,
+    "fixture_writes_with_ha_transition_pass": 4,
+    "contact_two_state_display_observed": 1,
+    "presence_only_second_display_transition_unambiguous": 1,
+    "functional_not_tested": 2,
+    "full_functional_pass": 0,
+    "assigned_cleanup_verified": 3,
+    "assigned_cleanup_unverified": 1,
+    "whole_batch_cleanup_verified_from_manifest": 6,
+    "whole_batch_cleanup_unverified_from_manifest": 1
+  },
+  "raw_batch_status": "BLOCKED_PREVIOUS_PROFILE_CLEANUP",
+  "profiles": [
+    {
+      "profile": "contact",
+      "entity_id": "binary_sensor.lab_contact",
+      "device_class": "door",
+      "topology": "bridge",
+      "selected_app_country": {
+        "value": "Canada",
+        "xml": "smartlife-guest/02.xml",
+        "xml_sha256": "df7e770ebffa5956aa90b5af80f2142d0f05425011c3cf10f3b20314b2d6381e",
+        "png": "smartlife-guest/02.png",
+        "png_sha256": "be366de0c19d506fd5b90d684d9e335f08a99c3e9b5537b646e6bd6033d89dc4",
+        "original_png_visually_reviewed": true,
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "bounds": "[846,1734][1035,1783]"
+      },
+      "integrity": {
+        "declared_files": 55,
+        "verified_files": 55,
+        "mismatches": 0,
+        "evidence_sha256": {
+          "matter-capture-status.json": "da7199877ef002b985957ffaf3cfe9447979106cf79b2543f542ea7a680201ef",
+          "matter-final.json": "15a4530cca944d08f84b65065ab3ec43f55c9210b8a989012bcfd19d547ed554",
+          "smartlife-diagnostic-counts.json": "e9629abe3c63ca7800adfcd74cf621c6a19f809c969263d213f5eb0f91e328d2",
+          "matter-startup-check.json": "cb66a924f68f43898d96e62cf271992e2aee053fe9976d83d3feb7e84e18dad2",
+          "wifi-state.json": "51ec40ea15843ab9d683d94730ee435add21c5b8ba0f26b383e55a1d994a34d1",
+          "smartlife-ui.xml": "f8c06acef4a1e12ee1a200730d110d539b2555e00cd4c6e422a3c8222464d7e1",
+          "guest-dns-relay.json": "b3fb39987bdfc8ec521652e901a4ff70ce61114ff887010dc704cef936e2c87f",
+          "matter-udp.txt": "2ced34a2868a16b446a4c7e7425bb3f027b9e3240a6834b8250788e2c2e27033",
+          "matter-stack.json": "0100c8b1f2bbb3142c6d51b865a2d2dbef7f96bd49a4931f924b037528894bbc",
+          "android-report.json": "f6a751e86c4071d0889915e776575dc90bc2c5e8204ec1ebb70a5b6da4133347",
+          "matter-network-host.json": "d1dc8f956a159708f96a968ec5380d8fba25e1ce85fbea45efff64f60545c41e",
+          "matter-container-status.json": "d1e2a7070b826b3cd99f6385df61eea57032e7ba71b2c29515b283a5f9dd6439",
+          "matter-cleanup.json": "24c877e5290bbee3aec22fe38c50cb10794380a3295caa8801b48211030ef42e",
+          "apk-verification.json": "9903977211b61510a10ff82051a4d67677a0932bc79486a751400f21a61413fc",
+          "entity-functional.json": "833b35eafcf204adb84b285638b9debf9edf5b78478b9f7ca53a987a690117fe",
+          "smartlife.png": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86",
+          "host-probe.json": "c9dec01f5248db6a179d760905a05adcaea66dec70d70d1647bfbbcaceafe599",
+          "smartlife-guest/04.xml": "7ea155bb8b8857664c0ea7738eefc42345d3c169c53662fdee8b6b1357785524",
+          "smartlife-guest/report.json": "d35809ac4ccc81f3c7c45a2d478c955166c29f5d8d7409aab09f64fbb4701237",
+          "smartlife-guest/01.xml": "2817ca84ba7a16eff5bed2c619bc0d42bb910e56329efcbe65d097885f8c1fa0",
+          "smartlife-guest/00.png": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86",
+          "smartlife-guest/14.xml": "6919822e39f64b7c767f81234efcaf1f6feeb36150da1ec67ba075b777250808",
+          "smartlife-guest/09.png": "664b0ec8311e71ffa864a59fa4599f662638002b246c71e261ec5099aeff1f47",
+          "smartlife-guest/16.xml": "aeaa10ff0bd8924104abc369fdb9743e1fa81237ff40a9d11fba73cdfaf4d7b7",
+          "smartlife-guest/12.xml": "327ff7cf31be2e54f16fb93f86ec4451295e06277596767bad8c9c9db96a05d4",
+          "smartlife-guest/12.png": "62d23c18e05b5e35e17ecee8cf8e368f1f223fea339b68e1e2a78987735ed8ed",
+          "smartlife-guest/13.xml": "f7823d9bd79e7366245fd93f71b284f4ad23ba69c9776ad5e7c3c9bc633e5414",
+          "smartlife-guest/07.xml": "3d7c75fc4f78834634776b8c20d152b5794f7001cdb0fac5dabdfec66c7fc276",
+          "smartlife-guest/17.png": "2bb9305413c988e7f8f786d66f4e14de889e024989653f210d472029fad6f9a6",
+          "smartlife-guest/11.png": "98be5d565ab07da7e29f046fb2fa29cc43ddca9d86d39789b3a2a7258e59a412",
+          "smartlife-guest/15.png": "0709bd53bbbc944c9cb86a775f88aa03a976d6cd762ae2e5ec16557a60526f41",
+          "smartlife-guest/06.png": "b8284165e7b622db2d3dcf57afedbda133a4be58f85f81bf2d92c4a44e0b2fdb",
+          "smartlife-guest/05.png": "b31beaacc7b4a6a1c2cde3bcf82f2ccd458f1d341e0b159390e74d7a31d4f366",
+          "smartlife-guest/18.png": "60a0549e837bae4885b2ba6db13a0a29b246f4457ea749ae14e3c57f969e75db",
+          "smartlife-guest/02.png": "be366de0c19d506fd5b90d684d9e335f08a99c3e9b5537b646e6bd6033d89dc4",
+          "smartlife-guest/17.xml": "00012dda5abcd8aedc2139921138ccc7a2702e47ab89370bb4dd5fe9e817145d",
+          "smartlife-guest/03.xml": "0814b7c1fd7d5102e07379e3643ec1e39bfd962d97c9c31a03d7372cacd8ea49",
+          "smartlife-guest/03.png": "01afd4813cccb183d88d18fbb5c7af88319996ade8bb8763145cf9370a62e676",
+          "smartlife-guest/02.xml": "df7e770ebffa5956aa90b5af80f2142d0f05425011c3cf10f3b20314b2d6381e",
+          "smartlife-guest/09.xml": "545568c2b355153f9d4cc6357290cca859173d6f942eb939610825f12d87e683",
+          "smartlife-guest/14.png": "219a2f5be91846e5671119b1c505ad91b84140fd6c16233884e0842d0653fe48",
+          "smartlife-guest/04.png": "dd03512ec02a7c6df52c3fc234ebf57a2b2ebbfa4a445c5a15222937f9931cf4",
+          "smartlife-guest/15.xml": "6c689f4ada1583cf41f2a01152a266115b18c2b122afa181e0557f4f5d36eeea",
+          "smartlife-guest/05.xml": "e87bafa066fc2015812fa4eb53abd9b25b5ed965f5296c2ab63d4e96820b5d74",
+          "smartlife-guest/08.xml": "694f81b6c64e59f0766752a531ead4ce0138dbb63035789dd9c081c639c554eb",
+          "smartlife-guest/11.xml": "266c6d9f190f53912c331a803bd00ff4933fba98b88fe3733ec75d1aa02326fb",
+          "smartlife-guest/16.png": "8991e22d9bb6cb7003c9916bc6931e42a86a4e758aa382354cb17d6a8aa91856",
+          "smartlife-guest/06.xml": "efdc8dfe1ad22b3677a7dd558dea2fa84321d6ecbd7802652d1fb84fa2378ee9",
+          "smartlife-guest/18.xml": "cf48bd39b5c3b3425066d4ca98f91a4a0fed51ac4855b0069c59ab1aaccd7c75",
+          "smartlife-guest/10.png": "98be5d565ab07da7e29f046fb2fa29cc43ddca9d86d39789b3a2a7258e59a412",
+          "smartlife-guest/01.png": "82799f6fab5a7f4c8e4b873a580cd5a534572bba9f537b0cfa80605f0bbed9f5",
+          "smartlife-guest/13.png": "0709bd53bbbc944c9cb86a775f88aa03a976d6cd762ae2e5ec16557a60526f41",
+          "smartlife-guest/10.xml": "d1411d48e0f540ffc87c89a4cef2ade7f2d02baac414eb2aa1a828d3e392f729",
+          "smartlife-guest/00.xml": "c1ac784a441dd85cf4a43943ba71743f0d1aab4f8aab9d12ac29c8e05487450e",
+          "smartlife-guest/07.png": "b06734c764ee1b42f67eb6f39047d926336cd5d52154fe0d3c4085532d3a314e"
+        }
+      },
+      "pairing": {
+        "app_pairing_confirmed": true,
+        "completion_ui_observed": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "final_ha_state": "off",
+        "independent_controller_substitution": false
+      },
+      "raw_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "raw_ha_control": "REQUIRES_REVIEW",
+      "raw_reverse_sync": "REQUIRES_VISUAL_REVIEW",
+      "functional_file_exists": true,
+      "original_images_visually_reviewed": [
+        {
+          "file": "smartlife-guest/02.png",
+          "sha256": "be366de0c19d506fd5b90d684d9e335f08a99c3e9b5537b646e6bd6033d89dc4"
+        },
+        {
+          "file": "smartlife-guest/13.png",
+          "sha256": "0709bd53bbbc944c9cb86a775f88aa03a976d6cd762ae2e5ec16557a60526f41"
+        },
+        {
+          "file": "smartlife-guest/14.png",
+          "sha256": "219a2f5be91846e5671119b1c505ad91b84140fd6c16233884e0842d0653fe48"
+        },
+        {
+          "file": "smartlife-guest/15.png",
+          "sha256": "0709bd53bbbc944c9cb86a775f88aa03a976d6cd762ae2e5ec16557a60526f41"
+        },
+        {
+          "file": "smartlife-guest/16.png",
+          "sha256": "8991e22d9bb6cb7003c9916bc6931e42a86a4e758aa382354cb17d6a8aa91856"
+        },
+        {
+          "file": "smartlife-guest/17.png",
+          "sha256": "2bb9305413c988e7f8f786d66f4e14de889e024989653f210d472029fad6f9a6"
+        },
+        {
+          "file": "smartlife-guest/18.png",
+          "sha256": "60a0549e837bae4885b2ba6db13a0a29b246f4457ea749ae14e3c57f969e75db"
+        }
+      ],
+      "cleanup": {
+        "case_cleanup_verified": true,
+        "stack_cleanup_exit_code": 0,
+        "matter_cleanup_status": "stopped",
+        "containers": [
+          {
+            "role": "hub",
+            "exit_code": 0,
+            "startup_error_count": 0
+          },
+          {
+            "role": "ha",
+            "exit_code": 0,
+            "startup_error_count": 0
+          }
+        ],
+        "guest_relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true,
+        "guest_final_present": true,
+        "force_killed": false
+      },
+      "udp_capture": {
+        "capture_started": true,
+        "packets_captured": 115,
+        "packets_dropped_by_kernel": 0
+      },
+      "child_navigation": [
+        {
+          "capture": "12",
+          "action": "open_single_reviewed_gateway_child_once"
+        }
+      ],
+      "baseline": [
+        {
+          "capture": "13",
+          "ha_state": "off",
+          "at": 1796488535.1761303,
+          "visible_state": "On",
+          "png_sha256": "0709bd53bbbc944c9cb86a775f88aa03a976d6cd762ae2e5ec16557a60526f41",
+          "xml_sha256": "f7823d9bd79e7366245fd93f71b284f4ad23ba69c9776ad5e7c3c9bc633e5414"
+        },
+        {
+          "capture": "14",
+          "ha_state": "off",
+          "at": 1796488536.8937287,
+          "visible_state": "Off",
+          "png_sha256": "219a2f5be91846e5671119b1c505ad91b84140fd6c16233884e0842d0653fe48",
+          "xml_sha256": "6919822e39f64b7c767f81234efcaf1f6feeb36150da1ec67ba075b777250808"
+        }
+      ],
+      "reverse_checks": [
+        {
+          "fixture_value": true,
+          "ha_service": "matter_lab.set_fixture",
+          "started_at": 1796488537.2255733,
+          "before_ha_state": "off",
+          "ha_service_transition": "PASS",
+          "stable_ha_observations": [
+            {
+              "at": 1796488537.232566,
+              "ha_state": "on"
+            },
+            {
+              "at": 1796488538.240888,
+              "ha_state": "on"
+            }
+          ],
+          "app_inputs": 0,
+          "raw_status": "VISUAL_REVIEW_REQUIRED",
+          "captures": [
+            {
+              "capture": "15",
+              "seconds_after_ha_stable": 10.817,
+              "snapshot_at": 1796488548.7259688,
+              "ha_state": "on",
+              "fabric_count": 1,
+              "commissioned": true,
+              "visible_state": "On",
+              "visible_icon": "magnet halves near",
+              "png_sha256": "0709bd53bbbc944c9cb86a775f88aa03a976d6cd762ae2e5ec16557a60526f41",
+              "xml_sha256": "6c689f4ada1583cf41f2a01152a266115b18c2b122afa181e0557f4f5d36eeea",
+              "hierarchy_capture": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true
+              }
+            },
+            {
+              "capture": "16",
+              "seconds_after_ha_stable": 30.748,
+              "snapshot_at": 1796488568.6533778,
+              "ha_state": "on",
+              "fabric_count": 1,
+              "commissioned": true,
+              "visible_state": "On",
+              "visible_icon": "magnet halves near",
+              "png_sha256": "8991e22d9bb6cb7003c9916bc6931e42a86a4e758aa382354cb17d6a8aa91856",
+              "xml_sha256": "aeaa10ff0bd8924104abc369fdb9743e1fa81237ff40a9d11fba73cdfaf4d7b7",
+              "hierarchy_capture": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true
+              }
+            }
+          ],
+          "udp_headers_during_write_to_last_snapshot": {
+            "count": 3,
+            "window_seconds": 31.428,
+            "relative_timestamps_seconds": [
+              0.11021,
+              0.118859,
+              0.119773
+            ],
+            "interpretation": "Numeric UDP headers only; encrypted payload and report/subscription meaning not inspected."
+          }
+        },
+        {
+          "fixture_value": false,
+          "ha_service": "matter_lab.set_fixture",
+          "started_at": 1796488568.989575,
+          "before_ha_state": "on",
+          "ha_service_transition": "PASS",
+          "stable_ha_observations": [
+            {
+              "at": 1796488568.9973977,
+              "ha_state": "off"
+            },
+            {
+              "at": 1796488570.0051079,
+              "ha_state": "off"
+            }
+          ],
+          "app_inputs": 0,
+          "raw_status": "VISUAL_REVIEW_REQUIRED",
+          "captures": [
+            {
+              "capture": "17",
+              "seconds_after_ha_stable": 10.79,
+              "snapshot_at": 1796488580.469791,
+              "ha_state": "off",
+              "fabric_count": 1,
+              "commissioned": true,
+              "visible_state": "Off",
+              "visible_icon": "magnet halves separated",
+              "png_sha256": "2bb9305413c988e7f8f786d66f4e14de889e024989653f210d472029fad6f9a6",
+              "xml_sha256": "00012dda5abcd8aedc2139921138ccc7a2702e47ab89370bb4dd5fe9e817145d",
+              "hierarchy_capture": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true
+              }
+            },
+            {
+              "capture": "18",
+              "seconds_after_ha_stable": 31.782,
+              "snapshot_at": 1796488601.3105307,
+              "ha_state": "off",
+              "fabric_count": 1,
+              "commissioned": true,
+              "visible_state": "Off",
+              "visible_icon": "magnet halves separated",
+              "png_sha256": "60a0549e837bae4885b2ba6db13a0a29b246f4457ea749ae14e3c57f969e75db",
+              "xml_sha256": "cf48bd39b5c3b3425066d4ca98f91a4a0fed51ac4855b0069c59ab1aaccd7c75",
+              "hierarchy_capture": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true
+              }
+            }
+          ],
+          "udp_headers_during_write_to_last_snapshot": {
+            "count": 9,
+            "window_seconds": 32.321,
+            "relative_timestamps_seconds": [
+              0.10761,
+              0.119264,
+              0.120151,
+              10.585577,
+              10.587483,
+              10.592184,
+              10.592893,
+              10.593454,
+              10.596451
+            ],
+            "interpretation": "Numeric UDP headers only; encrypted payload and report/subscription meaning not inspected."
+          }
+        }
+      ],
+      "pixel_comparisons": [
+        {
+          "captures": [
+            "13",
+            "14"
+          ],
+          "content_crop": [
+            0,
+            136,
+            1080,
+            2320
+          ],
+          "changed_pixels": 134128,
+          "max_channel_difference": 175,
+          "difference_bbox_in_original_coordinates": [
+            129,
+            504,
+            761,
+            1189
+          ]
+        },
+        {
+          "captures": [
+            "14",
+            "15"
+          ],
+          "content_crop": [
+            0,
+            136,
+            1080,
+            2320
+          ],
+          "changed_pixels": 134128,
+          "max_channel_difference": 175,
+          "difference_bbox_in_original_coordinates": [
+            129,
+            504,
+            761,
+            1189
+          ]
+        },
+        {
+          "captures": [
+            "15",
+            "16"
+          ],
+          "content_crop": [
+            0,
+            136,
+            1080,
+            2320
+          ],
+          "changed_pixels": 0,
+          "max_channel_difference": 0,
+          "difference_bbox_in_original_coordinates": null
+        },
+        {
+          "captures": [
+            "16",
+            "17"
+          ],
+          "content_crop": [
+            0,
+            136,
+            1080,
+            2320
+          ],
+          "changed_pixels": 134128,
+          "max_channel_difference": 175,
+          "difference_bbox_in_original_coordinates": [
+            129,
+            504,
+            761,
+            1189
+          ]
+        },
+        {
+          "captures": [
+            "17",
+            "18"
+          ],
+          "content_crop": [
+            0,
+            136,
+            1080,
+            2320
+          ],
+          "changed_pixels": 0,
+          "max_channel_difference": 0,
+          "difference_bbox_in_original_coordinates": null
+        },
+        {
+          "captures": [
+            "14",
+            "18"
+          ],
+          "content_crop": [
+            0,
+            136,
+            1080,
+            2320
+          ],
+          "changed_pixels": 0,
+          "max_channel_difference": 0,
+          "difference_bbox_in_original_coordinates": null
+        }
+      ],
+      "reviewed_status": "TWO_STATE_DISPLAY_UPDATES_OBSERVED_WITH_CONTACT_SEMANTICS_CAVEAT",
+      "full_functional_pass": false,
+      "observations": [
+        "Initial capture13 showed On while contemporaneous HA was off; capture14 settled to Off before the fixture write.",
+        "HA off→on produced On with near magnet halves at 10.817/30.748 seconds. HA on→off produced Off with separated halves at 10.790/31.782 seconds; no App inputs during either write.",
+        "Both stable display states are visibly distinct; within each state the content excluding system bars is pixel-identical.",
+        "Pinned door mapping is HA on/open→BooleanState false and HA off/closed→true. The near/separated illustration points in the opposite physical direction to that mapping. On/Off text alone does not certify physical open/closed semantics. No physical contact or decrypted Matter attribute was inspected during this App run."
+      ],
+      "baseline_comparison": {
+        "standalone_7c": "HA on/off left App Off in both short observation windows; reverse update unproven.",
+        "bridge7": "Gateway only; child panel and reverse checks never entered.",
+        "this_run": "Single visible child navigation plus 10/30-second observations; both display transitions now observed, with semantic caveat."
+      },
+      "source_mapping": {
+        "native_report": "native/results/contact.json",
+        "native_report_sha256": "cb54287467b72ab60a671bee2242d4b6aa0d90288758b6030a2bb1da80834915",
+        "ha_on_expected_boolean_state": false,
+        "ha_off_expected_boolean_state": true,
+        "scope": "Expected from pinned source and prior independent native read; not read by a second controller during this App run."
+      }
+    },
+    {
+      "profile": "motion",
+      "entity_id": "binary_sensor.lab_motion",
+      "device_class": "motion",
+      "topology": "bridge",
+      "selected_app_country": {
+        "value": "Canada",
+        "xml": "smartlife-guest/02.xml",
+        "xml_sha256": "deddaee91bf2bb29f6b0c1876cf32dd62d4b4d1a291257722defcba3b9702fea",
+        "png": "smartlife-guest/02.png",
+        "png_sha256": "0781cce03f7b9429c3e091392427db58b9b071da77ae4e943355901b6f002447",
+        "original_png_visually_reviewed": true,
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "bounds": "[846,1734][1035,1783]"
+      },
+      "integrity": {
+        "declared_files": 43,
+        "verified_files": 43,
+        "mismatches": 0,
+        "evidence_sha256": {
+          "matter-capture-status.json": "cb33a743c6980776a6432a90f02fb19a1f52a1d6059e6031acbf4d0318b63e9b",
+          "matter-final.json": "178483d92a892c2c8d819a8abf6709a30f11dc27f95fead6e151021ab96e74d8",
+          "smartlife-diagnostic-counts.json": "cbc6c8fbb5dd1fde696c57c21de9cf57241b5696c35279b8d96e656460a0396d",
+          "matter-startup-check.json": "cb66a924f68f43898d96e62cf271992e2aee053fe9976d83d3feb7e84e18dad2",
+          "wifi-state.json": "d88109fb1bfb66bc6dbbf7b5d9fb4de600a55a1e53d8a34d6f5b2bfb9d5dcaf8",
+          "smartlife-ui.xml": "480cb6128c4a786b58a0adf40b92951c82cdb7f6fdca0a0458bee9c09d4dc417",
+          "guest-dns-relay.json": "272b785a83d52fb1c69f1196c0abdfb4a99bb0a2cc8cdbeac7e09febcca18818",
+          "matter-udp.txt": "a7ae441eb86722579c184bc9ac92a0bc4b79eec490206e58430ffa24350e1a81",
+          "matter-stack.json": "8c955bf5f09b471fe639d914e96d92fbd81588f3b976e03d00905a5880d352cb",
+          "android-report.json": "a254487e62db80e02aa8e902051597fe746563e76b415978b307e0910ec7b401",
+          "matter-network-host.json": "fa75605b3c54518dfc8fbde7fdc1b1b839be95389bf1d38f9a8b8bcf47edc4b3",
+          "matter-container-status.json": "d1e2a7070b826b3cd99f6385df61eea57032e7ba71b2c29515b283a5f9dd6439",
+          "matter-cleanup.json": "24c877e5290bbee3aec22fe38c50cb10794380a3295caa8801b48211030ef42e",
+          "apk-verification.json": "9903977211b61510a10ff82051a4d67677a0932bc79486a751400f21a61413fc",
+          "smartlife.png": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86",
+          "host-probe.json": "2c6f0250413b5dd99c9d14c0cd995ad8b629e2e39306530b3dddaa749712ab5f",
+          "smartlife-guest/04.xml": "4e412c18881dfbe4c4851f5dc53aec97d78028b4aabb0ad1f05a43a7f77196c1",
+          "smartlife-guest/report.json": "6a1ff35c3e4583c0eafc353723f6dd7c45592ded2cc62596942c5007da11c951",
+          "smartlife-guest/01.xml": "813a568cab2e134e12086e8d126e8db9dfd077757dd56d65983ea4e01e83b5f8",
+          "smartlife-guest/00.png": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86",
+          "smartlife-guest/09.png": "2692855c63b2759f1dcb9f920ab016fe3d517a32e81b80817cdcad390903272a",
+          "smartlife-guest/12.xml": "818d6ffddcb0395a38412de5cb16d66af1c3e570d877a4805c6da5cc246a1fa1",
+          "smartlife-guest/12.png": "7302d397d27927812d8cf248e4b0c6d55c20a94eb3748770226bbb4b1c423427",
+          "smartlife-guest/13.xml": "af47ded5eb37397345616a0f3f199bfe66c3a78a7aac75e5a3963473fffa6ca3",
+          "smartlife-guest/07.xml": "06a662fe57b94c1d23a03dbda21b111764a05cdc117e6ce8b4160e81c2c560ed",
+          "smartlife-guest/11.png": "d36212c0386b6c4ff58318a5fd9459f10a4d4469c95e23c54af2bb31a9b69099",
+          "smartlife-guest/06.png": "fb41f404b3a2616924d950e24357679cd7e7c493d14e4cbfcd34a0823270e92e",
+          "smartlife-guest/05.png": "777b0c37a1a59b1c162edac11eb0300374c6a980bc9bd3a5545683cf18ca61b2",
+          "smartlife-guest/02.png": "0781cce03f7b9429c3e091392427db58b9b071da77ae4e943355901b6f002447",
+          "smartlife-guest/03.xml": "f29c72a4b483cd600aaf1c618d2be686043d5e61cabdc0860fe2fc6a24803e7e",
+          "smartlife-guest/03.png": "f7e85d5aba0618a904e6c8df7db284bd85e1fbb608e09a7cfa083c3548a22c05",
+          "smartlife-guest/02.xml": "deddaee91bf2bb29f6b0c1876cf32dd62d4b4d1a291257722defcba3b9702fea",
+          "smartlife-guest/09.xml": "d47cbdc46535bc12d7cc73e875ebe7a68214c515bfaeb0140747107703085b7b",
+          "smartlife-guest/04.png": "47a349b9c5cf617f87349c814e7b4f7561fe516ecb6fb64041c43859342c647b",
+          "smartlife-guest/05.xml": "b94169dcbc88b2952a1f88ade239a3855016dcb0ff1ed9320b0bff6b836c71e6",
+          "smartlife-guest/08.xml": "f2550a92cfb8d36eb6a3189506f771f097fceb461271ee40e954149bc603dd64",
+          "smartlife-guest/11.xml": "ef5d9fdf88cf57269878c2f80937b120f3dd40de630584e4b12d97d4fedb5972",
+          "smartlife-guest/06.xml": "efc8ced56903c58a1949192bfbfa83874ad9642a5b44e1dcbd20f94850956e21",
+          "smartlife-guest/10.png": "36c528de667438dbec623421803e20b1f013eab841650f1e9476973d6a8221db",
+          "smartlife-guest/01.png": "de9467fdb9f413d7699e0149fa763e807d562f1b4e13b2f6b33c3a0da4376f23",
+          "smartlife-guest/10.xml": "5772ca370f6d42ba6bd50b410e5b637f4506ce2fed8da6910118f0e40f0ef221",
+          "smartlife-guest/00.xml": "c54d51e22eb413e07394fa5d0ca7b4c563c6d0d5a3fde2457e2470f11dbeb752",
+          "smartlife-guest/07.png": "b7c265adca5ad510a0bafb45432d7e165aa59c19b50ec885d4dfbefd37928e1b"
+        }
+      },
+      "pairing": {
+        "app_pairing_confirmed": true,
+        "completion_ui_observed": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "final_ha_state": "off",
+        "independent_controller_substitution": false
+      },
+      "raw_status": "ui_probe_error",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "raw_ha_control": "not_run",
+      "raw_reverse_sync": "not_run",
+      "functional_file_exists": false,
+      "original_images_visually_reviewed": [
+        {
+          "file": "smartlife-guest/02.png",
+          "sha256": "0781cce03f7b9429c3e091392427db58b9b071da77ae4e943355901b6f002447"
+        },
+        {
+          "file": "smartlife-guest/12.png",
+          "sha256": "7302d397d27927812d8cf248e4b0c6d55c20a94eb3748770226bbb4b1c423427"
+        }
+      ],
+      "cleanup": {
+        "case_cleanup_verified": true,
+        "stack_cleanup_exit_code": 0,
+        "matter_cleanup_status": "stopped",
+        "containers": [
+          {
+            "role": "hub",
+            "exit_code": 0,
+            "startup_error_count": 0
+          },
+          {
+            "role": "ha",
+            "exit_code": 0,
+            "startup_error_count": 0
+          }
+        ],
+        "guest_relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true,
+        "guest_final_present": true,
+        "force_killed": false
+      },
+      "udp_capture": {
+        "capture_started": true,
+        "packets_captured": 80,
+        "packets_dropped_by_kernel": 0
+      },
+      "child_navigation": [
+        {
+          "capture": "12",
+          "action": "open_single_reviewed_gateway_child_once"
+        }
+      ],
+      "reviewed_status": "NOT_TESTED_OFFLINE_DEVICE_DIALOG_MISCLASSIFIED_AS_ACCOUNT_FORM",
+      "full_functional_pass": false,
+      "raw_error_class": "RuntimeError",
+      "raw_error_safe": "VisibleAccountForm",
+      "last_saved_png": "smartlife-guest/12.png",
+      "error_xml": "smartlife-guest/13.xml",
+      "error_xml_sha256": "af47ded5eb37397345616a0f3f199bfe66c3a78a7aac75e5a3963473fffa6ca3",
+      "error_png_exists": false,
+      "ha_fixture_writes": 0,
+      "observations": [
+        "Capture12 PNG is the Gateway with Online device:0 item and one Occupancy Sensor card; one visible navigation is recorded.",
+        "Capture13 XML contains Offline Device troubleshooting over the Occupancy Sensor panel. It contains no EditText.",
+        "The only password label is router troubleshooting text; the generic substring guard categorizes it as VisibleAccountForm and stops before saving13.png.",
+        "The actual blocking dialog is Offline Device. No sensor fixture writes or 10/30-second reverse captures were executed. The cause of offline presentation is not established."
+      ],
+      "error_ui_geometry": [
+        {
+          "text": "Offline Device",
+          "bounds": "[400,1090][680,1151]",
+          "class": "android.widget.TextView"
+        },
+        {
+          "text": "Occupancy Sensor",
+          "bounds": "[353,179][727,240]",
+          "class": "android.widget.TextView"
+        },
+        {
+          "text": "Sensor Status",
+          "bounds": "[357,508][724,589]",
+          "class": "android.widget.TextView"
+        },
+        {
+          "text": "Close",
+          "bounds": "[88,721][535,794]",
+          "class": "android.widget.TextView"
+        },
+        {
+          "text": "Open",
+          "bounds": "[553,721][1000,794]",
+          "class": "android.widget.TextView"
+        }
+      ],
+      "minimal_collector_recommendation": "Recognize the exact Offline Device troubleshooting dialog as a separate terminal/blocked state, retain a safe non-secret image if guards permit, and stop without input. A bare password substring is not sufficient evidence of an account form; require actual credential-field/login semantics. Do not bypass the offline dialog."
+    },
+    {
+      "profile": "presence",
+      "entity_id": "binary_sensor.lab_presence",
+      "device_class": "presence",
+      "topology": "bridge",
+      "selected_app_country": {
+        "value": "Canada",
+        "xml": "smartlife-guest/02.xml",
+        "xml_sha256": "5ea98951e8b4007b41754e138f29c90628ebeab0b2094ee7986dc3a45b6cb692",
+        "png": "smartlife-guest/02.png",
+        "png_sha256": "4c0f0d31a3a4e63e683dc3f9095ee47bd9b901183e303d6c3fa362aa3facbfa1",
+        "original_png_visually_reviewed": true,
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "bounds": "[846,1734][1035,1783]"
+      },
+      "integrity": {
+        "declared_files": 55,
+        "verified_files": 55,
+        "mismatches": 0,
+        "evidence_sha256": {
+          "matter-capture-status.json": "6cd80077b67f3be65cf478762aba0162f62337337d45e161136fa03c2ae62f61",
+          "matter-final.json": "5217f636fd9edf9cb522925a549c681eb0cb8f12e39eec75b24aac510697025d",
+          "smartlife-diagnostic-counts.json": "1e55bfc518c1bc4838b177c135ea3ee9c8e5bf0a5592636ff50547374a0b959e",
+          "matter-startup-check.json": "cb66a924f68f43898d96e62cf271992e2aee053fe9976d83d3feb7e84e18dad2",
+          "wifi-state.json": "a9cd063a504fd7d4f9ef4b9cff0c81d457c673ef7d5394560ba395318c918605",
+          "smartlife-ui.xml": "1d7db9e0a932ac9e6af1f6cb5d24374c0130ba9e1becac3849df81abbbcf8d17",
+          "guest-dns-relay.json": "9884fe3ec05f469fe241aed083dcd030491bed88e380af41731e70b7e23ed04a",
+          "matter-udp.txt": "e58cb0fbf7cb90c3918e47d16dc2621541e882c04921f06ec2181566ccddbd61",
+          "matter-stack.json": "e083fef6f7a667b13391e81d2a119004bcbc402ab260efe0ba7bca03cdce480f",
+          "android-report.json": "c7df700b5b78955db7621ef7d4f0f93a8b3bf9898de5e9195152dec573dd3907",
+          "matter-network-host.json": "fd720942d276a060fb91c394bb5b60420b656aea3be6d26f3370cbd2538dbf4a",
+          "matter-container-status.json": "d1e2a7070b826b3cd99f6385df61eea57032e7ba71b2c29515b283a5f9dd6439",
+          "matter-cleanup.json": "24c877e5290bbee3aec22fe38c50cb10794380a3295caa8801b48211030ef42e",
+          "apk-verification.json": "9903977211b61510a10ff82051a4d67677a0932bc79486a751400f21a61413fc",
+          "entity-functional.json": "97cb8d9e2523f076489059c740815fddda1e95ebefc8ae41c0343889e9dca9c0",
+          "smartlife.png": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86",
+          "host-probe.json": "9bd580e0d81c93f827c465a73ff7407b4921dfae074b8b9eb6e0e7db14c113ed",
+          "smartlife-guest/04.xml": "8ee367cb1c700f8359cd16bdb05d8a267c502d6ce10e9b252aa1b3ad3a3d8835",
+          "smartlife-guest/report.json": "0c2e66641f8d2343ae0c9636d8fd20a2fbc032702db88622b9d771aaad1d5dec",
+          "smartlife-guest/01.xml": "6d5bce75eaf96298eca718f6d16294de17ae715f08cc21bd615c8d14238018dc",
+          "smartlife-guest/00.png": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86",
+          "smartlife-guest/14.xml": "9c6ab188b6c5dd8da2bf7f29b8c1cd4a9b487df193fe917e2e15ec8a82cd2752",
+          "smartlife-guest/09.png": "a17ddc06afc8faf864e009f25b18b898c5c5cdb6e95e277dbb044e7280a31adf",
+          "smartlife-guest/16.xml": "a5e625567867a6cc6430b796ccb7732fb477cbc16968b64e6b60ff3ca5183473",
+          "smartlife-guest/12.xml": "f3287816853bb6f8e8ed0c0c07a25109c0148f0d005078c4bee4ea154b124d51",
+          "smartlife-guest/12.png": "2abecaf7f20726f6e9c0db6624fe68493ae4eaafd172c60daf9d61a7938c3ce1",
+          "smartlife-guest/13.xml": "1adff90fe6f131e19c99ffef94da049b72c6806f3f67ffcd25688648bd2de5c6",
+          "smartlife-guest/07.xml": "8f0e1f99dabfd84296a9966b3518c8643ab0f8e62b64936e8700add2a0ab1b83",
+          "smartlife-guest/17.png": "fc38a08fec88d015ac982fb9626b02159834b510250ff60668a3e5c3b41d570e",
+          "smartlife-guest/11.png": "85963ea9406ccdcf94e8f5513b148d11bd9e224870848c7c5a8b85e81baea77e",
+          "smartlife-guest/15.png": "ad253c6c6a0b498d6e01461c28df0cdb9d6eb3cef60ca07c22261eb2d357a809",
+          "smartlife-guest/06.png": "adbe454065d8636457eacb3272b906e6b7882751f7712bbb9055543be5e9b3dd",
+          "smartlife-guest/05.png": "96f8b6d6ced80dfff98ec6f9d22b8323d8b0dcf0984a901324dc67f2d1494f3a",
+          "smartlife-guest/18.png": "c079be792cb6e8e4411d87b58dfc3051753af7fb2197cb67e7306f53b88e3c10",
+          "smartlife-guest/02.png": "4c0f0d31a3a4e63e683dc3f9095ee47bd9b901183e303d6c3fa362aa3facbfa1",
+          "smartlife-guest/17.xml": "4328753b708ef35400073621be5c1de0d0f8b5d5c64f4396c99f95198a565ead",
+          "smartlife-guest/03.xml": "a61d7daa3f645c6b3bf9a7e3f4b2cfc9685ba1856e080571e039c55fdeb3f252",
+          "smartlife-guest/03.png": "f03f24548edce12eb7ee43744df370c5a485eb50b02895d37e4e2a54bbb6835e",
+          "smartlife-guest/02.xml": "5ea98951e8b4007b41754e138f29c90628ebeab0b2094ee7986dc3a45b6cb692",
+          "smartlife-guest/09.xml": "ebd3f26c51a4defc76e59fb42cf03813febf1126e49be256d4479cc339cef34a",
+          "smartlife-guest/14.png": "ad253c6c6a0b498d6e01461c28df0cdb9d6eb3cef60ca07c22261eb2d357a809",
+          "smartlife-guest/04.png": "d2d3caed96271640b01e9d9e04327970b33091cfd4addb753e6c517cb6ab6650",
+          "smartlife-guest/15.xml": "c058a61824e9c227c6bb682e2fb932ec8b6925266c048a6bc1a3e7b7a14fb0d7",
+          "smartlife-guest/05.xml": "7cb782c4c5ae2c0649d5beef64dacd29fdc3caa52de94ca013ae6dc1a4833757",
+          "smartlife-guest/08.xml": "69a06f2401fc0a12f7b6ee69a9b96a2811d686db247ccb619e6102cd76081722",
+          "smartlife-guest/11.xml": "84c05ebb7cb9356432e83d9d6d91db8387cc50a352704faaed753b9c6312e0de",
+          "smartlife-guest/16.png": "ad253c6c6a0b498d6e01461c28df0cdb9d6eb3cef60ca07c22261eb2d357a809",
+          "smartlife-guest/06.xml": "ec40fe9a44d9b5e7f3687462df26fbb12089584b2c892c5806405bdf3b674f28",
+          "smartlife-guest/18.xml": "c354c99bd54680decf18038a668ca2c27cbb6907a55f2427ec34670ddbf2c79e",
+          "smartlife-guest/10.png": "85963ea9406ccdcf94e8f5513b148d11bd9e224870848c7c5a8b85e81baea77e",
+          "smartlife-guest/01.png": "8404b7d82efac4abfb6aef565cc11099e64039d7039123921e69822d5348404b",
+          "smartlife-guest/13.png": "ad253c6c6a0b498d6e01461c28df0cdb9d6eb3cef60ca07c22261eb2d357a809",
+          "smartlife-guest/10.xml": "3c27e7e23ffddc3829e4265b5addf033d6376857c9f2d06b86fcac564fe8890f",
+          "smartlife-guest/00.xml": "6005f165e5079f4b88670a7a83e32bf2311fd9e17b65f4da1d86445f4a7c1990",
+          "smartlife-guest/07.png": "58159f578f9a5558425fa531a0687b50833e4ef9556ed55a12be1f1762168daf"
+        }
+      },
+      "pairing": {
+        "app_pairing_confirmed": true,
+        "completion_ui_observed": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "final_ha_state": "off",
+        "independent_controller_substitution": false
+      },
+      "raw_status": "SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "raw_ha_control": "REQUIRES_REVIEW",
+      "raw_reverse_sync": "REQUIRES_VISUAL_REVIEW",
+      "functional_file_exists": true,
+      "original_images_visually_reviewed": [
+        {
+          "file": "smartlife-guest/02.png",
+          "sha256": "4c0f0d31a3a4e63e683dc3f9095ee47bd9b901183e303d6c3fa362aa3facbfa1"
+        },
+        {
+          "file": "smartlife-guest/13.png",
+          "sha256": "ad253c6c6a0b498d6e01461c28df0cdb9d6eb3cef60ca07c22261eb2d357a809"
+        },
+        {
+          "file": "smartlife-guest/14.png",
+          "sha256": "ad253c6c6a0b498d6e01461c28df0cdb9d6eb3cef60ca07c22261eb2d357a809"
+        },
+        {
+          "file": "smartlife-guest/15.png",
+          "sha256": "ad253c6c6a0b498d6e01461c28df0cdb9d6eb3cef60ca07c22261eb2d357a809"
+        },
+        {
+          "file": "smartlife-guest/16.png",
+          "sha256": "ad253c6c6a0b498d6e01461c28df0cdb9d6eb3cef60ca07c22261eb2d357a809"
+        },
+        {
+          "file": "smartlife-guest/17.png",
+          "sha256": "fc38a08fec88d015ac982fb9626b02159834b510250ff60668a3e5c3b41d570e"
+        },
+        {
+          "file": "smartlife-guest/18.png",
+          "sha256": "c079be792cb6e8e4411d87b58dfc3051753af7fb2197cb67e7306f53b88e3c10"
+        }
+      ],
+      "cleanup": {
+        "case_cleanup_verified": true,
+        "stack_cleanup_exit_code": 0,
+        "matter_cleanup_status": "stopped",
+        "containers": [
+          {
+            "role": "hub",
+            "exit_code": 0,
+            "startup_error_count": 0
+          },
+          {
+            "role": "ha",
+            "exit_code": 0,
+            "startup_error_count": 0
+          }
+        ],
+        "guest_relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true,
+        "guest_final_present": true,
+        "force_killed": false
+      },
+      "udp_capture": {
+        "capture_started": true,
+        "packets_captured": 110,
+        "packets_dropped_by_kernel": 0
+      },
+      "child_navigation": [
+        {
+          "capture": "12",
+          "action": "open_single_reviewed_gateway_child_once"
+        }
+      ],
+      "baseline": [
+        {
+          "capture": "13",
+          "ha_state": "off",
+          "at": 1796488862.0913842,
+          "visible_state": "Close highlighted",
+          "png_sha256": "ad253c6c6a0b498d6e01461c28df0cdb9d6eb3cef60ca07c22261eb2d357a809",
+          "xml_sha256": "1adff90fe6f131e19c99ffef94da049b72c6806f3f67ffcd25688648bd2de5c6"
+        },
+        {
+          "capture": "14",
+          "ha_state": "off",
+          "at": 1796488863.111905,
+          "visible_state": "Close highlighted",
+          "png_sha256": "ad253c6c6a0b498d6e01461c28df0cdb9d6eb3cef60ca07c22261eb2d357a809",
+          "xml_sha256": "9c6ab188b6c5dd8da2bf7f29b8c1cd4a9b487df193fe917e2e15ec8a82cd2752"
+        }
+      ],
+      "reverse_checks": [
+        {
+          "fixture_value": true,
+          "ha_service": "matter_lab.set_fixture",
+          "started_at": 1796488863.3252199,
+          "before_ha_state": "off",
+          "ha_service_transition": "PASS",
+          "stable_ha_observations": [
+            {
+              "at": 1796488863.3333125,
+              "ha_state": "on"
+            },
+            {
+              "at": 1796488864.3375154,
+              "ha_state": "on"
+            }
+          ],
+          "app_inputs": 0,
+          "raw_status": "VISUAL_REVIEW_REQUIRED",
+          "captures": [
+            {
+              "capture": "15",
+              "seconds_after_ha_stable": 10.697,
+              "snapshot_at": 1796488874.8257742,
+              "ha_state": "on",
+              "fabric_count": 1,
+              "commissioned": true,
+              "visible_state": "Close highlighted",
+              "visible_icon": "Sensor Status with Close/Open selection",
+              "png_sha256": "ad253c6c6a0b498d6e01461c28df0cdb9d6eb3cef60ca07c22261eb2d357a809",
+              "xml_sha256": "c058a61824e9c227c6bb682e2fb932ec8b6925266c048a6bc1a3e7b7a14fb0d7",
+              "hierarchy_capture": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true
+              }
+            },
+            {
+              "capture": "16",
+              "seconds_after_ha_stable": 30.692,
+              "snapshot_at": 1796488894.8147767,
+              "ha_state": "on",
+              "fabric_count": 1,
+              "commissioned": true,
+              "visible_state": "Close highlighted",
+              "visible_icon": "Sensor Status with Close/Open selection",
+              "png_sha256": "ad253c6c6a0b498d6e01461c28df0cdb9d6eb3cef60ca07c22261eb2d357a809",
+              "xml_sha256": "a5e625567867a6cc6430b796ccb7732fb477cbc16968b64e6b60ff3ca5183473",
+              "hierarchy_capture": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true
+              }
+            }
+          ],
+          "udp_headers_during_write_to_last_snapshot": {
+            "count": 15,
+            "window_seconds": 31.49,
+            "relative_timestamps_seconds": [
+              1.396085,
+              1.401384,
+              1.422132,
+              1.424569,
+              1.447084,
+              1.448366,
+              1.464867,
+              1.467886,
+              1.493417,
+              1.495617,
+              1.517501,
+              1.518474,
+              1.52765,
+              1.528731,
+              1.532214
+            ],
+            "interpretation": "Numeric UDP headers only; encrypted payload and report/subscription meaning not inspected."
+          }
+        },
+        {
+          "fixture_value": false,
+          "ha_service": "matter_lab.set_fixture",
+          "started_at": 1796488895.030335,
+          "before_ha_state": "on",
+          "ha_service_transition": "PASS",
+          "stable_ha_observations": [
+            {
+              "at": 1796488895.0373724,
+              "ha_state": "off"
+            },
+            {
+              "at": 1796488896.0425084,
+              "ha_state": "off"
+            }
+          ],
+          "app_inputs": 0,
+          "raw_status": "VISUAL_REVIEW_REQUIRED",
+          "captures": [
+            {
+              "capture": "17",
+              "seconds_after_ha_stable": 10.68,
+              "snapshot_at": 1796488906.50963,
+              "ha_state": "off",
+              "fabric_count": 1,
+              "commissioned": true,
+              "visible_state": "Open highlighted",
+              "visible_icon": "Sensor Status with Close/Open selection",
+              "png_sha256": "fc38a08fec88d015ac982fb9626b02159834b510250ff60668a3e5c3b41d570e",
+              "xml_sha256": "4328753b708ef35400073621be5c1de0d0f8b5d5c64f4396c99f95198a565ead",
+              "hierarchy_capture": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true
+              }
+            },
+            {
+              "capture": "18",
+              "seconds_after_ha_stable": 30.676,
+              "snapshot_at": 1796488926.5115776,
+              "ha_state": "off",
+              "fabric_count": 1,
+              "commissioned": true,
+              "visible_state": "Open highlighted",
+              "visible_icon": "Sensor Status with Close/Open selection",
+              "png_sha256": "c079be792cb6e8e4411d87b58dfc3051753af7fb2197cb67e7306f53b88e3c10",
+              "xml_sha256": "c354c99bd54680decf18038a668ca2c27cbb6907a55f2427ec34670ddbf2c79e",
+              "hierarchy_capture": {
+                "method": "own_probe_live_accessibility",
+                "instrumentation_finished": true,
+                "cache_cleared": true,
+                "focus_package": "com.tuya.smartlife",
+                "focus_stable": true,
+                "focus_matches_root": true
+              }
+            }
+          ],
+          "udp_headers_during_write_to_last_snapshot": {
+            "count": 9,
+            "window_seconds": 31.481,
+            "relative_timestamps_seconds": [
+              0.110627,
+              0.120473,
+              0.12149,
+              13.90014,
+              13.901963,
+              13.907291,
+              13.908272,
+              13.908566,
+              13.911889
+            ],
+            "interpretation": "Numeric UDP headers only; encrypted payload and report/subscription meaning not inspected."
+          }
+        }
+      ],
+      "pixel_comparisons": [
+        {
+          "captures": [
+            "13",
+            "14"
+          ],
+          "content_crop": [
+            0,
+            136,
+            1080,
+            2320
+          ],
+          "changed_pixels": 0,
+          "max_channel_difference": 0,
+          "difference_bbox_in_original_coordinates": null
+        },
+        {
+          "captures": [
+            "14",
+            "15"
+          ],
+          "content_crop": [
+            0,
+            136,
+            1080,
+            2320
+          ],
+          "changed_pixels": 0,
+          "max_channel_difference": 0,
+          "difference_bbox_in_original_coordinates": null
+        },
+        {
+          "captures": [
+            "15",
+            "16"
+          ],
+          "content_crop": [
+            0,
+            136,
+            1080,
+            2320
+          ],
+          "changed_pixels": 0,
+          "max_channel_difference": 0,
+          "difference_bbox_in_original_coordinates": null
+        },
+        {
+          "captures": [
+            "16",
+            "17"
+          ],
+          "content_crop": [
+            0,
+            136,
+            1080,
+            2320
+          ],
+          "changed_pixels": 63118,
+          "max_channel_difference": 43,
+          "difference_bbox_in_original_coordinates": [
+            88,
+            721,
+            1000,
+            794
+          ]
+        },
+        {
+          "captures": [
+            "17",
+            "18"
+          ],
+          "content_crop": [
+            0,
+            136,
+            1080,
+            2320
+          ],
+          "changed_pixels": 0,
+          "max_channel_difference": 0,
+          "difference_bbox_in_original_coordinates": null
+        },
+        {
+          "captures": [
+            "14",
+            "18"
+          ],
+          "content_crop": [
+            0,
+            136,
+            1080,
+            2320
+          ],
+          "changed_pixels": 63118,
+          "max_channel_difference": 43,
+          "difference_bbox_in_original_coordinates": [
+            88,
+            721,
+            1000,
+            794
+          ]
+        }
+      ],
+      "reviewed_status": "OFF_TRANSITION_DISPLAY_CHANGE_OBSERVED_ON_TRANSITION_UNPROVEN",
+      "full_functional_pass": false,
+      "observations": [
+        "Initial HA off captures13/14 show Close highlighted. HA on captures15/16 still show Close highlighted; capture14/15/16 PNG files have the same complete SHA256.",
+        "HA on→off changes the selection to Open by 10.680 seconds, still Open at 30.676 seconds. Its main content is identical in both captures.",
+        "A display change is proven for the second write; the first write has no visible before/after transition. Two-value correct reverse behavior is therefore not established.",
+        "Pinned presence mapping is HA on→occupied true and off→false. Close/Open is an ambiguous occupancy presentation and must not be renamed detected/clear without vendor semantics."
+      ],
+      "baseline_comparison": {
+        "standalone_7c": "Both fixture values remained Open in short observation windows.",
+        "bridge7": "Gateway only; reverse checks never ran.",
+        "this_run": "Close persists from initial HA off through HA on; final HA off shows Open. Preserve initial-state inconsistency and do not select only later matching states."
+      },
+      "source_mapping": {
+        "native_report": "native/results/presence.json",
+        "native_report_sha256": "ec3a9116555d6246e531f7dd6373714d3191390c78a57f0bb2d8bd484d221613",
+        "ha_on_expected_occupied": true,
+        "ha_off_expected_occupied": false,
+        "scope": "Pinned mapping and independent native evidence; current App packets not decrypted."
+      }
+    },
+    {
+      "profile": "leak",
+      "entity_id": "binary_sensor.lab_leak",
+      "device_class": "moisture",
+      "topology": "bridge",
+      "selected_app_country": {
+        "value": "Canada",
+        "xml": "smartlife-guest/02.xml",
+        "xml_sha256": "9484be7f214f4d08f758262f7825afbb5e47c122a22c3fd0d67ccd7dccd1e563",
+        "png": "smartlife-guest/02.png",
+        "png_sha256": "1d480b15e75e70792a8a430fdfba863e95dd1388c8d143cdfca24a6815087ced",
+        "original_png_visually_reviewed": true,
+        "resource_id": "com.tuya.smartlife:id/tv_title",
+        "bounds": "[846,1734][1035,1783]"
+      },
+      "integrity": {
+        "declared_files": 37,
+        "verified_files": 37,
+        "mismatches": 0,
+        "evidence_sha256": {
+          "matter-capture-status.json": "9a0720a8a758b06415b67d4d343fa49d12264e8bf8d3c19d66f26912c7530196",
+          "matter-final.json": "e406dadabfb66e9a690ed60daf31bf9a31bda006970cb8a185385f1cd762e026",
+          "matter-startup-check.json": "cb66a924f68f43898d96e62cf271992e2aee053fe9976d83d3feb7e84e18dad2",
+          "wifi-state.json": "e00cfca3c3f2a3062e29447fbdb810f4fb19dd34fd13b7a22bf5605178fe8766",
+          "smartlife-ui.xml": "12d254b1c2e5e01bfdedcd68b72504e57f8a3b16754a4a019fc6dae3b7781128",
+          "guest-dns-relay.json": "4cfcb806a9d1cd7f85d3c40b2ac244bce6168047d4463e328ca57d1ad086e3c7",
+          "matter-udp.txt": "b65d724c15780e004ca5c14ccab83ca5c1be24de5b4637a032a1d8c5a6db8c9f",
+          "matter-stack.json": "48fc31051e039aa86a54f210172821aa993b6823e4a35752363ebb01cf20b571",
+          "android-report.json": "f471b362b932d72a44053562aabf8c2e1cc2b16b09a9bcba113d990500521d73",
+          "matter-network-host.json": "a57eadd3c8ab092bc0f7c70a3aeffc541548e391d5df956cca4cf799c97432c6",
+          "matter-container-status.json": "d1e2a7070b826b3cd99f6385df61eea57032e7ba71b2c29515b283a5f9dd6439",
+          "matter-cleanup.json": "24c877e5290bbee3aec22fe38c50cb10794380a3295caa8801b48211030ef42e",
+          "apk-verification.json": "9903977211b61510a10ff82051a4d67677a0932bc79486a751400f21a61413fc",
+          "smartlife.png": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86",
+          "host-probe.json": "24ce77640de5005d012c821394a26f780c7a414647d6dfa5d9224af22f5ec7d8",
+          "smartlife-guest/04.xml": "b906df85cd218ca42dc37d71ea507d167afeae8946cfcef4a2e6957fc12147d7",
+          "smartlife-guest/report.json": "ff427afaece07a02da187379a4dacc2e7c869e70467a8fa4a434e587d3b0e7f9",
+          "smartlife-guest/01.xml": "1de3f4d148a33f080e486db141667f2391e8bfbb3372d5784c0b67d405089ceb",
+          "smartlife-guest/00.png": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86",
+          "smartlife-guest/09.png": "bf418129f6c071b4c936ba0ae2402cf651dccd72a4abfae8a1b086fd57c55098",
+          "smartlife-guest/08.png": "aeb22b89eacdabb30c32fcd66f4cb9be785c1e025b67f87b883af37cdbd98dd4",
+          "smartlife-guest/07.xml": "2306909e3ca916af6f4c348aa83d497af813c50bc2b579a563cc230702e61f5d",
+          "smartlife-guest/06.png": "b04aa67010db6e3e0b4a04dc9d0321daf9d9d832c50de664976f91791509c201",
+          "smartlife-guest/05.png": "3c3fb2e080b502d3a708b01e4d719b3cb80a902c307a5efecc511fffb45c2cfd",
+          "smartlife-guest/02.png": "1d480b15e75e70792a8a430fdfba863e95dd1388c8d143cdfca24a6815087ced",
+          "smartlife-guest/03.xml": "6c73cc7a85b5dd2004deecf50562a8bde11000f1d3f249b427e8f58ce08f47df",
+          "smartlife-guest/03.png": "6f96ee2cd724344ec7c4ba323b20aee1a1ba9416d0725c9a77698f5b9ddbce9e",
+          "smartlife-guest/02.xml": "9484be7f214f4d08f758262f7825afbb5e47c122a22c3fd0d67ccd7dccd1e563",
+          "smartlife-guest/09.xml": "f824d26f68a47a2868ea7164963795c4c88d314b36698bfc5d6d12fead7eab7a",
+          "smartlife-guest/04.png": "ce9d39db3a247069439b3c28427fa0eca07b6a46af71e7f794a100c06ff65bb1",
+          "smartlife-guest/05.xml": "2fa83ec69d92aa32405a7f9345dc312d53bc4f4bf61a4c1d9b31296d2cfa102a",
+          "smartlife-guest/08.xml": "5575c54d3e59e9640fcc8fefd36345a902db2412748a394001580e0077d7548f",
+          "smartlife-guest/06.xml": "b7dfc01e4f8197193de28ab8c3c7093abb3e7dc345b03470d1262b74c160b7e1",
+          "smartlife-guest/10.png": "f88d76cff3a43b3e50bb37a5eae57f94b15c6f42db755e45ca5fb5d93e7208a4",
+          "smartlife-guest/01.png": "912c86d3347ab914d90ba5f4f92d7e610126b65c06396a368e5048871edc12e3",
+          "smartlife-guest/10.xml": "4c4d0d7d257fc838a45a95e17b4423d47b675c94b95ee9a4a7933ad31fa5577e",
+          "smartlife-guest/00.xml": "8604788b220cd6c2d2799209508ca29268e94d616712956ad42a3091660662c9"
+        }
+      },
+      "pairing": {
+        "app_pairing_confirmed": true,
+        "completion_ui_observed": true,
+        "final_fabric_count": 1,
+        "final_commissioned": true,
+        "final_ha_state": "off",
+        "independent_controller_substitution": false
+      },
+      "raw_status": "ui_probe_error",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "raw_ha_control": "not_run",
+      "raw_reverse_sync": "not_run",
+      "functional_file_exists": false,
+      "original_images_visually_reviewed": [
+        {
+          "file": "smartlife-guest/02.png",
+          "sha256": "1d480b15e75e70792a8a430fdfba863e95dd1388c8d143cdfca24a6815087ced"
+        },
+        {
+          "file": "smartlife-guest/10.png",
+          "sha256": "f88d76cff3a43b3e50bb37a5eae57f94b15c6f42db755e45ca5fb5d93e7208a4"
+        }
+      ],
+      "cleanup": {
+        "case_cleanup_verified": false,
+        "stack_cleanup_exit_code": 0,
+        "matter_cleanup_status": "stopped",
+        "containers": [
+          {
+            "role": "hub",
+            "exit_code": 0,
+            "startup_error_count": 0
+          },
+          {
+            "role": "ha",
+            "exit_code": 0,
+            "startup_error_count": 0
+          }
+        ],
+        "guest_relay_process_exit_observed": null,
+        "adb_reverse_removed_verified": null,
+        "guest_final_present": false,
+        "force_killed": null
+      },
+      "udp_capture": {
+        "capture_started": true,
+        "packets_captured": 86,
+        "packets_dropped_by_kernel": 0
+      },
+      "child_navigation": [],
+      "reviewed_status": "NOT_TESTED_ADB_WINDOW_DUMP_TIMEOUT_WITH_RELAY_CLEANUP_UNVERIFIED",
+      "full_functional_pass": false,
+      "raw_error_class": "TimeoutExpired",
+      "raw_error_safe": "adb shell dumpsys window timed out after 15 seconds",
+      "last_saved_png": "smartlife-guest/10.png",
+      "last_saved_xml": "smartlife-guest/10.xml",
+      "ha_fixture_writes": 0,
+      "observations": [
+        "Capture10 XML/PNG visibly shows one device added successfully, Matter Gateway Fallback and Done. Done input is recorded; no later child-navigation record exists.",
+        "The next captured exception is a 15-second adb shell dumpsys window timeout. No functional file or 10/30-second reverse captures exist. This is not evidence of unsupported leak semantics.",
+        "Case cleanup_verified is false. HA/Hub stack stop exit0, matter-cleanup stopped and both container exit codes0 are retained.",
+        "guest-dns-relay.json remains a pre-stop active report without guest_final, process_exit_observed or adb_reverse_removed_verified. The missing final evidence cannot prove the relay exited or the owned reverse mapping was removed.",
+        "Batch status is BLOCKED_PREVIOUS_PROFILE_CLEANUP. All seven requested cases already have records; this name does not mean unrecorded later cases ran.",
+        "Final CI fallback/runner teardown is outside this artifact-only review and must be audited separately. Even verified later teardown must not rewrite the original case cleanup=false."
+      ],
+      "minimal_collector_recommendation": "Keep the finite dumpsys timeout and stop. Preserve a safe stage/error-class report for focus capture and each cleanup stage before blocking ADB calls; require explicit relay exit and reverse-removal verification. No retry, network-policy change or inferred cleanup success is justified by these artifacts."
+    }
+  ],
+  "source_review": {
+    "working_files": [
+      {
+        "file": "scripts/smartlife_control.py",
+        "sha256": "4472f1ae2b45f06e6d9b3c0b24a5f4da8c1f4194f4cda64810234971ac3a99c0",
+        "lines": [
+          152,
+          170
+        ],
+        "scope": "Read-only working source review; no Git metadata exists in this shared repo directory to independently assert byte identity to the CI head."
+      },
+      {
+        "file": "scripts/android_dns_relay.py",
+        "sha256": "c9d62fe01ed8f275d47e1c29da51af251f5a2d3aef9609e4ce99ae31bd9a5a17",
+        "lines": [
+          96,
+          126
+        ],
+        "scope": "Read-only working source review; no Git metadata exists in this shared repo directory to independently assert byte identity to the CI head."
+      },
+      {
+        "file": "scripts/run_entity_app_batch.py",
+        "sha256": "2add224364fdac5e633a3704ae027a06b304ada5a16c75715985c46e8768824e",
+        "lines": [
+          144,
+          185
+        ],
+        "scope": "Read-only working source review; no Git metadata exists in this shared repo directory to independently assert byte identity to the CI head."
+      }
+    ],
+    "pinned_riddix_version": "2.1.0",
+    "pinned_hub_bundle_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "mapping_lines": {
+      "boolean_state_update": [
+        186530,
+        186540
+      ],
+      "contact_inverted": [
+        186553,
+        186581
+      ],
+      "presence_occupied": [
+        186691,
+        186707
+      ]
+    },
+    "cleanup_scope": "Source shows several bounded ADB operations precede final report write. The artifact does not identify which cleanup operation failed; no leaked-process or successful-cleanup conclusion is inferred."
+  },
+  "baseline_sources": [
+    {
+      "file": "app-attempt-7c.json",
+      "sha256": "7dcfa4fdbe8a27c3577afe3cc9e54669afa8a188fcce9e42cf4a941df40e295a"
+    },
+    {
+      "file": "app-bridge-binary.json",
+      "sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6"
+    },
+    {
+      "file": "native/results/contact.json",
+      "sha256": "cb54287467b72ab60a671bee2242d4b6aa0d90288758b6030a2bb1da80834915"
+    },
+    {
+      "file": "native/results/presence.json",
+      "sha256": "ec3a9116555d6246e531f7dd6373714d3191390c78a57f0bb2d8bd484d221613"
+    }
+  ],
+  "limitations": [
+    "This is software-lab evidence for the observed App version, guest mode, Canada region, topology and fixtures; no physical-device or account-mode generalization.",
+    "Bridge topology and longer observation windows/child navigation differ from the short standalone7c collection. A single-factor root cause has not been isolated.",
+    "Numeric UDP traffic does not reveal encrypted SubscribeRequest, reporting intervals or attribute contents. Zero kernel drops does not prove delivery to the vendor process.",
+    "Contact has a physical-icon semantic caveat; presence retains initial-state inconsistency and an unproven on transition. Neither is labeled complete sensor correctness.",
+    "Motion and leak have no functional reverse evidence. Leak cleanup remains unverified despite verified HA/Hub stop.",
+    "No raw CI result, previous native report or historical standalone result was overwritten."
+  ]
+}

@@ -28,9 +28,9 @@
 
 [第一批九類](evidence/2026-12-05-entity-types/app-attempt-9a.json)、[原先被網路阻擋的九類](evidence/2026-12-05-entity-types/app-attempt-9b.json)、[最後七類](evidence/2026-12-05-entity-types/app-attempt-7c.json)及[13類補測](evidence/2026-12-05-entity-types/app-attempt-13-additional.json)的舊失敗均保留。閥門／氣壓／CO₂／PM2.5／AQI有明示暫不支援面板；其餘配對拒絕與感測器未更新須逐列看來源，不能將未測當成不支援。
 
-[國家欄位來源覆核](evidence/2026-12-05-entity-types/onboarding-region-audit.json)已核對53個實際 onboarding XML／PNG雜湊：44次Canada、9次United States of America（9b）。已更正部分報告原先沿用USA的錯誤；這是訪客國家選單，不是實際雲端區域的判定。
+[國家欄位來源覆核](evidence/2026-12-05-entity-types/onboarding-region-audit.json)已核對60個實際 onboarding XML／PNG雜湊：51次Canada、9次United States of America（9b）。已更正部分報告原先沿用USA的錯誤；這是訪客國家選單，不是實際雲端區域的判定。
 
-第一次獨立 bridge 診斷中，[RGB／窗簾／溫控器](evidence/2026-12-05-entity-types/app-bridge-actuators.json)及[四類二態](evidence/2026-12-05-entity-types/app-bridge-binary.json)均完成加入，但停在 Gateway 唯一子卡片清單，功能未執行。後續只允許一次已覆核的可見子卡片導覽；[橋接七類子面板實測](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47539369597)仍在執行，尚未列為功能成功。
+第一次獨立 bridge 診斷中，[RGB／窗簾／溫控器](evidence/2026-12-05-entity-types/app-bridge-actuators.json)及[四類二態](evidence/2026-12-05-entity-types/app-bridge-binary.json)均完成加入，但停在 Gateway 唯一子卡片清單，功能未執行。[子面板七類實測的三類報告](evidence/2026-12-05-entity-types/app-bridgechild-actuators.json)與[四類二態報告](evidence/2026-12-05-entity-types/app-bridgechild-binary.json)已覆核：RGB電源逾時；窗簾面板已辨識但舊控件未測，將單獨補測；溫控器載入99999；門磁兩態畫面有更新但語意極性需注意；presence只證明一個方向變化；motion離線；leak在Done後ADB逾時。全批341個指定hash一致，[清理證據](evidence/2026-12-05-entity-types/bridgechild-cleanup-review.json)保留6類true、漏水1類false，不能稱全批清理通過。
 
 [第一批 App 校準](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47521454024)的雙色燈、窗簾、溫度感測器均出現 Error 3007，fabric 0，尚未測到功能操作。三類轉送器送出 0 包，回報 `LiveDnsSourceUnavailable`；新手動模式漏啟動真正 DNS 來源的程式條件已定位並修正，新增 App 前的來源／當次 PID／實際送包檢查。回歸測試已重現修正前失敗及修正後通過，仍需以真正 App 重測確認，不能據此判定三類裝置不受支援。
 

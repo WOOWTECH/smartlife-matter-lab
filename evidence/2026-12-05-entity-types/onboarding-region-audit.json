@@ -2,9 +2,9 @@
   "schema_version": 1,
   "status": "RAW_ONBOARDING_COUNTRY_AUDITED",
   "scope": "Country dropdown shown during guest onboarding, not an assertion about server/backend geography. HA fixture country TW is independent.",
-  "observations": 53,
+  "observations": 60,
   "country_counts": {
-    "Canada": 44,
+    "Canada": 51,
     "United States of America": 9
   },
   "batch_provenance": [
@@ -593,9 +593,87 @@
           "bounds": "[846,1734][1035,1783]"
         }
       ]
+    },
+    {
+      "batch": "bridgechild7",
+      "run": 47539369597,
+      "artifact": 15943125040,
+      "zip_sha256": "176e9ec2e87bf1458725e5578d5a163979e0b38d653945e784e1e0d1f72e90ce",
+      "observations": [
+        {
+          "profile": "climate",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/climate/smartlife-guest/02.xml",
+          "xml_sha256": "45776443ddd540293246a72c200383d1590f85df0023ea6a967087dac07b6e66",
+          "png": "entity-types/climate/smartlife-guest/02.png",
+          "png_sha256": "7608960f401b058df0e2d24e8c983f5ee3a99756818dfb7c633d36a767c299ee",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "contact",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/contact/smartlife-guest/02.xml",
+          "xml_sha256": "df7e770ebffa5956aa90b5af80f2142d0f05425011c3cf10f3b20314b2d6381e",
+          "png": "entity-types/contact/smartlife-guest/02.png",
+          "png_sha256": "be366de0c19d506fd5b90d684d9e335f08a99c3e9b5537b646e6bd6033d89dc4",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "cover",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/cover/smartlife-guest/02.xml",
+          "xml_sha256": "9e977fe99968e35379995f3975081c03425df459252141f1824054b209a5607b",
+          "png": "entity-types/cover/smartlife-guest/02.png",
+          "png_sha256": "cb064a1ac09d04fbe8d668725204bfec6c5766e921b7c268b2b7522c92d3815e",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "leak",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/leak/smartlife-guest/02.xml",
+          "xml_sha256": "9484be7f214f4d08f758262f7825afbb5e47c122a22c3fd0d67ccd7dccd1e563",
+          "png": "entity-types/leak/smartlife-guest/02.png",
+          "png_sha256": "1d480b15e75e70792a8a430fdfba863e95dd1388c8d143cdfca24a6815087ced",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "light_rgb",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/light_rgb/smartlife-guest/03.xml",
+          "xml_sha256": "2d9303e26a3a582e09017d433af6ec24e6491d74a8b6ab82b6765e96b52b1980",
+          "png": "entity-types/light_rgb/smartlife-guest/03.png",
+          "png_sha256": "961264095a63109f3e4a1556b83d6a2384c739a3458ff98cbadf512c9bcfd1d2",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "motion",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/motion/smartlife-guest/02.xml",
+          "xml_sha256": "deddaee91bf2bb29f6b0c1876cf32dd62d4b4d1a291257722defcba3b9702fea",
+          "png": "entity-types/motion/smartlife-guest/02.png",
+          "png_sha256": "0781cce03f7b9429c3e091392427db58b9b071da77ae4e943355901b6f002447",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        },
+        {
+          "profile": "presence",
+          "country_dropdown": "Canada",
+          "xml": "entity-types/presence/smartlife-guest/02.xml",
+          "xml_sha256": "5ea98951e8b4007b41754e138f29c90628ebeab0b2094ee7986dc3a45b6cb692",
+          "png": "entity-types/presence/smartlife-guest/02.png",
+          "png_sha256": "4c0f0d31a3a4e63e683dc3f9095ee47bd9b901183e303d6c3fa362aa3facbfa1",
+          "resource_id": "com.tuya.smartlife:id/tv_title",
+          "bounds": "[846,1734][1035,1783]"
+        }
+      ]
     }
   ],
-  "visual_review": "Seven representative country crops from actual source PNGs directly reviewed; every XML/PNG hash listed.",
+  "visual_review": "Eight representative country crops from actual source PNGs directly reviewed; every XML/PNG hash listed.",
   "correction": "Earlier selected reports/documents incorrectly reused USA globally. Preserve original raw artifacts and Git history; corrected selected current reports to Canada. 9b was United States of America; its pre-App network failure versus Canada13 is confounded by region and changed preflight. Bridge7 versus 9a/7c share Canada; topology alone still not proven root cause.",
   "not_observed": [
     {

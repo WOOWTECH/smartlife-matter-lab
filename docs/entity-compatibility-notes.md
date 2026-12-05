@@ -14,7 +14,7 @@
 
 ## 本輪環境的國家欄位更正
 
-[53 次 onboarding 來源覆核](../evidence/2026-12-05-entity-types/onboarding-region-audit.json)發現，單 CT、9a、7c、13 類、第一次 bridge 七類及 targeted 七類重試均顯示 Canada；9b 九類顯示 United States of America。先前部分整理文件沿用 USA，現已更正，原始產物與 Git 歷史保留。這只是訪客 onboarding 的國家選單，不代表已辨識實際雲端服務區域，也與 HA fixture 的 TW 欄位不同。
+[60 次 onboarding 來源覆核](../evidence/2026-12-05-entity-types/onboarding-region-audit.json)發現，單 CT、9a、7c、13 類、第一次 bridge 七類及 targeted 七類重試均顯示 Canada；9b 九類顯示 United States of America。先前部分整理文件沿用 USA，現已更正，原始產物與 Git 歷史保留。這只是訪客 onboarding 的國家選單，不代表已辨識實際雲端服務區域，也與 HA fixture 的 TW 欄位不同。
 
 9b 的網路阻擋與後續 13 類成功進入配對，同時改變了國家選單與前置檢查，不能把改善只歸因於網路檢查。第一次 bridge 與 9a／7c 都是 Canada，但拓撲對照仍不能單獨定位 3062 根因。
 
@@ -54,6 +54,12 @@
 
 後續收集器只在本 case 已完成配對、明確 bridge 拓撲、唯一已覆核子卡片及穩定 App 前景下，點一次卡片文字位置，避開右上選單。若仍留在 Gateway 清單，不能因子名稱存在就視為已進控制面板，也不重點。子卡片的產品名稱（例如 Color Light）不代表 HA 感測器映射類型；仍須看實際子面板及 HA 因果結果。
 
+[後續真正子面板七類](../evidence/2026-12-05-entity-types/app-bridgechild-actuators.json)已完成，並有[四類二態獨立覆核](../evidence/2026-12-05-entity-types/app-bridgechild-binary.json)。RGB確實進入月亮／電源頁，但一次點擊後30筆HA狀態均off；停止後沒有補寫或重點。窗簾原生頁的箭頭、暫停、滑桿可見，舊selector未識別，這是待補測的採證缺口。溫控器子頁XML回報載入失敗99999；舊guard在存圖前停止，因此不能把啟動時的privacy PNG當作錯誤畫面。
+
+門磁兩態畫面確實改變，但「磁鐵靠近／分離」與HA door實體on=open的意義相反，不能只比對On／Off字樣就宣告完整語意正確。presence初始HAoff與之後HAon的三張完整PNG相同，只有最後HAoff改變Open高亮，故不能判兩值全通過。motion的Offline Device說明含router password，被舊guard誤分類為登入表單；修正後仍應停止於離線終態。leak在Done後ADB dumpsys逾時，尚未進子面板。
+
+[最後清理覆核](../evidence/2026-12-05-entity-types/bridgechild-cleanup-review.json)確認漏水案例主機stack已停、網路還原，但guest relay缺退出與ADB reverse移除的終態證據，仍保留cleanup=false。模擬器結束指令也回報TCP5554拒絕連線，不能據此補造guest PID已退出。舊fallback遇到relay stop非零時會提前raise，已改為仍執行本任務host stack stop，另列錯誤且維持失敗判定。後續單窗簾工作使用新GitHub-hosted Ubuntu VM；[GitHub文件](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners)的隔離保證不等於上一輪relay清理成功。
+
 另以新的隔離 cover／contact bridge 節點[實際讀取 reachable](../evidence/2026-12-05-entity-types/bridge-reachability-native.json)：兩者子端點2均為 `reachable=true`、clusterRevision6，Descriptor 類型分別符合 WindowCovering／ContactSensor 加 BridgedNode，HA 維持 closed／off。沒有 HA 寫入或致動命令。這不能證明前一輪 App 讀到什麼，也不能把其 Online0 解讀成這個屬性為 false。初次清理的 TCP TIME_WAIT／strict-bind 失敗及稍後普通 bind 確認埠釋放，均分別保留；案例未重跑。
 
 兩種模式的預期導覽不同，圖中的後續步驟仍需各自取得實測證據：
@@ -78,6 +84,6 @@ flowchart LR
 
 [最後七類原始覆核](../evidence/2026-12-05-entity-types/app-attempt-7c.json)中，四個二態感測器配對完成，但在每次 HA 改值後約 7 秒的原採證窗內，面板沒有相應變化，目標 UDP 標頭也為 0。漏水截圖的差異僅在狀態列，不能算狀態同步。這些結果尚未證明反向同步，也不足以定位是否訂閱、連線或其他原因。
 
-後續版本會在 HA 服務連續兩筆穩定後的第 10／30 秒各取得一張新畫面，全程不送 App 輸入。bridge 感測器對照同時改變拓撲與觀察時間，因此即使成功，也不能將改善單獨歸因於其中一項。
+target retry 與子面板版本在 HA 服務連續兩筆穩定後的第 10／30 秒各取得一張新畫面，全程不送 App 輸入。bridge 感測器對照同時改變拓撲與觀察時間，因此即使成功，也不能將改善單獨歸因於其中一項。
 
 遇到網路前置失敗時，新增探針只透過既有 shell Node 對兩個固定公開 HTTPS 端點做唯讀 GET，丟棄 body／headers，不重試、不跟隨 redirect、不修改 Android 設定。此 Node 使用 GNU glibc lookup，並未配置 Android netd resolver；其 DNS 失敗不能直接稱為 Android 或 Smart Life 的 DNS 故障。它也不能證明 vendor App 的連線情況。

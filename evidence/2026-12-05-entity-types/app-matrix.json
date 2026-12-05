@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "snapshot_at_utc": "2026-12-05T16:42:06Z",
-  "snapshot_kind": "reviewed_standalone_target7_retry_selected_bridgechild7_still_active",
-  "scope_zh_tw": "26 類最新選定 standalone 證據；七類採用已執行 target retry 結果，保留原 13 批與前置阻擋歷史。Bridge 診斷另列，bridgechild7 尚未計入。",
-  "source_publication_commit": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
+  "snapshot_at_utc": "2026-12-05T17:09:29Z",
+  "snapshot_kind": "reviewed_standalone_baseline_plus_completed_bridgechild7_cover_followup_active",
+  "scope_zh_tw": "26 類選定 standalone 結果維持；納入已完成 bridgechild7 的獨立橋接診斷與 leak 清理未驗證。單 cover 新 workflow 執行中，尚不計結果。",
+  "source_publication_commit": "0e59ee046dbc227a52944411737e28bee5eda1f6",
   "environment": {
     "versions": {
       "home_assistant": "2026.9.1",
@@ -72,12 +72,24 @@
         ],
         "observation_count": 7,
         "batch": "target7-retry"
+      },
+      "47539369597": {
+        "countries": [
+          "Canada"
+        ],
+        "observation_count": 7,
+        "batch": "bridgechild7"
       }
     },
     "region_audit_evidence": "onboarding-region-audit.json",
-    "region_audit_sha256": "5aabc9c48e9d319087ef609813a9086d586e8bfb8b084f62e3c5437390e13381",
+    "region_audit_sha256": "3439df22df8c7b91e7d6d06b174c5c6449e09fc023af4acfaec3478044259778",
     "historical_9b_guest_region": "United States of America",
-    "region_comparison_limit": "9b USA network block versus Canada run13 changed region and validation/preflight; cannot isolate either. Bridge7 and standalone9a/7c all show Canada; observed pairing difference still does not establish a topology root cause."
+    "region_comparison_limit": "9b USA network block versus Canada run13 changed region and validation/preflight; cannot isolate either. Bridge7 and standalone9a/7c all show Canada; observed pairing difference still does not establish a topology root cause.",
+    "region_audit_observations": 60,
+    "region_audit_country_counts": {
+      "Canada": 51,
+      "United States of America": 9
+    }
   },
   "count_definitions": {
     "ui_attempted": "All 26 unique profiles have now reached actual App pairing flow across selected completed attempts. Earlier 9b welcome-screen network blocks remain historical, not device rejection evidence.",
@@ -86,7 +98,9 @@
     "basic_verified": "Four profiles have only their explicitly reviewed basic bidirectional scope: CT, onoff, switch, and dimmable on/off (brightness untested). This is not four complete profile/function suites.",
     "baseline_selection": "Select the latest executed reviewed standalone device-level attempt for the seven target retry profiles, including negative/partial results; retain prior13 and precondition history. Other19 standalone selections remain. Bridge counts are separate.",
     "history_policy": "Do not silently retain only favorable results. Preserve every actual failure and success. Later executed same-topology device tests must be displayed with prior outcomes; an unexecuted precondition-blocked test is not a failed App command.",
-    "topology_policy": "Standalone counts are mutually exclusive across 26 profiles. Bridge pairing/functional counts use only the seven diagnostic profiles and must not be added to the standalone total."
+    "topology_policy": "Standalone counts are mutually exclusive across 26 profiles. Bridge pairing/functional counts use only the seven diagnostic profiles and must not be added to the standalone total.",
+    "bridge_diagnostic_selection": "Latest bridge_diagnostic selects completed bridgechild7; bridge_diagnostic_history and attempt_history retain original bridge7. Standalone app fields and26-profile counts are unchanged.",
+    "bridge_functional_status": "Seven mutually exclusive bridgechild categories; none is full-profile PASS. Bridge counts are separate from standalone and do not increase the26-profile total."
   },
   "counts": {
     "unique_profiles": 26,
@@ -350,8 +364,52 @@
     },
     "onboarding_regions": {
       "path": "onboarding-region-audit.json",
-      "sha256": "5aabc9c48e9d319087ef609813a9086d586e8bfb8b084f62e3c5437390e13381",
-      "scope": "53 selected-country XML/PNG provenance records across seven historical batches; not server/backend geography"
+      "sha256": "3439df22df8c7b91e7d6d06b174c5c6449e09fc023af4acfaec3478044259778",
+      "scope": "60 selected-country XML/PNG provenance records across eight batches with representative visual reviews; not backend geography.",
+      "previous_report_revisions": [
+        {
+          "sha256": "5aabc9c48e9d319087ef609813a9086d586e8bfb8b084f62e3c5437390e13381",
+          "reason": "Country audit extended53→60 including bridgechild7; previous observations preserved."
+        }
+      ]
+    },
+    "bridgechild7_actuators": {
+      "path": "app-bridgechild-actuators.json",
+      "sha256": "fd0c6b4b5e4d27ae4f1d023a7aae63ee2afeca01a901d746bff4d5a63a76acd4",
+      "run": {
+        "id": 47539369597,
+        "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65"
+      },
+      "scope": "Completed bridge child diagnostic; RGB timeout, cover collector gap, climate XML failure.",
+      "artifact": {
+        "id": 15943125040,
+        "zip_sha256": "176e9ec2e87bf1458725e5578d5a163979e0b38d653945e784e1e0d1f72e90ce",
+        "bytes": 28307310
+      }
+    },
+    "bridgechild7_binary": {
+      "path": "app-bridgechild-binary.json",
+      "sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+      "run": {
+        "id": 47539369597,
+        "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
+        "head_source": "Provided by main orchestration; artifact review does not reconstruct unpublished source."
+      },
+      "scope": "Contact display transitions with semantic caveat, presence on unproven, motion/leak not tested.",
+      "artifact": {
+        "id": 15943125040,
+        "zip_sha256": "176e9ec2e87bf1458725e5578d5a163979e0b38d653945e784e1e0d1f72e90ce",
+        "zip_bytes": 28307310,
+        "entries": 353,
+        "uncompressed_bytes": 31717339,
+        "zip_metadata_source": "Main download and extraction audit; this review independently verifies the190 assigned declared case files."
+      }
+    },
+    "bridgechild7_cleanup": {
+      "path": "bridgechild-cleanup-review.json",
+      "sha256": "aa09e7592f6bc534735f08ed92330cfb5c7407246c7c7b1b4dfc12a55f9d7f82",
+      "run": 47539369597,
+      "scope": "Host stop verified, guest relay cleanup unverified; final fallback/teardown audit."
     }
   },
   "profiles": [
@@ -706,30 +764,74 @@
           "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
           "current_source_file_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
           "guest_region": "Canada"
+        },
+        {
+          "source": "bridgechild7_actuators",
+          "run_id": "47539369597",
+          "topology": "bridge",
+          "outcome": "APP_POWER_ON_TIMEOUT_30S",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "fd0c6b4b5e4d27ae4f1d023a7aae63ee2afeca01a901d746bff4d5a63a76acd4",
+          "current_source_file_sha256": "fd0c6b4b5e4d27ae4f1d023a7aae63ee2afeca01a901d746bff4d5a63a76acd4",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "raw_acceptance_preserved": true
         }
       ],
       "bridge_diagnostic": {
-        "run_id": "47533095696",
+        "run_id": "47539369597",
+        "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
         "topology": "single_entity_bridge",
         "pairing": "COMPLETED_GATEWAY",
         "app_pairing_confirmed": true,
         "final_fabric_count": 1,
         "final_commissioned": true,
-        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
-        "raw_reviewed_status": "PAIRED_GATEWAY_ONLY_COLLECTOR_NAVIGATION_UNFINISHED",
-        "gateway_caption": "cw7kinnselbesfp9",
-        "gateway_online_count_text": "Online device: 0 item",
-        "child_panel_entered": false,
+        "functional_status": "APP_POWER_ON_TIMEOUT_30S",
+        "full_profile_pass": false,
+        "child_navigation_recorded": true,
+        "child_panel_or_error_evidence": "original_PNG_and_XML",
         "reverse_10_30_executed": false,
-        "source": "bridge7_actuators",
-        "evidence": "app-bridge-actuators.json",
-        "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+        "source": "bridgechild7_actuators",
+        "evidence": "app-bridgechild-actuators.json",
+        "source_sha256": "fd0c6b4b5e4d27ae4f1d023a7aae63ee2afeca01a901d746bff4d5a63a76acd4",
+        "declared_hashes_verified": 55,
         "cleanup_verified": true,
+        "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "note_zh_tw": "已進RGB子面板；單次可見Power後30秒HA持續off；未再做亮度/顏色/off/反向。",
         "guest_region": "Canada",
-        "region_evidence": "onboarding-region-audit.json"
-      }
+        "region_evidence": "onboarding-region-audit.json",
+        "app_functional_inputs": 1,
+        "app_power_timeout_seconds": 30,
+        "ha_off_observations": 30,
+        "target_udp_headers_during_command_window": 0,
+        "ha_write_substitution": false
+      },
+      "bridge_diagnostic_history": [
+        {
+          "run_id": "47533095696",
+          "topology": "single_entity_bridge",
+          "pairing": "COMPLETED_GATEWAY",
+          "app_pairing_confirmed": true,
+          "final_fabric_count": 1,
+          "final_commissioned": true,
+          "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+          "raw_reviewed_status": "PAIRED_GATEWAY_ONLY_COLLECTOR_NAVIGATION_UNFINISHED",
+          "gateway_caption": "cw7kinnselbesfp9",
+          "gateway_online_count_text": "Online device: 0 item",
+          "child_panel_entered": false,
+          "reverse_10_30_executed": false,
+          "source": "bridge7_actuators",
+          "evidence": "app-bridge-actuators.json",
+          "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+          "cleanup_verified": true,
+          "replaces_standalone_baseline": false,
+          "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+          "guest_region": "Canada",
+          "region_evidence": "onboarding-region-audit.json"
+        }
+      ]
     },
     {
       "profile": "light_rgbw",
@@ -908,30 +1010,72 @@
           "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
           "current_source_file_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
           "guest_region": "Canada"
+        },
+        {
+          "source": "bridgechild7_actuators",
+          "run_id": "47539369597",
+          "topology": "bridge",
+          "outcome": "CHILD_PANEL_IDENTIFIED_CONTROLS_NOT_TESTED_COLLECTOR_GAP",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "fd0c6b4b5e4d27ae4f1d023a7aae63ee2afeca01a901d746bff4d5a63a76acd4",
+          "current_source_file_sha256": "fd0c6b4b5e4d27ae4f1d023a7aae63ee2afeca01a901d746bff4d5a63a76acd4",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "raw_acceptance_preserved": true
         }
       ],
       "bridge_diagnostic": {
-        "run_id": "47533095696",
+        "run_id": "47539369597",
+        "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
         "topology": "single_entity_bridge",
         "pairing": "COMPLETED_GATEWAY",
         "app_pairing_confirmed": true,
         "final_fabric_count": 1,
         "final_commissioned": true,
-        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
-        "raw_reviewed_status": "PAIRED_GATEWAY_ONLY_COLLECTOR_NAVIGATION_UNFINISHED",
-        "gateway_caption": "Wi-Fi Window Covering Motor",
-        "gateway_online_count_text": "Online device: 0 item",
-        "child_panel_entered": false,
+        "functional_status": "CHILD_PANEL_IDENTIFIED_CONTROLS_NOT_TESTED_COLLECTOR_GAP",
+        "full_profile_pass": false,
+        "child_navigation_recorded": true,
+        "child_panel_or_error_evidence": "original_PNG_and_XML",
         "reverse_10_30_executed": false,
-        "source": "bridge7_actuators",
-        "evidence": "app-bridge-actuators.json",
-        "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+        "source": "bridgechild7_actuators",
+        "evidence": "app-bridgechild-actuators.json",
+        "source_sha256": "fd0c6b4b5e4d27ae4f1d023a7aae63ee2afeca01a901d746bff4d5a63a76acd4",
+        "declared_hashes_verified": 51,
         "cleanup_verified": true,
+        "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "note_zh_tw": "已進窗簾面板，實圖有上下箭頭、暫停及位置Slider；舊collector未識別，零功能tap與零HA反向，不能稱不支援。",
         "guest_region": "Canada",
-        "region_evidence": "onboarding-region-audit.json"
-      }
+        "region_evidence": "onboarding-region-audit.json",
+        "app_functional_inputs": 0,
+        "ha_reverse_writes": 0,
+        "followup": "single_cover_bridge_fresh_workflow_in_progress_not_evaluated"
+      },
+      "bridge_diagnostic_history": [
+        {
+          "run_id": "47533095696",
+          "topology": "single_entity_bridge",
+          "pairing": "COMPLETED_GATEWAY",
+          "app_pairing_confirmed": true,
+          "final_fabric_count": 1,
+          "final_commissioned": true,
+          "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+          "raw_reviewed_status": "PAIRED_GATEWAY_ONLY_COLLECTOR_NAVIGATION_UNFINISHED",
+          "gateway_caption": "Wi-Fi Window Covering Motor",
+          "gateway_online_count_text": "Online device: 0 item",
+          "child_panel_entered": false,
+          "reverse_10_30_executed": false,
+          "source": "bridge7_actuators",
+          "evidence": "app-bridge-actuators.json",
+          "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+          "cleanup_verified": true,
+          "replaces_standalone_baseline": false,
+          "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+          "guest_region": "Canada",
+          "region_evidence": "onboarding-region-audit.json"
+        }
+      ]
     },
     {
       "profile": "climate",
@@ -995,30 +1139,74 @@
           "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
           "current_source_file_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
           "guest_region": "Canada"
+        },
+        {
+          "source": "bridgechild7_actuators",
+          "run_id": "47539369597",
+          "topology": "bridge",
+          "outcome": "CHILD_LOADING_FAILED_99999_FUNCTIONAL_NOT_RUN",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "fd0c6b4b5e4d27ae4f1d023a7aae63ee2afeca01a901d746bff4d5a63a76acd4",
+          "current_source_file_sha256": "fd0c6b4b5e4d27ae4f1d023a7aae63ee2afeca01a901d746bff4d5a63a76acd4",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "raw_acceptance_preserved": true
         }
       ],
       "bridge_diagnostic": {
-        "run_id": "47533095696",
+        "run_id": "47539369597",
+        "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
         "topology": "single_entity_bridge",
         "pairing": "COMPLETED_GATEWAY",
         "app_pairing_confirmed": true,
         "final_fabric_count": 1,
         "final_commissioned": true,
-        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
-        "raw_reviewed_status": "PAIRED_GATEWAY_ONLY_COLLECTOR_NAVIGATION_UNFINISHED",
-        "gateway_caption": "mts150",
-        "gateway_online_count_text": "Online device: 0 item",
-        "child_panel_entered": false,
+        "functional_status": "CHILD_LOADING_FAILED_99999_FUNCTIONAL_NOT_RUN",
+        "full_profile_pass": false,
+        "child_navigation_recorded": true,
+        "child_panel_or_error_evidence": "XML_only_terminal",
         "reverse_10_30_executed": false,
-        "source": "bridge7_actuators",
-        "evidence": "app-bridge-actuators.json",
-        "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+        "source": "bridgechild7_actuators",
+        "evidence": "app-bridgechild-actuators.json",
+        "source_sha256": "fd0c6b4b5e4d27ae4f1d023a7aae63ee2afeca01a901d746bff4d5a63a76acd4",
+        "declared_hashes_verified": 45,
         "cleanup_verified": true,
+        "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "note_zh_tw": "14.xml明示Loading failed.(99999)/Retry；無14.png，舊頂層privacy圖片不是失敗終態；未Retry/未跑功能。",
         "guest_region": "Canada",
-        "region_evidence": "onboarding-region-audit.json"
-      }
+        "region_evidence": "onboarding-region-audit.json",
+        "app_functional_inputs": 0,
+        "terminal_xml_capture": "14",
+        "terminal_png_exists": false,
+        "top_level_smartlife_png_is_final_failure": false,
+        "ha_reverse_writes": 0
+      },
+      "bridge_diagnostic_history": [
+        {
+          "run_id": "47533095696",
+          "topology": "single_entity_bridge",
+          "pairing": "COMPLETED_GATEWAY",
+          "app_pairing_confirmed": true,
+          "final_fabric_count": 1,
+          "final_commissioned": true,
+          "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+          "raw_reviewed_status": "PAIRED_GATEWAY_ONLY_COLLECTOR_NAVIGATION_UNFINISHED",
+          "gateway_caption": "mts150",
+          "gateway_online_count_text": "Online device: 0 item",
+          "child_panel_entered": false,
+          "reverse_10_30_executed": false,
+          "source": "bridge7_actuators",
+          "evidence": "app-bridge-actuators.json",
+          "source_sha256": "ec7214459b2f1663885ab37d681d6a16c4fa005c52b3a1282efdefc4ff185e97",
+          "cleanup_verified": true,
+          "replaces_standalone_baseline": false,
+          "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+          "guest_region": "Canada",
+          "region_evidence": "onboarding-region-audit.json"
+        }
+      ]
     },
     {
       "profile": "fan",
@@ -1999,31 +2187,74 @@
           "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
           "current_source_file_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
           "guest_region": "Canada"
+        },
+        {
+          "source": "bridgechild7_binary",
+          "run_id": "47539369597",
+          "topology": "bridge",
+          "outcome": "TWO_STATE_DISPLAY_UPDATES_OBSERVED_WITH_CONTACT_SEMANTICS_CAVEAT",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+          "current_source_file_sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "raw_acceptance_preserved": true
         }
       ],
       "bridge_diagnostic": {
-        "run_id": "47533095696",
+        "run_id": "47539369597",
+        "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
         "topology": "single_entity_bridge",
         "pairing": "COMPLETED_GATEWAY",
         "app_pairing_confirmed": true,
         "final_fabric_count": 1,
         "final_commissioned": true,
-        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
-        "raw_reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
-        "gateway_caption": "Color Light",
-        "gateway_online_count_text": "Online device: 0 item",
-        "child_panel_entered": false,
-        "reverse_10_30_executed": false,
-        "source": "bridge7_binary",
-        "evidence": "app-bridge-binary.json",
-        "source_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
+        "functional_status": "TWO_STATE_DISPLAY_UPDATES_OBSERVED_WITH_CONTACT_SEMANTICS_CAVEAT",
+        "full_profile_pass": false,
+        "child_navigation_recorded": true,
+        "child_panel_or_error_evidence": "original_PNG_and_XML",
+        "reverse_10_30_executed": true,
+        "source": "bridgechild7_binary",
+        "evidence": "app-bridgechild-binary.json",
+        "source_sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+        "declared_hashes_verified": 55,
         "cleanup_verified": true,
+        "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "note_zh_tw": "HAon/off後10/30秒分別On/Off，兩態顯示有更新；磁鐵靠近/分離與door開閉極性有語意疑點。",
         "guest_region": "Canada",
         "region_evidence": "onboarding-region-audit.json",
-        "recorded_source_sha256_before_region_correction": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
-      }
+        "app_functional_inputs": 0,
+        "ha_fixture_writes": 2,
+        "reverse_frames": 4,
+        "semantic_correctness_fully_verified": false
+      },
+      "bridge_diagnostic_history": [
+        {
+          "run_id": "47533095696",
+          "topology": "single_entity_bridge",
+          "pairing": "COMPLETED_GATEWAY",
+          "app_pairing_confirmed": true,
+          "final_fabric_count": 1,
+          "final_commissioned": true,
+          "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+          "raw_reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
+          "gateway_caption": "Color Light",
+          "gateway_online_count_text": "Online device: 0 item",
+          "child_panel_entered": false,
+          "reverse_10_30_executed": false,
+          "source": "bridge7_binary",
+          "evidence": "app-bridge-binary.json",
+          "source_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
+          "cleanup_verified": true,
+          "replaces_standalone_baseline": false,
+          "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+          "guest_region": "Canada",
+          "region_evidence": "onboarding-region-audit.json",
+          "recorded_source_sha256_before_region_correction": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
+        }
+      ]
     },
     {
       "profile": "motion",
@@ -2080,31 +2311,74 @@
           "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
           "current_source_file_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
           "guest_region": "Canada"
+        },
+        {
+          "source": "bridgechild7_binary",
+          "run_id": "47539369597",
+          "topology": "bridge",
+          "outcome": "NOT_TESTED_OFFLINE_DEVICE_DIALOG_MISCLASSIFIED_AS_ACCOUNT_FORM",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+          "current_source_file_sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "raw_acceptance_preserved": true
         }
       ],
       "bridge_diagnostic": {
-        "run_id": "47533095696",
+        "run_id": "47539369597",
+        "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
         "topology": "single_entity_bridge",
         "pairing": "COMPLETED_GATEWAY",
         "app_pairing_confirmed": true,
         "final_fabric_count": 1,
         "final_commissioned": true,
-        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
-        "raw_reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
-        "gateway_caption": "Occupancy Sensor",
-        "gateway_online_count_text": "Online device: 0 item",
-        "child_panel_entered": false,
+        "functional_status": "NOT_TESTED_OFFLINE_DEVICE_DIALOG_MISCLASSIFIED_AS_ACCOUNT_FORM",
+        "full_profile_pass": false,
+        "child_navigation_recorded": true,
+        "child_panel_or_error_evidence": "XML_only_terminal",
         "reverse_10_30_executed": false,
-        "source": "bridge7_binary",
-        "evidence": "app-bridge-binary.json",
-        "source_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
+        "source": "bridgechild7_binary",
+        "evidence": "app-bridgechild-binary.json",
+        "source_sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+        "declared_hashes_verified": 43,
         "cleanup_verified": true,
+        "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "note_zh_tw": "13.xml是Offline Device路由器說明，password字樣被誤分類登入表單；無13.png，功能未跑。",
         "guest_region": "Canada",
         "region_evidence": "onboarding-region-audit.json",
-        "recorded_source_sha256_before_region_correction": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
-      }
+        "app_functional_inputs": 0,
+        "terminal_xml_capture": "13",
+        "terminal_png_exists": false,
+        "ha_fixture_writes": 0
+      },
+      "bridge_diagnostic_history": [
+        {
+          "run_id": "47533095696",
+          "topology": "single_entity_bridge",
+          "pairing": "COMPLETED_GATEWAY",
+          "app_pairing_confirmed": true,
+          "final_fabric_count": 1,
+          "final_commissioned": true,
+          "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+          "raw_reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
+          "gateway_caption": "Occupancy Sensor",
+          "gateway_online_count_text": "Online device: 0 item",
+          "child_panel_entered": false,
+          "reverse_10_30_executed": false,
+          "source": "bridge7_binary",
+          "evidence": "app-bridge-binary.json",
+          "source_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
+          "cleanup_verified": true,
+          "replaces_standalone_baseline": false,
+          "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+          "guest_region": "Canada",
+          "region_evidence": "onboarding-region-audit.json",
+          "recorded_source_sha256_before_region_correction": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
+        }
+      ]
     },
     {
       "profile": "presence",
@@ -2161,31 +2435,74 @@
           "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
           "current_source_file_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
           "guest_region": "Canada"
+        },
+        {
+          "source": "bridgechild7_binary",
+          "run_id": "47539369597",
+          "topology": "bridge",
+          "outcome": "OFF_TRANSITION_DISPLAY_CHANGE_OBSERVED_ON_TRANSITION_UNPROVEN",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+          "current_source_file_sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+          "guest_region": "Canada",
+          "cleanup_verified": true,
+          "raw_acceptance_preserved": true
         }
       ],
       "bridge_diagnostic": {
-        "run_id": "47533095696",
+        "run_id": "47539369597",
+        "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
         "topology": "single_entity_bridge",
         "pairing": "COMPLETED_GATEWAY",
         "app_pairing_confirmed": true,
         "final_fabric_count": 1,
         "final_commissioned": true,
-        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
-        "raw_reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
-        "gateway_caption": "Occupancy Sensor",
-        "gateway_online_count_text": "Online device: 0 item",
-        "child_panel_entered": false,
-        "reverse_10_30_executed": false,
-        "source": "bridge7_binary",
-        "evidence": "app-bridge-binary.json",
-        "source_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
+        "functional_status": "OFF_TRANSITION_DISPLAY_CHANGE_OBSERVED_ON_TRANSITION_UNPROVEN",
+        "full_profile_pass": false,
+        "child_navigation_recorded": true,
+        "child_panel_or_error_evidence": "original_PNG_and_XML",
+        "reverse_10_30_executed": true,
+        "source": "bridgechild7_binary",
+        "evidence": "app-bridgechild-binary.json",
+        "source_sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+        "declared_hashes_verified": 55,
         "cleanup_verified": true,
+        "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "note_zh_tw": "初始HAoff與HAon三張PNG完整hash相同、均Close；最後HAoff才變Open，只有第二次顯示轉態可證。",
         "guest_region": "Canada",
         "region_evidence": "onboarding-region-audit.json",
-        "recorded_source_sha256_before_region_correction": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
-      }
+        "app_functional_inputs": 0,
+        "ha_fixture_writes": 2,
+        "reverse_frames": 4,
+        "semantic_correctness_fully_verified": false
+      },
+      "bridge_diagnostic_history": [
+        {
+          "run_id": "47533095696",
+          "topology": "single_entity_bridge",
+          "pairing": "COMPLETED_GATEWAY",
+          "app_pairing_confirmed": true,
+          "final_fabric_count": 1,
+          "final_commissioned": true,
+          "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+          "raw_reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
+          "gateway_caption": "Occupancy Sensor",
+          "gateway_online_count_text": "Online device: 0 item",
+          "child_panel_entered": false,
+          "reverse_10_30_executed": false,
+          "source": "bridge7_binary",
+          "evidence": "app-bridge-binary.json",
+          "source_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
+          "cleanup_verified": true,
+          "replaces_standalone_baseline": false,
+          "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+          "guest_region": "Canada",
+          "region_evidence": "onboarding-region-audit.json",
+          "recorded_source_sha256_before_region_correction": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
+        }
+      ]
     },
     {
       "profile": "leak",
@@ -2242,31 +2559,76 @@
           "source_sha256": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337",
           "current_source_file_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
           "guest_region": "Canada"
+        },
+        {
+          "source": "bridgechild7_binary",
+          "run_id": "47539369597",
+          "topology": "bridge",
+          "outcome": "NOT_TESTED_ADB_WINDOW_DUMP_TIMEOUT_WITH_RELAY_CLEANUP_UNVERIFIED",
+          "included_in_current_app_result": false,
+          "included_in_bridge_diagnostic": true,
+          "source_sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+          "current_source_file_sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+          "guest_region": "Canada",
+          "cleanup_verified": false,
+          "raw_acceptance_preserved": true
         }
       ],
       "bridge_diagnostic": {
-        "run_id": "47533095696",
+        "run_id": "47539369597",
+        "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
         "topology": "single_entity_bridge",
         "pairing": "COMPLETED_GATEWAY",
         "app_pairing_confirmed": true,
         "final_fabric_count": 1,
         "final_commissioned": true,
-        "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
-        "raw_reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
-        "gateway_caption": "Color Light",
-        "gateway_online_count_text": "Online device: 0 item",
-        "child_panel_entered": false,
+        "functional_status": "NOT_TESTED_ADB_WINDOW_DUMP_TIMEOUT_WITH_RELAY_CLEANUP_UNVERIFIED",
+        "full_profile_pass": false,
+        "child_navigation_recorded": false,
+        "child_panel_or_error_evidence": "not_captured_after_Done",
         "reverse_10_30_executed": false,
-        "source": "bridge7_binary",
-        "evidence": "app-bridge-binary.json",
-        "source_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
-        "cleanup_verified": true,
+        "source": "bridgechild7_binary",
+        "evidence": "app-bridgechild-binary.json",
+        "source_sha256": "ac35709d27062bf0e98b33cf9215018f54b1e6494d22628cc7db4bd6083bbd22",
+        "declared_hashes_verified": 37,
+        "cleanup_verified": false,
+        "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
         "replaces_standalone_baseline": false,
-        "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+        "note_zh_tw": "Done後dumpsys window15秒逾時，無子卡導航/functional；host已停但guest relay與ADB reverse清理未驗證。",
         "guest_region": "Canada",
         "region_evidence": "onboarding-region-audit.json",
-        "recorded_source_sha256_before_region_correction": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
-      }
+        "app_functional_inputs": 0,
+        "ha_fixture_writes": 0,
+        "host_stack_stop_verified": true,
+        "guest_relay_cleanup_verified": false,
+        "cleanup_evidence": "bridgechild-cleanup-review.json",
+        "cleanup_source_sha256": "aa09e7592f6bc534735f08ed92330cfb5c7407246c7c7b1b4dfc12a55f9d7f82"
+      },
+      "bridge_diagnostic_history": [
+        {
+          "run_id": "47533095696",
+          "topology": "single_entity_bridge",
+          "pairing": "COMPLETED_GATEWAY",
+          "app_pairing_confirmed": true,
+          "final_fabric_count": 1,
+          "final_commissioned": true,
+          "functional_status": "NOT_TESTED_CHILD_PANEL_NOT_ENTERED",
+          "raw_reviewed_status": "BRIDGE_PAIRED_GATEWAY_LIST_CHILD_PANEL_NOT_ENTERED_REVERSE_NOT_RUN",
+          "gateway_caption": "Color Light",
+          "gateway_online_count_text": "Online device: 0 item",
+          "child_panel_entered": false,
+          "reverse_10_30_executed": false,
+          "source": "bridge7_binary",
+          "evidence": "app-bridge-binary.json",
+          "source_sha256": "7f0956e57b63a2d59cdc5fa62f27108f650b421812aa536bfd7bb289a0bbd5b6",
+          "cleanup_verified": true,
+          "replaces_standalone_baseline": false,
+          "note_zh_tw": "Bridge已加入App，但原collector未點入唯一子卡片，功能與10/30秒反向均未跑；Online0不是已證明離線。",
+          "guest_region": "Canada",
+          "region_evidence": "onboarding-region-audit.json",
+          "recorded_source_sha256_before_region_correction": "8a0a7f502c4e41e18c978a6b736b7ec08aa655d56ef623f3815f8053900ec337"
+        }
+      ]
     },
     {
       "profile": "smoke",
@@ -2729,29 +3091,22 @@
   ],
   "pending_not_evaluated": [
     {
-      "label": "bridgechild7",
-      "run_id": "47539369597",
-      "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
-      "status_at_cutoff": "active_reported_by_main",
+      "label": "single_cover_bridge_followup",
+      "run_id": "47545652795",
+      "head": "0e59ee046dbc227a52944411737e28bee5eda1f6",
+      "status_at_cutoff": "in_progress_reported_by_main",
       "profiles": [
-        "light_rgb",
-        "cover",
-        "climate",
-        "contact",
-        "motion",
-        "presence",
-        "leak"
+        "cover"
       ],
       "topology": "bridge",
       "included_in_results": false,
-      "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47539369597",
-      "changes": [
-        "single_visible_child_card_navigation",
-        "require_departure_from_gateway_list_and_child_caption_identity",
-        "planned_longer_reverse_observation"
-      ],
-      "root_cause_isolation": false,
-      "note": "Active per main; no polling by this reviewer, no artifact result included, campaign is not complete."
+      "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47545652795",
+      "new_workflow": true,
+      "runner": "GitHub-hosted ubuntu-24.04",
+      "scope": "One cover case with measured visible controls; other six bridgechild profiles are not rerun.",
+      "source_of_status": "Main reported in_progress; reviewer did not query CI.",
+      "cleanup_limit": "Fresh workflow isolation is not evidence previous guest relay cleanup succeeded.",
+      "root_cause_isolation": false
     }
   ],
   "limitations_zh_tw": [
@@ -2765,10 +3120,13 @@
     "映射、極性與單位見docs/entity-mapping-limitations.md：contact inversion、leak ContactSensor、humidifier Fan、白通道及數值意義不可只看HA名稱。",
     "完成的bridge7七類都配對Gateway，但子面板未進入、10/30秒反向未跑；不得拿來宣稱較長窗口仍不同步，也不覆蓋standalone基準。",
     "原target7/47536864807只有switch前置gate停止，其餘六類未建case。兩HTTPS嘗試在GNU glibc lookup回EAI_AGAIN，無HTTP回應，不能稱為Android或Smart Life DNS故障。",
-    "Standalone target retry 已按完成 artifact 與兩份覆核納入七類選定結果；只有 bridgechild7 仍取自主線 active 回報、尚不計結果。未自行查 CI。",
     "最新七類選定結果包含較差結果：lock 上鎖逾時，以及 fan／humidifier 模式顯示矛盾；不得只選最好結果。",
     "選定26類均為Canada onboarding；歷史9b為USA，與13比較同時改變地區及網路驗證前置條件。",
-    "Bridgechild7尚在執行，未計入結果，本快照不是全部工作完成。"
+    "Bridgechild7已完成且341宣告hash通過，七類已配對但完整功能通過0；RGB逾時、cover collector缺口、climate載入99999及binary限制均保留，不覆蓋standalone。",
+    "Bridgechild climate終態只有14.xml、無14.png，頂層smartlife.png是較早privacy畫面，不能當最後失敗圖；motion亦無13.png。",
+    "Bridgechild清理6true/1false：leak host已停，但relay終態缺失、fallback failure及emu kill refused均未證明guest PID已消失；新workflow隔離不是舊清理成功證據。",
+    "Contact兩態顯示更新但圖示極性語意未完整確認；presence只證明第二次顯示轉態，初始HAoff與HAon相同必須保留。",
+    "單cover新workflow47545652795由主線回報in_progress，只列pending，不計結果；其他六類不重跑。"
   ],
   "snapshot_history": [
     {
@@ -2885,9 +3243,89 @@
       "matrix_sha256": "ae65784b50230a1856a4419587b880ab58bcaeb569a690b071255358e0b305a8",
       "documentation_sha256": "bcb99a3d81ec9420b384a0ef2ea537bf9042d31c70679733940e70a83bace3ad",
       "note": "Previous selected standalone results, bridge diagnostic and original target7 precondition block are retained. Seven executed standalone retry cases now replace their selected outcomes; both positive and negative changes are included."
+    },
+    {
+      "snapshot_at_utc": "2026-12-05T16:42:06Z",
+      "snapshot_kind": "reviewed_standalone_target7_retry_selected_bridgechild7_still_active",
+      "source_publication_commit": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
+      "counts": {
+        "unique_profiles": 26,
+        "native_profiles_passed": 26,
+        "native_checks_passed": 155,
+        "genuine_app_ui_attempted": 26,
+        "app_pairing_flow_reached": 26,
+        "app_pairing_completed": 17,
+        "app_rejected_3062": 8,
+        "app_generic_pairing_failed": 1,
+        "app_pre_pairing_network_blocked": 0,
+        "functional": {
+          "APP_COMMANDS_REVERSE_NUMERIC_PASS_MODE_INCONSISTENT": 2,
+          "AQI_PANEL_UNSUPPORTED": 1,
+          "BINARY_REVERSE_UNPROVEN": 4,
+          "CT_BASIC_VERIFIED": 1,
+          "DIMMABLE_ONOFF_VERIFIED_BRIGHTNESS_NOT_TESTED": 1,
+          "ONOFF_BASIC_VERIFIED": 1,
+          "PAIRED_PANEL_UNSUPPORTED": 4,
+          "PAIRING_FAILED_GENERIC": 1,
+          "PARTIAL_UNLOCK_LOCK_TIMEOUT": 1,
+          "REJECTED_3062": 8,
+          "SENSOR_REVERSE_UNPROVEN": 1,
+          "SWITCH_ONOFF_BASIC_VERIFIED": 1
+        },
+        "functional_grouped": {
+          "basic_bidirectional_verified_in_limited_scope": 4,
+          "app_commands_and_reverse_numbers_mode_inconsistent": 2,
+          "unlock_observed_lock_command_timeout": 1,
+          "sensor_reverse_unproven": 5,
+          "paired_explicit_unsupported_panel": 5,
+          "rejected_3062": 8,
+          "generic_pairing_failed": 1
+        },
+        "selected_app_cleanup_verified": 26,
+        "historical_9b_pre_pairing_network_blocked": 9,
+        "selected_app_guest_region_canada": 26
+      },
+      "diagnostic_counts": {
+        "bridge7": {
+          "profiles": 7,
+          "bridge_app_pairing_completed": 7,
+          "child_functional_not_tested": 7,
+          "child_functional_pass": 0,
+          "reverse_10_30_executed": 0,
+          "cleanup_verified": 7,
+          "source_hash_checks_by_main": 550,
+          "independent_binary_case_hash_checks": 314
+        },
+        "target7_original": {
+          "profiles_requested": 7,
+          "cases_started": 1,
+          "cases_not_started": 6,
+          "new_pairing_attempts": 0,
+          "new_functional_tests": 0,
+          "new_reverse_tests": 0,
+          "started_case_cleanup_verified": 1,
+          "status": "BLOCKED_COMMON_LAB_PRECONDITION"
+        },
+        "target7_retry": {
+          "profiles_requested": 7,
+          "cases_started": 7,
+          "app_pairing_completed": 6,
+          "generic_pairing_failed": 1,
+          "profiles_with_functional_attempts": 6,
+          "lock_command_timeout_cases": 1,
+          "cleanup_verified": 7,
+          "declared_hashes_verified": 404,
+          "main_review_hashes": 185,
+          "secondary_review_hashes": 219,
+          "all_raw_results_preserved": true
+        }
+      },
+      "matrix_sha256": "9378016941ea6e36a86912254af7bb150de8523bf18626197f475d205aac5f4b",
+      "documentation_sha256": "f6187e7e87210b64638d84946949971e8496850b94d59427b6c9fe8adf04650b",
+      "note": "Prior published snapshot before bridgechild results; standalone selections and every historical attempt retained."
     }
   ],
-  "source_publication_commit_form": "tested code head; curated target retry and region correction working snapshot not yet published",
+  "source_publication_commit_form": "full_commit",
   "diagnostic_counts": {
     "bridge7": {
       "profiles": 7,
@@ -2921,6 +3359,44 @@
       "main_review_hashes": 185,
       "secondary_review_hashes": 219,
       "all_raw_results_preserved": true
+    },
+    "bridgechild7": {
+      "status": "completed_reviewed",
+      "run_id": "47539369597",
+      "raw_batch_status": "BLOCKED_PREVIOUS_PROFILE_CLEANUP",
+      "profiles_requested": 7,
+      "cases_recorded": 7,
+      "bridge_app_pairing_completed": 7,
+      "full_profile_pass": 0,
+      "functional_categories": {
+        "APP_POWER_ON_TIMEOUT_30S": 1,
+        "CHILD_PANEL_IDENTIFIED_CONTROLS_NOT_TESTED_COLLECTOR_GAP": 1,
+        "CHILD_LOADING_FAILED_99999_FUNCTIONAL_NOT_RUN": 1,
+        "TWO_STATE_DISPLAY_UPDATES_OBSERVED_WITH_CONTACT_SEMANTICS_CAVEAT": 1,
+        "NOT_TESTED_OFFLINE_DEVICE_DIALOG_MISCLASSIFIED_AS_ACCOUNT_FORM": 1,
+        "OFF_TRANSITION_DISPLAY_CHANGE_OBSERVED_ON_TRANSITION_UNPROVEN": 1,
+        "NOT_TESTED_ADB_WINDOW_DUMP_TIMEOUT_WITH_RELAY_CLEANUP_UNVERIFIED": 1
+      },
+      "app_functional_command_attempts": 1,
+      "app_functional_command_timeouts": 1,
+      "reverse_profiles_executed": 2,
+      "ha_fixture_writes": 4,
+      "reverse_10_30_frames": 8,
+      "cleanup_verified": 6,
+      "cleanup_unverified": 1,
+      "cleanup_unverified_profiles": [
+        "leak"
+      ],
+      "declared_hashes_verified": 341,
+      "actuator_review_hashes": 151,
+      "binary_review_hashes": 190,
+      "host_stack_stop_verified_for_leak": true,
+      "guest_relay_stop_verified_for_leak": false,
+      "final_fallback_succeeded": false,
+      "emulator_termination_proven": false,
+      "country_canada": 7,
+      "standalone_counts_unchanged": true
     }
-  }
+  },
+  "publication_note": "Main published five code/test files at this commit; updated matrix/docs are not claimed published."
 }

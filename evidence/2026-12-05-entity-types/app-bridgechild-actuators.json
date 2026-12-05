@@ -1,0 +1,1113 @@
+{
+  "schema_version": 1,
+  "status": "ACTUAL_CHILD_PANEL_REVIEW_COMPLETE_FAILURES_AND_GAPS_RETAINED",
+  "scope": {
+    "profiles": [
+      "light_rgb",
+      "cover",
+      "climate"
+    ],
+    "topology": "bridge",
+    "guest_country_observed": "Canada",
+    "app": "Smart Life7.2.3 Android35",
+    "ha_core": "2026.9.1",
+    "hub": "RiDDiX2.1.0",
+    "physical_devices": false
+  },
+  "run": {
+    "id": 47539369597,
+    "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65"
+  },
+  "artifact": {
+    "id": 15943125040,
+    "zip_sha256": "176e9ec2e87bf1458725e5578d5a163979e0b38d653945e784e1e0d1f72e90ce",
+    "bytes": 28307310
+  },
+  "integrity": {
+    "batch_sha256": "d2fc3ea883b0501f42d4d2bdaf77d8b541022730929c96f2611a0dab72df3cbf",
+    "all_seven_declared_hashes_verified": 341,
+    "assigned_three_rechecked": 151,
+    "all_seven_cleanup_true": false,
+    "batch_cleanup_true": 6,
+    "batch_cleanup_false": 1,
+    "assigned_three_cleanup_true": 3
+  },
+  "raw_batch_status": "BLOCKED_PREVIOUS_PROFILE_CLEANUP",
+  "profiles": [
+    {
+      "profile": "light_rgb",
+      "result": "APP_POWER_ON_TIMEOUT_30S",
+      "observation": "Actual child15/17/18 PNGs show moon/off and visible blue Power. One measured tap causes no HA state change: all30samplesoff. No color/brightness/off/reverse commands follow.",
+      "full_profile_pass": false,
+      "pairing_confirmed": true,
+      "cleanup_verified": true,
+      "declared_hashes_verified": 55,
+      "raw_app_status": "FAIL_OR_REVIEW_REQUIRED",
+      "raw_error": null,
+      "guest_report_source_sha256": "9dc2c5d1f905a33f6a69655241309f85763aaf4537150f83c524217158b4eaf7",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "gateway_child_navigation": {
+        "name": "open_single_bridge_child",
+        "status": "NAVIGATION_ONLY",
+        "source_capture": "14",
+        "target": {
+          "label": "cw7kinnselbesfp9",
+          "point": [
+            284,
+            905
+          ],
+          "bounds": [
+            99,
+            882,
+            469,
+            929
+          ],
+          "card_bounds": [
+            42,
+            619,
+            525,
+            1008
+          ],
+          "online_device_label": "Online device: 0 item",
+          "method": "reviewed_single_gateway_child_caption",
+          "accessibility_clickable": "false"
+        },
+        "ha_api_write": false
+      },
+      "functional": {
+        "profile": {
+          "id": "light_rgb",
+          "entity_id": "light.lab_rgb",
+          "name": "Lab Color Light",
+          "kind": "light_rgb"
+        },
+        "source": "actual_smartlife_app",
+        "checks": [
+          {
+            "name": "app_power_on",
+            "before_capture": "17",
+            "before": {
+              "at": 1796488126.7641907,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "light.lab_rgb",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "hs"
+                ],
+                "color_mode": null,
+                "brightness": null,
+                "hs_color": null,
+                "rgb_color": null,
+                "xy_color": null,
+                "supported_features": 0
+              }
+            },
+            "ha_api_write": false,
+            "target": {
+              "bounds": [
+                448,
+                1987,
+                634,
+                2174
+              ],
+              "resolution": [
+                1080,
+                2400
+              ],
+              "target": "visually reviewed Power button",
+              "method": "blue_disk_and_separate_open_ring_vertical_stem_v1",
+              "circle_iou": 0.94821,
+              "glyph_annular_fraction": 1.0,
+              "blue_pixels": 25888,
+              "ring_pixels": 640,
+              "stem_pixels": 126,
+              "image_sha256": "d9bb4c4f92f18610ef05be68f41c2b872673d96de61d54953a8a25c543d0dddb",
+              "point": [
+                541,
+                2080
+              ]
+            },
+            "tap_at": 1796488127.0562797,
+            "ha_observations": [
+              {
+                "at": 1796488127.0817776,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488128.0849276,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488129.0882504,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488130.0914505,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488131.0945055,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488132.0977843,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488133.1010337,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488134.1048963,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488135.1083393,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488136.1120863,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488137.1154475,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488138.118734,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488139.1223612,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488140.12571,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488141.129302,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488142.1328409,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488143.1363711,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488144.1400182,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488145.1434438,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488146.1471224,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488147.150568,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488148.154473,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488149.1577356,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488150.1609876,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488151.164017,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488152.1672049,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488153.1708324,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488154.1742246,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488155.1776445,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              },
+              {
+                "at": 1796488156.1811278,
+                "fabric_count": 1,
+                "bridge_status": "running",
+                "commissioned": true,
+                "ha_state": "off",
+                "brightness": null,
+                "friendly_name": null,
+                "entity_id": "light.lab_rgb",
+                "ha_attributes": {
+                  "supported_color_modes": [
+                    "hs"
+                  ],
+                  "color_mode": null,
+                  "brightness": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "xy_color": null,
+                  "supported_features": 0
+                }
+              }
+            ],
+            "tap_returned_at": 1796488127.0779717,
+            "status": "FAIL_TIMEOUT_30S",
+            "after_capture": "18",
+            "after": {
+              "at": 1796488159.688496,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "off",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "light.lab_rgb",
+              "ha_attributes": {
+                "supported_color_modes": [
+                  "hs"
+                ],
+                "color_mode": null,
+                "brightness": null,
+                "hs_color": null,
+                "rgb_color": null,
+                "xy_color": null,
+                "supported_features": 0
+              }
+            },
+            "after_image_sha256": "6459b7ace06b49b6fbea0eb0016d2f48f635a8549b9383da58436b8442129104"
+          }
+        ],
+        "status": "FAIL_OR_REVIEW_REQUIRED",
+        "ha_writes_during_app_commands": 0,
+        "independent_controller_used": false,
+        "error_type": "RuntimeError",
+        "error": "AppCommandTransitionTimeout"
+      },
+      "actual_frames_reviewed": [
+        {
+          "capture": "03",
+          "png_sha256": "961264095a63109f3e4a1556b83d6a2384c739a3458ff98cbadf512c9bcfd1d2",
+          "xml_sha256": "2d9303e26a3a582e09017d433af6ec24e6491d74a8b6ab82b6765e96b52b1980",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "13",
+          "png_sha256": "6c5b97838a28d2e08698ec4608d1f63fea3ab44d0e7052c4722eb8ac5d3b0ac7",
+          "xml_sha256": "b6af47ad125fe95792b0047bc4c7607919445e254a304435f18078346322bacc",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "14",
+          "png_sha256": "6c5b97838a28d2e08698ec4608d1f63fea3ab44d0e7052c4722eb8ac5d3b0ac7",
+          "xml_sha256": "839f0e0c675f70137debd5658648e4d41d086488760c14faaa4fbeafb0ed9180",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "15",
+          "png_sha256": "d9bb4c4f92f18610ef05be68f41c2b872673d96de61d54953a8a25c543d0dddb",
+          "xml_sha256": "8c0fdaf9ae25e7ee222598813a5e3d7346361911fa474ea5dce40c547aa46979",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "17",
+          "png_sha256": "d9bb4c4f92f18610ef05be68f41c2b872673d96de61d54953a8a25c543d0dddb",
+          "xml_sha256": "a6ac8ed80545a815d988248063807d36dbb7b03e8b31678c0477ef4a6f4d7f53",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "18",
+          "png_sha256": "6459b7ace06b49b6fbea0eb0016d2f48f635a8549b9383da58436b8442129104",
+          "xml_sha256": "d2c312e32487fb6b8af261c46d4494a20147d6af006cf29376dc6277bc01120b",
+          "review": "actual PNG directly viewed"
+        }
+      ],
+      "terminal_xml": null,
+      "final_snapshot": {
+        "at": 1796488161.9508197,
+        "fabric_count": 1,
+        "bridge_status": "running",
+        "commissioned": true,
+        "ha_state": "off",
+        "brightness": null,
+        "friendly_name": null,
+        "entity_id": "light.lab_rgb",
+        "ha_attributes": {
+          "supported_color_modes": [
+            "hs"
+          ],
+          "color_mode": null,
+          "brightness": null,
+          "hs_color": null,
+          "rgb_color": null,
+          "xy_color": null,
+          "supported_features": 0
+        }
+      },
+      "capture_status": {
+        "capture_started": true,
+        "packets_captured": 104,
+        "packets_dropped_by_kernel": 0
+      },
+      "target_udp_windows": [
+        {
+          "check": "app_power_on",
+          "start": 1796488127.0562797,
+          "end": 1796488159.688496,
+          "target_udp_headers": 0
+        }
+      ]
+    },
+    {
+      "profile": "cover",
+      "result": "CHILD_PANEL_IDENTIFIED_CONTROLS_NOT_TESTED_COLLECTOR_GAP",
+      "observation": "Actual14/15/16 PNGs show upper/lower arrows, pause, position slider and allOff/AllOn. Old selector did not identify them: no tap or HA reverse write. Dedicated measured selector and separate one-profile follow-up are required, not a device-unsupported conclusion.",
+      "full_profile_pass": false,
+      "pairing_confirmed": true,
+      "cleanup_verified": true,
+      "declared_hashes_verified": 51,
+      "raw_app_status": "FAIL_OR_REVIEW_REQUIRED",
+      "raw_error": null,
+      "guest_report_source_sha256": "c69822b9614264233bf20262d53872f9f161cefc58dc4e95a40613461240d526",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "gateway_child_navigation": {
+        "name": "open_single_bridge_child",
+        "status": "NAVIGATION_ONLY",
+        "source_capture": "13",
+        "target": {
+          "label": "Wi-Fi Window Covering Motor",
+          "point": [
+            283,
+            905
+          ],
+          "bounds": [
+            42,
+            861,
+            525,
+            950
+          ],
+          "card_bounds": [
+            42,
+            619,
+            525,
+            1008
+          ],
+          "online_device_label": "Online device: 0 item",
+          "method": "reviewed_single_gateway_child_caption",
+          "accessibility_clickable": "false"
+        },
+        "ha_api_write": false
+      },
+      "functional": {
+        "profile": {
+          "id": "cover",
+          "entity_id": "cover.lab_curtain",
+          "name": "Lab Curtain",
+          "kind": "cover"
+        },
+        "source": "actual_smartlife_app",
+        "checks": [
+          {
+            "name": "app_cover_open",
+            "before_capture": "16",
+            "before": {
+              "at": 1796488291.0845926,
+              "fabric_count": 1,
+              "bridge_status": "running",
+              "commissioned": true,
+              "ha_state": "closed",
+              "brightness": null,
+              "friendly_name": null,
+              "entity_id": "cover.lab_curtain",
+              "ha_attributes": {
+                "is_closed": true,
+                "current_position": 0,
+                "current_tilt_position": 0,
+                "device_class": "curtain",
+                "supported_features": 255
+              }
+            },
+            "ha_api_write": false,
+            "status": "NOT_TESTED_CONTROL_NOT_IDENTIFIED"
+          }
+        ],
+        "status": "FAIL_OR_REVIEW_REQUIRED",
+        "ha_writes_during_app_commands": 0,
+        "independent_controller_used": false,
+        "error_type": "RuntimeError",
+        "error": "VisibleControlNotIdentified"
+      },
+      "actual_frames_reviewed": [
+        {
+          "capture": "02",
+          "png_sha256": "cb064a1ac09d04fbe8d668725204bfec6c5766e921b7c268b2b7522c92d3815e",
+          "xml_sha256": "9e977fe99968e35379995f3975081c03425df459252141f1824054b209a5607b",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "13",
+          "png_sha256": "dd9e6e7a9a45b9dcf2fdd17a2218906b1746c6b272f6b5bfef8d0ef3b702e752",
+          "xml_sha256": "f7e9a7e5ff68afaf1479925a3093d18a24663ecd6165720836db0dc1aecc5efb",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "14",
+          "png_sha256": "8d546187a42e17ad57c8876619bf833e0161204571dc5291417221d8fc7ca259",
+          "xml_sha256": "01c75584e7b6fcd231c7cd0bc9e12e33d229cfd6604f73c2bdcce3bf2d63deb5",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "15",
+          "png_sha256": "8d546187a42e17ad57c8876619bf833e0161204571dc5291417221d8fc7ca259",
+          "xml_sha256": "801e00ed2e6c0827e0759d71655f25a8a79e3984c8fb05f67a5c699906deb2ee",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "16",
+          "png_sha256": "8d546187a42e17ad57c8876619bf833e0161204571dc5291417221d8fc7ca259",
+          "xml_sha256": "e95ded6ba903c166c33cc8c63b726809396f8bba352d831ae8766c45012dfc8c",
+          "review": "actual PNG directly viewed"
+        }
+      ],
+      "terminal_xml": null,
+      "final_snapshot": {
+        "at": 1796488293.6759448,
+        "fabric_count": 1,
+        "bridge_status": "running",
+        "commissioned": true,
+        "ha_state": "closed",
+        "brightness": null,
+        "friendly_name": null,
+        "entity_id": "cover.lab_curtain",
+        "ha_attributes": {
+          "is_closed": true,
+          "current_position": 0,
+          "current_tilt_position": 0,
+          "device_class": "curtain",
+          "supported_features": 255
+        }
+      },
+      "capture_status": {
+        "capture_started": true,
+        "packets_captured": 100,
+        "packets_dropped_by_kernel": 0
+      },
+      "target_udp_windows": []
+    },
+    {
+      "profile": "climate",
+      "result": "CHILD_LOADING_FAILED_99999_FUNCTIONAL_NOT_RUN",
+      "observation": "Gateway13 PNG directly viewed. After one child navigation, actual14 XML says Loading failed. Please try again later.(99999), Retry. Original frame guard stops before PNG; no14PNG exists, so the failure text is XML evidence only. Top-level smartlife.png is an earlier privacy screen and is not the final failure screenshot. No Retry or functional input.",
+      "full_profile_pass": false,
+      "pairing_confirmed": true,
+      "cleanup_verified": true,
+      "declared_hashes_verified": 45,
+      "raw_app_status": "ui_probe_error",
+      "raw_error": "RuntimeError: UnexpectedForegroundOrDialog",
+      "guest_report_source_sha256": "d0b472dc019c4dbe0396b256abf44f4a3e63fe848ba481b3d4c5b39bdfa5451e",
+      "raw_acceptance": "NOT_ACCEPTED: App completion and bidirectional control not all verified",
+      "gateway_child_navigation": {
+        "name": "open_single_bridge_child",
+        "status": "NAVIGATION_ONLY",
+        "source_capture": "13",
+        "target": {
+          "label": "mts150",
+          "point": [
+            284,
+            905
+          ],
+          "bounds": [
+            186,
+            882,
+            383,
+            929
+          ],
+          "card_bounds": [
+            42,
+            619,
+            525,
+            1008
+          ],
+          "online_device_label": "Online device: 0 item",
+          "method": "reviewed_single_gateway_child_caption",
+          "accessibility_clickable": "false"
+        },
+        "ha_api_write": false
+      },
+      "functional": null,
+      "actual_frames_reviewed": [
+        {
+          "capture": "02",
+          "png_sha256": "7608960f401b058df0e2d24e8c983f5ee3a99756818dfb7c633d36a767c299ee",
+          "xml_sha256": "45776443ddd540293246a72c200383d1590f85df0023ea6a967087dac07b6e66",
+          "review": "actual PNG directly viewed"
+        },
+        {
+          "capture": "13",
+          "png_sha256": "fa3dfe02a3caaf9d43cb2adc133ff92f1b635eb00394d2dbbfc8c09d1ce72635",
+          "xml_sha256": "f9c47bd49c4e31e164fe603b4a812d9fb7321a650b43817e0b7821bb6475a1fb",
+          "review": "actual PNG directly viewed"
+        }
+      ],
+      "terminal_xml": {
+        "capture": "14",
+        "sha256": "624529ac55060c4b7e869f7e277c6894ce4509b863b2fd2586a63f0c806a6462"
+      },
+      "final_snapshot": {
+        "at": 1796488416.9053283,
+        "fabric_count": 1,
+        "bridge_status": "running",
+        "commissioned": true,
+        "ha_state": "off",
+        "brightness": null,
+        "friendly_name": null,
+        "entity_id": "climate.lab_thermostat",
+        "ha_attributes": {
+          "hvac_modes": [
+            "off",
+            "heat",
+            "cool",
+            "heat_cool"
+          ],
+          "min_temp": 7,
+          "max_temp": 35,
+          "current_temperature": 21.5,
+          "temperature": 22,
+          "target_temp_high": 25,
+          "target_temp_low": 19,
+          "current_humidity": 40,
+          "hvac_action": "off",
+          "supported_features": 387
+        }
+      },
+      "capture_status": {
+        "capture_started": true,
+        "packets_captured": 103,
+        "packets_dropped_by_kernel": 0
+      },
+      "target_udp_windows": []
+    }
+  ],
+  "limitations": [
+    "All three completed bridge addition, not full functions.",
+    "No HA writes or independent controller substituted for App commands. RGB timeout is preserved without retry.",
+    "Cover selector gap will be tested in a separate fresh workflow; original result unchanged.",
+    "Climate failure PNG was not captured; source XML supports failure text, not visual PNG review.",
+    "Leak guest relay cleanup remains unverified; host stack stopped is a narrower observation.",
+    "Numeric UDP headers do not establish command/attribute meanings or root cause."
+  ]
+}

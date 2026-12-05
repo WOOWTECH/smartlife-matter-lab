@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "run": 47539369597,
+  "raw_case_cleanup": {
+    "true": 6,
+    "false": 1,
+    "false_profile": "leak"
+  },
+  "leak_host_stack": {
+    "report_status": "stopped",
+    "stack_stop_exit_code": 0,
+    "lab_ipv6_removed": true,
+    "link_local_restored": true
+  },
+  "leak_guest_relay": {
+    "verified": false,
+    "missing": [
+      "guest_final",
+      "process_exit_observed",
+      "adb_reverse_removed_verified"
+    ]
+  },
+  "workflow_final_fallback": {
+    "step": "Stop any unfinished task-owned profile stack",
+    "conclusion": "failure",
+    "reason": "android_dns_relay.py stop exited1; old fallback raised before its subsequent host stop call. Earlier case host stop already succeeded."
+  },
+  "emulator_action_termination": {
+    "attempted": true,
+    "result": "adb emu kill failed: TCP5554 Connection refused",
+    "successful_guest_termination_observed": false
+  },
+  "job_orphan_cleanup": {
+    "adb_pid_2864_termination_logged": true,
+    "guest_relay_pid_termination_not_proven": true
+  },
+  "isolation_for_followup": {
+    "workflow_runs_on": "ubuntu-24.04",
+    "new_workflow_uses_fresh_GitHub_hosted_VM_per_documentation": "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners",
+    "this_is_not_evidence_original_relay_cleanup_succeeded": true
+  },
+  "provenance": {
+    "private_job_log_sha256": "0c93b92e48cf8f26c2f18d8362be799aa588228943c5478704591531a775cf78",
+    "job_steps_response_sha256": "5c2728f960acefa7be84ac0fb493a9b417589e46b91253db494e96fdb5b794de",
+    "case_cleanup_sha256": "24c877e5290bbee3aec22fe38c50cb10794380a3295caa8801b48211030ef42e",
+    "case_relay_sha256": "4cfcb806a9d1cd7f85d3c40b2ac244bce6168047d4463e328ca57d1ad086e3c7"
+  },
+  "status": "HOST_STOP_VERIFIED_GUEST_RELAY_CLEANUP_UNVERIFIED_RAW_FALSE_PRESERVED"
+}

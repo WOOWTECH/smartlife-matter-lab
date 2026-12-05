@@ -1,0 +1,25 @@
+{
+  "tested_code_publication_head": "0e59ee046dbc227a52944411737e28bee5eda1f6",
+  "actual_cover_xml_png_selector_regression": {
+    "passed": 12,
+    "fixture_run": 47539369597,
+    "functional_app_pass_claim": false
+  },
+  "regressions_passed": [
+    "check_panel_failures.py",
+    "check_cleanup_fallback.py",
+    "check_pairing_failure.py",
+    "check_entity_app_guards.py",
+    "check_gateway_child.py",
+    "check_reviewed_native_controls.py",
+    "qa/check-app-control.py",
+    "qa/check-fresh-ui.py"
+  ],
+  "actual_terminal_xml_regressions": [
+    "motion13:Offline Device not credential form",
+    "climate14:loading99999 safe terminal failure"
+  ],
+  "all_python_ast_parsed": true,
+  "independent_native_source_files_not_modified": true,
+  "real_cover_followup_run": 47545652795
+}
