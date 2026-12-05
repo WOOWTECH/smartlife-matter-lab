@@ -1,0 +1,68 @@
+name: Android Smart Life lab readiness
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: 'Optional HTTPS URL for international com.tuya.smartlife APK; leave empty for Google Play setup'
+        type: string
+        default: ''
+      apk_sha256:
+        description: 'Required APK file SHA256 when apk_url is supplied'
+        type: string
+        default: ''
+      apk_certificate_sha256:
+        description: 'Required independently verified signer certificate SHA256'
+        type: string
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: smartlife-android-lab
+  cancel-in-progress: false
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SMARTLIFE_APK_URL: ${{ inputs.apk_url }}
+      SMARTLIFE_APK_SHA256: ${{ inputs.apk_sha256 }}
+      SMARTLIFE_CERT_SHA256: ${{ inputs.apk_certificate_sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Runner preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts runtime
+          df -h .
+          test -e /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          python3 -m venv runtime/tools
+          runtime/tools/bin/pip install 'zeroconf==0.148.0'
+          echo "$PWD/runtime/tools/bin" >> "$GITHUB_PATH"
+      - name: Resolve official distribution or verify supplied APK hash
+        run: python3 scripts/distribution.py
+      - name: Boot Play Store Android and collect evidence
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis_playstore
+          arch: x86_64
+          profile: pixel_7
+          cores: 2
+          ram-size: 3072M
+          disk-size: 4G
+          disable-linux-hw-accel: false
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash scripts/run_android_lab.sh
+      - name: Upload task evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-smartlife-evidence
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 7

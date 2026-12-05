@@ -1,0 +1,9 @@
+runtime/
+artifacts/
+*.apk
+*.aab
+*.keystore
+*.jks
+.env
+.env.*
+__pycache__/

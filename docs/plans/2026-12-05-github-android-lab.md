@@ -1,0 +1,16 @@
+# GitHub Android Smart Life Lab Implementation Plan
+
+**Goal:** Run the real Smart Life Android app on a manually triggered GitHub runner and collect reproducible evidence of app launch and Matter-network prerequisites.
+
+**Architecture:** Private repository; disposable Ubuntu runner with KVM and Android emulator. Download only from Tuya official infrastructure, identify the package and certificate, and collect screenshots and explicit readiness statuses. A separate Android network probe exercises host TCP and mDNS discovery; bootstrap success is never reported as Smart Life Matter acceptance.
+
+**Tech Stack:** GitHub Actions, Android SDK/API 35, Python standard library, Java Android NsdManager, pinned upstream actions.
+
+1. Create official APK downloader with provenance/hash recording and strict download host allowlist.
+2. Create Android bootstrap probe; preserve install/launch failure and version evidence.
+3. Compile a minimal Android network probe using SDK tools and run against a task-owned host responder.
+4. Add workflow_dispatch-only workflow with 25-minute cap, read-only repository token and short artifact retention.
+5. Validate sources locally; push to WOOWTECH/smartlife-matter-lab; dispatch one run and inspect actual artifacts.
+6. Correct observed implementation failures, record actual limitations and keep Smart Life login/pairing as not_run until proven.
+
+Execution: continue in the current authorized session. No new runtime or dependency tree is installed on pi1.

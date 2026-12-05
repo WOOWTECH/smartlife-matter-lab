@@ -1,0 +1,40 @@
+package io.woowtech.matterlab.probe;
+import android.app.Activity;
+import android.os.Bundle;
+import android.os.Handler;
+import android.net.nsd.NsdManager;
+import android.net.nsd.NsdServiceInfo;
+import android.net.wifi.WifiManager;
+import android.widget.TextView;
+import org.json.JSONObject;
+import org.json.JSONArray;
+import java.io.*;
+import java.net.*;
+import java.util.*;
+public class MainActivity extends Activity {
+ private final JSONObject result=new JSONObject();
+ private NsdManager manager;
+ private WifiManager.MulticastLock lock;
+ private NsdManager.DiscoveryListener listener;
+ private synchronized void set(String key,Object value){try{result.put(key,value);save();}catch(Exception ignored){}}
+ private synchronized void save(){try(FileOutputStream f=openFileOutput("probe.json",MODE_PRIVATE)){f.write(result.toString(2).getBytes("UTF-8"));}catch(Exception ignored){}}
+ @Override public void onCreate(Bundle state){
+  super.onCreate(state);TextView text=new TextView(this);text.setText("Testing host TCP and mDNS for 25 seconds.\nThis is NOT a Smart Life pairing test.");setContentView(text);
+  set("host_tcp",false);set("mdns_discovered",false);set("mdns_resolved",false);set("completed",false);set("smart_life_pairing","not_run");
+  try{JSONArray addresses=new JSONArray();Enumeration<NetworkInterface> ifs=NetworkInterface.getNetworkInterfaces();while(ifs.hasMoreElements()){NetworkInterface ni=ifs.nextElement();Enumeration<InetAddress> as=ni.getInetAddresses();while(as.hasMoreElements()){InetAddress a=as.nextElement();JSONObject v=new JSONObject();v.put("interface",ni.getName());v.put("address",a.getHostAddress());v.put("ipv6",a instanceof Inet6Address);v.put("link_local",a.isLinkLocalAddress());addresses.put(v);}}set("addresses",addresses);}catch(Exception e){set("address_error",e.toString());}
+  new Thread(()->{try{HttpURLConnection c=(HttpURLConnection)new URL("http://10.0.2.2:18888/").openConnection();c.setConnectTimeout(5000);c.setReadTimeout(5000);BufferedReader r=new BufferedReader(new InputStreamReader(c.getInputStream()));set("host_tcp","WOOW_MATTER_LAB_HOST_OK".equals(r.readLine()));c.disconnect();}catch(Exception e){set("host_tcp_error",e.toString());}}).start();
+  try{
+   WifiManager wifi=(WifiManager)getApplicationContext().getSystemService(WIFI_SERVICE);lock=wifi.createMulticastLock("woow-mdns-probe");lock.setReferenceCounted(false);lock.acquire();
+   manager=(NsdManager)getSystemService(NSD_SERVICE);
+   listener=new NsdManager.DiscoveryListener(){
+    public void onDiscoveryStarted(String t){set("discovery_started",true);}
+    public void onStartDiscoveryFailed(String t,int c){set("discovery_start_error",c);}
+    public void onStopDiscoveryFailed(String t,int c){set("discovery_stop_error",c);}
+    public void onDiscoveryStopped(String t){}
+    public void onServiceLost(NsdServiceInfo i){}
+    public void onServiceFound(NsdServiceInfo i){if(!i.getServiceName().startsWith("WOOW-Matter-Lab"))return;set("mdns_discovered",true);manager.resolveService(i,new NsdManager.ResolveListener(){public void onResolveFailed(NsdServiceInfo s,int c){set("resolve_error",c);}public void onServiceResolved(NsdServiceInfo s){set("mdns_resolved",true);set("resolved_host",s.getHost().getHostAddress());set("resolved_port",s.getPort());}});}
+   };manager.discoverServices("_matterlab._tcp.",NsdManager.PROTOCOL_DNS_SD,listener);
+  }catch(Exception e){set("mdns_error",e.toString());}
+  new Handler(getMainLooper()).postDelayed(()->{set("completed",true);try{manager.stopServiceDiscovery(listener);}catch(Exception ignored){}if(lock!=null&&lock.isHeld())lock.release();},25000);
+ }
+}
