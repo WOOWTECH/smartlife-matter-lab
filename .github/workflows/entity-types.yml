@@ -1,0 +1,87 @@
+name: Smart Life entity type matrix
+on:
+  workflow_dispatch:
+    inputs:
+      profiles:
+        description: 'all or comma-separated catalogue profile IDs; cases run sequentially'
+        type: string
+        default: 'all'
+      apk_url:
+        description: 'Verified international Smart Life single APK HTTPS URL'
+        type: string
+        required: true
+      apk_sha256:
+        description: 'Verified APK SHA256'
+        type: string
+        required: true
+      apk_certificate_sha256:
+        description: 'Verified publisher certificate SHA256'
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: smartlife-android-lab
+  cancel-in-progress: false
+jobs:
+  entity-app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      SMARTLIFE_APK_URL: ${{ inputs.apk_url }}
+      SMARTLIFE_APK_SHA256: ${{ inputs.apk_sha256 }}
+      SMARTLIFE_CERT_SHA256: ${{ inputs.apk_certificate_sha256 }}
+      SMARTLIFE_ENTITY_PROFILES: ${{ inputs.profiles }}
+      SMARTLIFE_MATTER_PAIRING: 'true'
+      SMARTLIFE_IPV6_ULA: 'true'
+      SMARTLIFE_ROUTABLE_ONLY: 'true'
+      SMARTLIFE_PAIRING_METHOD: manual_guest_dns_relay
+      SMARTLIFE_MDNS_REFLECTOR: 'false'
+      SMARTLIFE_DNS_PROXY: 'false'
+      SMARTLIFE_CAMERA_CONTROL: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare one reusable lab tool runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts runtime
+          python3 -c 'import shutil; assert shutil.disk_usage(".").free >= 12*1024**3'
+          test -e /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          python3 -m venv runtime/tools
+          runtime/tools/bin/pip install 'zeroconf==0.148.0' 'pillow==12.3.0'
+          echo "$PWD/runtime/tools/bin" >> "$GITHUB_PATH"
+      - name: Verify actual Smart Life APK
+        run: |
+          python3 scripts/distribution.py
+          python3 scripts/verify_apk.py
+      - name: Pull pinned HA and Matter images once
+        run: python3 scripts/matter_stack.py prepare
+      - name: Attempt each requested entity in the actual App
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis_playstore
+          arch: x86_64
+          profile: pixel_7
+          cores: 2
+          ram-size: 3072M
+          disk-size: 4G
+          disable-linux-hw-accel: false
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash scripts/run_entity_app_batch.sh
+      - name: Stop any unfinished task-owned profile stack
+        if: always()
+        run: python3 scripts/run_entity_app_batch.py --cleanup-only
+      - name: Upload original evidence including failed cases
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-smartlife-evidence
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 7

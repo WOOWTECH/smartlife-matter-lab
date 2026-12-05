@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+from entity_profiles import selected as selected_profile, primary_entity
 
 ROOT = Path('runtime/matter').resolve()
 OUT = Path('artifacts')
@@ -80,14 +81,18 @@ def start():
     name = 'woow-smartlife-ha-' + RUN
     manifest['containers'].append(name)
     manifest_path.write_text(json.dumps(manifest))
+    profile = selected_profile()
+    fixture_args = (['-v', str(Path('fixtures').resolve()) + ':/fixtures:ro',
+                     '-e', 'SMARTLIFE_ENTITY_CATALOGUE=/fixtures/entity-types.json'] if profile else [])
     command('docker', 'run', '-d', '--name', name, '--label', 'woow.smartlife.run=' + RUN,
             '--network', 'host', '--user', owner, '--workdir', '/lab',
             '-v', str(ROOT) + ':/lab', '-v', str(Path('scripts').resolve()) + ':/scripts:ro',
+            *fixture_args,
             '-e', 'SMARTLIFE_LAB_ROOT=/lab', '--entrypoint', 'python3', HA_IMAGE,
-            '-u', '/scripts/start_lab_ha.py')
+            '-u', '/scripts/entity_lab_ha.py' if profile else '/scripts/start_lab_ha.py')
     token = until(lambda: (ROOT / 'ha-token').read_text().strip())
     print('::add-mask::' + token)
-    until(lambda: request('http://127.0.0.1:18123/api/states/light.matter_lab', token=token))
+    until(lambda: request('http://127.0.0.1:18123/api/states/' + primary_entity(), token=token))
     route = json.loads(command('ip', '-j', 'route', 'show', 'default'))
     interface = route[0]['dev']
     ula = None
@@ -127,9 +132,9 @@ def start():
             '/install/node_modules/home-assistant-matter-hub/dist/backend/cli.js', 'start')
     until(lambda: request('http://127.0.0.1:18482/api/matter') is not None)
     bridge = request('http://127.0.0.1:18482/api/matter/bridges', {
-        'name': 'WOOW Lab Light', 'port': 15540,
-        'filter': {'include': [{'type': 'pattern', 'value': 'light.matter_lab'}], 'exclude': []},
-        'featureFlags': {'serverMode': True}})
+        'name': profile['name'] if profile else 'WOOW Lab Light', 'port': 15540,
+        'filter': {'include': [{'type': 'pattern', 'value': primary_entity()}], 'exclude': []},
+        'featureFlags': {'serverMode': True, **({'lockWithoutPin': True} if profile and profile['kind']=='lock' else {})}})
     bridge_id = bridge['id']
     def ready():
         value = request('http://127.0.0.1:18482/api/matter/bridges/' + bridge_id)
@@ -158,12 +163,15 @@ def start():
     private.write_text(json.dumps({'bridge_id': bridge_id, 'manual_code': code, 'qr_code': qr}))
     private.chmod(0o600)
     report = {'status': 'ready', 'ha_core': '2026.9.1', 'hub': 'RiDDiX 2.1.0',
-              'entity': 'light.matter_lab', 'entity_state': 'off', 'device_count': 1,
+              'entity': primary_entity(), 'entity_state': 'see_snapshot' if profile else 'off', 'device_count': 1,
               'server_mode': True, 'matter_port': 15540, 'interface': interface,
               'lab_ipv6_ula': ula, 'network_change': 'Assign real runner IPv6 ULA before starting Hub' if ula else 'none',
               'routable_addresses_only': bool(manifest.get('removed_link_local')),
               'initial_fabric_count': len(bridge['commissioning'].get('fabrics', [])),
               'attestation': 'Development/test certificates; Smart Life acceptance is unverified.'}
+    if profile:
+        report['entity_profile'] = profile
+        report['fixture_lock_without_pin'] = profile['kind']=='lock'
     (OUT / 'matter-stack.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report), flush=True)
 
@@ -171,12 +179,15 @@ def start():
 def snapshot():
     private = json.loads((ROOT / 'pairing.json').read_text())
     bridge = request('http://127.0.0.1:18482/api/matter/bridges/' + private['bridge_id'])
-    state = request('http://127.0.0.1:18123/api/states/light.matter_lab', token=(ROOT / 'ha-token').read_text().strip())
-    return {'at': time.time(), 'fabric_count': len(bridge.get('commissioning', {}).get('fabrics', [])),
+    state = request('http://127.0.0.1:18123/api/states/' + primary_entity(), token=(ROOT / 'ha-token').read_text().strip())
+    value = {'at': time.time(), 'fabric_count': len(bridge.get('commissioning', {}).get('fabrics', [])),
             'bridge_status': bridge.get('status'),
             'commissioned': bridge.get('commissioning', {}).get('isCommissioned', False),
             'ha_state': state['state'], 'brightness': state.get('attributes', {}).get('brightness'),
             'friendly_name': state.get('attributes', {}).get('friendly_name')}
+    if selected_profile():
+        value.update(entity_id=primary_entity(), ha_attributes=state.get('attributes', {}))
+    return value
 
 
 def observe():

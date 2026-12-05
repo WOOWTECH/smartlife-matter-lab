@@ -4,6 +4,20 @@
 
 **第三十三輪曾完成 10／10 次 Smart Life → Matter → HA Core 開／關與反向同步；第三十五輪第三次、第三十七輪第六次指令未完成預期轉態。核心路徑已證明可行，跨輪穩定性、重啟與交錯驗收尚未通過。**
 
+## 擴充中的 26 類型實測
+
+依使用者指示，新增 [26 個具體軟體實體設定](fixtures/entity-types.json)與 [逐項實測計畫](docs/plans/2026-12-05-entity-type-matrix.md)。舊的 Smart Life 證據只涵蓋單一雙色溫燈的開關及反向同步，不能當作其他類型通過。
+
+新增 Actions **Smart Life entity type matrix**：`profiles=all` 依序測全部，或填 catalogue 中以逗號分隔的 ID。真正 App 以空訪客資料逐項加入新的單一 standalone 節點，手動輸入本輪真實設定碼，搭配真實 DNS 記錄轉播；不執行獨立控制器補操作。App 失敗立即保留；上一項清理未確認完成就不開始下一項。先校準 `light_ct,cover,temperature`，再繼續其餘類型，校準不是完成全部。
+
+窗簾位置／停止、雙色燈亮度與冷暖、全彩燈顏色、溫控器模式／設定溫度、風扇速度、開關、七種數值感測器與六種二態感測器、門鎖、閥門、加濕器分項記錄。讀值透過 task-owned 感測器 fixture 注入；致動器使用 HA 原生服務。模擬鎖明確設定 `lockWithoutPin=true`，不涉及實際門鎖。
+
+```sh
+python3 tests/check_entity_app_guards.py
+```
+
+這個腳本只驗證收集器隔離與失敗保留，不代表 App 測試通過。新類型必須看自己的真實操作與證據；橋接器來源碼支援也不能代替 App 相容性實測。
+
 ## 最新實測：第三十七輪配對成功，第六次關燈失敗
 
 [第三十七輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47515421658)通過新的 App 前唯讀網路等待，真正 Smart Life 掃碼加入成功，**SL-01 PASS**。前五次 App 開／關皆造成對應 HA 轉態；第六次關燈後，30 秒內保存的 **30 筆 HA 讀值全部 on**，逾時即時畫面仍是 White／亮度 71% 的開燈控制頁。未自動重點，App 階段 HA API 寫入為 0。[完整操作、取樣、畫面雜湊及證據](evidence/2026-12-05-smartlife-app/pairing-attempt-37.json)。

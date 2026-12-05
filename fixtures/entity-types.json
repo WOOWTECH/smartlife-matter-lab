@@ -1,0 +1,31 @@
+{
+  "scope": "Software HA entities, real HA Core/RiDDiX/Matter and separately real Smart Life App; no physical devices",
+  "profiles": [
+    {"id":"light_onoff","entity_id":"light.lab_onoff","name":"Lab On Off Light","kind":"light_onoff"},
+    {"id":"light_dimmable","entity_id":"light.lab_dimmable","name":"Lab Dimmable Light","kind":"light_dimmable"},
+    {"id":"light_ct","entity_id":"light.matter_lab","name":"WOOW Lab Light","kind":"light_ct"},
+    {"id":"light_rgb","entity_id":"light.lab_rgb","name":"Lab Color Light","kind":"light_rgb"},
+    {"id":"light_rgbw","entity_id":"light.lab_rgbw","name":"Lab RGBW Light","kind":"light_rgbw"},
+    {"id":"light_rgbww","entity_id":"light.lab_rgbww","name":"Lab RGBWW Light","kind":"light_rgbww"},
+    {"id":"cover","entity_id":"cover.lab_curtain","name":"Lab Curtain","kind":"cover"},
+    {"id":"climate","entity_id":"climate.lab_thermostat","name":"Lab Thermostat","kind":"climate"},
+    {"id":"fan","entity_id":"fan.lab_speed","name":"Lab Fan","kind":"fan"},
+    {"id":"switch","entity_id":"switch.lab_plug","name":"Lab Switch","kind":"switch"},
+    {"id":"temperature","entity_id":"sensor.lab_temperature","name":"Lab Temperature","kind":"sensor","device_class":"temperature","unit":"°C","initial":21.5,"values":[23.5,18.5]},
+    {"id":"humidity","entity_id":"sensor.lab_humidity","name":"Lab Humidity","kind":"sensor","device_class":"humidity","unit":"%","initial":40,"values":[55,35]},
+    {"id":"illuminance","entity_id":"sensor.lab_illuminance","name":"Lab Illuminance","kind":"sensor","device_class":"illuminance","unit":"lx","initial":100,"values":[500,50]},
+    {"id":"pressure","entity_id":"sensor.lab_pressure","name":"Lab Pressure","kind":"sensor","device_class":"pressure","unit":"hPa","initial":1010,"values":[1020,990]},
+    {"id":"co2","entity_id":"sensor.lab_co2","name":"Lab CO2","kind":"sensor","device_class":"carbon_dioxide","unit":"ppm","initial":450,"values":[800,500]},
+    {"id":"pm25","entity_id":"sensor.lab_pm25","name":"Lab PM25","kind":"sensor","device_class":"pm25","unit":"µg/m³","initial":5,"values":[35,10]},
+    {"id":"air_quality","entity_id":"sensor.lab_aqi","name":"Lab Air Quality","kind":"sensor","device_class":"aqi","unit":null,"initial":25,"values":[125,40]},
+    {"id":"contact","entity_id":"binary_sensor.lab_contact","name":"Lab Contact","kind":"binary_sensor","device_class":"door","initial":false,"values":[true,false]},
+    {"id":"motion","entity_id":"binary_sensor.lab_motion","name":"Lab Motion","kind":"binary_sensor","device_class":"motion","initial":false,"values":[true,false]},
+    {"id":"presence","entity_id":"binary_sensor.lab_presence","name":"Lab Presence","kind":"binary_sensor","device_class":"presence","initial":false,"values":[true,false]},
+    {"id":"leak","entity_id":"binary_sensor.lab_leak","name":"Lab Leak","kind":"binary_sensor","device_class":"moisture","initial":false,"values":[true,false]},
+    {"id":"smoke","entity_id":"binary_sensor.lab_smoke","name":"Lab Smoke","kind":"binary_sensor","device_class":"smoke","initial":false,"values":[true,false]},
+    {"id":"carbon_monoxide","entity_id":"binary_sensor.lab_co","name":"Lab Carbon Monoxide","kind":"binary_sensor","device_class":"carbon_monoxide","initial":false,"values":[true,false]},
+    {"id":"lock","entity_id":"lock.lab_lock","name":"Lab Lock","kind":"lock"},
+    {"id":"valve","entity_id":"valve.lab_valve","name":"Lab Valve","kind":"valve"},
+    {"id":"humidifier","entity_id":"humidifier.lab_humidifier","name":"Lab Humidifier","kind":"humidifier"}
+  ]
+}

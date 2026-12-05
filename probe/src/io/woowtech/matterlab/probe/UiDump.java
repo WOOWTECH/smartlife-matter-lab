@@ -173,6 +173,12 @@ public final class UiDump extends Instrumentation {
         xml.attribute("", "password", Boolean.toString(node.isPassword()));
         xml.attribute("", "selected", Boolean.toString(node.isSelected()));
         xml.attribute("", "visible-to-user", Boolean.toString(node.isVisibleToUser()));
+        AccessibilityNodeInfo.RangeInfo range = node.getRangeInfo();
+        if (range != null) {
+            xml.attribute("", "range-min", Float.toString(range.getMin()));
+            xml.attribute("", "range-max", Float.toString(range.getMax()));
+            xml.attribute("", "range-current", Float.toString(range.getCurrent()));
+        }
         Rect bounds = new Rect();
         node.getBoundsInScreen(bounds);
         if (!bounds.intersect(screen)) bounds.setEmpty();

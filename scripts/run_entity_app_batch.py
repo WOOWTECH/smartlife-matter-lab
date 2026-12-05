@@ -1,0 +1,206 @@
+"""Sequential real-App cases in one disposable emulator; never fabricate a pass."""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+from entity_profiles import catalogue
+
+
+def adb(*args, timeout=30):
+    return subprocess.run(['adb', *args], capture_output=True, text=True, timeout=timeout)
+
+
+def choose_profiles(value):
+    items = catalogue()
+    if value and value != 'all':
+        ids = value.split(',')
+        if len(set(ids)) != len(ids) or not all(any(p['id'] == key for p in items) for key in ids):
+            raise ValueError('UnknownOrDuplicateProfile')
+        return [next(p for p in items if p['id'] == key) for key in ids]
+    # Prove manual-code + live DNS relay with the already-known light first.
+    return sorted(items, key=lambda item: item['id'] != 'light_ct')
+
+
+def run_case(repo, profile, batch):
+    key = profile['id']
+    work = repo / 'runtime/entity-app-batch' / key
+    output = repo / 'artifacts/entity-types' / key
+    work.mkdir(parents=True, exist_ok=False)
+    output.mkdir(parents=True, exist_ok=False)
+    for name, target in [('scripts', repo / 'scripts'), ('fixtures', repo / 'fixtures'),
+                         ('artifacts', output)]:
+        (work / name).symlink_to(target, target_is_directory=True)
+    (work / 'runtime/probe').mkdir(parents=True)
+    (work / 'runtime/android-controller').mkdir()
+    (work / 'runtime/smartlife.apk').symlink_to(repo / 'runtime/smartlife.apk')
+    (work / 'runtime/probe/probe.apk').symlink_to(repo / 'runtime/probe/probe.apk')
+    shutil.copyfile(repo / 'artifacts/apk-verification.json', output / 'apk-verification.json')
+    env = {**os.environ, 'SMARTLIFE_ENTITY_PROFILE': key, 'SMARTLIFE_ENTITY_BATCH': 'true',
+           'SMARTLIFE_PAIRING_METHOD': 'manual_guest_dns_relay',
+           'SMARTLIFE_ANDROID_RUNTIME_CACHE': str(repo / 'runtime/shared-android-runtime.json'),
+           'GITHUB_STEP_SUMMARY': str(work / 'runtime/private-summary.md')}
+    result = {'profile': profile, 'status': 'starting', 'started_at': time.time(),
+              'real_app': 'com.tuya.smartlife', 'independent_controller_used': False}
+    batch['cases'].append(result)
+    processes, handles = [], []
+    manifest = {'owner_run': os.environ['GITHUB_RUN_ID'], 'profile': key,
+                'working_directory': str(work), 'artifact_directory': str(output),
+                'processes': []}
+    manifest_path = work / 'runtime/batch-processes.json'
+
+    def save():
+        manifest_path.write_text(json.dumps(manifest, indent=2))
+        (repo / 'artifacts/entity-types/batch.json').write_text(json.dumps(batch, indent=2))
+
+    def call(script, *args, timeout=90):
+        with (work / 'runtime/runner-private.log').open('ab') as log:
+            return subprocess.run([sys.executable, str(repo / 'scripts' / script), *args],
+                                  cwd=work, env=env, stdout=log, stderr=log, timeout=timeout)
+
+    def start(script, filename):
+        handle = (work / 'runtime' / filename).open('wb')
+        handles.append(handle)
+        proc = subprocess.Popen([sys.executable, str(repo / 'scripts' / script)],
+                                cwd=work, env=env, stdout=handle, stderr=handle,
+                                start_new_session=True)
+        processes.append(proc)
+        manifest['processes'].append({'pid': proc.pid, 'script': script, 'status': 'running'})
+        save()
+
+    save()
+    print(json.dumps({'profile': key, 'stage': 'start'}), flush=True)
+    try:
+        if adb('shell', 'getprop', 'ro.kernel.qemu').stdout.strip() != '1':
+            raise RuntimeError('RequiresDisposableLabEmulator')
+        installed = adb('shell', 'pm', 'path', 'com.tuya.smartlife').stdout.strip()
+        if installed:
+            adb('shell', 'am', 'force-stop', 'com.tuya.smartlife')
+            clear = adb('shell', 'pm', 'clear', 'com.tuya.smartlife')
+            if clear.returncode or clear.stdout.strip() != 'Success':
+                raise RuntimeError('EmptyGuestResetFailed')
+        result['guest_isolation'] = 'package_data_cleared' if installed else 'package_not_yet_installed'
+        if call('matter_stack.py', 'start', timeout=180).returncode:
+            raise RuntimeError('StandaloneProfileStartupFailed')
+        start('matter_network.py', 'matter-network.log')
+        start('host_probe.py', 'host-probe.log')
+        # The existing observer is a persistent process with its own subcommand.
+        handle = (work / 'runtime/matter-observer.log').open('wb'); handles.append(handle)
+        observer = subprocess.Popen([sys.executable, str(repo / 'scripts/matter_stack.py'), 'observe'],
+                                    cwd=work, env=env, stdout=handle, stderr=handle,
+                                    start_new_session=True)
+        processes.append(observer)
+        manifest['processes'].append({'pid': observer.pid, 'script': 'matter_stack.py observe', 'status': 'running'})
+        save()
+        time.sleep(3)
+        code = call('android_probe.py', timeout=300).returncode
+        report_file = output / 'smartlife-guest/report.json'
+        if report_file.exists():
+            guest = json.loads(report_file.read_text())
+            result.update(app_pairing=guest.get('matter_pairing'),
+                          pairing_confirmed=guest.get('app_pairing_confirmed', False),
+                          app_status=guest.get('status'),
+                          functional=guest.get('entity_functional', {}),
+                          status='evidence_collected')
+        else:
+            result.update(status='app_report_unavailable', probe_exit_code=code)
+    except subprocess.TimeoutExpired:
+        result['status'] = 'case_timeout'
+    except Exception as error:
+        result.update(status='case_failed', error_type=type(error).__name__,
+                      error=str(error) if re.fullmatch('[A-Za-z][A-Za-z0-9]{0,80}', str(error)) else 'SeePrivateRuntime')
+    finally:
+        try:
+            call('android_dns_relay.py', 'stop', timeout=25)
+        except Exception as error:
+            result['relay_cleanup_error'] = type(error).__name__
+        for proc in reversed(processes):
+            if proc.poll() is None:
+                os.killpg(proc.pid, signal.SIGTERM)
+                try:
+                    proc.wait(timeout=8)
+                except subprocess.TimeoutExpired:
+                    os.killpg(proc.pid, signal.SIGKILL); proc.wait(timeout=5)
+            for item in manifest['processes']:
+                if item['pid'] == proc.pid:
+                    item['status'] = 'stopped'; item['exit_code'] = proc.returncode
+        for handle in handles:
+            handle.close()
+        try:
+            result['stack_cleanup_exit_code'] = call('matter_stack.py', 'stop', timeout=90).returncode
+        except Exception as error:
+            result['stack_cleanup_error'] = type(error).__name__
+        result['finished_at'] = time.time()
+        relay_manifest=work/'runtime/android-controller/dns-relay-process.json'
+        relay_report=output/'guest-dns-relay.json'
+        relay_ok=(not relay_manifest.exists() or (relay_report.exists() and
+                  json.loads(relay_report.read_text()).get('process_exit_observed') is True))
+        stack_manifest=work/'runtime/matter/processes.json'
+        stack_report=output/'matter-cleanup.json'
+        stack_ok=(not stack_manifest.exists() or (stack_report.exists() and
+                  json.loads(stack_report.read_text()).get('status')=='stopped'))
+        result['cleanup_verified']=(relay_ok and stack_ok and
+                result.get('stack_cleanup_exit_code')==0 and
+                'relay_cleanup_error' not in result and 'stack_cleanup_error' not in result)
+        result['evidence_sha256'] = {
+            str(path.relative_to(output)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in output.rglob('*') if path.is_file() and path.suffix in ('.json', '.png', '.xml')}
+        manifest['status'] = 'stopped'; save()
+        print(json.dumps({'profile': key, 'stage': 'finished', 'status': result['status'],
+                          'pairing': result.get('pairing_confirmed'),
+                          'functional': result.get('functional', {}).get('status')}), flush=True)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--profiles', default=os.environ.get('SMARTLIFE_ENTITY_PROFILES', 'all'))
+    parser.add_argument('--cleanup-only', action='store_true')
+    args = parser.parse_args()
+    if os.environ.get('GITHUB_ACTIONS') != 'true' or not os.environ.get('GITHUB_RUN_ID', '').isdigit():
+        raise RuntimeError('BatchRequiresOwnedGithubRunner')
+    repo = Path.cwd().resolve()
+    if args.cleanup_only:
+        for profile in catalogue():
+            work=repo/'runtime/entity-app-batch'/profile['id']
+            if not (work/'runtime/matter/processes.json').exists():continue
+            done=work/'artifacts/matter-cleanup.json'
+            if done.exists() and json.loads(done.read_text()).get('status')=='stopped':continue
+            env={**os.environ,'SMARTLIFE_ENTITY_PROFILE':profile['id']}
+            with (work/'runtime/final-cleanup-private.log').open('ab') as log:
+                subprocess.run([sys.executable,str(repo/'scripts/android_dns_relay.py'),'stop'],cwd=work,env=env,stdout=log,stderr=log,timeout=30)
+                subprocess.run([sys.executable,str(repo/'scripts/matter_stack.py'),'stop'],cwd=work,env=env,stdout=log,stderr=log,timeout=90,check=True)
+        return 0
+    def interrupted(signum, frame):
+        raise KeyboardInterrupt('OwnedBatchInterrupted')
+    signal.signal(signal.SIGTERM, interrupted)
+    items = choose_profiles(args.profiles)
+    batch = {'source': 'actual_smartlife_guest_app', 'profiles_requested': [p['id'] for p in items],
+             'cases': [], 'status': 'running', 'physical_devices': 'not_tested',
+             'independent_controller_substitution': False}
+    (repo / 'artifacts/entity-types').mkdir(parents=True, exist_ok=True)
+    for profile in items:
+        case=run_case(repo, profile, batch)
+        if not case['cleanup_verified']:
+            batch['status']='BLOCKED_PREVIOUS_PROFILE_CLEANUP'
+            (repo/'artifacts/entity-types/batch.json').write_text(json.dumps(batch,indent=2))
+            return 2
+    batch['status'] = 'completed_all_attempts_requires_evidence_review'
+    (repo / 'artifacts/entity-types/batch.json').write_text(json.dumps(batch, indent=2))
+    summary = Path(os.environ.get('GITHUB_STEP_SUMMARY', str(repo / 'artifacts/entity-types/summary.md')))
+    with summary.open('a') as file:
+        file.write('## Real Smart Life entity cases\n\n| Profile | Pairing | App evidence |\n|---|---|---|\n')
+        for case in batch['cases']:
+            file.write(f"| {case['profile']['id']} | {case.get('pairing_confirmed', False)} | {case.get('functional', {}).get('status', case['status'])} |\n")
+    # Collecting artifacts is not an integration success signal.
+    return 0 if all(c.get('functional', {}).get('status') == 'PASS' for c in batch['cases']) else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

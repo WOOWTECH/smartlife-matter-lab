@@ -1,6 +1,7 @@
 from pathlib import Path
 import os,subprocess,json,time,re,sys
 OUT=Path('artifacts');OUT.mkdir(exist_ok=True);report={'status':'running','smart_life_app':'not_installed','smart_life_login':'not_run','smart_life_matter_pairing':'not_run','ha_control':'not_run','reverse_sync':'not_run'}
+BATCH=os.environ.get('SMARTLIFE_ENTITY_BATCH')=='true'
 def adb(*args,check=True,binary=False,timeout=180):
  r=subprocess.run(['adb',*args],capture_output=True,text=not binary,timeout=timeout)
  if check and r.returncode:raise RuntimeError('adb '+args[0]+': '+str(r.stdout)[-1200:]+str(r.stderr)[-1200:])
@@ -27,19 +28,19 @@ try:
  adb('install','-r','runtime/probe/probe.apk')
  from wifi_preflight import enable as enable_lab_wifi
  report['wifi_preflight']=enable_lab_wifi(adb, 'before_network_baseline')
- adb('shell','am','start','-n','io.woowtech.matterlab.probe/.MainActivity')
+ if not BATCH:adb('shell','am','start','-n','io.woowtech.matterlab.probe/.MainActivity')
  started=time.monotonic();latest={}
- while time.monotonic()-started<90:
+ while not BATCH and time.monotonic()-started<90:
   try:latest=json.loads(adb('shell','run-as','io.woowtech.matterlab.probe','cat','files/probe.json',check=False))
   except (ValueError,RuntimeError):pass
   if latest.get('completed'):break
   time.sleep(2)
  report['network_probe']=latest;report['probe_wall_seconds']=round(time.monotonic()-started,2)
- if not latest.get('completed'):
+ if not BATCH and not latest.get('completed'):
   report['probe_failure']='Network probe did not signal completion within 90 seconds'
   (OUT/'probe-android-runtime.log').write_text(adb('logcat','-d','-s','AndroidRuntime:*',check=False))
- (OUT/'network-probe.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
- report['transport_status']='host_tcp_and_mdns_observed' if latest.get('host_tcp') and latest.get('mdns_resolved') and latest.get('resolved_service_tcp') else 'network_gap_observed'
+ if not BATCH:(OUT/'network-probe.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
+ report['transport_status']=('not_run_in_entity_batch' if BATCH else ('host_tcp_and_mdns_observed' if latest.get('host_tcp') and latest.get('mdns_resolved') and latest.get('resolved_service_tcp') else 'network_gap_observed'))
  apk=Path('runtime/smartlife.apk')
  if apk.exists():
   verification=json.loads((OUT/'apk-verification.json').read_text())
@@ -60,7 +61,7 @@ try:
    report['pregranted_lab_permissions']={permission:bool(re.search(re.escape(permission)+r': granted=true',package_state)) for permission in required}
    if not all(report['pregranted_lab_permissions'].values()):raise RuntimeError('LabPermissionsNotGranted')
    report['location_setting']=adb('shell','cmd','location','is-location-enabled',check=False).strip()
-  if os.environ.get('SMARTLIFE_MATTER_PAIRING','').lower()=='true':
+  if os.environ.get('SMARTLIFE_MATTER_PAIRING','').lower()=='true' and not BATCH:
    matter_discovery('udp-control', '_matterlab._udp.')
    matter_discovery('baseline')
    if os.environ.get('SMARTLIFE_MDNS_REFLECTOR','').lower()=='true':
@@ -75,7 +76,7 @@ try:
      if host.get('dns_proxy',{}).get('status') in ('active','error'):break
      time.sleep(1)
     matter_discovery('dns-proxy')
-  if os.environ.get('SMARTLIFE_PAIRING_METHOD')=='qr_guest_dns_relay':
+  if os.environ.get('SMARTLIFE_PAIRING_METHOD') in ('qr_guest_dns_relay','manual_guest_dns_relay'):
    from android_dns_relay import start as start_guest_relay
    start_guest_relay()
   from wifi_preflight import wait_ready as wait_for_wifi

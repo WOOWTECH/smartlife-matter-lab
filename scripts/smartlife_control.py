@@ -143,6 +143,12 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
             report['matter_pairing'] = 'app_completion_and_commissioned_node_observed'
             result['completion_capture'] = step['capture']
         miniapp = any(n.get('resource-id') == APP + ':id/miniapp_container' for n in root.iter('node'))
+        from entity_profiles import selected as selected_profile
+        if (selected_profile() and report.get('app_completion_ui_observed')
+                and named and not home and not completion):
+            from smartlife_type_control import run as run_type_control
+            run_type_control(report, result, frame, adb)
+            return
         if report.get('app_completion_ui_observed') and named and not home:
             control = visible_switch(root, result.get('device_name', NAME))
             if control:

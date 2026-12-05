@@ -37,7 +37,8 @@ def start():
         deadline=time.monotonic()+35
         while time.monotonic()<deadline:
             guest=read_report()
-            if guest.get('status') in ('active','failed','stopped'):break
+            if guest.get('pid')==int(pid) and guest.get('status') in ('active','failed','stopped'):break
+            guest={}
             time.sleep(1)
         report['guest']=guest
         report['status']='active' if guest.get('status')=='active' else 'not_ready'

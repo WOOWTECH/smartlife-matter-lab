@@ -1,0 +1,328 @@
+"""Real visible App controls for catalogue entities; failures never auto-retry."""
+from io import BytesIO
+from pathlib import Path
+import hashlib
+import json
+import re
+import time
+from PIL import Image, ImageChops
+from entity_profiles import selected
+from matter_stack import ROOT, request, snapshot
+from smartlife_visual import locate_power, _components, _box
+
+APP = 'com.tuya.smartlife'
+
+
+def point_for_light(png, purpose):
+    """Measure visible controls; no power/state inference is performed here."""
+    if not isinstance(png, bytes) or len(png) > 16 * 1024 * 1024 or not locate_power(png):
+        return None
+    with Image.open(BytesIO(png)) as source:
+        if source.size != (1080, 2400) or source.format != 'PNG':
+            return None
+        image = source.convert('RGB')
+    if purpose == 'brightness':
+        tracks = []
+        for y in range(1400, 1550):
+            start = None
+            for x in range(120, 951):
+                pixel = image.getpixel((x, y))
+                neutral = min(pixel) > 20 and max(pixel) - min(pixel) < 30
+                if neutral and start is None:
+                    start = x
+                if not neutral and start is not None:
+                    if 600 <= x - start <= 820:
+                        tracks.append((start, x, y))
+                    start = None
+        if not tracks or max(p[2] for p in tracks) - min(p[2] for p in tracks) > 30:
+            return None
+        left, right, y = max(tracks, key=lambda p: p[1] - p[0])
+        return {'point': [(left + right) // 2, y], 'method': 'measured_neutral_light_track_midpoint',
+                'bounds': [left, min(p[2] for p in tracks), right, max(p[2] for p in tracks) + 1]}
+    origin = (100, 600)
+    region = image.crop((100, 600, 980, 1390))
+    red, green, blue = region.split()
+    if purpose in ('warm', 'cool'):
+        mask = ImageChops.multiply(ImageChops.multiply(red.point(lambda p: 255 if p > 150 else 0),
+                                  green.point(lambda p: 255 if p > 100 else 0)),
+                                  blue.point(lambda p: 255 if p > 40 else 0))
+    else:
+        high = ImageChops.lighter(ImageChops.lighter(red, green), blue)
+        low = ImageChops.darker(ImageChops.darker(red, green), blue)
+        mask = ImageChops.multiply(high.point(lambda p: 255 if p > 130 else 0),
+                                  ImageChops.subtract(high, low).point(lambda p: 255 if p > 85 else 0))
+    parts = _components(mask)
+    if not parts:
+        return None
+    component = parts[0]
+    left, top, right, bottom = _box(component)
+    width, height = right - left, bottom - top
+    if not (600 <= width <= 820 and 520 <= height <= 820 and len(component) > 30000):
+        return None
+    cx = origin[0] + (left + right) / 2
+    cy = origin[1] + top + width / 2 if purpose in ('warm', 'cool') else origin[1] + (top + bottom) / 2
+    if purpose in ('warm', 'cool'):
+        x = origin[0] + (left + 45 if purpose == 'warm' else right - 45)
+        pixel = image.getpixel((int(x), int(cy)))
+        if purpose == 'warm' and not (pixel[0] - pixel[2] > 30 and pixel[1] > 130):
+            return None
+        if purpose == 'cool' and not (pixel[2] - pixel[0] > 10 and pixel[1] > 130):
+            return None
+        point = [int(x), int(cy)]
+    else:
+        candidates = []
+        for x, y in component:
+            px, py = x + origin[0], y + origin[1]
+            distance = ((px - cx) ** 2 + (py - cy) ** 2) ** .5
+            if not .55 * width / 2 < distance < .85 * width / 2:
+                continue
+            color = image.getpixel((px, py))
+            wanted = (color[1] > color[0] + 60 and color[1] > color[2] + 30) if purpose == 'green' else (color[2] > color[0] + 50 and color[2] > color[1] + 30)
+            if wanted:
+                candidates.append((px, py))
+        if len(candidates) < 300:
+            return None
+        target = (sum(p[0] for p in candidates) / len(candidates), sum(p[1] for p in candidates) / len(candidates))
+        point = list(min(candidates, key=lambda p: (p[0] - target[0]) ** 2 + (p[1] - target[1]) ** 2))
+    return {'point': point, 'method': 'measured_visible_' + purpose + '_color_band',
+            'bounds': [left + origin[0], top + origin[1], right + origin[0], bottom + origin[1]]}
+
+
+def run(report, result, frame, adb):
+    profile = selected()
+    data = {'profile': profile, 'source': 'actual_smartlife_app', 'checks': [],
+            'status': 'running', 'ha_writes_during_app_commands': 0,
+            'independent_controller_used': False}
+    report['entity_functional'] = data
+    result['status'] = 'entity_functional_tests'
+    output = Path('artifacts/entity-functional.json')
+
+    def save():
+        output.write_text(json.dumps(data, indent=2))
+
+    def observe():
+        root, labels, step = frame()
+        meta = step.get('hierarchy_capture', {})
+        if (set(step.get('packages', [])) != {APP} or result.get('device_name') not in labels
+                or meta.get('focus_package') != APP or not meta.get('focus_stable')
+                or any('EditText' in n.get('class', '') for n in root.iter('node'))):
+            raise RuntimeError('UnidentifiedProfilePanel')
+        if not step.get('screen_image'):
+            raise RuntimeError('ProfilePanelImageUnavailable')
+        raw = (Path('artifacts/smartlife-guest') / step['screen_image']).read_bytes()
+        step['image_sha256'] = hashlib.sha256(raw).hexdigest()
+        return root, labels, step, raw
+
+    def named(root, names):
+        choices = []
+        parents = {child: parent for parent in root.iter() for child in parent}
+        for node in root.iter('node'):
+            if (node.get('package') != APP or node.get('enabled') != 'true'
+                    or node.get('visible-to-user') != 'true'
+                    or (node.get('text', '').strip().casefold() not in {n.casefold() for n in names}
+                        and node.get('content-desc', '').strip().casefold() not in {n.casefold() for n in names})):
+                continue
+            click = node
+            for _ in range(3):
+                if click.get('clickable') == 'true':
+                    break
+                click = parents.get(click)
+                if click is None:
+                    break
+            if click is None or click.get('clickable') != 'true':
+                continue
+            bounds = [int(n) for n in re.findall(r'\d+', node.get('bounds', ''))]
+            if len(bounds) == 4 and bounds[2] > bounds[0] and bounds[3] > bounds[1]:
+                choices.append({'point': [(bounds[0] + bounds[2]) // 2, (bounds[1] + bounds[3]) // 2],
+                                'method': 'visible_named_control', 'label': node.get('text') or node.get('content-desc'), 'bounds': bounds})
+        return choices[0] if len(choices) == 1 else None
+
+    def control(root, labels, image, purpose, names=()):
+        target = named(root, names) if names else None
+        if target:
+            return target
+        if purpose in ('brightness','speed','position','humidity'):
+            sliders = []
+            for node in root.iter('node'):
+                if (node.get('package') != APP or node.get('enabled') != 'true'
+                        or node.get('visible-to-user') != 'true'
+                        or not any(s in node.get('class','') for s in ('SeekBar','Slider'))):
+                    continue
+                try:
+                    low, high = float(node.get('range-min')), float(node.get('range-max'))
+                except (TypeError,ValueError):
+                    continue
+                bounds = [int(n) for n in re.findall(r'\d+',node.get('bounds',''))]
+                if (0<=low<high<=100 and len(bounds)==4 and bounds[2]-bounds[0]>200
+                        and 0<bounds[3]-bounds[1]<180):
+                    sliders.append({'point':[(bounds[0]+bounds[2])//2,(bounds[1]+bounds[3])//2],
+                                    'method':'unambiguous_native_range_midpoint','bounds':bounds,'range':[low,high]})
+            if len(sliders)==1:
+                return sliders[0]
+        if purpose == 'power' and (profile['kind'].startswith('light_') or profile['kind'] in ('switch','fan','humidifier')):
+            measured = locate_power(image)
+            if measured:
+                l, t, r, b = measured['bounds']
+                return {**measured, 'point': [(l+r)//2, (t+b)//2]}
+        if profile['kind'].startswith('light_') and purpose == 'brightness' and any('%' in s for s in labels):
+            return point_for_light(image, purpose)
+        if profile['kind'] == 'light_ct' and purpose in ('warm', 'cool') and 'Temperature' in labels:
+            return point_for_light(image, purpose)
+        if profile['kind'] in ('light_rgb', 'light_rgbw', 'light_rgbww') and purpose in ('green', 'blue') and 'Color' in labels:
+            return point_for_light(image, purpose)
+        return None
+
+    def command(name, purpose, predicate, names=()):
+        root, labels, before, image = observe()
+        target = control(root, labels, image, purpose, names)
+        check = {'name': name, 'before_capture': before['capture'],
+                 'before': before['matter_snapshot'], 'ha_api_write': False}
+        data['checks'].append(check)
+        if predicate(before['matter_snapshot'], before['matter_snapshot']):
+            check['status'] = 'NOT_TESTED_PRECONDITION_ALREADY_MATCHES'; save()
+            raise RuntimeError('CommandPreconditionAlreadyMatches')
+        if target is None:
+            check['status'] = 'NOT_TESTED_CONTROL_NOT_IDENTIFIED'; save()
+            raise RuntimeError('VisibleControlNotIdentified')
+        check.update(target=target, tap_at=time.time(), ha_observations=[])
+        save()
+        adb('shell', 'input', 'tap', *map(str, target['point']))
+        check['tap_returned_at'] = time.time()
+        stable = 0; deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            state = snapshot(); check['ha_observations'].append(state)
+            stable = stable + 1 if predicate(state, before['matter_snapshot']) else 0
+            if stable >= 2:
+                break
+            time.sleep(1)
+        check['status'] = 'PASS_HA_TRANSITION' if stable >= 2 else 'FAIL_TIMEOUT_30S'
+        time.sleep(2)
+        _, _, after, _ = observe()
+        check.update(after_capture=after['capture'], after=after['matter_snapshot'], after_image_sha256=after['image_sha256'])
+        save()
+        if stable < 2:
+            raise RuntimeError('AppCommandTransitionTimeout')
+        return True
+
+    token = (ROOT / 'ha-token').read_text().strip()
+
+    def ha(service, body):
+        return request('http://127.0.0.1:18123/api/services/' + service.replace('.', '/'),
+                       {'entity_id': profile['entity_id'], **body}, token=token)
+
+    def reverse(service, body):
+        check = {'name': 'ha_to_app_' + service, 'direction': 'ha_to_app',
+                 'ha_service': service, 'body': body, 'started_at': time.time(),
+                 'app_inputs': 0, 'status': 'VISUAL_REVIEW_REQUIRED', 'captures': []}
+        data['checks'].append(check); save()
+        ha(service, body)
+        def matches(state):
+            attrs=state.get('ha_attributes',{})
+            if service=='matter_lab.set_fixture':
+                return state['ha_state']==('on' if body['value'] else 'off') if type(body['value']) is bool else abs(float(state['ha_state'])-body['value'])<.001
+            expected_state={'turn_on':'on','turn_off':'off','unlock':'unlocked','lock':'locked','open_valve':'open','close_valve':'closed'}.get(service.split('.')[1])
+            if expected_state and state['ha_state']!=expected_state:return False
+            if 'hvac_mode' in body and state['ha_state']!=body['hvac_mode']:return False
+            for key,attribute in [('position','current_position'),('tilt_position','current_tilt_position'),('temperature','temperature'),('humidity','humidity'),('brightness','brightness'),('percentage','percentage'),('color_temp_kelvin','color_temp_kelvin')]:
+                if key in body and abs(attrs.get(attribute,-10000)-body[key])>2:return False
+            return True
+        deadline=time.monotonic()+30;stable=0;check['ha_observations']=[]
+        while time.monotonic()<deadline:
+            state=snapshot();check['ha_observations'].append(state)
+            stable=stable+1 if matches(state) else 0
+            if stable>=2:break
+            time.sleep(1)
+        check['ha_service_transition']='PASS' if stable>=2 else 'FAIL_TIMEOUT_30S'
+        if stable<2:
+            check['status']='FAIL_HA_SERVICE_TRANSITION';save();raise RuntimeError('ReverseHaTransitionTimeout')
+        time.sleep(3)
+        for _ in range(2):
+            _, labels, step, _ = observe()
+            check['captures'].append({'capture': step['capture'], 'labels': labels,
+                                      'snapshot': step['matter_snapshot'], 'image_sha256': step['image_sha256']})
+            save(); time.sleep(2)
+
+    save()
+    try:
+        observe()
+        kind = profile['kind']
+        if kind in ('sensor', 'binary_sensor'):
+            for value in profile['values']:
+                reverse('matter_lab.set_fixture', {'value': value})
+            data['status'] = 'SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW'
+        elif kind.startswith('light_') or kind in ('switch', 'fan', 'humidifier'):
+            on = command('app_power_on', 'power', lambda s,b: s['ha_state']=='on', ('Turn on','On','Power'))
+            if on:
+                if kind.startswith('light_') and kind != 'light_onoff':
+                    command('app_brightness_midpoint', 'brightness', lambda s,b: abs(s['ha_attributes'].get('brightness', -1000)-128)<=5)
+                if kind == 'light_ct':
+                    command('app_warm_color_temperature', 'warm', lambda s,b: s['ha_attributes'].get('color_temp_kelvin', 10000) < b['ha_attributes'].get('color_temp_kelvin', 0)-200)
+                    command('app_cool_color_temperature', 'cool', lambda s,b: s['ha_attributes'].get('color_temp_kelvin', 0) > b['ha_attributes'].get('color_temp_kelvin', 10000)+300)
+                if kind in ('light_rgb','light_rgbw','light_rgbww'):
+                    root, _, step, image = observe(); tab = named(root, ['Color'])
+                    if tab is None and locate_power(image):
+                        # Run37's real light panel exposes the Color tab label
+                        # without a clickable flag. Its visible text and bounds
+                        # identify this reviewed navigation control.
+                        tabs = [n for n in root.iter('node') if n.get('text') == 'Color'
+                                and n.get('package') == APP and n.get('enabled') == 'true'
+                                and n.get('visible-to-user') == 'true']
+                        if len(tabs) == 1:
+                            bounds = [int(n) for n in re.findall(r'\d+',tabs[0].get('bounds',''))]
+                            if len(bounds)==4 and 250<=bounds[1]<bounds[3]<=500:
+                                tab={'point':[(bounds[0]+bounds[2])//2,(bounds[1]+bounds[3])//2],
+                                     'method':'reviewed_visible_light_Color_tab','bounds':bounds}
+                    if tab:
+                        data['checks'].append({'name':'open_visible_color_tab','capture':step['capture'],'target':tab,'status':'NAVIGATION_ONLY'})
+                        adb('shell','input','tap',*map(str,tab['point'])); time.sleep(2)
+                    command('app_select_green', 'green', lambda s,b: 85<=s['ha_attributes'].get('hs_color',[-1000])[0]<=155)
+                    command('app_select_blue', 'blue', lambda s,b: 205<=s['ha_attributes'].get('hs_color',[-1000])[0]<=275)
+                if kind == 'fan':
+                    command('app_fan_speed_medium', 'speed', lambda s,b: s['ha_attributes'].get('percentage') in (66,67), ('Medium','Mid','50%'))
+                if kind == 'humidifier':
+                    command('app_humidity_increase', 'humidity', lambda s,b: s['ha_attributes'].get('humidity',0)>b['ha_attributes'].get('humidity',100), ('+','Increase'))
+                command('app_power_off', 'power', lambda s,b: s['ha_state']=='off', ('Turn off','Off','Power'))
+                domain = profile['entity_id'].split('.')[0]
+                if kind == 'light_ct':
+                    reverse('light.turn_on', {'brightness':64,'color_temp_kelvin':5000})
+                elif kind in ('light_rgb','light_rgbw','light_rgbww'):
+                    reverse('light.turn_on', {'brightness':100,'hs_color':[30,100]})
+                elif kind == 'fan':
+                    reverse('fan.turn_on', {'percentage':75})
+                elif kind == 'humidifier':
+                    reverse('humidifier.set_humidity', {'humidity':60})
+                else:
+                    reverse(domain+'.turn_on', {})
+                reverse(domain+'.turn_off', {})
+        elif kind == 'cover':
+            command('app_cover_open','open',lambda s,b:s['ha_attributes'].get('current_position')==100,('Open','Fully Open'))
+            command('app_cover_start_closing','close',lambda s,b:s['ha_state']=='closing',('Close','Fully Close'))
+            command('app_cover_stop','stop',lambda s,b:s['ha_state'] not in ('opening','closing'),('Stop','Pause'))
+            command('app_cover_close','close',lambda s,b:s['ha_attributes'].get('current_position')==0,('Close','Fully Close'))
+            command('app_cover_position_midpoint','position',lambda s,b:abs(s['ha_attributes'].get('current_position',-1000)-50)<=5)
+            reverse('cover.set_cover_position',{'position':75})
+            reverse('cover.set_cover_tilt_position',{'tilt_position':25})
+        elif kind == 'climate':
+            command('app_climate_heat','heat',lambda s,b:s['ha_state']=='heat',('Heat','Heating'))
+            command('app_climate_setpoint_up','temperature',lambda s,b:s['ha_attributes'].get('temperature',0)>b['ha_attributes'].get('temperature',100),('+','Increase'))
+            command('app_climate_setpoint_down','temperature_down',lambda s,b:s['ha_attributes'].get('temperature',100)<b['ha_attributes'].get('temperature',0),('−','-','Decrease'))
+            reverse('climate.set_temperature',{'temperature':24})
+            reverse('climate.set_hvac_mode',{'hvac_mode':'cool'})
+        elif kind == 'lock':
+            command('app_unlock_or_unlatch','unlock',lambda s,b:s['ha_state'] in ('unlocked','open'),('Unlock','Unlock door'))
+            command('app_lock','lock',lambda s,b:s['ha_state']=='locked',('Lock','Lock door'))
+            reverse('lock.unlock',{});reverse('lock.lock',{})
+        elif kind == 'valve':
+            command('app_valve_open','open',lambda s,b:s['ha_state']=='open',('Open','Turn on'))
+            command('app_valve_close','close',lambda s,b:s['ha_state']=='closed',('Close','Turn off'))
+            reverse('valve.open_valve',{});reverse('valve.close_valve',{})
+        if data['status'] == 'running':
+            missing = any(c['status'].startswith('NOT_TESTED') for c in data['checks'])
+            data['status'] = 'PARTIAL_CONTROLS_REQUIRE_REVIEW' if missing else 'FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW'
+    except Exception as error:
+        data.update(status='FAIL_OR_REVIEW_REQUIRED', error_type=type(error).__name__,
+                    error=str(error) if re.fullmatch('[A-Za-z][A-Za-z0-9]{0,80}',str(error)) else 'SeePrivateRuntime')
+    finally:
+        report['ha_control'] = ('FAIL' if any(c.get('status','').startswith('FAIL') for c in data['checks']) else 'REQUIRES_REVIEW')
+        report['reverse_sync'] = 'REQUIRES_VISUAL_REVIEW' if any(c.get('direction')=='ha_to_app' for c in data['checks']) else 'not_run'
+        result['status'] = data['status']; save()

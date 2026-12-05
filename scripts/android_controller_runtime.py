@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from android_node_runtime import prepare, GUEST_ROOT
 
-CACHE=Path('runtime/android-controller/android-runtime.json')
+CACHE=Path(os.environ.get('SMARTLIFE_ANDROID_RUNTIME_CACHE', 'runtime/android-controller/android-runtime.json'))
 
 def get_runtime():
     owner=os.environ.get('GITHUB_RUN_ID','local')
