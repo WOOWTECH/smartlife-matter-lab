@@ -4,6 +4,7 @@ import json
 import cv2
 import numpy as np
 import time
+import re
 from camera_input import expected_payload, public_control
 
 
@@ -16,6 +17,25 @@ def inspect(adb):
               'preview_image_saved_or_uploaded_by_decoder': False,
               'public_preview_screenshots_saved_by_ui_driver': public_control(),
               'decoded_payload_saved_or_uploaded': False}
+    if public_control():
+        # Keep only numeric stream fields, never the full service dump or camera data.
+        camera_dump = adb('shell', 'dumpsys', 'media.camera', check=False)
+        stream_fields = []
+        camera_id = stream_id = None
+        for line in camera_dump.splitlines():
+            camera_match = re.search(r'Camera device\s+(\d+)\b', line, flags=re.IGNORECASE)
+            stream_match = re.search(r'\bStream\s+(\d+)\s*:', line, flags=re.IGNORECASE)
+            if camera_match:
+                camera_id, stream_id = int(camera_match.group(1)), None
+            if stream_match:
+                stream_id = int(stream_match.group(1))
+            fields = re.findall(r'\b(width|height|format)\s*[:=]\s*(0x[0-9a-f]+|\d+)',
+                                line, flags=re.IGNORECASE)
+            if fields:
+                stream_fields.append(dict(camera_id=camera_id, stream_id=stream_id,
+                                          **{key.lower(): value for key, value in fields}))
+        report['camera_service_numeric_stream_fields'] = stream_fields
+        report['smartlife_package_listed_in_camera_service_dump'] = 'com.tuya.smartlife' in camera_dump
     if frame is None:
         report['status'] = 'screen_capture_decode_failed'
     else:

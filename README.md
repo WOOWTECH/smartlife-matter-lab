@@ -22,6 +22,10 @@
 |---|---|
 | <img src="evidence/2026-12-05-smartlife-app/camera-source-16.png" width="320" alt="來源圖片中完整置中的公開 QR"> | <img src="evidence/2026-12-05-smartlife-app/camera-frame-clipped-16.png" width="320" alt="相機原始影格中 QR 移至頂端並遭裁切"> |
 
+第十七輪證實單改直向畫布仍會裁切；Smart Life 右側已能看到 QR 片段，但無法解碼。[第十七輪證據](evidence/2026-12-05-smartlife-app/camera-control-17.json)。[AOSP 相機轉換原始碼](https://android.googlesource.com/platform/external/qemu/+/9f3d6a29379342823a903f19c29f996988c1cac8/android/android-emu/android/camera/camera-format-converters.c)中的先縮放、後從左上原點裁切旋轉，與第十六輪像素配準吻合。下一輪恢復 640×480，將同一 QR 中心左移至 (110,240)，並量測 Smart Life 的串流尺寸；這只是模擬器輸入配置修正，不修改 App 或配對內容。
+
+<img src="evidence/2026-12-05-smartlife-app/camera-app-clipped-17.png" width="200" alt="Smart Life 預覽右側看得到遭裁切的公開 QR 片段">
+
 ## 較早的 App 配對紀錄
 
 [第八輪實測](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47470434605)已啟動 HA Core 2026.9.1 + RiDDiX 2.1.0，匯出一個測試燈，授予 App 必要藍牙／位置權限，並輸入節點實際產生的配對碼。Smart Life 開始搜尋，最後顯示 **Error 3007 / Device Pairing Timeout**；Matter fabric 仍為 0、HA 燈仍為 off。這輪未遇到帳號登入或裝置憑證警告。

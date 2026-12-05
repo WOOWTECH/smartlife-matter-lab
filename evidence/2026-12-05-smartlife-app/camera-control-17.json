@@ -1,0 +1,134 @@
+{
+  "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47483741740",
+  "tested_commit": "d10b3ea2a7fc1e4e04639e7dacc053de8d6f0b68",
+  "artifact_id": 15917538015,
+  "artifact_sha256": "e67ebed4eb140fed7f712dca46a29b2ae1b579c2c9ce56e4c75f20fe9c3afb35",
+  "experiment": "Portrait source canvas, unchanged public QR; no HA/Matter runtime",
+  "pairing": "NOT_RUN",
+  "camera-independent": {
+    "public_camera_control": true,
+    "source": "Independent Android Camera NV21 preview callback",
+    "camera_api": {
+      "completed": true,
+      "status": "success",
+      "camera_control": true,
+      "camera_id": 0,
+      "preview_width": 640,
+      "preview_height": 480,
+      "preview_format": "NV21",
+      "frame_count": 10,
+      "y_min": 16,
+      "y_max": 233,
+      "elapsed_ms": 3056,
+      "frame_saved": true,
+      "error": null
+    },
+    "qr_detected": false,
+    "matches_public_payload": false,
+    "frame_uploaded": true,
+    "frame_resolution": [
+      640,
+      480
+    ]
+  },
+  "qr-preview-check": {
+    "source": "Actual Smart Life scanner screen from adb screencap",
+    "public_camera_control": true,
+    "preview_image_saved_or_uploaded_by_decoder": false,
+    "public_preview_screenshots_saved_by_ui_driver": true,
+    "decoded_payload_saved_or_uploaded": false,
+    "status": "inspected",
+    "resolution": [
+      1080,
+      2400
+    ],
+    "qr_detected": false,
+    "qr_decoded": false,
+    "matches_expected_payload": false,
+    "matches_original_node_payload": null,
+    "qr_bounds": null,
+    "note": "An independent decoder seeing the preview does not prove Smart Life decoded it or paired a device.",
+    "attempts": [
+      {
+        "source": "Actual Smart Life scanner screen from adb screencap",
+        "public_camera_control": true,
+        "preview_image_saved_or_uploaded_by_decoder": false,
+        "public_preview_screenshots_saved_by_ui_driver": true,
+        "decoded_payload_saved_or_uploaded": false,
+        "status": "inspected",
+        "resolution": [
+          1080,
+          2400
+        ],
+        "qr_detected": false,
+        "qr_decoded": false,
+        "matches_expected_payload": false,
+        "matches_original_node_payload": null,
+        "qr_bounds": null,
+        "note": "An independent decoder seeing the preview does not prove Smart Life decoded it or paired a device."
+      },
+      {
+        "source": "Actual Smart Life scanner screen from adb screencap",
+        "public_camera_control": true,
+        "preview_image_saved_or_uploaded_by_decoder": false,
+        "public_preview_screenshots_saved_by_ui_driver": true,
+        "decoded_payload_saved_or_uploaded": false,
+        "status": "inspected",
+        "resolution": [
+          1080,
+          2400
+        ],
+        "qr_detected": false,
+        "qr_decoded": false,
+        "matches_expected_payload": false,
+        "matches_original_node_payload": null,
+        "qr_bounds": null,
+        "note": "An independent decoder seeing the preview does not prove Smart Life decoded it or paired a device."
+      },
+      {
+        "source": "Actual Smart Life scanner screen from adb screencap",
+        "public_camera_control": true,
+        "preview_image_saved_or_uploaded_by_decoder": false,
+        "public_preview_screenshots_saved_by_ui_driver": true,
+        "decoded_payload_saved_or_uploaded": false,
+        "status": "inspected",
+        "resolution": [
+          1080,
+          2400
+        ],
+        "qr_detected": false,
+        "qr_decoded": false,
+        "matches_expected_payload": false,
+        "matches_original_node_payload": null,
+        "qr_bounds": null,
+        "note": "An independent decoder seeing the preview does not prove Smart Life decoded it or paired a device."
+      }
+    ]
+  },
+  "camera-acceptance": {
+    "camera_control": "FAIL",
+    "smartlife_pairing": "NOT_RUN",
+    "full_path": "NOT_ACCEPTED",
+    "scope": "Public non-Matter QR visible in actual Smart Life camera preview"
+  },
+  "qr-camera": {
+    "source": "Public non-Matter camera control",
+    "public_camera_control": true,
+    "camera": "Android Emulator imagefile back camera",
+    "resolution": [
+      480,
+      640
+    ],
+    "source_orientation": "portrait",
+    "qr_square_pixels": 165,
+    "source_image_decodes_to_expected_payload": true,
+    "qr_image_uploaded": true,
+    "scan_result": "Must be observed in the real Smart Life UI"
+  },
+  "visual_finding": "Portrait source still clips QR at top of independent frame; actual Smart Life preview now shows a narrow QR fragment at right edge. Both decoders fail.",
+  "source_analysis": {
+    "commit": "9f3d6a29379342823a903f19c29f996988c1cac8",
+    "url": "https://android.googlesource.com/platform/external/qemu/+/9f3d6a29379342823a903f19c29f996988c1cac8/android/android-emu/android/camera/camera-format-converters.c",
+    "finding": "AspectFitZoom precedes origin-anchored rotation crop; matches run16 pixel registration. Source revision is not asserted identical to the installed binary."
+  }
+}
