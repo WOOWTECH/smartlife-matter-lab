@@ -15,9 +15,9 @@ from camera_input import public_control
 OUT = Path('artifacts/smartlife-guest')
 
 
-def adb(*args, check=True, binary=False, include_stderr=False):
+def adb(*args, check=True, binary=False, include_stderr=False, timeout=90):
     result = subprocess.run(['adb', *args], capture_output=True,
-                            text=not binary, timeout=90)
+                            text=not binary, timeout=timeout)
     if check and result.returncode:
         raise RuntimeError('adb command failed: ' + args[0])
     if include_stderr:
@@ -138,6 +138,7 @@ def run():
         raise ValueError('Unexpected generated Matter setup-code format')
     code_submitted = False
     permission_rows_selected = set()
+    wifi_settings_requested = False
     unchanged = 0
     previous = None
     previous_action = None
@@ -154,6 +155,17 @@ def run():
             if 'com.tuya.smartlife' in packages:
                 report['app_ui_observed'] = True
             folded = {s.casefold() for s in labels}
+            if wifi_settings_requested and 'com.android.settings' in packages:
+                from wifi_preflight import observe as observe_wifi, ready as wifi_ready
+                wifi = observe_wifi(adb, 'visible_wifi_settings')
+                if wifi_ready(wifi) and any('wi-fi' in label.casefold() or label.casefold() == 'internet' for label in labels):
+                    step['action'] = 'return_from_wifi_settings_after_observed_connection'
+                    wifi_settings_requested = False
+                    adb('shell', 'input', 'keyevent', '4')
+                    time.sleep(3)
+                    continue
+                report['status'] = 'wifi_settings_connection_requires_review'
+                break
             if qr_mode and scan_requested and "scan the device's qr code" in folded:
                 report['nondevice_qr_prompt_observed'] = True
                 report['status'] = ('public_fixture_device_qr_prompt_observed' if camera_control
@@ -242,11 +254,19 @@ def run():
                 if target and target[0].get('text', '').casefold() == 'add anyway':
                     report['development_attestation_warning_accepted'] = True
             if not target and pairing_active and any('Grant the following permissions' in label for label in labels):
-                for label in ['Turn on Bluetooth', 'Location']:
+                for label in ['Turn on Bluetooth', 'Location', 'Turn on Wi-Fi']:
                     if label not in permission_rows_selected:
                         target = choose(root, [label])
                         if target:
                             permission_rows_selected.add(label)
+                            if label == 'Turn on Wi-Fi':
+                                from wifi_preflight import enable as enable_lab_wifi
+                                report['wifi_gate_observed'] = True
+                                report['wifi_gate_probe'] = enable_lab_wifi(adb, 'app_wifi_gate')
+                                # Re-read after setup before tapping a potentially stale row.
+                                current, _ = fresh_hierarchy()
+                                target = choose(current, ['Turn on Wi-Fi'])
+                                wifi_settings_requested = bool(target)
                             break
             if not target and guest_requested:
                 target = choose(root, ['Continue as Guest'])

@@ -16,4 +16,6 @@
  </application>
  <instrumentation android:name=".UiDump" android:targetPackage="io.woowtech.matterlab.probe"
                   android:functionalTest="true" android:handleProfiling="false" />
+ <instrumentation android:name=".NetworkState" android:targetPackage="io.woowtech.matterlab.probe"
+                  android:functionalTest="true" android:handleProfiling="false" />
 </manifest>

@@ -4,7 +4,15 @@
 
 **Smart Life 的實際配對驗收 SL-01 已通過；完整 App → Matter → HA 開關與反向同步仍未通過。**
 
-## 最新實測結果：第二十五輪
+## 最新實測結果：第二十六輪
+
+[第二十六輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47497702274)停在 App 的「Turn on Wi-Fi / Wi-Fi is required to search for devices」前置提示。App 階段 fabric 0、指定 Matter UDP 0，尚未進入配對或 Done 後的面板，因此這輪沒有驗證面板等待修正。[完整證據與雜湊](evidence/2026-12-05-smartlife-app/pairing-attempt-26.json)。
+
+之後獨立 Android Matter.js 控制器透過 mDNS 完成配對，五項 HA 雙向開關檢查全部 PASS；其結果仍排除於 App 驗收。App 的 SL-01 FAIL、完整路徑 NOT_ACCEPTED；不改寫第二十五輪已觀察到的 App 配對成功。轉播程序、測試容器及臨時網路均完成清理。
+
+第二十五輪成功與第二十六輪提示都列出 eth0、wlan0，介面存在不足以說明 Wi-Fi 開啟狀態或預設連線。下一輪使用自有探針讀取公開 Android API，分別記錄 Wi-Fi 是否開啟、是否有 Wi-Fi 網路及預設 Wi-Fi／Ethernet 連線；啟動 App 前明確開啟實驗模擬器 Wi-Fi。若提示重現，記錄狀態並操作可見提示，再接續原本的 App 控制面板測試。
+
+## 已確認的 App 配對：第二十五輪
 
 [第二十五輪 CI](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47496589420)已辨識單一成功卡片，保存真正 App 的「Cyprus / Added successfully」畫面並點下 Done。節點 fabric 1、`commissioned=true`，App 階段有 91 個指定 Matter UDP 封包；獨立控制器跳過。**SL-01 PASS，完整路徑 NOT_ACCEPTED。** [完整證據與雜湊](evidence/2026-12-05-smartlife-app/pairing-attempt-25.json)。
 

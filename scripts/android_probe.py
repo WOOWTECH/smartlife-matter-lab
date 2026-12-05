@@ -1,8 +1,8 @@
 from pathlib import Path
 import os,subprocess,json,time,re,sys
 OUT=Path('artifacts');OUT.mkdir(exist_ok=True);report={'status':'running','smart_life_app':'not_installed','smart_life_login':'not_run','smart_life_matter_pairing':'not_run','ha_control':'not_run','reverse_sync':'not_run'}
-def adb(*args,check=True,binary=False):
- r=subprocess.run(['adb',*args],capture_output=True,text=not binary,timeout=180)
+def adb(*args,check=True,binary=False,timeout=180):
+ r=subprocess.run(['adb',*args],capture_output=True,text=not binary,timeout=timeout)
  if check and r.returncode:raise RuntimeError('adb '+args[0]+': '+str(r.stdout)[-1200:]+str(r.stderr)[-1200:])
  return r.stdout
 def matter_discovery(stage, service_type='_matterc._udp.'):
@@ -24,7 +24,10 @@ try:
  adb('wait-for-device');report['android']={k:adb('shell','getprop',k).strip() for k in ['ro.build.version.release','ro.build.version.sdk','ro.product.cpu.abilist','ro.dalvik.vm.native.bridge']}
  report['network_inventory']=adb('shell','ip','-6','addr',check=False)
  report['google_play_installed']='com.android.vending' in adb('shell','pm','list','packages','com.android.vending')
- adb('install','-r','runtime/probe/probe.apk');adb('shell','am','start','-n','io.woowtech.matterlab.probe/.MainActivity')
+ adb('install','-r','runtime/probe/probe.apk')
+ from wifi_preflight import enable as enable_lab_wifi
+ report['wifi_preflight']=enable_lab_wifi(adb, 'before_network_baseline')
+ adb('shell','am','start','-n','io.woowtech.matterlab.probe/.MainActivity')
  started=time.monotonic();latest={}
  while time.monotonic()-started<90:
   try:latest=json.loads(adb('shell','run-as','io.woowtech.matterlab.probe','cat','files/probe.json',check=False))
