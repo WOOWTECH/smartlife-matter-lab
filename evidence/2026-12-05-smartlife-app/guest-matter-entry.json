@@ -1,0 +1,85 @@
+{
+  "app": "com.tuya.smartlife",
+  "mode": "guest_only",
+  "personal_account_login": "not_run",
+  "guest_home_observed": true,
+  "matter_pairing": "not_run",
+  "ha_control": "not_run",
+  "reverse_sync": "not_run",
+  "status": "matter_setup_code_required",
+  "app_ui_observed": true,
+  "guest_requested": true,
+  "hms_core_warning_observed": true,
+  "home_plus_menu_requested": true,
+  "scan_requested": true,
+  "matter_code_entry_observed": true,
+  "acceptance": "NOT_ACCEPTED: no Smart Life Matter pairing or HA control evidence",
+  "actions": [
+    {
+      "capture": "00",
+      "action": "tap_visible_label",
+      "target": "Got it"
+    },
+    {
+      "capture": "01",
+      "action": "tap_visible_label",
+      "target": "Agree"
+    },
+    {
+      "capture": "02",
+      "action": "tap_visible_label",
+      "target": "Try as Guest"
+    },
+    {
+      "capture": "03",
+      "action": "tap_visible_label",
+      "target": "Continue"
+    },
+    {
+      "capture": "04",
+      "action": "tap_visible_label",
+      "target": "OK"
+    },
+    {
+      "capture": "05",
+      "action": "tap_visible_label",
+      "target": "Allow"
+    },
+    {
+      "capture": "06",
+      "action": "tap_visible_label",
+      "target": "Got It"
+    },
+    {
+      "capture": "07",
+      "action": "tap_visible_label",
+      "target": "More manipulate menu"
+    },
+    {
+      "capture": "08",
+      "action": "tap_visible_label",
+      "target": "Scan"
+    },
+    {
+      "capture": "09",
+      "action": "tap_visible_label",
+      "target": "While using the app"
+    },
+    {
+      "capture": "10",
+      "action": "tap_visible_label",
+      "target": "Enter Setup Code"
+    }
+  ],
+  "provenance": {
+    "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47468104518",
+    "tested_commit": "d498d07e5548c07ff3426183072b9fbd8a8739e8",
+    "artifact_id": 15910906245,
+    "artifact_sha256": "2b4fff75edaf18a005c1a45d25e1011817ddc3daad21091f7c5d3320749df43e",
+    "artifact_expires_at": "2026-12-12T02:36:06Z",
+    "screenshots": {
+      "guest-home.png": "3916f331495c1b7638591d3a37e60fdd6fcb8cc0756dbd07b2e9c0a53b5e07b7",
+      "matter-entry.png": "b4bfa23abb109305ab0aa9bc7418b1fa7d3c48e87392d35f1419ae8b005d2cfa"
+    }
+  }
+}

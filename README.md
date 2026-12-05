@@ -2,7 +2,17 @@
 
 用 GitHub Actions 建立可重跑的 Android 測試環境，目標是實際驗證 **Smart Life → Matter → HA**，以及 HA 狀態回傳 App。
 
-**目前是環境驗證階段。Workflow 綠燈只代表 Android 測試環境完成檢查，不代表 Smart Life 已配對成功。** 每份 JSON 都分開記錄安裝、登入、配對、控制及反向同步。
+**已實測真正 Smart Life 的安裝、訪客首頁及 Matter 配對碼輸入頁。完整配對與 HA 控制仍須另外驗證。** Workflow 綠燈代表證據收集程式完成；每份 JSON 分開記錄 App 操作、配對、控制與反向同步。
+
+## 真正 Smart Life App 的進展
+
+[第六輪實測](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47468104518)使用通過完整 APK 簽章驗證的國際版 `com.tuya.smartlife` 7.2.3，在 Android 15 模擬器完成：安裝 → 開啟 App → Try as Guest → 訪客首頁 → 右上角「＋」→ Scan → Enter Setup Code → **Enter Setup Code of Matter Device**。到這一步未輸入個人帳號，也沒有遇到要求登入的阻擋。
+
+| 訪客首頁 | Matter 配對碼輸入頁 |
+|---|---|
+| <img src="evidence/2026-12-05-smartlife-app/guest-home.png" width="250" alt="真正 Smart Life 訪客首頁"> | <img src="evidence/2026-12-05-smartlife-app/matter-entry.png" width="250" alt="真正 Smart Life Matter 配對碼輸入頁，尚未輸入配對碼"> |
+
+[逐步操作與雜湊證據](evidence/2026-12-05-smartlife-app/guest-matter-entry.json)。這證明訪客模式可到達 Matter 輸入頁，**不等於訪客能完成配對**。App 曾提示缺少 HMS Core，關閉提示後仍能進首頁；其對後續配對的影響尚未判定。APK 來自 Aptoide 鏡像，憑證與獨立公開記錄一致，版本較舊；不代表目前 Google Play 最新版本或實體手機的行為。
 
 ## 已執行的實測：2026-12-05
 
@@ -41,6 +51,8 @@ IPv6 echo 只證明這個 emulator 主機別名可往返，不代表 Matter 節�
 提供 APK 後會進一步執行 `scripts/smartlife_guest.py`，依畫面上可見的按鈕操作訪客模式與新增裝置，保存逐步 UI XML 和截圖。遇到帳號表單或未識別的畫面時停止並記錄；這個公開 workflow 不接收個人帳號或密碼。[Tuya 官方文件列有訪客模式](https://developer.tuya.com/en/docs/iot/user-manual-for-tuya-smart-v3177?id=K9obrofrfk4sk)，但是否能操作 Matter 必須由實測判定。
 
 勾選 `matter_pairing` 時會嘗試在同一 runner 啟動隔離的 HA Core 2026.9.1（官方 DemoLight）與 RiDDiX 2.1.0 Standalone 節點，將它即時產生的真實配對碼輸入 App。只保存 fabric 數量與該測試燈的 HA 狀態；Token、配對碼、fabric 私鑰及原始服務日誌保留在不會上傳的 `runtime/`。含配對碼的文字會遮蔽，輸入欄位非空時不截圖。這個選項正在實測，不能把提交配對碼視為配對成功。
+
+配對實驗會在這台拋棄式模擬器預先授予 App 的藍牙掃描／連線／廣播與前景位置權限，並記錄 Android 回報的權限狀態。若 runner 有 tcpdump，僅記錄 Matter UDP 15540 / 5540 的封包標頭及長度，不保存封包內容。這些都是測試環境設定，沒有操作個人手機或正式 HA。
 
 ## 會真正量測什麼
 

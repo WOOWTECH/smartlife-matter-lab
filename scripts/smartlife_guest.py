@@ -78,6 +78,7 @@ def run():
     if setup_code and not re.fullmatch(r'\d{11}|\d{21}', setup_code):
         raise ValueError('Unexpected generated Matter setup-code format')
     code_submitted = False
+    permission_rows_selected = set()
     unchanged = 0
     previous = None
     try:
@@ -137,6 +138,13 @@ def run():
                 target = choose(root, ['Next', 'Done', 'Add Anyway', 'Add anyway'])
                 if target and target[0].get('text', '').casefold() == 'add anyway':
                     report['development_attestation_warning_accepted'] = True
+            if not target and code_submitted and any('Grant the following permissions' in label for label in labels):
+                for label in ['Turn on Bluetooth', 'Location']:
+                    if label not in permission_rows_selected:
+                        target = choose(root, [label])
+                        if target:
+                            permission_rows_selected.add(label)
+                            break
             if not target and guest_requested:
                 target = choose(root, ['Continue as Guest'])
             if not target and not guest_requested:

@@ -7,6 +7,10 @@ pids=()
 if [[ "${SMARTLIFE_MATTER_PAIRING:-false}" == "true" ]]; then
   python3 scripts/matter_stack.py observe >runtime/matter-observer.log 2>&1 &
   pids+=("$!")
+  if command -v tcpdump >/dev/null; then
+    sudo -n tcpdump -Z "$(id -un)" -l -n -q -i any 'udp port 15540 or udp port 5540' >artifacts/matter-udp.txt 2>runtime/matter-tcpdump.log &
+    pids+=("$!")
+  fi
 fi
 python3 scripts/host_probe.py >artifacts/host-probe.log 2>&1 &
 probe_pid=$!

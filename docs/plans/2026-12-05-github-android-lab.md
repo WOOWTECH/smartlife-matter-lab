@@ -2,7 +2,7 @@
 
 **Goal:** Run the real Smart Life Android app on a manually triggered GitHub runner and collect reproducible evidence of app launch and Matter-network prerequisites.
 
-**Architecture:** Private repository; disposable Ubuntu runner with KVM and Android emulator. Resolve the official Tuya distribution destination; optionally accept an operator-pinned HTTPS APK, verify file and certificate digests, and collect screenshots and explicit readiness statuses. A separate Android network probe exercises host TCP and mDNS discovery; bootstrap success is never reported as Smart Life Matter acceptance.
+**Architecture:** Public repository, as authorized by the owner after history review; disposable Ubuntu runner with KVM and Android emulator. Resolve the official Tuya distribution destination; optionally accept an operator-pinned HTTPS APK, verify file and certificate digests, and collect screenshots and explicit readiness statuses. A separate Android network probe exercises host TCP and mDNS discovery; bootstrap success is never reported as Smart Life Matter acceptance.
 
 **Tech Stack:** GitHub Actions, Android SDK/API 35, Python standard library, Java Android NsdManager, pinned upstream actions.
 

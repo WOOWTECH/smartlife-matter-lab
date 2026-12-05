@@ -32,12 +32,19 @@ try:
    adb('shell','cmd','location','set-location-enabled','true',check=False)
    report['bluetooth_setting']=adb('shell','settings','get','global','bluetooth_on',check=False).strip()
   adb('install','-r',str(apk));report['smart_life_app']='installed'
+  if os.environ.get('SMARTLIFE_MATTER_PAIRING','').lower()=='true':
+   required=['android.permission.ACCESS_COARSE_LOCATION','android.permission.ACCESS_FINE_LOCATION','android.permission.BLUETOOTH_SCAN','android.permission.BLUETOOTH_CONNECT','android.permission.BLUETOOTH_ADVERTISE']
+   for permission in required:adb('shell','pm','grant','com.tuya.smartlife',permission)
+   package_state=adb('shell','dumpsys','package','com.tuya.smartlife')
+   report['pregranted_lab_permissions']={permission:bool(re.search(re.escape(permission)+r': granted=true',package_state)) for permission in required}
+   report['location_setting']=adb('shell','cmd','location','is-location-enabled',check=False).strip()
   adb('shell','monkey','-p','com.tuya.smartlife','-c','android.intent.category.LAUNCHER','1');time.sleep(15)
   adb('shell','uiautomator','dump','/sdcard/lab-window.xml');adb('pull','/sdcard/lab-window.xml',str(OUT/'smartlife-ui.xml'))
   (OUT/'smartlife.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
   from smartlife_guest import run as run_guest
   guest=run_guest()
   report['smart_life_guest']={k:v for k,v in guest.items() if k!='steps'}
+  report['smart_life_matter_pairing']=guest.get('matter_pairing','not_run')
   if guest.get('app_ui_observed'):report['smart_life_app']='launched_ui_visible'
   else:raise RuntimeError('Smart Life UI was not observed after handling visible system prompts')
  else:
