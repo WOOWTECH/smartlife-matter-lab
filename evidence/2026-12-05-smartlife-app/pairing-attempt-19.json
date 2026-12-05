@@ -1,0 +1,290 @@
+{
+  "run_url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47485364131",
+  "tested_commit": "4c0ced352e118b4fb706121c458740c24a943ed0",
+  "artifact_id": 15918183510,
+  "artifact_sha256": "45705373025477447872507b31be987ca4b2650da57376b5a195ba8282516020",
+  "experiment": "Actual original Matter QR with verified camera placement; real node DNS-SD proxy and reachable IPv4/ULA",
+  "result": "Actual Smart Life scanned the original QR and entered Searching for devices, then Error3007. Fabric0; HA off; no UDP15540/5540 observed at host.",
+  "limitations": [
+    "Generic Android NSD and UDP echo do not establish Smart Life native-stack discovery or Matter PASE reachability.",
+    "All-process diagnostic counters cannot be attributed to Smart Life alone.",
+    "Guest mode, native ARM translation, virtual network and App behavior remain unisolated variables.",
+    "This does not establish that a physical phone cannot pair, or that a login or certificate restriction caused the failure."
+  ],
+  "qr-camera": {
+    "source": "Actual RiDDiX commissioning.qrPairingCode, unchanged",
+    "public_camera_control": false,
+    "camera": "Android Emulator imagefile back camera",
+    "resolution": [
+      640,
+      480
+    ],
+    "source_orientation": "landscape",
+    "qr_center": [
+      110,
+      240
+    ],
+    "qr_square_pixels": 165,
+    "placement_note": "Emulator rotation-crop compensation; public camera control must verify actual App visibility",
+    "source_image_decodes_to_expected_payload": true,
+    "qr_image_uploaded": false,
+    "scan_result": "Must be observed in the real Smart Life UI"
+  },
+  "matter-startup-check": {
+    "bridge_status": "running",
+    "status_reason": "",
+    "configured_port": 15540,
+    "device_count": 1,
+    "udp_listeners": [
+      "UNCONN 0      0                               0.0.0.0:15540 0.0.0.0:*",
+      "UNCONN 0      0                                  [::]:15540    [::]:*"
+    ]
+  },
+  "matter-final": {
+    "at": 1796449977.2815547,
+    "fabric_count": 0,
+    "bridge_status": "running",
+    "commissioned": false,
+    "ha_state": "off",
+    "brightness": null
+  },
+  "matter-cleanup": {
+    "run": "47485364131",
+    "containers": [
+      "woow-smartlife-ha-47485364131",
+      "woow-smartlife-hub-47485364131"
+    ],
+    "lab_ipv6": {
+      "address": "fd00:574f:4f57::1/128",
+      "interface": "eth0",
+      "removed": true
+    },
+    "removed_link_local": [
+      {
+        "address": "fe80::72a8:a5ff:feb1:8a60/64",
+        "interface": "eth0",
+        "restored": true
+      }
+    ],
+    "status": "stopped"
+  },
+  "matter-capture-status": {
+    "capture_started": true,
+    "packets_captured": 557,
+    "packets_dropped_by_kernel": 0
+  },
+  "matter-discovery-dns-proxy": {
+    "completed": true,
+    "service_type": "_matterc._udp.",
+    "services": [
+      {
+        "name": "7A58F80185B564D4",
+        "port": 15540,
+        "public_discovery_txt": {
+          "CM": "1",
+          "D": "1862",
+          "VP": "65521+32768",
+          "DT": "269"
+        },
+        "addresses": [
+          {
+            "address": "10.1.0.129",
+            "link_local": false,
+            "ipv6": false,
+            "host_udp_echo": true
+          },
+          {
+            "address": "fd00:574f:4f57::1",
+            "link_local": false,
+            "ipv6": true,
+            "host_udp_echo": true
+          }
+        ]
+      }
+    ],
+    "discovery_started": true,
+    "service_found": true,
+    "stage": "dns-proxy"
+  },
+  "smartlife-discovery-requests": {
+    "raw_dump_uploaded": false,
+    "captured_during": "Smart Life Searching for devices",
+    "matter_service_type_mentions": 36,
+    "app_package_mentions": 0,
+    "note": "NSD counters do not identify raw UDP discovery implemented outside NsdManager."
+  },
+  "smartlife-diagnostic-counts": {
+    "raw_log_uploaded": false,
+    "scope": "Disposable emulator, all processes; counters cannot be attributed to Smart Life alone.",
+    "note": "Counters alone do not establish the cause of pairing failure.",
+    "signals": {
+      "network_unreachable": 3,
+      "no_route_to_host": 0,
+      "pase_mentions": 0,
+      "mdns_mentions": 8,
+      "attestation_mentions": 21,
+      "ble_connection_failure": 67,
+      "error_3007": 0,
+      "error_3004": 3
+    }
+  },
+  "acceptance": {
+    "SL-01": "FAIL",
+    "app_pairing": "failed_app_error_3007",
+    "app_error": "3007",
+    "fabric_count": 0,
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "full_path": "NOT_ACCEPTED",
+    "note": "Fabric creation alone does not confirm App completion or HA control."
+  },
+  "smartlife_guest": {
+    "app": "com.tuya.smartlife",
+    "mode": "guest_only",
+    "personal_account_login": "not_run",
+    "guest_home_observed": true,
+    "matter_pairing": "failed_app_error_3007",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "status": "pairing_failed",
+    "pairing_method": "real_camera_qr",
+    "app_ui_observed": true,
+    "guest_requested": true,
+    "hms_core_warning_observed": true,
+    "home_plus_menu_requested": true,
+    "scan_requested": true,
+    "matter_snapshot": {
+      "at": 1796449972.8582284,
+      "fabric_count": 0,
+      "bridge_status": "running",
+      "commissioned": false,
+      "ha_state": "off",
+      "brightness": null
+    },
+    "qr_scan_search_observed": true,
+    "discovery_diagnostics_collected": true,
+    "app_error_code": "3007",
+    "acceptance": "NOT_ACCEPTED: no Smart Life Matter pairing or HA control evidence"
+  },
+  "actual_app_search_and_error_steps": [
+    {
+      "capture": "10",
+      "labels": [
+        "Searching for devices \u2026",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "11",
+      "labels": [
+        "Searching for devices \u2026",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "12",
+      "labels": [
+        "Searching for devices \u2026",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "13",
+      "labels": [
+        "Searching for devices \u2026",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "14",
+      "labels": [
+        "Searching for devices \u2026",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "15",
+      "labels": [
+        "Searching for devices \u2026",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "16",
+      "labels": [
+        "Searching for devices \u2026",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "17",
+      "labels": [
+        "Searching for devices \u2026",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "18",
+      "labels": [
+        "Searching for devices \u2026",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "19",
+      "labels": [
+        "Searching for devices \u2026",
+        "Check if the device is powered on and nearby."
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    },
+    {
+      "capture": "20",
+      "labels": [
+        "Close",
+        "Error 3007",
+        "Device Pairing Timeout",
+        "Reset the device and pair it again.",
+        "Restart the router and pair the device again.",
+        "Contact the Customer Services team for help.",
+        "Add again",
+        "Report Issue"
+      ],
+      "packages": [
+        "com.tuya.smartlife"
+      ]
+    }
+  ],
+  "matter_udp_packets": 0,
+  "packet_scope": "Host tcpdump UDP15540/5540/5353, not all traffic internal to Android",
+  "real_qr_pixels_published": false
+}

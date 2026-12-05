@@ -2,11 +2,27 @@
 
 用 GitHub Actions 建立可重跑的 Android 測試環境，目標是實際驗證 **Smart Life → Matter → HA**，以及 HA 狀態回傳 App。
 
-**已實測真正 Smart Life 提交 HA 節點配對碼；目前 App 回報 Error 3007 配對逾時，fabric 為 0。完整配對與 HA 控制尚未通過。** 前九輪的 Workflow 綠燈只代表證據收集程式完成；新增的配對驗收步驟會在未完成 App 配對或 fabric 為 0 時讓 CI 失敗。每份 JSON 分開記錄 App 操作、配對、控制與反向同步。
+**完整 Smart Life → Matter → HA 控制路徑仍未通過。第十九輪已讓真正 Smart Life 掃描節點原始 QR 並開始搜尋，最後回報 Error 3007；Matter fabric 為 0。** 目前停止點在讀碼後的配對流程，已不是 Google Play 登入或 QR 白畫面。
 
-## 最新真實配對結果
+## 最新實測結果：第十九輪
 
-[第十一輪](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47475356339)取得進展：一般 UDP 服務可發現且 echo 通過；原始 Matter 廣播仍不可見，改由 DNS-SD proxy 發布**同一真實節點**後，Android 能發現 Matter 服務，解析出的 IPv4 與 IPv6 ULA 均 echo 通過，link-local 則逾時。Smart Life 本身仍回報 3007，沒有 Matter 配對封包、fabric=0。[原始對照結果](evidence/2026-12-05-smartlife-app/pairing-attempt-11.json)。第十二輪已排除 link-local 廣播，只剩 Android echo 確認可達的 IPv4 與 ULA，但 App 仍是 3007、fabric 0、Matter 配對 UDP 封包為 0。[第十二輪證據](evidence/2026-12-05-smartlife-app/pairing-attempt-12.json)。因此「混有不可達位址」不足以解釋這次 App 逾時。
+[CI 執行](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47485364131)使用 Smart Life 7.2.3 訪客模式、Android 15 x86_64 模擬器、HA Core 2026.9.1 與 RiDDiX 2.1.0 Standalone。修正相機裁切後，App 從掃碼頁進入「Searching for devices」，最後顯示「Error 3007 / Device Pairing Timeout」。[完整證據、提交與產物雜湊](evidence/2026-12-05-smartlife-app/pairing-attempt-19.json)。
+
+| 測項 | 實際結果 |
+|---|---|
+| 原始 Matter QR | 來源獨立解碼正確；Smart Life 讀碼後開始搜尋 |
+| 節點就緒 | running；IPv4 / IPv6 UDP 15540 均監聽 |
+| Android 通訊探針 | 發現同一真實節點；IPv4 / ULA echo 通過 |
+| Smart Life 配對 | Error 3007；fabric=0、commissioned=false |
+| 主機端指定 Matter UDP | 15540 / 5540 封包 0；總擷取 557、核心丟包 0 |
+| App 控制 HA／HA 反向同步 | 未執行，不能宣告成功 |
+| 清理 | 兩個測試容器停止；原 link-local 恢復、臨時 ULA 移除 |
+
+通訊探針不等於 Smart Life 原生配對堆疊；全程序日誌計數也不能歸因到 App。訪客模式、ARM 原生碼轉譯、模擬網路與 App 行為尚未分離，不能由這些結果推論「一定需要登入」或「實體手機不支援」。真正配對 QR 與輸入內容未公開。
+
+## 前期網路對照與相機修正
+
+[第十一輪](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47475356339)取得進展：一般 UDP 服務可發現且 echo 通過；原始 Matter 廣播仍不可見，改由 DNS-SD proxy 發布**同一真實節點**後，Android 能發現 Matter 服務，解析出的 IPv4 與 IPv6 ULA 均 echo 通過，link-local 則逾時。Smart Life 本身仍回報 3007，沒有觀測到 Matter UDP 15540 / 5540 封包、fabric=0。[原始對照結果](evidence/2026-12-05-smartlife-app/pairing-attempt-11.json)。第十二輪已排除 link-local 廣播，只剩 Android echo 確認可達的 IPv4 與 ULA，但 App 仍是 3007、fabric 0、Matter 配對 UDP 封包為 0。[第十二輪證據](evidence/2026-12-05-smartlife-app/pairing-attempt-12.json)。因此「混有不可達位址」不足以解釋這次 App 逾時。
 
 第十三輪改用原始 QR 相機輸入，Smart Life 一直停在掃碼頁，沒有開始配對；fabric 0。日誌確認相機已初始化，但這輪未量測預覽能否解碼，因此不能判定 QR 配對本身失敗。[第十三輪證據](evidence/2026-12-05-smartlife-app/pairing-attempt-13.json)。後續縮小 QR 留白，並增加來源圖片與實際相機預覽的獨立解碼檢查，只保存布林結果與座標，不保存預覽影像或配對內容。
 
