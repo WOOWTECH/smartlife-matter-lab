@@ -27,3 +27,10 @@ def _invalid():
 def primary_entity():
     item = selected()
     return item['entity_id'] if item else 'light.matter_lab'
+
+
+def topology():
+    value = os.environ.get('SMARTLIFE_ENTITY_TOPOLOGY', 'standalone')
+    if value not in ('standalone', 'bridge'):
+        raise ValueError('UnknownEntityTopology')
+    return value

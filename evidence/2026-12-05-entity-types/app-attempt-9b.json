@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "scope": "Actual Smart Life guest App onboarding attempts; pairing and functional tests not reached",
+  "status": "BLOCKED_VENDOR_NETWORK_BEFORE_PAIRING",
+  "run": {
+    "id": 47526630657,
+    "head_sha": "46fb84cf8cbcf864616106b7671bfaced61a881d",
+    "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47526630657"
+  },
+  "artifact": {
+    "id": 15936484194,
+    "archive_sha256": "373c208658cd9c1504111f95d44566b5c4b8128276b1740cf03d25dda7b14a34",
+    "archive_bytes": 22769586,
+    "archive_hash_verified_locally": true
+  },
+  "raw_ci_conclusion": "failure",
+  "all_declared_case_file_hashes_verified": true,
+  "profiles": [
+    {
+      "profile": "switch",
+      "status": "VENDOR_NETWORK_BLOCKED_BEFORE_PAIRING",
+      "app_ui_observed": true,
+      "guest_home_observed": false,
+      "pairing": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "last_capture": "06",
+      "last_labels": [
+        "Unable to use the current network \nPlease check your network setting.",
+        "Confirm",
+        "View Help"
+      ],
+      "wifi_before_app": {
+        "ready": true,
+        "active_wifi": true,
+        "active_internet": true,
+        "active_validated": false,
+        "wifi_validated": false,
+        "consecutive_ready_samples": 2
+      },
+      "final_fabric_count": 0,
+      "matter_udp_packets": 0,
+      "cleanup_verified": true,
+      "evidence": [
+        {
+          "artifact_path": "entity-types/switch/smartlife-guest/report.json",
+          "sha256": "1ab3ce9acccca4a00fc4b386da667ef6146cc8b88ed3d35b6164f83a17694e67"
+        },
+        {
+          "artifact_path": "entity-types/switch/android-report.json",
+          "sha256": "fd3e6bfdae9aad488a48c5ec02bfaca69adc201d9cff66a6b4dad138ba50956f"
+        },
+        {
+          "artifact_path": "entity-types/switch/matter-final.json",
+          "sha256": "7dfc87bb5de8b90c3ad5ac72a5e15dbe1f1ff4c0f50de130dd448af84dda1fe2"
+        },
+        {
+          "artifact_path": "entity-types/switch/matter-cleanup.json",
+          "sha256": "7374cebccf8e54f9b2b97c3b3a193c68402d9c0e7ab4764049103259b157a904"
+        },
+        {
+          "artifact_path": "entity-types/switch/guest-dns-relay.json",
+          "sha256": "3505226b0906328ef6939beed844b0ee5f2a0f773f5f39b16f1cf5a3fcb65935"
+        },
+        {
+          "artifact_path": "entity-types/switch/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        },
+        {
+          "artifact_path": "entity-types/switch/smartlife-guest/06.xml",
+          "sha256": "7af4c865c1639b7ab97b87365aafa9a4cdda3603580ddf916b13d692994ca561"
+        },
+        {
+          "artifact_path": "entity-types/switch/smartlife-guest/06.png",
+          "sha256": "d844795359c56dae3a86b931049cb534b6956b3e7825ec9801479584bf877f0f"
+        }
+      ]
+    },
+    {
+      "profile": "lock",
+      "status": "VENDOR_NETWORK_BLOCKED_BEFORE_PAIRING",
+      "app_ui_observed": true,
+      "guest_home_observed": false,
+      "pairing": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "last_capture": "05",
+      "last_labels": [
+        "Unable to use the current network \nPlease check your network setting.",
+        "Confirm",
+        "View Help"
+      ],
+      "wifi_before_app": {
+        "ready": true,
+        "active_wifi": true,
+        "active_internet": true,
+        "active_validated": false,
+        "wifi_validated": false,
+        "consecutive_ready_samples": 2
+      },
+      "final_fabric_count": 0,
+      "matter_udp_packets": 0,
+      "cleanup_verified": true,
+      "evidence": [
+        {
+          "artifact_path": "entity-types/lock/smartlife-guest/report.json",
+          "sha256": "fb8775be2661081e7dd4b1f0a3fe7eec106631a81e025356513cefb0c4a03802"
+        },
+        {
+          "artifact_path": "entity-types/lock/android-report.json",
+          "sha256": "72a4d58d4edab0db52be25195312f58b629ef12c615df28306b8d602caffbf05"
+        },
+        {
+          "artifact_path": "entity-types/lock/matter-final.json",
+          "sha256": "522842e3938945a21cca5f911a60697a8bdada3c849dab45409bc99b8464e5f3"
+        },
+        {
+          "artifact_path": "entity-types/lock/matter-cleanup.json",
+          "sha256": "7374cebccf8e54f9b2b97c3b3a193c68402d9c0e7ab4764049103259b157a904"
+        },
+        {
+          "artifact_path": "entity-types/lock/guest-dns-relay.json",
+          "sha256": "aaf1b6df1d30d0176e0fd016b0cf2c7badc1215e0126be2804fa8fbfaa434790"
+        },
+        {
+          "artifact_path": "entity-types/lock/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        },
+        {
+          "artifact_path": "entity-types/lock/smartlife-guest/05.xml",
+          "sha256": "331367bbd8e3968c50f38f9e56bd408715d0cceb6a980ddae1c99b5347a54ea6"
+        },
+        {
+          "artifact_path": "entity-types/lock/smartlife-guest/05.png",
+          "sha256": "2184d5be6fccf552ca50c75a42670d9f1e62b4c931848ddf53c349e71d01cbdc"
+        }
+      ]
+    },
+    {
+      "profile": "valve",
+      "status": "VENDOR_NETWORK_BLOCKED_BEFORE_PAIRING",
+      "app_ui_observed": true,
+      "guest_home_observed": false,
+      "pairing": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "last_capture": "05",
+      "last_labels": [
+        "Unable to use the current network \nPlease check your network setting.",
+        "Confirm",
+        "View Help"
+      ],
+      "wifi_before_app": {
+        "ready": true,
+        "active_wifi": true,
+        "active_internet": true,
+        "active_validated": false,
+        "wifi_validated": false,
+        "consecutive_ready_samples": 2
+      },
+      "final_fabric_count": 0,
+      "matter_udp_packets": 0,
+      "cleanup_verified": true,
+      "evidence": [
+        {
+          "artifact_path": "entity-types/valve/smartlife-guest/report.json",
+          "sha256": "7ce9ef19d3a5a3ea1257fc0f9e91f7d17e9f9bffe9d96521102f9047023faf8a"
+        },
+        {
+          "artifact_path": "entity-types/valve/android-report.json",
+          "sha256": "ffb0b15fb1e04944b72d14a4591afcb8e2585147d707351526499754e2847536"
+        },
+        {
+          "artifact_path": "entity-types/valve/matter-final.json",
+          "sha256": "a1306e54371ae6f6cd5107c62c01dc9a68c64c4a7d6cef24a90c1df8825d998b"
+        },
+        {
+          "artifact_path": "entity-types/valve/matter-cleanup.json",
+          "sha256": "7374cebccf8e54f9b2b97c3b3a193c68402d9c0e7ab4764049103259b157a904"
+        },
+        {
+          "artifact_path": "entity-types/valve/guest-dns-relay.json",
+          "sha256": "388c03079b5c35f69539331aae074b17746bcefcb6702c0e74a17e23468ced9e"
+        },
+        {
+          "artifact_path": "entity-types/valve/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        },
+        {
+          "artifact_path": "entity-types/valve/smartlife-guest/05.xml",
+          "sha256": "fe9b1f51eadcd28491e6b338c73fff90895ae645c2a1409c76dc034ec35ccb50"
+        },
+        {
+          "artifact_path": "entity-types/valve/smartlife-guest/05.png",
+          "sha256": "cb4367b6ea54d843a5bd5f2381d5cd23c7b45bda9d961f74e98ae67fc1d21ed6"
+        }
+      ]
+    },
+    {
+      "profile": "humidifier",
+      "status": "VENDOR_NETWORK_BLOCKED_BEFORE_PAIRING",
+      "app_ui_observed": true,
+      "guest_home_observed": false,
+      "pairing": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "last_capture": "05",
+      "last_labels": [
+        "Unable to use the current network \nPlease check your network setting.",
+        "Confirm",
+        "View Help"
+      ],
+      "wifi_before_app": {
+        "ready": true,
+        "active_wifi": true,
+        "active_internet": true,
+        "active_validated": false,
+        "wifi_validated": false,
+        "consecutive_ready_samples": 2
+      },
+      "final_fabric_count": 0,
+      "matter_udp_packets": 0,
+      "cleanup_verified": true,
+      "evidence": [
+        {
+          "artifact_path": "entity-types/humidifier/smartlife-guest/report.json",
+          "sha256": "c13822831429f4b3cf726aa6b72bd86d64a5473e6f27d5c2ab5341038088ee34"
+        },
+        {
+          "artifact_path": "entity-types/humidifier/android-report.json",
+          "sha256": "765cf0a534a47981b3c97e5443028b5b5c79262f39e4f53c48af48936f065180"
+        },
+        {
+          "artifact_path": "entity-types/humidifier/matter-final.json",
+          "sha256": "6f47ce17ccf3de5be361e771bd8266d0121ff49edee76da49913fb9053da2972"
+        },
+        {
+          "artifact_path": "entity-types/humidifier/matter-cleanup.json",
+          "sha256": "7374cebccf8e54f9b2b97c3b3a193c68402d9c0e7ab4764049103259b157a904"
+        },
+        {
+          "artifact_path": "entity-types/humidifier/guest-dns-relay.json",
+          "sha256": "64fd7f9562bf7e28a2f41b7c4017e55d30e9654b649f76b5e2197a8c8a16f9b5"
+        },
+        {
+          "artifact_path": "entity-types/humidifier/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        },
+        {
+          "artifact_path": "entity-types/humidifier/smartlife-guest/05.xml",
+          "sha256": "9c8a1cbc31ff2348c5022bab9a64847928b27721f34dcfeaa0f2fd04f25566e8"
+        },
+        {
+          "artifact_path": "entity-types/humidifier/smartlife-guest/05.png",
+          "sha256": "90536e19ce090e815e4872e34eac10e7fd1919e2bf4358c5aad2f9e9f5398321"
+        }
+      ]
+    },
+    {
+      "profile": "humidity",
+      "status": "VENDOR_NETWORK_BLOCKED_BEFORE_PAIRING",
+      "app_ui_observed": true,
+      "guest_home_observed": false,
+      "pairing": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "last_capture": "05",
+      "last_labels": [
+        "Unable to use the current network \nPlease check your network setting.",
+        "Confirm",
+        "View Help"
+      ],
+      "wifi_before_app": {
+        "ready": true,
+        "active_wifi": true,
+        "active_internet": true,
+        "active_validated": false,
+        "wifi_validated": false,
+        "consecutive_ready_samples": 2
+      },
+      "final_fabric_count": 0,
+      "matter_udp_packets": 0,
+      "cleanup_verified": true,
+      "evidence": [
+        {
+          "artifact_path": "entity-types/humidity/smartlife-guest/report.json",
+          "sha256": "68a03145b54642f08865f7d189b9cfbd9b7943e50de97aa60706267027cc3fb0"
+        },
+        {
+          "artifact_path": "entity-types/humidity/android-report.json",
+          "sha256": "7a93ccfec5e39179ade728e060a732dfa789effcecbf6518da3dfdb7fb773a9e"
+        },
+        {
+          "artifact_path": "entity-types/humidity/matter-final.json",
+          "sha256": "276c403339cd6b4fb17c7c49323540981d12623bd1c33be1fbf984420aa13dae"
+        },
+        {
+          "artifact_path": "entity-types/humidity/matter-cleanup.json",
+          "sha256": "7374cebccf8e54f9b2b97c3b3a193c68402d9c0e7ab4764049103259b157a904"
+        },
+        {
+          "artifact_path": "entity-types/humidity/guest-dns-relay.json",
+          "sha256": "aca144e086fc0f08f7aaf7b95adb792e143c78d6b0b5dd6e2c3753817a8256cb"
+        },
+        {
+          "artifact_path": "entity-types/humidity/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        },
+        {
+          "artifact_path": "entity-types/humidity/smartlife-guest/05.xml",
+          "sha256": "904dc80d6911857d526f09775a27bf285472383ebc09841d8c528e62769caf92"
+        },
+        {
+          "artifact_path": "entity-types/humidity/smartlife-guest/05.png",
+          "sha256": "b67895bfde8ae9cc7b27ae26dcac7599157ad2a2c330d4f306d5306d755f3165"
+        }
+      ]
+    },
+    {
+      "profile": "illuminance",
+      "status": "VENDOR_NETWORK_BLOCKED_BEFORE_PAIRING",
+      "app_ui_observed": true,
+      "guest_home_observed": false,
+      "pairing": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "last_capture": "05",
+      "last_labels": [
+        "Unable to use the current network \nPlease check your network setting.",
+        "Confirm",
+        "View Help"
+      ],
+      "wifi_before_app": {
+        "ready": true,
+        "active_wifi": true,
+        "active_internet": true,
+        "active_validated": false,
+        "wifi_validated": false,
+        "consecutive_ready_samples": 2
+      },
+      "final_fabric_count": 0,
+      "matter_udp_packets": 0,
+      "cleanup_verified": true,
+      "evidence": [
+        {
+          "artifact_path": "entity-types/illuminance/smartlife-guest/report.json",
+          "sha256": "d8839bb255881e89f341d6527cf29aede2185648e2b09de5531e2883b49794e1"
+        },
+        {
+          "artifact_path": "entity-types/illuminance/android-report.json",
+          "sha256": "d161c0028102cce8adae905c0b52a79368882dd4083168a24e6834ca1ac0fabd"
+        },
+        {
+          "artifact_path": "entity-types/illuminance/matter-final.json",
+          "sha256": "f6e5d87382682f4549f829e4ed2dd6d8d3a2f67d80e33f2abd7ed7a4488f8dad"
+        },
+        {
+          "artifact_path": "entity-types/illuminance/matter-cleanup.json",
+          "sha256": "7374cebccf8e54f9b2b97c3b3a193c68402d9c0e7ab4764049103259b157a904"
+        },
+        {
+          "artifact_path": "entity-types/illuminance/guest-dns-relay.json",
+          "sha256": "66c1cc77cf82919fefef6cff1a3ac8e1ec9d2a96bf432b8cc4261f2c3e1c9be1"
+        },
+        {
+          "artifact_path": "entity-types/illuminance/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        },
+        {
+          "artifact_path": "entity-types/illuminance/smartlife-guest/05.xml",
+          "sha256": "f18628312d3e9a1c10814c6280728b9df40ed8cc9b69bc6ccc13b472da77883c"
+        },
+        {
+          "artifact_path": "entity-types/illuminance/smartlife-guest/05.png",
+          "sha256": "965ef8cecceb533959ec40cea8a8b9c5d5e8532d4ce9d2f4b64c09f5f608982f"
+        }
+      ]
+    },
+    {
+      "profile": "pressure",
+      "status": "VENDOR_NETWORK_BLOCKED_BEFORE_PAIRING",
+      "app_ui_observed": true,
+      "guest_home_observed": false,
+      "pairing": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "last_capture": "05",
+      "last_labels": [
+        "Unable to use the current network \nPlease check your network setting.",
+        "Confirm",
+        "View Help"
+      ],
+      "wifi_before_app": {
+        "ready": true,
+        "active_wifi": true,
+        "active_internet": true,
+        "active_validated": false,
+        "wifi_validated": false,
+        "consecutive_ready_samples": 2
+      },
+      "final_fabric_count": 0,
+      "matter_udp_packets": 0,
+      "cleanup_verified": true,
+      "evidence": [
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/report.json",
+          "sha256": "2a49f7b0ae98089183fb18b3b138cb47f6d708cad1e9c65184dbcc005401e9a2"
+        },
+        {
+          "artifact_path": "entity-types/pressure/android-report.json",
+          "sha256": "d87d0dd5133d630b27b2c695cffeec193910b65d46df3500b7ea37cf0849f987"
+        },
+        {
+          "artifact_path": "entity-types/pressure/matter-final.json",
+          "sha256": "bcddbd88be878adb4a53d971287431c1fca1f8ae7923fb90b3e3bbeb3bc0fe84"
+        },
+        {
+          "artifact_path": "entity-types/pressure/matter-cleanup.json",
+          "sha256": "7374cebccf8e54f9b2b97c3b3a193c68402d9c0e7ab4764049103259b157a904"
+        },
+        {
+          "artifact_path": "entity-types/pressure/guest-dns-relay.json",
+          "sha256": "1b1cd590ada54a24f24d25f17cdcd9bc41f78c74cdfacc5b88f642e9c3361154"
+        },
+        {
+          "artifact_path": "entity-types/pressure/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        },
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/05.xml",
+          "sha256": "51140aa377019cec163e8dbfc22f4c08787f969cfdaa88d22987727652c6de32"
+        },
+        {
+          "artifact_path": "entity-types/pressure/smartlife-guest/05.png",
+          "sha256": "5157d653d02f3ed27814aa2139a962b79ef37ec099aa397aa07b0dbd5e859838"
+        }
+      ]
+    },
+    {
+      "profile": "co2",
+      "status": "VENDOR_NETWORK_BLOCKED_BEFORE_PAIRING",
+      "app_ui_observed": true,
+      "guest_home_observed": false,
+      "pairing": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "last_capture": "05",
+      "last_labels": [
+        "Unable to use the current network \nPlease check your network setting.",
+        "Confirm",
+        "View Help"
+      ],
+      "wifi_before_app": {
+        "ready": true,
+        "active_wifi": true,
+        "active_internet": true,
+        "active_validated": false,
+        "wifi_validated": false,
+        "consecutive_ready_samples": 2
+      },
+      "final_fabric_count": 0,
+      "matter_udp_packets": 0,
+      "cleanup_verified": true,
+      "evidence": [
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/report.json",
+          "sha256": "3280653ba86229f7af8fabafbce2eb47daee5e6581cc8fd4686af49cc5d8d315"
+        },
+        {
+          "artifact_path": "entity-types/co2/android-report.json",
+          "sha256": "6954fc631b805753e71fc30d83749bfd598b077e79e94e49d9ff27829ca01515"
+        },
+        {
+          "artifact_path": "entity-types/co2/matter-final.json",
+          "sha256": "fc764ed3fb2133d119f7bd77baa4840c06d5ac55ae356ce0a1bdffb3a907be5e"
+        },
+        {
+          "artifact_path": "entity-types/co2/matter-cleanup.json",
+          "sha256": "7374cebccf8e54f9b2b97c3b3a193c68402d9c0e7ab4764049103259b157a904"
+        },
+        {
+          "artifact_path": "entity-types/co2/guest-dns-relay.json",
+          "sha256": "8fe5cb1777153b4dddc86ce8864c403962eaa5a31aa66774009dd194ce78a30f"
+        },
+        {
+          "artifact_path": "entity-types/co2/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        },
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/05.xml",
+          "sha256": "05750d791e836e798e62b33221689f34c47815ee4aa672deb0af325de0885132"
+        },
+        {
+          "artifact_path": "entity-types/co2/smartlife-guest/05.png",
+          "sha256": "3256a2d650135835a6086404666ef372b8ffecc5a2ad62e3f79d44088fee995e"
+        }
+      ]
+    },
+    {
+      "profile": "pm25",
+      "status": "VENDOR_NETWORK_BLOCKED_BEFORE_PAIRING",
+      "app_ui_observed": true,
+      "guest_home_observed": false,
+      "pairing": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "last_capture": "05",
+      "last_labels": [
+        "Unable to use the current network \nPlease check your network setting.",
+        "Confirm",
+        "View Help"
+      ],
+      "wifi_before_app": {
+        "ready": true,
+        "active_wifi": true,
+        "active_internet": true,
+        "active_validated": false,
+        "wifi_validated": false,
+        "consecutive_ready_samples": 2
+      },
+      "final_fabric_count": 0,
+      "matter_udp_packets": 0,
+      "cleanup_verified": true,
+      "evidence": [
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/report.json",
+          "sha256": "669587fd74c0afaef5e38a3de8a4cfc6c5c6dc5d54e7677f33ccb13cb52dbe9b"
+        },
+        {
+          "artifact_path": "entity-types/pm25/android-report.json",
+          "sha256": "98375a9ba57c80dfff708cd764540e69bf76d8ac394db9a888cbf9e90f83a57f"
+        },
+        {
+          "artifact_path": "entity-types/pm25/matter-final.json",
+          "sha256": "5543af7e973e604c0238746f780163c5c9b992ecb9fdd5cc88dfa9cdf086228a"
+        },
+        {
+          "artifact_path": "entity-types/pm25/matter-cleanup.json",
+          "sha256": "7374cebccf8e54f9b2b97c3b3a193c68402d9c0e7ab4764049103259b157a904"
+        },
+        {
+          "artifact_path": "entity-types/pm25/guest-dns-relay.json",
+          "sha256": "4bccb11e07c7176bc7eef83bf78ada20c095beab8b1df3cc2f0a1fe99c62f955"
+        },
+        {
+          "artifact_path": "entity-types/pm25/matter-capture-status.json",
+          "sha256": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503"
+        },
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/05.xml",
+          "sha256": "88e63fe65ee0b2ccf38111c8ac977998ec2a1985f7c07a549b3a62aafc4f2437"
+        },
+        {
+          "artifact_path": "entity-types/pm25/smartlife-guest/05.png",
+          "sha256": "4bd95792d8917f288462ad8394ccbff722a9fc5640bce9ab7fac642e33e510e9"
+        }
+      ]
+    }
+  ],
+  "interpretation": "Transport-only readiness passed while Android Internet validation was false. Actual App reported network unavailable in all9. This does not establish device-type compatibility or the root cause of connectivity failure.",
+  "follow_up": "Batch launch now requires two consecutive validated Wi-Fi Internet samples; explicit vendor-network dialog stops batch after preserving current case. Fresh-run retest remains necessary.",
+  "counts": {
+    "profiles_with_visible_app_network_block": 9,
+    "pairings_completed": 0,
+    "functional_profiles_verified": 0,
+    "cleanups_verified": 9
+  }
+}

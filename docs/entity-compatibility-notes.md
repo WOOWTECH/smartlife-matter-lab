@@ -1,0 +1,31 @@
+# 如何解讀逐類 Smart Life 實測
+
+本實驗使用 HA Core 官方 Demo 實體、RiDDiX 2.1.0、真正 Smart Life 7.2.3 Android 訪客 App。數值與二態感測器的環境讀值由隔離 fixture 產生；燈、風扇等致動器則經 HA 原生服務操作。這能驗證軟體控制路徑，尚不代表實體硬體或 HAOS 部署已驗證。
+
+| 觀察 | 可以得出的結論 | 尚不能得出的結論 |
+|---|---|---|
+| 獨立 Matter 控制器使 HA 轉態 | 該映射與協定操作在此環境可行 | Smart Life 能配對、控制或顯示 |
+| 一度 fabric 1、commissioned true | 曾建立 fabric | App 完成加入並保留配對 |
+| App 顯示加入成功卡 | 本輪 App 配對完成 | 功能控件、HA 轉態、反向同步均通過 |
+| App 點擊後連續兩筆 HA 變成目標值 | 該次操作有對應轉態；仍須檢查起始狀態及期間沒有 HA 寫入 | 長時間穩定、多次重複或實體負載正確 |
+| HA 改值後 App 兩張畫面顯示對應值 | 該次反向同步已有可覆核證據 | 其他型別與單位換算都正確 |
+| 本輪 App Error 3062 | 這組 App／映射／拓撲被拒絕；原始提示保留 | 所有同類產品都不支援、或已定位根因 |
+| 未辨識控件／載入中停止 | 採證尚未完成，應檢查實際畫面 | 裝置不受支援，或測項已通過 |
+
+## 已確認的採證缺口
+
+[第一批九類](../evidence/2026-12-05-entity-types/app-attempt-9a.json)中，開關燈、調光燈和風扇已配對，但原生面板的可見控件沒有 clickable 標記。新 selector 僅允許原始畫面已覆核的 `HomeScene_SwitchView_Switch` 或完整 `Fan Mode` 選項配置，使用當次 XML 邊界量測座標。功能是否通過仍要等新的 App 操作與 HA 觀測，XML 重播本身不算實測通過。
+
+溫度成功卡後曾只出現 `panel_status_layout`／`panel_loading_back`。新增約 90 秒、完全不送輸入的觀察；未知畫面仍停止。亮度控件在第一批調光燈畫面尚未出現，不能提前假設完整調光可用。
+
+## 3062 的來源與對照限制
+
+涂鴉的 [Supported Matter Device Types](https://developer.tuya.com/en/docs/iot-device-dev/Matter_Product_Feature_List?id=Kd2wjfpuhgmrw) 列有 Extended Color Light 與 Window Covering 的 App 映射，但頁面更新日期為 2024-08-19。文件列表不能替代固定 App 版本的結果。[互通文件](https://developer.tuya.com/en/docs/iot/interoperability?id=Kd5alaz2qujgj)另說明第三方產品可透過 QR 或手動設定碼加入；本實驗使用當次真正節點的手動碼。
+
+原團隊檢查實際安裝的 [RiDDiX 2.1.0](https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v2.1.0) bundle：有色彩能力時會同時加入 XY、ColorTemperature 與 HueSaturation。改用 XY fixture 仍會加入 HS，因此不是移除 HS 的有效對照。這也排除「建構程式漏加 CT」這個特定猜測；尚未證明全部實際屬性回應正確或定位 3062。
+
+來源檔 `dist/backend/cli.js` SHA256：`ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82`。相關 bundle 行為位於 190044–190050、190101–190109；standalone／bridge 分派位於 204307 起。
+
+新的 `topology=bridge` 選項會使用現成 `featureFlags.serverMode=false`，保留原 fixture、VID/PID 及功能類型，另行記錄單實體 bridge 結果。預設仍為 standalone。這項對照測拓撲相容性，不能單獨隔離 HS、認證、雲端分類或其他原因，也不會覆寫原始 26 類結果。
+
+所有原始失敗、未測到的項目、清理與畫面雜湊均保留；覆核結論另存，不能將原始紅燈 CI 改寫為全套驗收成功。

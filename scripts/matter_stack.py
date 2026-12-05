@@ -8,7 +8,7 @@ import subprocess
 import sys
 import time
 import urllib.request
-from entity_profiles import selected as selected_profile, primary_entity
+from entity_profiles import selected as selected_profile, primary_entity, topology
 
 ROOT = Path('runtime/matter').resolve()
 OUT = Path('artifacts')
@@ -73,6 +73,7 @@ def prepare():
 def start():
     if not enabled():
         return
+    selected_topology = topology()
     ROOT.mkdir(parents=True, exist_ok=True)
     manifest = {'run': RUN, 'containers': []}
     manifest_path = ROOT / 'processes.json'
@@ -134,7 +135,7 @@ def start():
     bridge = request('http://127.0.0.1:18482/api/matter/bridges', {
         'name': profile['name'] if profile else 'WOOW Lab Light', 'port': 15540,
         'filter': {'include': [{'type': 'pattern', 'value': primary_entity()}], 'exclude': []},
-        'featureFlags': {'serverMode': True, **({'lockWithoutPin': True} if profile and profile['kind']=='lock' else {})}})
+        'featureFlags': {'serverMode': selected_topology == 'standalone', **({'lockWithoutPin': True} if profile and profile['kind']=='lock' else {})}})
     bridge_id = bridge['id']
     def ready():
         value = request('http://127.0.0.1:18482/api/matter/bridges/' + bridge_id)
@@ -164,7 +165,8 @@ def start():
     private.chmod(0o600)
     report = {'status': 'ready', 'ha_core': '2026.9.1', 'hub': 'RiDDiX 2.1.0',
               'entity': primary_entity(), 'entity_state': 'see_snapshot' if profile else 'off', 'device_count': 1,
-              'server_mode': True, 'matter_port': 15540, 'interface': interface,
+              'server_mode': selected_topology == 'standalone', 'topology': selected_topology,
+              'matter_port': 15540, 'interface': interface,
               'lab_ipv6_ula': ula, 'network_change': 'Assign real runner IPv6 ULA before starting Hub' if ula else 'none',
               'routable_addresses_only': bool(manifest.get('removed_link_local')),
               'initial_fabric_count': len(bridge['commissioning'].get('fabrics', [])),

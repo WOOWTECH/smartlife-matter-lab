@@ -6,6 +6,13 @@ on:
         description: 'all or comma-separated catalogue profile IDs; cases run sequentially'
         type: string
         default: 'all'
+      topology:
+        description: 'RiDDiX topology; bridge is a separate compatibility diagnostic'
+        type: choice
+        options:
+          - standalone
+          - bridge
+        default: standalone
       apk_url:
         description: 'Verified international Smart Life single APK HTTPS URL'
         type: string
@@ -32,6 +39,7 @@ jobs:
       SMARTLIFE_APK_SHA256: ${{ inputs.apk_sha256 }}
       SMARTLIFE_CERT_SHA256: ${{ inputs.apk_certificate_sha256 }}
       SMARTLIFE_ENTITY_PROFILES: ${{ inputs.profiles }}
+      SMARTLIFE_ENTITY_TOPOLOGY: ${{ inputs.topology }}
       SMARTLIFE_MATTER_PAIRING: 'true'
       SMARTLIFE_IPV6_ULA: 'true'
       SMARTLIFE_ROUTABLE_ONLY: 'true'

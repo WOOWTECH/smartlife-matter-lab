@@ -27,7 +27,7 @@ try:
  report['google_play_installed']='com.android.vending' in adb('shell','pm','list','packages','com.android.vending')
  adb('install','-r','runtime/probe/probe.apk')
  from wifi_preflight import enable as enable_lab_wifi
- report['wifi_preflight']=enable_lab_wifi(adb, 'before_network_baseline')
+ report['wifi_preflight']=enable_lab_wifi(adb, 'before_network_baseline', require_validated=BATCH)
  if not BATCH:adb('shell','am','start','-n','io.woowtech.matterlab.probe/.MainActivity')
  started=time.monotonic();latest={}
  while not BATCH and time.monotonic()-started<90:
@@ -83,7 +83,7 @@ try:
    if not relay_ready_for_app(report['dns_relay_before_app']):
     raise RuntimeError('LabGenuineDnsRelayNotReadyBeforeApp')
   from wifi_preflight import wait_ready as wait_for_wifi
-  report['wifi_before_app']=wait_for_wifi(adb, 'immediately_before_app')
+  report['wifi_before_app']=wait_for_wifi(adb, 'immediately_before_app', require_validated=BATCH)
   if not report['wifi_before_app'].get('ready'):
    raise RuntimeError('LabDefaultWifiTransportNotObservedBeforeApp')
   if os.environ.get('SMARTLIFE_PAIRING_METHOD') in ('qr_guest_dns_relay','manual_guest_dns_relay'):

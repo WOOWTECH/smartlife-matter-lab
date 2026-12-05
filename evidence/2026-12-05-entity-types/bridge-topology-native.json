@@ -1,0 +1,958 @@
+{
+  "schema_version": 1,
+  "status": "PASS_INDEPENDENT_SINGLE_ENTITY_BRIDGE_NATIVE",
+  "scope": "Independent Matter protocol commissioning and bidirectional HA Demo controls; no Smart Life App trial",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "profiles": [
+    "light_rgb",
+    "cover",
+    "climate"
+  ],
+  "checks_passed": 26,
+  "checks_total": 26,
+  "topology_configuration": {
+    "featureFlags": {
+      "serverMode": false
+    },
+    "included_entities_per_bridge": 1,
+    "vid_pid_overrides_supplied": false,
+    "root_vendor_id": 65521,
+    "root_product_id": 32768
+  },
+  "versions": {
+    "home_assistant": "2026.9.1",
+    "node": "v22.23.5",
+    "hub": "2.1.0",
+    "matter_js": "0.18.0"
+  },
+  "source": {
+    "hub_cli_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "original_sources_sha256": {
+      "scripts/entity_lab_ha.py": "d2be8683d9baad27dd821edd47073611da024d85303c9a6e4b502c935c3d1ead",
+      "scripts/entity_protocol_matrix.mjs": "b76330bc8466c1be1b006dfc10468d7a872413a92e663f957dc11e5442b89e30",
+      "scripts/run_entity_protocol_matrix.py": "9bc8d42893246ec72bddbc1e8a837e631b218d447577e7e3fbb8c096d646dc6e",
+      "fixtures/entity-types.json": "2ef34e86f2615008807fc683f8305161c8bdaab35ba795318a0aa20547e1a456"
+    },
+    "qa_sources_sha256": {
+      "run_bridge_probe.py": "0ffcd5d3e46750d461d629e98b48774322b37d62fe99ed87bf2dafaff0ea365b",
+      "bridge-controller.mjs": "0bfc811f904da5a8992eabc83adca0b6218bb9ed0e04bd5de262bc4dd95cbc66",
+      "verify_bridge_probe.py": "60dc94043ad5a0191d51a5d0313848ebcafb29f72a624f0cfeb4d93a330d53c5"
+    },
+    "dependency_installation": false,
+    "runtime_copy": false
+  },
+  "execution": {
+    "date": "2026-12-05",
+    "command": "PYTHONDONTWRITEBYTECODE=1 <existing-ha-runtime>/bin/python <task-qa>/run_bridge_probe.py",
+    "command_exit_code": 0,
+    "output_chunk": "dfdf06",
+    "initial_capacity_gate": {
+      "chunk": "7cc1ec",
+      "exit_code": 0,
+      "allowed": true,
+      "expected_additional_bytes": 536870912,
+      "available_bytes": 45751652352
+    },
+    "immediately_before_services_capacity_gate": {
+      "chunk": "8d9045",
+      "exit_code": 0,
+      "allowed": true,
+      "expected_additional_bytes": 536870912,
+      "available_bytes": 45728251904
+    }
+  },
+  "results": [
+    {
+      "source_result": "runs/20261205T142246511367Z/light_rgb/result.json",
+      "source_sha256": "a8a87ddeb8fc1a113185ee40f08e6a0f2e255f0d8a7b58eb3405ae0643203ba4",
+      "result": {
+        "profile": "light_rgb",
+        "entity_id": "light.lab_rgb",
+        "scope": "independent_protocol_only",
+        "smartlife_app_tested": false,
+        "physical_device_tested": false,
+        "topology": "single_entity_bridge",
+        "status": "PASS",
+        "checks": [
+          {
+            "name": "single_entity_bridge_descriptor",
+            "status": "PASS",
+            "details": {
+              "functional_endpoints": 1,
+              "aggregator": true,
+              "aggregator_endpoint": 1,
+              "functional_endpoint": 2,
+              "bridged_basic_information": true
+            },
+            "elapsed_ms": 0
+          },
+          {
+            "name": "unchanged_vid_pid",
+            "status": "PASS",
+            "details": {
+              "vendor_id": 65521,
+              "product_id": 32768,
+              "matches_original_standalone": true,
+              "overrides_supplied": false
+            },
+            "elapsed_ms": 6
+          },
+          {
+            "name": "expected_device_type",
+            "status": "PASS",
+            "details": {
+              "expected_name": "ExtendedColorLightDevice",
+              "expected_id": 269,
+              "observed": [
+                {
+                  "deviceType": 269,
+                  "revision": 5
+                },
+                {
+                  "deviceType": 19,
+                  "revision": 3
+                }
+              ]
+            },
+            "elapsed_ms": 53
+          },
+          {
+            "name": "matter_power_on_to_ha",
+            "status": "PASS",
+            "details": {
+              "ha": {
+                "state": "on",
+                "attributes": {
+                  "brightness": 180,
+                  "color_mode": "hs",
+                  "hs_color": [
+                    0,
+                    100
+                  ],
+                  "rgb_color": [
+                    255,
+                    0,
+                    0
+                  ],
+                  "supported_features": 0,
+                  "supported_color_modes": [
+                    "hs"
+                  ]
+                }
+              },
+              "settle_ms": 154
+            },
+            "elapsed_ms": 171
+          },
+          {
+            "name": "matter_power_off_to_ha",
+            "status": "PASS",
+            "details": {
+              "ha": {
+                "state": "off",
+                "attributes": {
+                  "brightness": null,
+                  "color_mode": null,
+                  "hs_color": null,
+                  "rgb_color": null,
+                  "supported_features": 0,
+                  "supported_color_modes": [
+                    "hs"
+                  ]
+                }
+              },
+              "settle_ms": 156
+            },
+            "elapsed_ms": 174
+          },
+          {
+            "name": "ha_power_on_to_matter",
+            "status": "PASS",
+            "details": {
+              "matter_on_off": true,
+              "subscription_settle_ms": 151
+            },
+            "elapsed_ms": 158
+          },
+          {
+            "name": "ha_power_off_to_matter",
+            "status": "PASS",
+            "details": {
+              "matter_on_off": false,
+              "subscription_settle_ms": 150
+            },
+            "elapsed_ms": 154
+          },
+          {
+            "name": "matter_brightness_to_ha",
+            "status": "PASS",
+            "details": {
+              "ha": {
+                "state": "on",
+                "attributes": {
+                  "brightness": 129,
+                  "color_mode": "hs",
+                  "hs_color": [
+                    0,
+                    100
+                  ],
+                  "rgb_color": [
+                    255,
+                    0,
+                    0
+                  ],
+                  "supported_features": 0,
+                  "supported_color_modes": [
+                    "hs"
+                  ]
+                }
+              },
+              "matter_level": 128
+            },
+            "elapsed_ms": 187
+          },
+          {
+            "name": "ha_brightness_to_matter",
+            "status": "PASS",
+            "details": {
+              "ha": {
+                "state": "on",
+                "attributes": {
+                  "brightness": 64,
+                  "color_mode": "hs",
+                  "hs_color": [
+                    0,
+                    100
+                  ],
+                  "rgb_color": [
+                    255,
+                    0,
+                    0
+                  ],
+                  "supported_features": 0,
+                  "supported_color_modes": [
+                    "hs"
+                  ]
+                }
+              },
+              "matter_level": 64
+            },
+            "elapsed_ms": 307
+          },
+          {
+            "name": "matter_hs_color_to_ha",
+            "status": "PASS",
+            "details": {
+              "ha": {
+                "state": "on",
+                "attributes": {
+                  "brightness": 64,
+                  "color_mode": "hs",
+                  "hs_color": [
+                    120,
+                    100
+                  ],
+                  "rgb_color": [
+                    0,
+                    255,
+                    0
+                  ],
+                  "supported_features": 0,
+                  "supported_color_modes": [
+                    "hs"
+                  ]
+                }
+              },
+              "expected_hue_degrees": 120.5
+            },
+            "elapsed_ms": 177
+          },
+          {
+            "name": "ha_native_color_to_matter",
+            "status": "PASS",
+            "details": {
+              "native_service_payload": {
+                "rgb_color": [
+                  0,
+                  0,
+                  255
+                ]
+              },
+              "ha": {
+                "state": "on",
+                "attributes": {
+                  "brightness": 64,
+                  "color_mode": "hs",
+                  "hs_color": [
+                    240,
+                    100
+                  ],
+                  "rgb_color": [
+                    0,
+                    0,
+                    255
+                  ],
+                  "supported_features": 0,
+                  "supported_color_modes": [
+                    "hs"
+                  ]
+                }
+              },
+              "matter_hue": 169,
+              "matter_saturation": 254
+            },
+            "elapsed_ms": 307
+          }
+        ],
+        "started_at": "2026-12-05T14:22:58.523Z",
+        "commissioning_completed": true,
+        "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+        "commissioning_ms": 832,
+        "descriptor": [
+          {
+            "number": 0,
+            "parent": null,
+            "device_types": [
+              {
+                "deviceType": 22,
+                "revision": 5
+              }
+            ],
+            "server_clusters": [
+              31,
+              40,
+              48,
+              51,
+              60,
+              62,
+              63,
+              101,
+              29
+            ],
+            "parts_list": [
+              1,
+              2
+            ]
+          },
+          {
+            "number": 1,
+            "parent": 0,
+            "device_types": [
+              {
+                "deviceType": 14,
+                "revision": 2
+              }
+            ],
+            "server_clusters": [
+              29
+            ],
+            "parts_list": [
+              2
+            ]
+          },
+          {
+            "number": 2,
+            "parent": 1,
+            "device_types": [
+              {
+                "deviceType": 269,
+                "revision": 5
+              },
+              {
+                "deviceType": 19,
+                "revision": 3
+              }
+            ],
+            "server_clusters": [
+              3,
+              4,
+              6,
+              8,
+              98,
+              768,
+              57,
+              29
+            ],
+            "parts_list": []
+          }
+        ],
+        "identity": {
+          "vendor_id": 65521,
+          "product_id": 32768
+        },
+        "color_control": {
+          "featureMap": {
+            "hueSaturation": true,
+            "enhancedHue": false,
+            "colorLoop": false,
+            "xy": true,
+            "colorTemperature": true
+          },
+          "colorCapabilities": {
+            "hueSaturation": true,
+            "enhancedHue": false,
+            "colorLoop": false,
+            "xy": true,
+            "colorTemperature": true
+          },
+          "colorMode": 0
+        },
+        "initial_ha": {
+          "state": "off",
+          "attributes": {
+            "brightness": null,
+            "color_mode": null,
+            "hs_color": null,
+            "rgb_color": null,
+            "supported_features": 0,
+            "supported_color_modes": [
+              "hs"
+            ]
+          }
+        },
+        "final_ha": {
+          "state": "on",
+          "attributes": {
+            "brightness": 64,
+            "color_mode": "hs",
+            "hs_color": [
+              240,
+              100
+            ],
+            "rgb_color": [
+              0,
+              0,
+              255
+            ],
+            "supported_features": 0,
+            "supported_color_modes": [
+              "hs"
+            ]
+          }
+        },
+        "controller_closed": true,
+        "finished_at": "2026-12-05T14:23:08.058Z",
+        "hub_after": {
+          "status": "running",
+          "device_count": 1,
+          "commissioned": true,
+          "fabric_count": 1
+        },
+        "owned_bridge_deleted": true
+      }
+    },
+    {
+      "source_result": "runs/20261205T142246511367Z/cover/result.json",
+      "source_sha256": "1a93498033c42ecf1f3ba1e06f288ff8443543008f2d3bb38dd1ad945302c82b",
+      "result": {
+        "profile": "cover",
+        "entity_id": "cover.lab_curtain",
+        "scope": "independent_protocol_only",
+        "smartlife_app_tested": false,
+        "physical_device_tested": false,
+        "topology": "single_entity_bridge",
+        "status": "PASS",
+        "checks": [
+          {
+            "name": "single_entity_bridge_descriptor",
+            "status": "PASS",
+            "details": {
+              "functional_endpoints": 1,
+              "aggregator": true,
+              "aggregator_endpoint": 1,
+              "functional_endpoint": 2,
+              "bridged_basic_information": true
+            },
+            "elapsed_ms": 0
+          },
+          {
+            "name": "unchanged_vid_pid",
+            "status": "PASS",
+            "details": {
+              "vendor_id": 65521,
+              "product_id": 32768,
+              "matches_original_standalone": true,
+              "overrides_supplied": false
+            },
+            "elapsed_ms": 9
+          },
+          {
+            "name": "expected_device_type",
+            "status": "PASS",
+            "details": {
+              "expected_name": "WindowCoveringDevice",
+              "expected_id": 514,
+              "observed": [
+                {
+                  "deviceType": 514,
+                  "revision": 7
+                },
+                {
+                  "deviceType": 19,
+                  "revision": 3
+                }
+              ]
+            },
+            "elapsed_ms": 52
+          },
+          {
+            "name": "matter_cover_position_to_ha",
+            "status": "PASS",
+            "details": {
+              "ha": {
+                "state": "open",
+                "attributes": {
+                  "current_position": 80,
+                  "current_tilt_position": 0,
+                  "supported_features": 255
+                }
+              },
+              "matter_closed_percent100ths": 2000
+            },
+            "elapsed_ms": 8562
+          },
+          {
+            "name": "ha_cover_position_to_matter",
+            "status": "PASS",
+            "details": {
+              "matter_closed_percent100ths": 6000
+            },
+            "elapsed_ms": 4217
+          },
+          {
+            "name": "matter_cover_stop_to_ha",
+            "status": "PASS",
+            "details": {
+              "stopped_position": 50
+            },
+            "elapsed_ms": 3855
+          },
+          {
+            "name": "ha_cover_stop_to_matter",
+            "status": "PASS",
+            "details": {
+              "ha_position": 40,
+              "matter_closed_percent100ths": 6000
+            },
+            "elapsed_ms": 3513
+          }
+        ],
+        "started_at": "2026-12-05T14:23:10.111Z",
+        "commissioning_completed": true,
+        "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+        "commissioning_ms": 663,
+        "descriptor": [
+          {
+            "number": 0,
+            "parent": null,
+            "device_types": [
+              {
+                "deviceType": 22,
+                "revision": 5
+              }
+            ],
+            "server_clusters": [
+              31,
+              40,
+              48,
+              51,
+              60,
+              62,
+              63,
+              101,
+              29
+            ],
+            "parts_list": [
+              1,
+              2
+            ]
+          },
+          {
+            "number": 1,
+            "parent": 0,
+            "device_types": [
+              {
+                "deviceType": 14,
+                "revision": 2
+              }
+            ],
+            "server_clusters": [
+              29
+            ],
+            "parts_list": [
+              2
+            ]
+          },
+          {
+            "number": 2,
+            "parent": 1,
+            "device_types": [
+              {
+                "deviceType": 514,
+                "revision": 7
+              },
+              {
+                "deviceType": 19,
+                "revision": 3
+              }
+            ],
+            "server_clusters": [
+              3,
+              57,
+              258,
+              29
+            ],
+            "parts_list": []
+          }
+        ],
+        "identity": {
+          "vendor_id": 65521,
+          "product_id": 32768
+        },
+        "initial_ha": {
+          "state": "closed",
+          "attributes": {
+            "current_position": 0,
+            "current_tilt_position": 0,
+            "supported_features": 255
+          }
+        },
+        "final_ha": {
+          "state": "open",
+          "attributes": {
+            "current_position": 40,
+            "current_tilt_position": 80,
+            "supported_features": 255
+          }
+        },
+        "controller_closed": true,
+        "finished_at": "2026-12-05T14:23:35.563Z",
+        "hub_after": {
+          "status": "running",
+          "device_count": 1,
+          "commissioned": true,
+          "fabric_count": 1
+        },
+        "owned_bridge_deleted": true
+      }
+    },
+    {
+      "source_result": "runs/20261205T142246511367Z/climate/result.json",
+      "source_sha256": "15d2bb88177264e8932e8ecf245c7772421c443fe1aea88460df0690650e48a4",
+      "result": {
+        "profile": "climate",
+        "entity_id": "climate.lab_thermostat",
+        "scope": "independent_protocol_only",
+        "smartlife_app_tested": false,
+        "physical_device_tested": false,
+        "topology": "single_entity_bridge",
+        "status": "PASS",
+        "checks": [
+          {
+            "name": "single_entity_bridge_descriptor",
+            "status": "PASS",
+            "details": {
+              "functional_endpoints": 1,
+              "aggregator": true,
+              "aggregator_endpoint": 1,
+              "functional_endpoint": 2,
+              "bridged_basic_information": true
+            },
+            "elapsed_ms": 0
+          },
+          {
+            "name": "unchanged_vid_pid",
+            "status": "PASS",
+            "details": {
+              "vendor_id": 65521,
+              "product_id": 32768,
+              "matches_original_standalone": true,
+              "overrides_supplied": false
+            },
+            "elapsed_ms": 9
+          },
+          {
+            "name": "expected_device_type",
+            "status": "PASS",
+            "details": {
+              "expected_name": "ThermostatDevice",
+              "expected_id": 769,
+              "observed": [
+                {
+                  "deviceType": 769,
+                  "revision": 7
+                },
+                {
+                  "deviceType": 19,
+                  "revision": 3
+                }
+              ]
+            },
+            "elapsed_ms": 66
+          },
+          {
+            "name": "matter_thermostat_mode_to_ha",
+            "status": "PASS",
+            "details": {
+              "ha": {
+                "state": "heat",
+                "attributes": {
+                  "temperature": 22,
+                  "current_temperature": 21.5,
+                  "target_temp_low": 19,
+                  "target_temp_high": 25,
+                  "hvac_modes": [
+                    "off",
+                    "heat",
+                    "cool",
+                    "heat_cool"
+                  ],
+                  "current_humidity": 40,
+                  "supported_features": 387
+                }
+              }
+            },
+            "elapsed_ms": 198
+          },
+          {
+            "name": "matter_temperature_to_ha",
+            "status": "PASS",
+            "details": {
+              "ha": {
+                "state": "heat",
+                "attributes": {
+                  "temperature": 23,
+                  "current_temperature": 21.5,
+                  "target_temp_low": 19,
+                  "target_temp_high": 25,
+                  "hvac_modes": [
+                    "off",
+                    "heat",
+                    "cool",
+                    "heat_cool"
+                  ],
+                  "current_humidity": 40,
+                  "supported_features": 387
+                }
+              }
+            },
+            "elapsed_ms": 186
+          },
+          {
+            "name": "ha_thermostat_mode_to_matter",
+            "status": "PASS",
+            "details": {
+              "matter_system_mode": 3
+            },
+            "elapsed_ms": 164
+          },
+          {
+            "name": "ha_temperature_to_matter",
+            "status": "PASS",
+            "details": {
+              "matter_cooling_setpoint": 2400
+            },
+            "elapsed_ms": 160
+          },
+          {
+            "name": "ha_thermostat_off_to_matter",
+            "status": "PASS",
+            "details": {
+              "matter_system_mode": 0
+            },
+            "elapsed_ms": 154
+          }
+        ],
+        "started_at": "2026-12-05T14:23:37.697Z",
+        "commissioning_completed": true,
+        "attestation_policy": "Matter.js development controller; production DCL trust validation not enabled",
+        "commissioning_ms": 904,
+        "descriptor": [
+          {
+            "number": 0,
+            "parent": null,
+            "device_types": [
+              {
+                "deviceType": 22,
+                "revision": 5
+              }
+            ],
+            "server_clusters": [
+              31,
+              40,
+              48,
+              51,
+              60,
+              62,
+              63,
+              101,
+              29
+            ],
+            "parts_list": [
+              1,
+              2
+            ]
+          },
+          {
+            "number": 1,
+            "parent": 0,
+            "device_types": [
+              {
+                "deviceType": 14,
+                "revision": 2
+              }
+            ],
+            "server_clusters": [
+              29
+            ],
+            "parts_list": [
+              2
+            ]
+          },
+          {
+            "number": 2,
+            "parent": 1,
+            "device_types": [
+              {
+                "deviceType": 769,
+                "revision": 7
+              },
+              {
+                "deviceType": 19,
+                "revision": 3
+              }
+            ],
+            "server_clusters": [
+              3,
+              513,
+              516,
+              6,
+              1029,
+              57,
+              29
+            ],
+            "parts_list": []
+          }
+        ],
+        "identity": {
+          "vendor_id": 65521,
+          "product_id": 32768
+        },
+        "initial_ha": {
+          "state": "off",
+          "attributes": {
+            "temperature": 22,
+            "current_temperature": 21.5,
+            "target_temp_low": 19,
+            "target_temp_high": 25,
+            "hvac_modes": [
+              "off",
+              "heat",
+              "cool",
+              "heat_cool"
+            ],
+            "current_humidity": 40,
+            "supported_features": 387
+          }
+        },
+        "final_ha": {
+          "state": "off",
+          "attributes": {
+            "temperature": 24,
+            "current_temperature": 21.5,
+            "target_temp_low": 19,
+            "target_temp_high": 25,
+            "hvac_modes": [
+              "off",
+              "heat",
+              "cool",
+              "heat_cool"
+            ],
+            "current_humidity": 40,
+            "supported_features": 387
+          }
+        },
+        "controller_closed": true,
+        "finished_at": "2026-12-05T14:23:44.915Z",
+        "hub_after": {
+          "status": "running",
+          "device_count": 1,
+          "commissioned": true,
+          "fabric_count": 1
+        },
+        "owned_bridge_deleted": true
+      }
+    }
+  ],
+  "preservation": {
+    "original_three_source_files_unchanged": true,
+    "original_catalogue_unchanged": true,
+    "original_public_native_files_unchanged": 30,
+    "original_qa_result_files_unchanged": 31,
+    "original_26_profile_outcomes_superseded": false
+  },
+  "cleanup": {
+    "completed": true,
+    "owned_service_processes_exited": 5,
+    "all_owned_bridges_deleted": true,
+    "all_controllers_closed": true,
+    "verified_ports": [
+      {
+        "protocol": "tcp",
+        "port": 20123,
+        "released": true,
+        "bind_method": "SO_REUSEADDR; no listener"
+      },
+      {
+        "protocol": "tcp",
+        "port": 20482,
+        "released": true,
+        "bind_method": "SO_REUSEADDR; no listener"
+      },
+      {
+        "protocol": "udp",
+        "port": 17546,
+        "released": true
+      },
+      {
+        "protocol": "udp",
+        "port": 17547,
+        "released": true
+      },
+      {
+        "protocol": "udp",
+        "port": 17552,
+        "released": true
+      },
+      {
+        "protocol": "udp",
+        "port": 17553,
+        "released": true
+      },
+      {
+        "protocol": "udp",
+        "port": 17554,
+        "released": true
+      },
+      {
+        "protocol": "udp",
+        "port": 17555,
+        "released": true
+      }
+    ],
+    "qa_bytes_at_verification": 246867,
+    "qa_capacity_upper_bound_bytes": 536870912,
+    "process_manifest_sha256": "d6c79c8bc6b0caf404f5e527d57b64d2eb26bd8f999177f4c085c8e0cc0c6e1b",
+    "verification_sha256": "b55c5a4d66d6c0334bda94b5a18aa9d4b675111ef51f623cf966dec52eaafd0a"
+  },
+  "limitations": [
+    "This is new bridge-topology native evidence. It does not establish Smart Life acceptance, resolve App error 3062, or supersede any original standalone/App outcome.",
+    "Each profile used a fresh lab bridge and controller fabric. Only VID/PID values were held equal to the original standalone defaults; root metadata, topology, transport ports and commissioning identity can differ.",
+    "The existing light_rgb HA Demo fixture advertises HS color mode. RiDDiX still advertises HueSaturation, Xy and ColorTemperature; this was not an XY-without-HS experiment.",
+    "RGB checks cover power, brightness, Matter HS to HA and native HA color to Matter. Cover checks cover position and stop in both directions. Climate checks cover mode/setpoint in both directions and HA off to Matter.",
+    "Official HA Demo entities simulate state. No physical actuator, production attestation trust, Smart Life UI, repeatability campaign or reliability/stress acceptance is asserted.",
+    "The development Matter.js commissioner does not enable production DCL trust validation. Private runtime input, credentials, pairing data and raw logs are excluded.",
+    "Cleanup verification initially encountered TCP TIME_WAIT, confirmed no listener and verified rebind; all five owned service processes exited."
+  ]
+}

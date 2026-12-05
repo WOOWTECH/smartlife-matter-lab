@@ -11,7 +11,7 @@ import signal
 import subprocess
 import sys
 import time
-from entity_profiles import catalogue
+from entity_profiles import catalogue, topology
 
 
 def adb(*args, timeout=30):
@@ -47,7 +47,7 @@ def run_case(repo, profile, batch):
            'SMARTLIFE_PAIRING_METHOD': 'manual_guest_dns_relay',
            'SMARTLIFE_ANDROID_RUNTIME_CACHE': str(repo / 'runtime/shared-android-runtime.json'),
            'GITHUB_STEP_SUMMARY': str(work / 'runtime/private-summary.md')}
-    result = {'profile': profile, 'status': 'starting', 'started_at': time.time(),
+    result = {'profile': profile, 'topology': topology(), 'status': 'starting', 'started_at': time.time(),
               'real_app': 'com.tuya.smartlife', 'independent_controller_used': False}
     batch['cases'].append(result)
     processes, handles = [], []
@@ -88,7 +88,7 @@ def run_case(repo, profile, batch):
                 raise RuntimeError('EmptyGuestResetFailed')
         result['guest_isolation'] = 'package_data_cleared' if installed else 'package_not_yet_installed'
         if call('matter_stack.py', 'start', timeout=180).returncode:
-            raise RuntimeError('StandaloneProfileStartupFailed')
+            raise RuntimeError('ProfileStackStartupFailed')
         start('matter_network.py', 'matter-network.log')
         start('host_probe.py', 'host-probe.log')
         if shutil.which('tcpdump'):
@@ -125,6 +125,9 @@ def run_case(repo, profile, batch):
                           app_status=guest.get('status'),
                           functional=guest.get('entity_functional', {}),
                           status='evidence_collected')
+            if guest.get('status') == 'vendor_network_unavailable_before_pairing':
+                result.update(status='lab_precondition_failed',
+                              lab_precondition_error='VisibleVendorNetworkUnavailableBeforePairing')
         else:
             result.update(status='app_report_unavailable', probe_exit_code=code)
             android_report=output/'android-report.json'
@@ -222,6 +225,7 @@ def main():
     signal.signal(signal.SIGTERM, interrupted)
     items = choose_profiles(args.profiles)
     batch = {'source': 'actual_smartlife_guest_app', 'profiles_requested': [p['id'] for p in items],
+             'topology': topology(),
              'cases': [], 'status': 'running', 'physical_devices': 'not_tested',
              'independent_controller_substitution': False}
     (repo / 'artifacts/entity-types').mkdir(parents=True, exist_ok=True)

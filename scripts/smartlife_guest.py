@@ -167,6 +167,10 @@ def run():
             if 'com.tuya.smartlife' in packages:
                 report['app_ui_observed'] = True
             folded = {s.casefold() for s in labels}
+            if any('unable to use the current network' in s for s in folded):
+                report['status'] = 'vendor_network_unavailable_before_pairing' if not code_submitted else 'vendor_network_unavailable_after_submission'
+                step['action'] = 'stop_visible_vendor_network_error_without_input'
+                break
             if wifi_settings_requested and 'com.android.settings' in packages:
                 if any(any(text in label.casefold() for text in ('stay connected', 'has no internet', 'use this network')) for label in labels):
                     report['status'] = 'wifi_no_internet_dialog_requires_review'
