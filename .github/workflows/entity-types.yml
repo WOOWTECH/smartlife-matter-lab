@@ -17,6 +17,13 @@ on:
         description: 'Passive selected-entity HA service/state event evidence; fail before App if subscriptions are not ready'
         type: boolean
         default: false
+      lock_variant:
+        description: 'Software capability experiment; binary_no_open requires profiles=lock and standalone; original results stay separate'
+        type: choice
+        options:
+          - openable
+          - binary_no_open
+        default: openable
       apk_url:
         description: 'Verified international Smart Life single APK HTTPS URL'
         type: string
@@ -45,6 +52,7 @@ jobs:
       SMARTLIFE_ENTITY_PROFILES: ${{ inputs.profiles }}
       SMARTLIFE_ENTITY_TOPOLOGY: ${{ inputs.topology }}
       SMARTLIFE_HA_SERVICE_AUDIT: ${{ inputs.ha_service_audit }}
+      SMARTLIFE_LOCK_VARIANT: ${{ inputs.lock_variant }}
       SMARTLIFE_MATTER_PAIRING: 'true'
       SMARTLIFE_IPV6_ULA: 'true'
       SMARTLIFE_ROUTABLE_ONLY: 'true'

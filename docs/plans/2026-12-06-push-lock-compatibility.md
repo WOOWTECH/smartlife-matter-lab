@@ -1,0 +1,10 @@
+# Smart Life push and lock capability diagnostics
+
+Resume from87c711d; actual App run47598540473 remains failure. Main owns explicit binary-lock fixture and single CI dispatch/publishing; original Helmholtz owns a new native subscription-only fan probe under qa/resume-push-20261206. No duplicate team or active CI. Keep physical HA/phone/unlock/vendor login as blocked conditions.
+
+1. Rehash original recorded failure; deterministic replay must remain red for original Lock timeout and App Fan Off/0 while HA75. Preserve26catalogue/155checks/39protected inputs.
+2. Independently test native subscription callbacks without repeated reads after HA fan75/0. Separate initial reports from subsequent pushed changes and retain all cleanup proof. This is a new isolated controller session, not App acceptance.
+3. Test an explicit software-only binary_no_open lock capability variant using the original HA bootstrap and official DemoLock(openable=False). Keep the original openable source/catalogue/default unchanged. Reject any variant run other than single standalone lock. Mark actual startup supported_features0 and artifact variant identity.
+4. Validate the fixture locally using pinned HA native services, run isolation regressions and original-team review. If no active/queued CI, run the real App once against the capability variant with passive HA audit. Rehash evidence, review panels and service/context trail, preserve failure or mark only the variant's observed pass. No automatic retry/HA write during App commands.
+5. If native push works but App remains stale, collect bounded sanitized SubscribeRequest path metadata from an isolated copy of the pinned Hub bundle in a separate opt-in diagnostic; never log raw body, credentials, pairing code or keys. Instrumentation must preserve behavior and be disabled by default.
+6. Publish reviewed evidence and exact remaining gaps; stop only task-owned processes, retain unique reports and original failures, verify capacity above30GiB. No service migrations or production/device operations.

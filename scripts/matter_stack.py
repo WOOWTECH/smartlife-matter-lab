@@ -9,6 +9,7 @@ import sys
 import time
 import urllib.request
 from entity_profiles import selected as selected_profile, primary_entity, topology
+from lock_variant import validate_variant
 
 ROOT = Path('runtime/matter').resolve()
 OUT = Path('artifacts')
@@ -74,6 +75,8 @@ def start():
     if not enabled():
         return
     selected_topology = topology()
+    profile = selected_profile()
+    lock_variant = validate_variant([profile] if profile else [], selected_topology)
     ROOT.mkdir(parents=True, exist_ok=True)
     manifest = {'run': RUN, 'containers': []}
     manifest_path = ROOT / 'processes.json'
@@ -82,18 +85,23 @@ def start():
     name = 'woow-smartlife-ha-' + RUN
     manifest['containers'].append(name)
     manifest_path.write_text(json.dumps(manifest))
-    profile = selected_profile()
     fixture_args = (['-v', str(Path('fixtures').resolve()) + ':/fixtures:ro',
                      '-e', 'SMARTLIFE_ENTITY_CATALOGUE=/fixtures/entity-types.json'] if profile else [])
+    if lock_variant=='binary_no_open':
+        fixture_args.extend(['-e','SMARTLIFE_LOCK_VARIANT=binary_no_open',
+                             '-e','SMARTLIFE_ENTITY_PROFILE=lock'])
     command('docker', 'run', '-d', '--name', name, '--label', 'woow.smartlife.run=' + RUN,
             '--network', 'host', '--user', owner, '--workdir', '/lab',
             '-v', str(ROOT) + ':/lab', '-v', str(Path('scripts').resolve()) + ':/scripts:ro',
             *fixture_args,
             '-e', 'SMARTLIFE_LAB_ROOT=/lab', '--entrypoint', 'python3', HA_IMAGE,
-            '-u', '/scripts/entity_lab_ha.py' if profile else '/scripts/start_lab_ha.py')
+            '-u', ('/scripts/entity_lab_binary_lock.py' if lock_variant=='binary_no_open'
+                   else '/scripts/entity_lab_ha.py' if profile else '/scripts/start_lab_ha.py'))
     token = until(lambda: (ROOT / 'ha-token').read_text().strip())
     print('::add-mask::' + token)
-    until(lambda: request('http://127.0.0.1:18123/api/states/' + primary_entity(), token=token))
+    initial_state=until(lambda: request('http://127.0.0.1:18123/api/states/' + primary_entity(), token=token))
+    if lock_variant=='binary_no_open' and initial_state.get('attributes',{}).get('supported_features')!=0:
+        raise RuntimeError('BinaryLockFixtureStillAdvertisesOpen')
     route = json.loads(command('ip', '-j', 'route', 'show', 'default'))
     interface = route[0]['dev']
     ula = None
@@ -174,6 +182,9 @@ def start():
     if profile:
         report['entity_profile'] = profile
         report['fixture_lock_without_pin'] = profile['kind']=='lock'
+        if profile['kind']=='lock':
+            report['fixture_lock_variant']=lock_variant
+            report['fixture_lock_supported_features']=initial_state.get('attributes',{}).get('supported_features')
     (OUT / 'matter-stack.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report), flush=True)
 

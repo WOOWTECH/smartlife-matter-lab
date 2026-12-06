@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 from entity_profiles import catalogue, topology
+from lock_variant import validate_variant
 from android_dns_relay import cleanup_verified as relay_cleanup_verified
 from entity_audit_process import audit_argv, new_record, identity_matches, cleanup_owned_audit, diagnostics as audit_diagnostics
 
@@ -51,6 +52,8 @@ def run_case(repo, profile, batch):
            'GITHUB_STEP_SUMMARY': str(work / 'runtime/private-summary.md')}
     result = {'profile': profile, 'topology': topology(), 'status': 'starting', 'started_at': time.time(),
               'real_app': 'com.tuya.smartlife', 'independent_controller_used': False}
+    if profile['kind']=='lock':
+        result['fixture_lock_variant']=validate_variant([profile],topology())
     batch['cases'].append(result)
     processes, handles = [], []
     audit_process = None
@@ -323,8 +326,10 @@ def main():
         raise KeyboardInterrupt('OwnedBatchInterrupted')
     signal.signal(signal.SIGTERM, interrupted)
     items = choose_profiles(args.profiles)
+    selected_lock_variant=validate_variant(items,topology())
     batch = {'source': 'actual_smartlife_guest_app', 'profiles_requested': [p['id'] for p in items],
              'topology': topology(),
+             'lock_fixture_variant':selected_lock_variant,
              'cases': [], 'status': 'running', 'physical_devices': 'not_tested',
              'independent_controller_substitution': False}
     (repo / 'artifacts/entity-types').mkdir(parents=True, exist_ok=True)
