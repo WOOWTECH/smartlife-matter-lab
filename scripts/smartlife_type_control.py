@@ -356,6 +356,10 @@ def run(report, result, frame, adb):
         check = {'name': name, 'before_capture': before['capture'],
                  'before': before['matter_snapshot'], 'ha_api_write': False}
         data['checks'].append(check)
+        if unreviewed:
+            # Discovery panel: never tap; record and continue to HA-only reverse observation.
+            check['status'] = 'NOT_TESTED_CONTROL_NOT_IDENTIFIED'; save()
+            return False
         if predicate(before['matter_snapshot'], before['matter_snapshot']):
             check['status'] = 'NOT_TESTED_PRECONDITION_ALREADY_MATCHES'; save()
             if optional:
@@ -451,7 +455,7 @@ def run(report, result, frame, adb):
             data['status'] = 'SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW'
         elif kind.startswith('light_') or kind in ('switch', 'fan', 'humidifier'):
             on = command('app_power_on', 'power', lambda s,b: s['ha_state']=='on', ('Turn on','On','Power'))
-            if on:
+            if on or unreviewed:  # discovery: commands record NOT_TESTED, reverse still observed
                 if kind.startswith('light_') and kind != 'light_onoff':
                     command('app_brightness_midpoint', 'brightness', lambda s,b: abs(s['ha_attributes'].get('brightness', -1000)-128)<=5, optional=True)
                 if kind == 'light_ct':
@@ -517,6 +521,8 @@ def run(report, result, frame, adb):
             command('app_valve_open','open',lambda s,b:s['ha_state']=='open',('Open','Turn on'))
             command('app_valve_close','close',lambda s,b:s['ha_state']=='closed',('Close','Turn off'))
             reverse('valve.open_valve',{});reverse('valve.close_valve',{})
+        if unreviewed and data['status'] == 'running':
+            data['status'] = 'UNREVIEWED_DISCOVERY_REVERSE_OBSERVATION_ONLY_REQUIRES_VISUAL_REVIEW'
         if data['status'] == 'running':
             missing = any(c['status'].startswith('NOT_TESTED') for c in data['checks'])
             data['status'] = 'PARTIAL_CONTROLS_REQUIRE_REVIEW' if missing else 'FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW'

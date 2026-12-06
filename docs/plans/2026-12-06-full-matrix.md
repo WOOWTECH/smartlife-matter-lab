@@ -17,7 +17,7 @@
 | `extended_suite` | `false` | 基本開關通過後，再做 10 次重複、App 重啟、hub 重啟、6 次交錯 | 只限 standalone；每次最多 2 類（`light_onoff`、`light_ct`、`switch`、`light_dimmable`）；每個案例的探測上限延長 1200 秒 |
 | `reverse_window` | `10,30` | HA→App 反向觀察的取樣秒數 | 可選 `10,30,60` 或 `10,30,60,90` |
 | `matter_subscribe_trace`（放寬） | `false` | 觀察 SubscribeRequest 路徑 | 單一 `fan` 或 `lock`、standalone、且 `ha_service_audit=true` |
-| `bridge_child_discovery` | `false` | bridge 拓撲下，子卡標籤不在已審查清單時，仍只點一次閘道頁上唯一的子卡，並在 case 結果留下 `bridge_child_discovery`（`label`、`label_reviewed:false`、`method`、`source_capture`）；之後對該面板不做任何 App 輸入（控件一律 `NOT_TESTED_CONTROL_NOT_IDENTIFIED`，再開啟／Done／視覺定位改成 `unreviewed_discovery_panel_input_refused`） | 只限 bridge（否則啟動前以 `BridgeChildDiscoveryRequiresBridge` 失敗）；單一或多 profile 皆可；7 個已審查 profile 仍要求標籤相符；標籤不得空白或為 Add／Scan／Log in／Sign up／Retry／Cancel 等動作字樣 |
+| `bridge_child_discovery` | `false` | bridge 拓撲下，子卡標籤不在已審查清單時，仍只點一次閘道頁上唯一的子卡，並在 case 結果留下 `bridge_child_discovery`（`label`、`label_reviewed:false`、`method`、`source_capture`）；之後對該面板不做任何 App 輸入（控件一律 `NOT_TESTED_CONTROL_NOT_IDENTIFIED`，再開啟／Done／視覺定位改成 `unreviewed_discovery_panel_input_refused`）；控制類只做 HA→App 反向觀察（HA 寫入＋截圖、App 輸入 0），功能狀態為 `UNREVIEWED_DISCOVERY_REVERSE_OBSERVATION_ONLY_REQUIRES_VISUAL_REVIEW`；終態對話仍先停；感測器類不變 | 只限 bridge（否則啟動前以 `BridgeChildDiscoveryRequiresBridge` 失敗）；單一或多 profile 皆可；7 個已審查 profile 仍要求標籤相符；標籤不得空白或為 Add／Scan／Log in／Sign up／Retry／Cancel 等動作字樣 |
 
 ## 預設路徑上仍存在的行為差異
 

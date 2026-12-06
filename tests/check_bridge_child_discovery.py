@@ -293,6 +293,86 @@ assert taps == [], taps
 assert data['checks'][0]['status'] == 'NOT_TESTED_CONTROL_NOT_IDENTIFIED'
 assert data['app_input_policy'] == 'refused_unreviewed_bridge_child_discovery_panel'
 
+
+
+# Discovery type phase per control kind: zero App taps inside type_control, reverse
+# observation still runs. The single child-card tap belongs to smartlife_control.run
+# (covered by run_flow above); here type_control.run gets its own adb recorder, so any
+# tap recorded below would have been issued by the type phase on the unreviewed panel.
+def run_discovery_type(profile_id, initial, labels=('mts150', 'Power', 'On', 'Off', 'Unlock', 'Lock', 'Middle')):
+    root = ET.Element('hierarchy')
+    for i, text in enumerate(labels):
+        ET.SubElement(root, 'node', {'package': APP, 'text': text, 'enabled': 'true', 'visible-to-user': 'true',
+                                     'clickable': 'true', 'bounds': '[100,%d][900,%d]' % (300 + i * 200, 450 + i * 200)})
+    state = {'ha_state': initial, 'ha_attributes': {}}
+    taps, writes = [], []
+    clock = [0.0]
+    counter = [20]
+
+    def frame():
+        counter[0] += 1
+        return root, list(labels), {'capture': str(counter[0]), 'packages': [APP], 'screen_image': '20.png',
+                                    'hierarchy_capture': {'focus_package': APP, 'focus_stable': True},
+                                    'matter_snapshot': copy.deepcopy(state)}
+
+    def request(url, body, token=None):
+        action = url.rsplit('/', 1)[-1]
+        writes.append(action)
+        state['ha_state'] = {'turn_on': 'on', 'turn_off': 'off', 'unlock': 'unlocked', 'lock': 'locked'}.get(action, state['ha_state'])
+        if 'value' in body:
+            state['ha_state'] = str(body['value'])
+        for key in ('percentage', 'brightness'):
+            if key in body:
+                state['ha_attributes'][key] = body[key]
+    report = {}
+    result = {'device_name': 'mts150', 'bridge_child_discovery': {'label': 'mts150', 'label_reviewed': False}}
+    original = Path.cwd()
+    saved = (type_control.ROOT, type_control.snapshot, type_control.time, type_control.request)
+    with TemporaryDirectory(prefix='bridge-discovery-kind-') as tmp:
+        try:
+            os.chdir(tmp)
+            Path('artifacts/smartlife-guest').mkdir(parents=True)
+            Path('artifacts/smartlife-guest/20.png').write_bytes(b'not-a-png')
+            Path('ha-token').write_text('test-only')
+            os.environ.update(SMARTLIFE_ENTITY_PROFILE=profile_id, SMARTLIFE_EXTENDED_SUITE='false')
+            type_control.ROOT = Path(tmp)
+            type_control.snapshot = lambda: copy.deepcopy(state)
+            type_control.time = SimpleNamespace(time=lambda: clock[0], monotonic=lambda: clock[0],
+                                                sleep=lambda s: clock.__setitem__(0, clock[0] + s))
+            type_control.request = request
+            type_control.run(report, result, frame, lambda *a, **k: taps.append(a))
+        finally:
+            os.chdir(original)
+            type_control.ROOT, type_control.snapshot, type_control.time, type_control.request = saved
+            restore_env()
+    return taps, writes, report['entity_functional']
+
+
+UNREVIEWED_STATUS = 'UNREVIEWED_DISCOVERY_REVERSE_OBSERVATION_ONLY_REQUIRES_VISUAL_REVIEW'
+for profile_id, initial, expected_writes in (('light_onoff', 'off', ['turn_on', 'turn_off']),
+                                             ('switch', 'off', ['turn_on', 'turn_off']),
+                                             ('fan', 'off', ['turn_on', 'turn_off']),
+                                             ('lock', 'locked', ['unlock', 'lock'])):
+    taps, writes, data = run_discovery_type(profile_id, initial)
+    assert taps == [], (profile_id, taps)
+    assert writes == expected_writes, (profile_id, writes)
+    commands = [c for c in data['checks'] if c.get('direction') != 'ha_to_app']
+    reverses = [c for c in data['checks'] if c.get('direction') == 'ha_to_app']
+    assert commands and all(c['status'] == 'NOT_TESTED_CONTROL_NOT_IDENTIFIED' and 'target' not in c for c in commands)
+    assert len(reverses) == 2 and all(c['app_inputs'] == 0 and c['ha_service_transition'] == 'PASS'
+                                      and len(c['captures']) == 2 and all(x['image_sha256'] for x in c['captures'])
+                                      for c in reverses), profile_id
+    assert data['status'] == UNREVIEWED_STATUS and 'PASS' not in data['status']
+    assert data['app_input_policy'] == 'refused_unreviewed_bridge_child_discovery_panel'
+
+# Terminal dialog still stops first: no reverse, no HA write, no tap.
+taps, writes, data = run_discovery_type('switch', 'off', ('mts150', 'Offline Device'))
+assert taps == [] and writes == [] and data['status'] == 'device_offline'
+
+# Sensor kinds unchanged: reverse only, historical status.
+taps, writes, data = run_discovery_type('temperature', '20.0')
+assert taps == [] and data['status'] == 'SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW'
+
 # Batch validation before any lab resource; workflow wiring.
 source = (REPO / 'scripts/run_entity_app_batch.py').read_text()
 validate = source.index("raise ValueError('BridgeChildDiscoveryRequiresBridge')")
