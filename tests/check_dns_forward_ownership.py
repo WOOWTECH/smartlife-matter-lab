@@ -29,6 +29,8 @@ for created,target,expected in [(True,'tcp:18888',True),(False,'tcp:18888',False
                 assert created and mapping[0]=='tcp:18888';mapping[0]=None
             elif args[:2]==('shell','cat'):
                 if args[-1].endswith('dns-relay-report.json'):text=json.dumps({'pid':123,'status':'stopped'})
+            elif args[0]=='shell' and 'if [ ! -d /proc/123 ]' in args[1]:
+                text='WOOW_ABSENT\n'
             else:raise AssertionError(args)
             return SimpleNamespace(returncode=0,stdout=text,stderr='')
         with patch.dict(os.environ,{'GITHUB_RUN_ID':'42','SMARTLIFE_ENTITY_PROFILE':'light_ct'}), \

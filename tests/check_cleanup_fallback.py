@@ -11,7 +11,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import run_entity_app_batch as subject
 
-for failure in ('exit', 'timeout', 'unverified'):
+for failure in ('exit', 'timeout', 'unverified', 'missing_reverse_evidence'):
     with TemporaryDirectory(prefix='cleanup-fallback-') as temp:
         repo = Path(temp)
         work = repo / 'runtime/entity-app-batch/leak'
@@ -19,6 +19,8 @@ for failure in ('exit', 'timeout', 'unverified'):
             (work / folder).mkdir(parents=True, exist_ok=True)
         (work / 'runtime/matter/processes.json').write_text('{}')
         (work / 'runtime/android-controller/dns-relay-process.json').write_text('{}')
+        if failure == 'missing_reverse_evidence':
+            (work / 'artifacts/guest-dns-relay.json').write_text('{"process_exit_observed":true}')
         original = {'cases': [{'cleanup_verified': False}]}
         (repo / 'artifacts/entity-types').mkdir(parents=True)
         raw = repo / 'artifacts/entity-types/batch.json'

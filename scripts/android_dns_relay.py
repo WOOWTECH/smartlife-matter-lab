@@ -19,6 +19,16 @@ def reverse_targets(listing):
     return [parts[-1] for line in listing.splitlines()
             if len(parts:=line.split())>=3 and parts[-2]==REVERSE_REMOTE]
 
+def cleanup_verified(report, manifest):
+    """Positive exit/forward proof must belong to this manifest, never default true."""
+    return (manifest.get('owner_run') is not None
+            and report.get('cleanup_status')=='verified'
+            and report.get('cleanup_owner_run')==manifest['owner_run']
+            and report.get('cleanup_case')==manifest.get('case')
+            and report.get('process_exit_observed') is True
+            and (not manifest.get('adb_reverse')
+                 or report.get('adb_reverse_removed_verified') is True))
+
 def adb(*args,timeout=90,serial=None):
     return subprocess.run(['adb',*(['-s',serial] if serial else []),*args],capture_output=True,text=True,timeout=timeout)
 
@@ -44,7 +54,7 @@ def start():
     report={'requested':True,'status':'preparing'}
     manifest={'owner_run':os.environ.get('GITHUB_RUN_ID','local'),'pid':None,
               'guest_script':GUEST_ROOT+'/android_dns_relay.mjs','reverse_created':False,
-              'case':os.environ.get('SMARTLIFE_ENTITY_PROFILE')}
+              'case':os.environ.get('SMARTLIFE_ENTITY_PROFILE'),'launch_attempted':False}
     serial=None
     def save_manifest():
         MANIFEST.write_text(json.dumps(manifest));MANIFEST.chmod(0o600)
@@ -74,6 +84,7 @@ def start():
             if adb('push','scripts/'+name,GUEST_ROOT+'/'+name,serial=serial).returncode:raise RuntimeError('RelayPushFailed')
         argv=[*runtime['adb_argv_prefix'][2:],GUEST_ROOT+'/android_dns_relay.mjs',source_url]
         command='/system/bin/nohup '+shlex.join(argv)+' >'+shlex.quote(GUEST_ROOT+'/dns-relay.log')+' 2>&1 </dev/null & echo $!'
+        manifest['launch_attempted']=True;save_manifest()
         launched=adb('shell',command,serial=serial)
         pid=launched.stdout.strip()
         if launched.returncode or not re.fullmatch('[1-9][0-9]*',pid):raise RuntimeError('RelayLaunchFailed')
@@ -94,35 +105,98 @@ def start():
         print(json.dumps({'guest_dns_relay':report['status']}))
 
 def stop():
-    if not MANIFEST.exists():return
+    if not MANIFEST.exists():return True
     manifest=json.loads(MANIFEST.read_text());assert manifest['owner_run']==os.environ.get('GITHUB_RUN_ID','local')
     if 'case' in manifest:assert manifest['case']==os.environ.get('SMARTLIFE_ENTITY_PROFILE')
     serial=manifest.get('serial')
-    if serial:
-        assert re.fullmatch('emulator-[0-9]+',serial)
-        state=adb('get-state',serial=serial)
-        if state.returncode or state.stdout.strip()!='device':raise RuntimeError('OwnedEmulatorUnavailableForCleanup')
+    if serial:assert re.fullmatch('emulator-[0-9]+',serial)
     pid=str(manifest['pid']) if manifest.get('pid') else None
     if pid:assert re.fullmatch('[1-9][0-9]*',pid)
-    def owned():return bool(pid) and manifest['guest_script'] in adb('shell','cat','/proc/'+pid+'/cmdline',serial=serial).stdout
-    if owned():adb('shell','kill','-TERM',pid,serial=serial)
-    for _ in range(10):
-        if not owned():break
-        time.sleep(.5)
-    forced=False
-    if owned():adb('shell','kill','-KILL',pid,serial=serial);forced=True
+    script=manifest['guest_script'];assert isinstance(script,str) and script.startswith('/') and '\0' not in script
     report=json.loads(OUT.read_text()) if OUT.exists() else {}
-    final=read_report(serial) if pid else {}
-    if final.get('pid')!=manifest.get('pid'):final={}
-    report.update(guest_final=final,process_exit_observed=not owned(),force_killed=forced)
-    if manifest.get('adb_reverse'):
-        assert manifest['adb_reverse']=={'remote':REVERSE_REMOTE,'local':REVERSE_LOCAL}
-        listing=adb('reverse','--list',serial=serial)
-        targets=reverse_targets(listing.stdout)
-        if listing.returncode==0 and targets==[REVERSE_LOCAL] and manifest.get('reverse_created'):
-            adb('reverse','--remove',REVERSE_REMOTE,serial=serial)
-        after=adb('reverse','--list',serial=serial)
-        report['adb_reverse_removed_verified']=(after.returncode==0 and not reverse_targets(after.stdout))
-    OUT.write_text(json.dumps(report,indent=2))
+    report.update(cleanup_status='unverified',cleanup_started_at=time.time(),
+                  cleanup_owner_run=manifest['owner_run'],cleanup_case=manifest.get('case'),
+                  process_exit_observed=False,force_killed=False,guest_final={},
+                  adb_reverse_removed_verified=not bool(manifest.get('adb_reverse')),
+                  cleanup_errors=[])
+    deadline=time.monotonic()+20  # The batch caller has a25-second outer timeout.
+    def error(stage,kind,exit_code=None):
+        item={'stage':stage,'error_type':kind}
+        if exit_code is not None:item['exit_code']=exit_code
+        report['cleanup_errors'].append(item)
+    def call(stage,*args):
+        remaining=deadline-time.monotonic()
+        if remaining<=0:
+            error(stage,'CleanupDeadlineExceeded');return None
+        try:
+            result=adb(*args,serial=serial,timeout=min(3,remaining))
+        except Exception as exc:
+            error(stage,type(exc).__name__);return None
+        if result.returncode:
+            error(stage,'AdbNonzeroExit',result.returncode);return None
+        return result
+    def process():
+        if not pid:
+            return 'absent' if manifest.get('launch_attempted') is False else 'unknown'
+        # An explicit shell observation separates absence from failed transport.
+        command=(f"if [ ! -d /proc/{pid} ]; then printf 'WOOW_ABSENT\\n'; "
+                 f"else printf 'WOOW_PRESENT\\n'; cat /proc/{pid}/cmdline; fi")
+        result=call('process_probe','shell',command)
+        if result is None:return 'unknown'
+        if result.stdout=='WOOW_ABSENT\n':return 'absent'
+        if result.stdout.startswith('WOOW_PRESENT\n'):
+            argv=result.stdout.split('\n',1)[1].split('\0')
+            return 'owned' if script in argv else 'foreign'
+        error('process_probe','MalformedProcessObservation');return 'unknown'
+    try:
+        state=call('device_state','get-state') if serial else None
+        available=not serial or (state is not None and state.stdout.strip()=='device')
+        if not available:
+            if state is not None:error('device_state','OwnedEmulatorUnavailable')
+        else:
+            observed=process()
+            if observed=='owned':
+                call('signal_term','shell','kill','-TERM',pid)
+                time.sleep(.2)
+                for _ in range(8):
+                    observed=process()
+                    if observed!='owned':break
+                    time.sleep(.25)
+                if observed=='owned':
+                    killed=call('signal_kill','shell','kill','-KILL',pid)
+                    report['force_killed']=killed is not None
+                    time.sleep(.2)
+                    for _ in range(4):
+                        observed=process()
+                        if observed!='owned':break
+                        time.sleep(.25)
+            report['process_observation']=observed
+            report['process_exit_observed']=observed=='absent'
+            if observed!='absent':error('process_exit','OwnedProcessExitNotObserved')
+            if pid and time.monotonic()<deadline:
+                final=call('final_report','shell','cat',GUEST_ROOT+'/dns-relay-report.json')
+                try:final=json.loads(final.stdout) if final is not None else {}
+                except ValueError:final={}
+                if final.get('pid')==manifest.get('pid'):report['guest_final']=final
+            if manifest.get('adb_reverse'):
+                assert manifest['adb_reverse']=={'remote':REVERSE_REMOTE,'local':REVERSE_LOCAL}
+                listing=call('reverse_list','reverse','--list')
+                targets=reverse_targets(listing.stdout) if listing is not None else None
+                if targets==[REVERSE_LOCAL] and manifest.get('reverse_created'):
+                    call('reverse_remove','reverse','--remove',REVERSE_REMOTE)
+                elif targets:
+                    error('reverse_ownership','ForwardNotOwnedByThisRun')
+                after=call('reverse_verify','reverse','--list')
+                report['adb_reverse_removed_verified']=(after is not None and not reverse_targets(after.stdout))
+        verified=(report['process_exit_observed'] and report['adb_reverse_removed_verified']
+                  and not report['cleanup_errors'])
+        report['cleanup_status']='verified' if verified else 'unverified'
+        return verified
+    finally:
+        report['cleanup_finished_at']=time.time()
+        temporary=OUT.with_suffix('.cleanup-tmp')
+        temporary.write_text(json.dumps(report,indent=2));temporary.replace(OUT)
 
-if __name__=='__main__':{'start':start,'stop':stop}[sys.argv[1]]()
+if __name__=='__main__':
+    if sys.argv[1]=='stop':raise SystemExit(0 if stop() else 2)
+    {'start':start}[sys.argv[1]]()

@@ -1,0 +1,42 @@
+name: Android cleanup evidence diagnostic
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: smartlife-android-lab
+  cancel-in-progress: false
+jobs:
+  cleanup-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Require disposable runner capacity
+        run: |
+          python3 -c 'import shutil; assert shutil.disk_usage(".").free >= 8*1024**3'
+          test -e /dev/kvm
+          sudo chmod a+rw /dev/kvm
+      - name: Actual Android cleanup fixture only
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          cores: 2
+          ram-size: 2048M
+          disk-size: 2G
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 scripts/run_cleanup_android_diagnostic.py
+      - name: Upload original cleanup diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: android-cleanup-evidence
+          path: artifacts/
+          retention-days: 7
+          if-no-files-found: error

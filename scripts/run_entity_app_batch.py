@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 from entity_profiles import catalogue, topology
+from android_dns_relay import cleanup_verified as relay_cleanup_verified
 
 
 def adb(*args, timeout=30):
@@ -143,7 +144,7 @@ def run_case(repo, profile, batch):
                       error=str(error) if re.fullmatch('[A-Za-z][A-Za-z0-9]{0,80}', str(error)) else 'SeePrivateRuntime')
     finally:
         try:
-            call('android_dns_relay.py', 'stop', timeout=25)
+            result['relay_cleanup_exit_code'] = call('android_dns_relay.py', 'stop', timeout=25).returncode
         except Exception as error:
             result['relay_cleanup_error'] = type(error).__name__
         for proc in reversed(processes):
@@ -170,13 +171,14 @@ def run_case(repo, profile, batch):
         relay_manifest=work/'runtime/android-controller/dns-relay-process.json'
         relay_report=output/'guest-dns-relay.json'
         relay_data=json.loads(relay_report.read_text()) if relay_report.exists() else {}
-        relay_ok=(not relay_manifest.exists() or (relay_data.get('process_exit_observed') is True
-                  and relay_data.get('adb_reverse_removed_verified',True) is True))
+        relay_ok=(not relay_manifest.exists() or
+                  relay_cleanup_verified(relay_data,json.loads(relay_manifest.read_text())))
         stack_manifest=work/'runtime/matter/processes.json'
         stack_report=output/'matter-cleanup.json'
         stack_ok=(not stack_manifest.exists() or (stack_report.exists() and
                   json.loads(stack_report.read_text()).get('status')=='stopped'))
         result['cleanup_verified']=(relay_ok and stack_ok and
+                result.get('relay_cleanup_exit_code')==0 and
                 result.get('stack_cleanup_exit_code')==0 and
                 'relay_cleanup_error' not in result and 'stack_cleanup_error' not in result)
         result['evidence_sha256'] = {
@@ -207,8 +209,7 @@ def main():
             relay_report=work/'artifacts/guest-dns-relay.json'
             relay_data=json.loads(relay_report.read_text()) if relay_report.exists() else {}
             relay_done=(not relay_manifest.exists() or
-                        (relay_data.get('process_exit_observed') is True and
-                         relay_data.get('adb_reverse_removed_verified',True) is True))
+                        relay_cleanup_verified(relay_data,json.loads(relay_manifest.read_text())))
             stack_done=done.exists() and json.loads(done.read_text()).get('status')=='stopped'
             if relay_done and stack_done:continue
             env={**os.environ,'SMARTLIFE_ENTITY_PROFILE':profile['id']}
@@ -223,8 +224,7 @@ def main():
                         item['errors'].append({'script':script,'error_type':type(error).__name__})
             relay_final=json.loads(relay_report.read_text()) if relay_report.exists() else {}
             item['relay_verified']=(not relay_manifest.exists() or
-                    (relay_final.get('process_exit_observed') is True and
-                     relay_final.get('adb_reverse_removed_verified',True) is True))
+                    relay_cleanup_verified(relay_final,json.loads(relay_manifest.read_text())))
             item['stack_verified']=done.exists() and json.loads(done.read_text()).get('status')=='stopped'
             item['verified']=item['relay_verified'] and item['stack_verified'] and not item['errors']
             cleanup_results.append(item)
