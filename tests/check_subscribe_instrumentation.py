@@ -14,10 +14,19 @@ except ValueError:pass
 else:raise AssertionError('UnpinnedBundleAccepted')
 with patch.dict(os.environ,{'SMARTLIFE_SUBSCRIBE_TRACE':'true','SMARTLIFE_HA_SERVICE_AUDIT':'true'}):
     assert validate_trace_scope([{'id':'fan'}],'standalone')
-    for profiles,topology in [([{'id':'lock'}],'standalone'),([{'id':'fan'}],'bridge'),([], 'standalone')]:
+    assert validate_trace_scope([{'id':'lock'}],'standalone')
+    for profiles,topology in [([{'id':'lock'}],'bridge'),([{'id':'fan'}],'bridge'),([], 'standalone'),
+                              ([{'id':'light_rgb'}],'standalone'),([{'id':'fan'},{'id':'lock'}],'standalone')]:
         try:validate_trace_scope(profiles,topology)
         except ValueError:pass
         else:raise AssertionError('TraceScopeNotRejected')
+with patch.dict(os.environ,{'SMARTLIFE_SUBSCRIBE_TRACE':'true','SMARTLIFE_HA_SERVICE_AUDIT':'false'}):
+    try:validate_trace_scope([{'id':'lock'}],'standalone')
+    except ValueError:pass
+    else:raise AssertionError('LockTraceWithoutAuditAccepted')
+with patch.dict(os.environ,{'SMARTLIFE_SUBSCRIBE_TRACE':'false'}):
+    for profiles,topology in [([{'id':'lock'}],'bridge'),([{'id':'light_rgb'},{'id':'fan'}],'standalone')]:
+        assert validate_trace_scope(profiles,topology) is False
 rows=[{'record':'trace_started','schema_version':1,'scope':'numeric_attribute_paths_only','owner_run':'123','at':'2026-12-06T05:00:00.000Z'},
       {'record':'subscribe_request_paths','owner_run':'123','at':'2026-12-06T05:00:01.000Z',
        'min_interval':2,'max_interval':10,'keep_subscriptions':False,'fabric_filtered':True,

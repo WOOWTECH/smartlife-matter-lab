@@ -13,11 +13,16 @@ ANCHOR='''      async handleSubscribeRequest(exchange, request, messenger, messa
 IMPORT="import { traceSubscribeRequest as __woowTraceSubscribe } from './matter_subscribe_trace.mjs';\n"
 
 
+# 明確允許單獨追蹤的 profile；新增項目須同時更新測試。
+TRACE_PROFILE_ALLOWLIST=('fan','lock')
+
+
 def validate_trace_scope(profiles, topology):
     enabled=os.environ.get('SMARTLIFE_SUBSCRIBE_TRACE','').lower()=='true'
-    if enabled and (topology!='standalone' or [p['id'] for p in profiles]!=['fan']
+    ids=[p['id'] for p in profiles]
+    if enabled and (topology!='standalone' or len(ids)!=1 or ids[0] not in TRACE_PROFILE_ALLOWLIST
                     or os.environ.get('SMARTLIFE_HA_SERVICE_AUDIT','').lower()!='true'):
-        raise ValueError('SubscribeTraceRequiresSingleStandaloneFanWithHaAudit')
+        raise ValueError('SubscribeTraceRequiresSingleStandaloneFanWithHaAudit')  # 名稱沿用；允許清單見 TRACE_PROFILE_ALLOWLIST
     return enabled
 
 

@@ -37,7 +37,7 @@ on:
           - initial_heat
         default: baseline
       matter_subscribe_trace:
-        description: 'Observe numeric SubscribeRequest paths; requires profiles=fan, standalone and ha_service_audit=true'
+        description: 'Observe numeric SubscribeRequest paths; requires a single profile in fan|lock, standalone and ha_service_audit=true'
         type: boolean
         default: false
       apk_url:
