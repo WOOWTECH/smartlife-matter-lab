@@ -373,6 +373,15 @@ assert taps == [] and writes == [] and data['status'] == 'device_offline'
 taps, writes, data = run_discovery_type('temperature', '20.0')
 assert taps == [] and data['status'] == 'SENSOR_UPDATES_RECORDED_REQUIRES_VISUAL_REVIEW'
 
+# Label rules: action words by word boundary, navigation words exact only.
+for bad in ('Add Scene', 'Scan QR', 'Log in now', 'Sign up', 'Cancel Setup', 'retry', 'OK', 'Home', 'Settings', 'more'):
+    assert not subject.discovery_label_allowed(bad), bad
+for good in ('Smart Plug', 'Color Light', 'Wi-Fi Window Covering Motor', 'mts150', 'Occupancy Sensor', 'Home Sensor',
+             'Addison Lamp', 'Backdoor Contact'):
+    assert subject.discovery_label_allowed(good), good
+assert subject.gateway_child_card(mutated(label('Smart Plug')), 'switch', discovery=True)['label'] == 'Smart Plug'
+assert subject.gateway_child_card(mutated(label('Add Scene')), 'switch', discovery=True) is None
+
 # Batch validation before any lab resource; workflow wiring.
 source = (REPO / 'scripts/run_entity_app_batch.py').read_text()
 validate = source.index("raise ValueError('BridgeChildDiscoveryRequiresBridge')")

@@ -67,10 +67,13 @@ REVIEWED_CHILD_LABELS = {'light_rgb': 'cw7kinnselbesfp9', 'cover': 'Wi-Fi Window
                          'climate': 'mts150', 'contact': 'Color Light', 'leak': 'Color Light',
                          'motion': 'Occupancy Sensor', 'presence': 'Occupancy Sensor'}
 # An unreviewed caption must never be an App action; discovery records labels only.
-DISCOVERY_REJECTED_LABELS = frozenset({
-    'add', 'add device', 'scan', 'log in', 'login', 'sign in', 'sign up', 'register', 'retry',
-    'try again', 'cancel', 'ok', 'confirm', 'done', 'next', 'skip', 'close', 'back', 'delete',
-    'remove', 'settings', 'share', 'edit', 'more', 'home', 'gateway', 'smart', 'me'})
+# Action words are rejected anywhere as whole words; generic navigation words only as the full label.
+DISCOVERY_ACTION_WORDS = ('add', 'scan', 'log in', 'login', 'sign in', 'sign up', 'register', 'retry',
+                          'try again', 'cancel', 'confirm', 'done', 'next', 'skip', 'delete', 'remove',
+                          'share', 'edit')
+DISCOVERY_ACTION_PATTERN = re.compile(r'\b(?:' + '|'.join(re.escape(w).replace(r'\ ', r'\s+')
+                                                         for w in DISCOVERY_ACTION_WORDS) + r')\b', re.IGNORECASE)
+DISCOVERY_EXACT_LABELS = frozenset({'ok', 'home', 'gateway', 'smart', 'me', 'close', 'back', 'more', 'settings'})
 DISCOVERY_ENV = 'SMARTLIFE_BRIDGE_CHILD_DISCOVERY'
 
 
@@ -84,7 +87,8 @@ def bridge_child_discovery_enabled():
 
 def discovery_label_allowed(label):
     folded = label.strip().casefold()
-    return (bool(folded) and len(folded) <= 64 and folded not in DISCOVERY_REJECTED_LABELS
+    return (bool(folded) and len(folded) <= 64 and folded not in DISCOVERY_EXACT_LABELS
+            and not DISCOVERY_ACTION_PATTERN.search(folded)
             and '[redacted' not in folded and not folded.startswith('online device'))
 
 
