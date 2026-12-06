@@ -13,7 +13,7 @@ import sys
 import time
 from entity_profiles import catalogue, topology
 from android_dns_relay import cleanup_verified as relay_cleanup_verified
-from entity_audit_process import audit_argv, process_identity, cleanup_owned_audit
+from entity_audit_process import audit_argv, new_record, identity_matches, cleanup_owned_audit, diagnostics as audit_diagnostics
 
 
 def adb(*args, timeout=30):
@@ -101,9 +101,8 @@ def run_case(repo, profile, batch):
             audit_process = subprocess.Popen(audit_argv(repo, work, output, key),
                 cwd=work, env=env, stdout=handle, stderr=handle, start_new_session=True)
             processes.append(audit_process)
-            manifest['processes'].append({'pid': audit_process.pid,
-                'script': 'entity_service_audit.mjs', 'status': 'running',
-                **(process_identity(audit_process.pid) or {})})
+            audit_entry = new_record(audit_process.pid, repo, work, output, key)
+            manifest['processes'].append(audit_entry)
             save()
             deadline = time.monotonic() + 18
             while time.monotonic() < deadline and audit_process.poll() is None:
@@ -115,12 +114,23 @@ def run_case(repo, profile, batch):
                             and all(meta.get(k) is True for k in ('connected', 'authenticated', 'subscribed'))
                             and meta.get('failed') is False
                             and set(meta.get('subscriptions', [])) == {'call_service', 'state_changed'}):
+                        (output/'ha-service-identity.json').write_text(json.dumps(
+                            {'at_ready':audit_diagnostics(work,os.environ['GITHUB_RUN_ID'],key)},indent=2))
+                        try:
+                            if not identity_matches(audit_entry):
+                                raise RuntimeError('AuditExitedBeforeReady')
+                        except RuntimeError:
+                            result.update(status='lab_precondition_failed',
+                                          lab_precondition_error='HaServiceAuditNotReadyBeforeApp')
+                            raise
                         result['ha_service_audit']['ready_before_app'] = True
                         break
                 except (OSError, ValueError):
                     pass
                 time.sleep(0.1)
             else:
+                (output/'ha-service-identity.json').write_text(json.dumps(
+                    {'at_ready_failure':audit_diagnostics(work,os.environ['GITHUB_RUN_ID'],key)},indent=2))
                 result.update(status='lab_precondition_failed',
                               lab_precondition_error='HaServiceAuditNotReadyBeforeApp')
                 raise RuntimeError('HaServiceAuditNotReadyBeforeApp')
@@ -272,18 +282,36 @@ def main():
                 continue
             env={**os.environ,'SMARTLIFE_ENTITY_PROFILE':profile['id']}
             item={'profile':profile['id'],'errors':[], 'ha_service_audit':audit_cleanup}
+            pending=[]
+            if not relay_done:pending.append(('android_dns_relay.py',30))
+            if not stack_done:pending.append(('matter_stack.py',90))
+            # Fallback reports have a separate destination: original per-case
+            # evidence and the hashes already recorded in batch.json are immutable.
+            fallback=work/'cleanup-context'
+            fallback_output=work/'artifacts/final-cleanup-evidence'
+            if pending:
+                fallback.mkdir(exist_ok=True);fallback_output.mkdir(exist_ok=True)
+                for name,target in [('runtime',work/'runtime'),('scripts',repo/'scripts'),
+                                    ('fixtures',repo/'fixtures'),('artifacts',fallback_output.resolve())]:
+                    link=fallback/name
+                    if not link.exists():link.symlink_to(target,target_is_directory=True)
             with (work/'runtime/final-cleanup-private.log').open('ab') as log:
-                # Host resources must still be stopped when the emulator/ADB is lost.
-                for script,timeout in [('android_dns_relay.py',30),('matter_stack.py',90)]:
+                # Stop only unverified resources; still stop host if ADB fails.
+                for script,timeout in pending:
                     try:
-                        subprocess.run([sys.executable,str(repo/'scripts'/script),'stop'],cwd=work,env=env,
+                        subprocess.run([sys.executable,str(repo/'scripts'/script),'stop'],cwd=fallback,env=env,
                                        stdout=log,stderr=log,timeout=timeout,check=True)
                     except Exception as error:
                         item['errors'].append({'script':script,'error_type':type(error).__name__})
-            relay_final=json.loads(relay_report.read_text()) if relay_report.exists() else {}
-            item['relay_verified']=(not relay_manifest.exists() or
-                    relay_cleanup_verified(relay_final,json.loads(relay_manifest.read_text())))
-            item['stack_verified']=done.exists() and json.loads(done.read_text()).get('status')=='stopped'
+            final_relay=fallback_output/'guest-dns-relay.json'
+            final_stack=fallback_output/'matter-cleanup.json'
+            relay_final=json.loads(final_relay.read_text()) if final_relay.exists() else {}
+            item['relay_verified']=(relay_done or (final_relay.exists() and
+                    relay_cleanup_verified(relay_final,json.loads(relay_manifest.read_text()))))
+            item['stack_verified']=(stack_done or (final_stack.exists() and
+                    json.loads(final_stack.read_text()).get('status')=='stopped'))
+            item['fallback_evidence_sha256']={str(p.relative_to(work/'artifacts')):
+                    hashlib.sha256(p.read_bytes()).hexdigest() for p in fallback_output.rglob('*') if p.is_file()}
             item['verified']=item['relay_verified'] and item['stack_verified'] and audit_done and not item['errors']
             cleanup_results.append(item)
         target=repo/'artifacts/entity-types/final-cleanup.json'

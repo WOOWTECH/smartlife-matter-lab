@@ -19,8 +19,10 @@ for failure in ('exit', 'timeout', 'unverified', 'missing_reverse_evidence'):
             (work / folder).mkdir(parents=True, exist_ok=True)
         (work / 'runtime/matter/processes.json').write_text('{}')
         (work / 'runtime/android-controller/dns-relay-process.json').write_text('{}')
+        (work / 'artifacts/guest-dns-relay.json').write_text('{"cleanup_status":"unverified"}')
         if failure == 'missing_reverse_evidence':
             (work / 'artifacts/guest-dns-relay.json').write_text('{"process_exit_observed":true}')
+        original_relay=(work / 'artifacts/guest-dns-relay.json').read_bytes()
         original = {'cases': [{'cleanup_verified': False}]}
         (repo / 'artifacts/entity-types').mkdir(parents=True)
         raw = repo / 'artifacts/entity-types/batch.json'
@@ -35,7 +37,7 @@ for failure in ('exit', 'timeout', 'unverified', 'missing_reverse_evidence'):
                 if failure == 'timeout':
                     raise subprocess.TimeoutExpired(argv, 30)
             if script == 'matter_stack.py':
-                (work / 'artifacts/matter-cleanup.json').write_text('{"status":"stopped"}')
+                (Path(kwargs['cwd']) / 'artifacts/matter-cleanup.json').write_text('{"status":"stopped"}')
             return SimpleNamespace(returncode=0)
         with patch.object(subject.Path, 'cwd', return_value=repo), \
              patch.object(subject, 'catalogue', return_value=[{'id': 'leak'}]), \
@@ -49,5 +51,7 @@ for failure in ('exit', 'timeout', 'unverified', 'missing_reverse_evidence'):
         assert result['profiles'][0]['stack_verified'] is True
         assert result['profiles'][0]['relay_verified'] is False
         assert json.loads(raw.read_text()) == original
+        assert (work / 'artifacts/guest-dns-relay.json').read_bytes()==original_relay
+        assert result['profiles'][0]['fallback_evidence_sha256']
 
 print('PASS cleanup fallback: relay exit/timeout/unverified still stop host stack; failure and original batch preserved')

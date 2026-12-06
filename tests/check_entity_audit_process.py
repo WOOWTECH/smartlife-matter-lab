@@ -87,6 +87,26 @@ class AuditOwnership(TestCase):
         self.assertEqual(identity['cwd'],str(Path.cwd().resolve()))
         self.assertTrue(identity['argv'])
 
+    def test_empty_startup_cmdline_does_not_poison_expected_manifest_identity(self):
+        with patch.object(subject,'process_identity',return_value={
+                'start_ticks':'1234','argv':[],'cwd':str(self.work)}):
+            entry=subject.new_record(self.entry['pid'],self.repo,self.work,self.output,'fan')
+        self.assertEqual(entry['argv'],subject.audit_argv(self.repo,self.work,self.output,'fan'))
+        self.assertEqual(entry['start_ticks'],'1234')
+        self.manifest['processes']=[entry];self.save()
+        with patch.object(subject,'process_identity',return_value=self.identity()):
+            self.assertTrue(subject.require_ready(self.work,'123','fan','fan.lab_speed')['ready'])
+
+    def test_identity_diagnostic_persists_comparisons_not_untrusted_argv(self):
+        canary='UNTRUSTED_PRIVATE_ARG_VALUE'
+        self.entry['argv']=[canary];self.save()
+        with patch.object(subject,'process_identity',return_value=self.identity()):
+            result=subject.diagnostics(self.work,'123','fan')
+        self.assertFalse(result['ownership_valid'])
+        self.assertFalse(result['entry_checks']['argv'])
+        self.assertTrue(result['argv_mismatch_positions'])
+        self.assertNotIn(canary,json.dumps(result))
+
     def test_final_cleanup_cannot_skip_unverified_audit_when_stack_already_stopped(self):
         # Exercise the fallback's early-skip boundary, not only the PID helper.
         work=self.repo / 'runtime/entity-app-batch/fan'
@@ -99,10 +119,11 @@ class AuditOwnership(TestCase):
              patch.object(batch_runner,'cleanup_owned_audit',return_value={
                  'required':True,'process_exit_observed':False,'force_killed':False,
                  'errors':[{'error_type':'RuntimeError'}]}), \
-             patch.object(batch_runner.subprocess,'run',return_value=SimpleNamespace(returncode=0)), \
+             patch.object(batch_runner.subprocess,'run',return_value=SimpleNamespace(returncode=0)) as run, \
              patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GITHUB_RUN_ID':'123'}), \
              patch.object(sys,'argv',['batch','--cleanup-only']):
             self.assertEqual(batch_runner.main(),2)
+            self.assertEqual(run.call_count,0)  # Already verified resources stay immutable.
         report=json.loads((self.repo / 'artifacts/entity-types/final-cleanup.json').read_text())
         self.assertFalse(report['all_verified'])
         self.assertFalse(report['profiles'][0]['ha_service_audit']['process_exit_observed'])

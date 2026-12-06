@@ -94,8 +94,12 @@ try:
    if not relay_ready_for_app(report['dns_relay_at_launch']):
     raise RuntimeError('LabGenuineDnsRelayLostBeforeApp')
   if os.environ.get('SMARTLIFE_HA_SERVICE_AUDIT', '').lower() == 'true':
-   from entity_audit_process import require_ready
+   from entity_audit_process import require_ready, diagnostics as audit_diagnostics
    from entity_profiles import primary_entity
+   identity_file=OUT/'ha-service-identity.json'
+   identity=json.loads(identity_file.read_text()) if identity_file.exists() else {}
+   identity['at_launch']=audit_diagnostics(Path.cwd().resolve(), os.environ['GITHUB_RUN_ID'], os.environ['SMARTLIFE_ENTITY_PROFILE'])
+   identity_file.write_text(json.dumps(identity,indent=2))
    try:
     report['ha_service_audit_at_launch']=require_ready(Path.cwd().resolve(), os.environ['GITHUB_RUN_ID'], os.environ['SMARTLIFE_ENTITY_PROFILE'], primary_entity())
    except Exception:

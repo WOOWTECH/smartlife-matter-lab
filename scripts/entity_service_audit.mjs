@@ -151,7 +151,7 @@ export function runAudit(options, { WebSocketClass = globalThis.WebSocket, signa
   catch (error) { fs.closeSync(fd); throw error; }
   const started = Date.now(), ack = new Set();
   let bytes = 0, events = 0, finished = false, stopping = false, ws, deadline, startup, closeTimer;
-  const meta = { schema_version: 1, profile: selected.profile, entity_id: selected.entity_id, pid: process.pid,
+  const meta = { schema_version: 1, profile: selected.profile, entity_id: selected.entity_id, pid: process.pid, node_version: process.versions.node,
     transport: 'node_builtin_websocket_loopback', port, connected: false, authenticated: false,
     subscribed: false, subscriptions: [], ready: false, closed: false, failed: false,
     started_at: new Date(started).toISOString(), events: { call_service: 0, state_changed: 0 },
