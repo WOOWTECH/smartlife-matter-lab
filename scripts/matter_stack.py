@@ -13,6 +13,7 @@ from lock_variant import validate_variant
 from climate_variant import validate_variant as validate_climate_variant, readback_mismatches as climate_readback_mismatches
 from light_variant import validate_variant as validate_light_variant, readback_mismatches as light_readback_mismatches, expected_matter as light_expected_matter
 from instrument_matter_subscriptions import validate_trace_scope, prepare as prepare_subscribe_trace, export_trace
+import mapping_experiment
 
 ROOT = Path('runtime/matter').resolve()
 OUT = Path('artifacts')
@@ -83,6 +84,7 @@ def start():
     climate_variant = validate_climate_variant([profile] if profile else [], selected_topology)
     light_variant = validate_light_variant([profile] if profile else [], selected_topology)
     trace_enabled = validate_trace_scope([profile] if profile else [], selected_topology)
+    mapping_name = mapping_experiment.validate([profile] if profile else [], selected_topology)
     ROOT.mkdir(parents=True, exist_ok=True)
     manifest = {'run': RUN, 'containers': []}
     manifest_path = ROOT / 'processes.json'
@@ -211,6 +213,24 @@ def start():
                          and value.get('deviceCount') == 1
                          and commissioning.get('manualPairingCode')) else None
     bridge = until(ready)
+    mapping_readback = None
+    if mapping_name != 'none':
+        # Applied after the bridge exists and before any App step; readback must match.
+        row = mapping_experiment.entry(profile)
+        mapping_experiment.apply(bridge_id, primary_entity(), row)
+        bridge = until(ready)
+        last = {}
+        def applied():
+            last.update(mapping_experiment.readback(bridge_id, row))
+            return last['applied']
+        try:
+            until(applied, 60)
+        except RuntimeError:
+            pass
+        mapping_readback = {**mapping_experiment.describe(mapping_name, profile), 'readback': dict(last)}
+        (OUT / 'mapping-experiment-readback.json').write_text(json.dumps(mapping_readback, indent=2))
+        if not last.get('applied'):
+            raise RuntimeError('MappingExperimentNotApplied')
     if trace_enabled:
         try:
             first=json.loads((ROOT/'matter-subscribe-paths.jsonl').read_text().splitlines()[0])
@@ -247,6 +267,8 @@ def start():
         if light_variant!='baseline':
             report['fixture_light_variant']=light_variant
             report['fixture_light_readback_verified']=light_readback=={}
+    if mapping_readback is not None:
+        report['mapping_experiment'] = mapping_readback
     (OUT / 'matter-stack.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report), flush=True)
 
