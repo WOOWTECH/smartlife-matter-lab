@@ -9,6 +9,8 @@ from PIL import Image, ImageChops
 from entity_profiles import selected
 from matter_stack import ROOT, request, snapshot
 from smartlife_visual import locate_power, _components, _box
+from smartlife_control import terminal_panel_failure, account_form
+from reverse_window import selected_offsets
 
 APP = 'com.tuya.smartlife'
 
@@ -73,7 +75,7 @@ def reviewed_cover_control(root, png, purpose):
             crop = icon.crop((w//2-60, h//2-65, w//2+60, h//2+65))
             mask = Image.new('L', crop.size)
             mask.putdata([255 if min(p) > 160 and max(p)-min(p) < 35 else 0
-                          for p in crop.get_flattened_data()])
+                          for p in (crop.get_flattened_data() if hasattr(crop, 'get_flattened_data') else crop.getdata())])
             bars = [part for part in _components(mask) if len(part) > 400]
             if len(bars) != 2:
                 continue
@@ -256,6 +258,14 @@ def run(report, result, frame, adb):
     def observe():
         root, labels, step = frame()
         meta = step.get('hierarchy_capture', {})
+        # A terminal dialog (e.g. Offline Device) over the panel: stop with an
+        # explicit state, keep the frame, never type or tap anything.
+        panel_failure = terminal_panel_failure(labels)
+        if panel_failure and not account_form(root, labels):
+            data['panel_failure'] = {'state': panel_failure, 'capture': step.get('capture'),
+                                     'app_inputs': 0}
+            save()
+            raise RuntimeError('VisibleDevicePanelFailure')
         if (set(step.get('packages', [])) != {APP} or result.get('device_name') not in labels
                 or meta.get('focus_package') != APP or not meta.get('focus_stable')
                 or any('EditText' in n.get('class', '') for n in root.iter('node'))):
@@ -369,6 +379,9 @@ def run(report, result, frame, adb):
         return True
 
     token = (ROOT / 'ha-token').read_text().strip()
+    # Validated before any App/HA action; default '10,30' keeps historical sampling.
+    offsets = selected_offsets()
+    data['reverse_sample_offsets'] = list(offsets)
 
     def ha(service, body):
         return request('http://127.0.0.1:18123/api/services/' + service.replace('.', '/'),
@@ -409,7 +422,8 @@ def run(report, result, frame, adb):
         # Keep HA-only reverse tests open long enough to observe slow App panels.
         # Both captures are fresh; there are still zero App inputs in this phase.
         settled_at = time.monotonic()
-        for offset in (10, 30):
+        check['sample_offsets_requested'] = list(offsets)
+        for offset in offsets:
             remaining = offset - (time.monotonic() - settled_at)
             if remaining > 0:
                 time.sleep(remaining)
@@ -573,6 +587,8 @@ def run(report, result, frame, adb):
     except Exception as error:
         data.update(status='FAIL_OR_REVIEW_REQUIRED', error_type=type(error).__name__,
                     error=str(error) if re.fullmatch('[A-Za-z][A-Za-z0-9]{0,80}',str(error)) else 'SeePrivateRuntime')
+        if data.get('panel_failure'):
+            data['status'] = data['panel_failure']['state']
     finally:
         report['ha_control'] = ('FAIL' if any(c.get('status','').startswith('FAIL') for c in data['checks']) else 'REQUIRES_REVIEW')
         report['reverse_sync'] = 'REQUIRES_VISUAL_REVIEW' if any(c.get('direction')=='ha_to_app' for c in data['checks']) else 'not_run'
