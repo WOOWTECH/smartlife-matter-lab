@@ -1,0 +1,270 @@
+{
+  "schema": "dt116-crosstab/1",
+  "purpose": "Check whether the second commissionable DNS-SD record with DT=116 (Robotic Vacuum Cleaner) seen at the end of failed standalone Smart Life attempts is a cause or an aftermath of the failure.",
+  "method": "For every case directory that has matter-network-host.json (this takeover's own copies excluded): DT=116 present if any commissionable service in the union has DT=116; fabric sequence from matter-observations.jsonl (consecutive duplicates collapsed); App attempted if android-report.json smart_life_matter_pairing is not 'not_run'; pre-App relay content from android-report.json dns_relay_before_app / dns_relay_at_launch (guest.source_packet_sha256 length and source_kinds).",
+  "population": {
+    "case_dirs": 85,
+    "app_attempted": 62,
+    "app_not_run": 23
+  },
+  "crosstab_app_attempted": {
+    "dt116_absent__fabric_up_and_stays": 48,
+    "dt116_absent__fabric_up_then_gone": 0,
+    "dt116_absent__never_fabric": 3,
+    "dt116_present__fabric_up_then_gone": 11,
+    "dt116_present__other_fabric_pattern": 0
+  },
+  "not_run_cases_with_dt116": 0,
+  "bridge_by_dt14": {
+    "app_attempted": 16,
+    "with_dt116": 0
+  },
+  "pre_app_relay_packets": {
+    "dns_relay_before_app": {
+      "cases_with_data": 59,
+      "exactly_one_commissionable_packet": 59
+    },
+    "dns_relay_at_launch": {
+      "cases_with_data": 59,
+      "exactly_one_commissionable_packet": 59
+    }
+  },
+  "cases_with_dt116": [
+    {
+      "run_dir": "climate-standalone-20261206",
+      "profile": "climate",
+      "dt_values": [
+        "116",
+        "769"
+      ],
+      "discriminators": [
+        3399,
+        4056
+      ],
+      "fabric_sequence": [
+        0,
+        1,
+        0
+      ],
+      "app_pairing": "failed_app_error_3062",
+      "relay_before_app_packets": 1,
+      "relay_at_launch_packets": 1,
+      "discriminators_differ": true
+    },
+    {
+      "run_dir": "entity-app-13-47530710193",
+      "profile": "humidity",
+      "dt_values": [
+        "116",
+        "775"
+      ],
+      "discriminators": [
+        16,
+        2623
+      ],
+      "fabric_sequence": [
+        0,
+        1,
+        0
+      ],
+      "app_pairing": "failed_app_error_3062",
+      "relay_before_app_packets": 1,
+      "relay_at_launch_packets": 1,
+      "discriminators_differ": true
+    },
+    {
+      "run_dir": "entity-app-13-47530710193",
+      "profile": "illuminance",
+      "dt_values": [
+        "116",
+        "262"
+      ],
+      "discriminators": [
+        65,
+        2354
+      ],
+      "fabric_sequence": [
+        0,
+        1,
+        0
+      ],
+      "app_pairing": "real_setup_code_submitted_not_confirmed",
+      "relay_before_app_packets": 1,
+      "relay_at_launch_packets": 1,
+      "discriminators_differ": true
+    },
+    {
+      "run_dir": "entity-app-7c-47529532899",
+      "profile": "carbon_monoxide",
+      "dt_values": [
+        "116",
+        "118"
+      ],
+      "discriminators": [
+        828,
+        3902
+      ],
+      "fabric_sequence": [
+        0,
+        1,
+        0
+      ],
+      "app_pairing": "failed_app_error_3062",
+      "relay_before_app_packets": 1,
+      "relay_at_launch_packets": 1,
+      "discriminators_differ": true
+    },
+    {
+      "run_dir": "entity-app-7c-47529532899",
+      "profile": "smoke",
+      "dt_values": [
+        "116",
+        "118"
+      ],
+      "discriminators": [
+        2084,
+        2661
+      ],
+      "fabric_sequence": [
+        0,
+        1,
+        0
+      ],
+      "app_pairing": "failed_app_error_3062",
+      "relay_before_app_packets": 1,
+      "relay_at_launch_packets": 1,
+      "discriminators_differ": true
+    },
+    {
+      "run_dir": "entity-app-9a-47526543971",
+      "profile": "climate",
+      "dt_values": [
+        "116",
+        "769"
+      ],
+      "discriminators": [
+        348,
+        1062
+      ],
+      "fabric_sequence": [
+        0,
+        1,
+        0
+      ],
+      "app_pairing": "failed_app_error_3062",
+      "relay_before_app_packets": 1,
+      "relay_at_launch_packets": 1,
+      "discriminators_differ": true
+    },
+    {
+      "run_dir": "entity-app-9a-47526543971",
+      "profile": "cover",
+      "dt_values": [
+        "116",
+        "514"
+      ],
+      "discriminators": [
+        1613,
+        2799
+      ],
+      "fabric_sequence": [
+        0,
+        1,
+        0
+      ],
+      "app_pairing": "failed_app_error_3062",
+      "relay_before_app_packets": 1,
+      "relay_at_launch_packets": 1,
+      "discriminators_differ": true
+    },
+    {
+      "run_dir": "entity-app-9a-47526543971",
+      "profile": "light_rgb",
+      "dt_values": [
+        "116",
+        "269"
+      ],
+      "discriminators": [
+        973,
+        3155
+      ],
+      "fabric_sequence": [
+        0,
+        1,
+        0
+      ],
+      "app_pairing": "failed_app_error_3062",
+      "relay_before_app_packets": 1,
+      "relay_at_launch_packets": 1,
+      "discriminators_differ": true
+    },
+    {
+      "run_dir": "entity-app-9a-47526543971",
+      "profile": "light_rgbw",
+      "dt_values": [
+        "116",
+        "269"
+      ],
+      "discriminators": [
+        313,
+        2423
+      ],
+      "fabric_sequence": [
+        0,
+        1,
+        0
+      ],
+      "app_pairing": "failed_app_error_3062",
+      "relay_before_app_packets": 1,
+      "relay_at_launch_packets": 1,
+      "discriminators_differ": true
+    },
+    {
+      "run_dir": "entity-app-9a-47526543971",
+      "profile": "light_rgbww",
+      "dt_values": [
+        "116",
+        "269"
+      ],
+      "discriminators": [
+        973,
+        2323
+      ],
+      "fabric_sequence": [
+        0,
+        1,
+        0
+      ],
+      "app_pairing": "failed_app_error_3062",
+      "relay_before_app_packets": 1,
+      "relay_at_launch_packets": 1,
+      "discriminators_differ": true
+    },
+    {
+      "run_dir": "entity-app-target7-retry-47539317439",
+      "profile": "illuminance",
+      "dt_values": [
+        "116",
+        "262"
+      ],
+      "discriminators": [
+        3347,
+        4014
+      ],
+      "fabric_sequence": [
+        0,
+        1,
+        0
+      ],
+      "app_pairing": "failed_app_pairing_reason_unknown",
+      "relay_before_app_packets": 1,
+      "relay_at_launch_packets": 1,
+      "discriminators_differ": true
+    }
+  ],
+  "limits": [
+    "Hub logs are not part of the uploaded artifacts, so the node reset itself was not observed directly.",
+    "The final DNS-SD union never removes services (the lab listener ignores removals), so it shows what was seen at any time, not what was live at the moment the App paired.",
+    "Correlation over 62 App attempts; the mechanism is inferred from reading the hub bundle."
+  ]
+}

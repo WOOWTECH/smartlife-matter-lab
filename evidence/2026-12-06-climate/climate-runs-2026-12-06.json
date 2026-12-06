@@ -1,0 +1,197 @@
+{
+ "schema_version": 1,
+ "generated": "2026-12-06",
+ "scope": "software_lab_only: GitHub-hosted emulator, Smart Life 7.2.3 guest, onboarding country Canada; no physical phone/HAOS/thermostat",
+ "head_sha": "f8665d91527ba929e8c6319c4b854e7cbf7aa83b",
+ "profile": "climate",
+ "entity_id": "climate.lab_thermostat",
+ "runs": [
+  {
+   "run_number": 19,
+   "run_id": 47620185293,
+   "artifact_id": 15974808422,
+   "zip_sha256": "eda743103d2931036ecf027d5c46e25e9acc4cb9f1ba61fae84e90995d5e7dc4",
+   "zip_bytes": 2199259,
+   "source_fields": "entity-types/batch.json cases[0]; entity-types/final-cleanup.json; entity-types/climate/matter-observations.jsonl; entity-types/climate/android-report.json; entity-types/climate/wifi-state.json",
+   "topology": "standalone",
+   "batch_status": "completed_all_attempts_requires_evidence_review",
+   "case_status": "evidence_collected",
+   "app_pairing": "failed_app_error_3062",
+   "pairing_confirmed": false,
+   "lab_precondition_error": null,
+   "declared_evidence_sha256_count": 49,
+   "ha_service_audit_events": {
+    "call_service": 0,
+    "state_changed": 0
+   },
+   "functional": {},
+   "cleanup_verified": true,
+   "final_cleanup_all_verified": true,
+   "android": {
+    "smart_life_app": "launched_ui_visible",
+    "smart_life_login": "not_run",
+    "smart_life_matter_pairing": "failed_app_error_3062",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "error": null
+   },
+   "fabric_timeline_epoch": [
+    {
+     "at": 1796540219.8447697,
+     "fabric_count": 0,
+     "commissioned": false
+    },
+    {
+     "at": 1796540351.661172,
+     "fabric_count": 1,
+     "commissioned": false
+    },
+    {
+     "at": 1796540352.6657555,
+     "fabric_count": 1,
+     "commissioned": true
+    },
+    {
+     "at": 1796540368.7804694,
+     "fabric_count": 0,
+     "commissioned": false
+    }
+   ],
+   "wifi_samples": {
+    "count": 9,
+    "wifi_validated_true": 9,
+    "active_validated_true": 5,
+    "ready_true": 5
+   },
+   "captures_png_sha256": {
+    "00.png": "57796ac6f165462d1a03497369f1163b432a509d0d8f4e8fa4488cf64d40a3f6",
+    "01.png": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86",
+    "02.png": "19f6d44f3a281a1f3c7fdb1edcf91b3adee5cfe4249dba5b0d44a89aea2db3ed",
+    "03.png": "66bc8c8472d227dccc4988a65a0d17b70c06534f6a40c003836fd4f2b79f3ce1",
+    "04.png": "cc6f0df184b3f071fe5665412535dd41d129ca2c06974cdb833cdd7f2dc67096",
+    "05.png": "0721be449100e47ceb9a6d6b4d8f7faeea275cae59c7eb46c76e1061ad94f7d2",
+    "06.png": "fb675b8f792d269433532905df88be797e9981a567a6227d2725200b9c4de36c",
+    "07.png": "2976d31ab7a058eb8d6f6877812ada5f3486320a74f7d73dc0f4f48c21177b61",
+    "08.png": "5795fca48f1980a524b3bebb7fe47aae6af602fc35d845d2d82bdcd04921ba98",
+    "10.png": "9136d751d1578d96d4a84f115bc66823a94e6d8880394cbc494b09dbab5bdce9",
+    "11.png": "aded17626adf1097879169fb47f22eaf1d1fba197837329ce534ea72681c89a6",
+    "15.png": "3c5536f30d9599fe37400da1d5d99a570815ae72d7a150f4fffacb5c922d20f5"
+   }
+  },
+  {
+   "run_number": 20,
+   "run_id": 47620744482,
+   "artifact_id": null,
+   "zip_sha256": "a9ed40ecf0896de188e4f2dbb3253b57486d62a7273f2c983ccc76b45ae20f31",
+   "zip_bytes": 22898,
+   "source_fields": "entity-types/batch.json cases[0]; entity-types/final-cleanup.json; entity-types/climate/matter-observations.jsonl; entity-types/climate/android-report.json; entity-types/climate/wifi-state.json",
+   "topology": "bridge",
+   "batch_status": "BLOCKED_COMMON_LAB_PRECONDITION",
+   "case_status": "lab_precondition_failed",
+   "app_pairing": null,
+   "pairing_confirmed": null,
+   "lab_precondition_error": "LabDefaultWifiTransportNotObservedBeforeApp",
+   "declared_evidence_sha256_count": 18,
+   "ha_service_audit_events": {
+    "call_service": 0,
+    "state_changed": 0
+   },
+   "functional": null,
+   "cleanup_verified": true,
+   "final_cleanup_all_verified": true,
+   "android": {
+    "smart_life_app": "installed",
+    "smart_life_login": "not_run",
+    "smart_life_matter_pairing": "not_run",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "error": "LabDefaultWifiTransportNotObservedBeforeApp"
+   },
+   "fabric_timeline_epoch": [
+    {
+     "at": 1796540633.5612946,
+     "fabric_count": 0,
+     "commissioned": false
+    }
+   ],
+   "wifi_samples": {
+    "count": 25,
+    "wifi_validated_true": 0,
+    "active_validated_true": 1,
+    "active_validated_note": "the only active_validated=true sample is the first one and was on cellular (active_wifi=false, active_cellular=true), not Wi-Fi",
+    "ready_true": 0
+   }
+  },
+  {
+   "run_number": 21,
+   "run_id": 47626403410,
+   "artifact_id": 15977843224,
+   "zip_sha256": "a1338de9e75c3617072d0eb9d24cfae60aaef8f34e2939609d1a703c101c2142",
+   "zip_bytes": 3375730,
+   "source_fields": "entity-types/batch.json cases[0]; entity-types/final-cleanup.json; entity-types/climate/matter-observations.jsonl; entity-types/climate/android-report.json; entity-types/climate/wifi-state.json",
+   "topology": "bridge",
+   "batch_status": "completed_all_attempts_requires_evidence_review",
+   "case_status": "evidence_collected",
+   "app_pairing": "app_completion_and_commissioned_node_observed",
+   "pairing_confirmed": true,
+   "lab_precondition_error": null,
+   "declared_evidence_sha256_count": 54,
+   "ha_service_audit_events": {
+    "call_service": 0,
+    "state_changed": 0
+   },
+   "functional": {},
+   "cleanup_verified": true,
+   "final_cleanup_all_verified": true,
+   "android": {
+    "smart_life_app": "launched_ui_visible",
+    "smart_life_login": "not_run",
+    "smart_life_matter_pairing": "app_completion_and_commissioned_node_observed",
+    "ha_control": "not_run",
+    "reverse_sync": "not_run",
+    "error": null
+   },
+   "fabric_timeline_epoch": [
+    {
+     "at": 1796544799.8658762,
+     "fabric_count": 0,
+     "commissioned": false
+    },
+    {
+     "at": 1796544937.735531,
+     "fabric_count": 1,
+     "commissioned": false
+    },
+    {
+     "at": 1796544939.74955,
+     "fabric_count": 1,
+     "commissioned": true
+    }
+   ],
+   "wifi_samples": {
+    "count": 5,
+    "wifi_validated_true": 5,
+    "active_validated_true": 5,
+    "ready_true": 5
+   },
+   "captures_png_sha256": {
+    "00.png": "57796ac6f165462d1a03497369f1163b432a509d0d8f4e8fa4488cf64d40a3f6",
+    "01.png": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86",
+    "02.png": "ec6e7ab27f6cdf2baed52de95155d9dadc792a5d10e93cb884a804c84ad61f7c",
+    "03.png": "434899f9d47aee4aef797b919dff966a72e2d5f509a115acb8b385e0c23fe66e",
+    "04.png": "a7a7fa77c2c907bd4103ae1ee34e0dbd618fd363cccd7dc7653aaa441b9f29fc",
+    "05.png": "0965c6819a9336dee67d230adedd7679d52ea8190b1106b4a4a4689f448fae50",
+    "06.png": "73501b47016c3053971224cfc5a797b76b9e0a13c0c4bcf87256ea29b1a7a750",
+    "07.png": "a627761eb6dbc0e3ed6ff4eeb14403e46cb78d8389a9d0ddcaac2c48618f2b59",
+    "08.png": "456727d8f66e15ca3e19c1551a27a3222a2ee017166c4e72ab04d3a6983c9d00",
+    "10.png": "c758d72e8cbd0089b50ed4e4170d99e41660aa9721177e9cbb74a70fa567ace3",
+    "11.png": "da2c9e603886c64e24654d4868614a16724cb1ba5d21e8c9d9dd22b9153cd866",
+    "12.png": "31ec05c1d244bd9bfe1707279682e9f7f2e620775b98d8606145e41bb91e08dd",
+    "13.png": "e36cb876877f9edff6790fb4023108c3bd183bdef103c84a947679e721a9e72a",
+    "14.png": "c7645f0d3c216b320756b5d4093a15c3902164b37ece0dfe6991b9921f73781d",
+    "15.png": "c0c27f1422dcdf5e09b882fa1974c691ee4bd60c4e6a6cc967d938805094308c",
+    "16.png": "0687bb9f280399a8971c2f02e0c12d7b731cb4c6454fe4856058fb1d3c6932e8"
+   }
+  }
+ ]
+}

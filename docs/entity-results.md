@@ -1,6 +1,6 @@
 **HA → Matter → Smart Life：26 類實測結果**
 
-證據截止：2026-12-05 17:14:37 UTC。本版為最後採證快照：standalone、bridgechild7及單cover補測均已覆核，沒有待結果執行。所有失敗／未測及清理缺口保留；完成採證不代表整套功能驗收通過。機器可讀版本為 [app-matrix.json](../evidence/2026-12-05-entity-types/app-matrix.json)。
+證據截止：2026-12-05 17:14:37 UTC。本版為 12-05 當時的採證快照：standalone、bridgechild7及單cover補測均已覆核，當時沒有待結果執行。12-06 另有風扇／門鎖接續（[resume](resume-diagnostics-2026-12-06.md)、[push-lock](push-lock-diagnostics-2026-12-06.md)），本表下方 fan／lock 列已補連結；app-matrix.json 保留 12-05 快照、不改寫。climate 於 12-06 再測三次，見 [climate 再測](climate-diagnostics-2026-12-06.md)。所有失敗／未測及清理缺口保留；完成採證不代表整套功能驗收通過。機器可讀版本為 [app-matrix.json](../evidence/2026-12-05-entity-types/app-matrix.json)。
 
 **Native 26／26 類、155／155 個所選協議檢查通過。最新選定 standalone App 案例：26 類進入配對流程，17 類完成、8 類 3062、1 類無數字碼的一般失敗。** 選定案例均已驗證清理；暫時 fabric1 不能代替 App 完成配對。
 
@@ -17,9 +17,9 @@
 | `light_rgbw` RGBW 燈 | 10 項通過 | 3062，未完成 | App 3062，功能未執行 | [native](../evidence/2026-12-05-entity-types/native/results/light_rgbw.json) · [App 9a](../evidence/2026-12-05-entity-types/app-attempt-9a.json) |
 | `light_rgbww` RGBWW 燈 | 10 項通過 | 3062，未完成 | App 3062，功能未執行 | [native](../evidence/2026-12-05-entity-types/native/results/light_rgbww.json) · [App 9a](../evidence/2026-12-05-entity-types/app-attempt-9a.json) |
 | `cover` 窗簾 | 6 項通過 | 3062，未完成 | App 3062，功能未執行 | [native](../evidence/2026-12-05-entity-types/native/results/cover.json) · [App 9a](../evidence/2026-12-05-entity-types/app-attempt-9a.json) |
-| `climate` 溫控器 | 7 項通過 | 3062，未完成 | App 3062，功能未執行 | [native](../evidence/2026-12-05-entity-types/native/results/climate.json) · [App 9a](../evidence/2026-12-05-entity-types/app-attempt-9a.json) |
-| `fan` 風扇 | 8 項通過 | 完成 | App 三命令／反向數值通過；模式仍 Off | [native](../evidence/2026-12-05-entity-types/native/results/fan.json) · [App target7_secondary](../evidence/2026-12-05-entity-types/app-target7-secondary.json) |
-| `switch` 開關／插座 | 6 項通過 | 完成 | 本次基本 on/off 雙向通過 | [native](../evidence/2026-12-05-entity-types/native/results/switch.json) · [App target7_main](../evidence/2026-12-05-entity-types/app-target7-main.json) |
+| `climate` 溫控器 | 7 項通過 | 3062，未完成（3062 前曾暫時 fabric1／commissioned=true，最終 0）；12-06 [#19](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47620185293) 再現 3062 | App 3062，功能未執行；App 控制未驗收（[12-06 再測](climate-diagnostics-2026-12-06.md)） | [native](../evidence/2026-12-05-entity-types/native/results/climate.json) · [App 9a](../evidence/2026-12-05-entity-types/app-attempt-9a.json) |
+| `fan` 風扇 | 8 項通過 | 完成 | App 三命令→HA 跨輪皆成立；HA→App 反向數字四輪中兩輪正確（12-05 第 13 批停在 0、target7 正確；12-06 [47598540473](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47598540473) 的 Speed 為 0／0、[47617203060](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47617203060) 的 Speed 為 75／75 正確）；Fan Mode 全程 Off，原因未證 | [native](../evidence/2026-12-05-entity-types/native/results/fan.json) · [App target7_secondary](../evidence/2026-12-05-entity-types/app-target7-secondary.json) |
+| `switch` 開關／插座 | 6 項通過 | 完成 | 本次基本 on/off 雙向通過（JSON 的 `full_profile_pass:true` 僅指此基本範圍，非 10 次／重啟／交錯驗收） | [native](../evidence/2026-12-05-entity-types/native/results/switch.json) · [App target7_main](../evidence/2026-12-05-entity-types/app-target7-main.json) |
 | `temperature` 溫度 | 4 項通過 | 完成 | 兩值約 11／31 秒仍 21.50，更新未觀察到 | [native](../evidence/2026-12-05-entity-types/native/results/temperature.json) · [App target7_secondary](../evidence/2026-12-05-entity-types/app-target7-secondary.json) |
 | `humidity` 濕度 | 4 項通過 | 3062，未完成 | App 3062，功能未執行 | [native](../evidence/2026-12-05-entity-types/native/results/humidity.json) · [App 13_additional](../evidence/2026-12-05-entity-types/app-attempt-13-additional.json) |
 | `illuminance` 照度 | 4 項通過 | 一般失敗，無數字碼 | 一般配對失敗，無數字碼，功能未測 | [native](../evidence/2026-12-05-entity-types/native/results/illuminance.json) · [App target7_secondary](../evidence/2026-12-05-entity-types/app-target7-secondary.json) |
@@ -33,7 +33,7 @@
 | `leak` 漏水 | 4 項通過 | 完成 | 兩值畫面未證明同步 | [native](../evidence/2026-12-05-entity-types/native/results/leak.json) · [App 7c](../evidence/2026-12-05-entity-types/app-attempt-7c.json) |
 | `smoke` 煙霧 | 4 項通過 | 3062，未完成 | App 3062，功能未執行 | [native](../evidence/2026-12-05-entity-types/native/results/smoke.json) · [App 7c](../evidence/2026-12-05-entity-types/app-attempt-7c.json) |
 | `carbon_monoxide` 一氧化碳 | 4 項通過 | 3062，未完成 | App 3062，功能未執行 | [native](../evidence/2026-12-05-entity-types/native/results/carbon_monoxide.json) · [App 7c](../evidence/2026-12-05-entity-types/app-attempt-7c.json) |
-| `lock` 門鎖 | 8 項通過 | 完成 | Unlock 解閂成功；Lock 30 秒逾時 | [native](../evidence/2026-12-05-entity-types/native/results/lock.json) · [App target7_main](../evidence/2026-12-05-entity-types/app-target7-main.json) |
+| `lock` 門鎖 | 8 項通過 | 完成 | openable fixture：Unlock 解閂成功、Lock 30 秒逾時；12-06 二態 fixture [47617918941](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47617918941)：Unlock→unlocked、Lock 仍約 32.7 秒逾時 | [native](../evidence/2026-12-05-entity-types/native/results/lock.json) · [App target7_main](../evidence/2026-12-05-entity-types/app-target7-main.json) |
 | `valve` 閥門 | 6 項通過 | 完成 | 面板明示暫不支援 | [native](../evidence/2026-12-05-entity-types/native/results/valve.json) · [App 13_additional](../evidence/2026-12-05-entity-types/app-attempt-13-additional.json) |
 | `humidifier` 加濕器 | 8 項通過 | 完成 | App 電源／反向數值通過；模式矛盾、濕度 UI 未測 | [native](../evidence/2026-12-05-entity-types/native/results/humidifier.json) · [App target7_main](../evidence/2026-12-05-entity-types/app-target7-main.json) |
 
@@ -41,7 +41,7 @@
 
 Switch：App 可見 Power 兩次造成 HA off→on→off；HA-only on/off 的 10／30 秒畫面均正確。Dimmable：同樣有基本 on/off 雙向證據，藍綠／灰色搖桿與 HA 對應；optional brightness 仍未識別、未點擊，不能稱調光通過。CT 僅原先 5 個 App 命令及反向，onoff 僅第 13 批單次基本雙向；四者都不是 10 次重複性、SL04 重啟或 SL05 交錯驗收。
 
-Fan：App Low／Middle／Off 使 HA percentage 0→33→66→0；HA-only 75／0 在 10／30 秒的 Speed Setting 與 Current Speed 兩欄皆正確，但 HA on75 時 Fan Mode 仍高亮 Off。Humidifier：App Low／Off 可改 HA on／off，HA-only 33→60→off 的數字為 33／60／0，Fan Mode 卻一直 Off；濕度控件未識別，未送濕度 App 指令。兩類都只記錄部分功能，不能稱完整雙向成功；加濕器實際為 FanControl 映射。
+Fan：App Low／Middle／Off 使 HA percentage 0→33→66→0；HA-only 75／0 在 10／30 秒的 Speed Setting 與 Current Speed 兩欄皆正確，但 HA on75 時 Fan Mode 仍高亮 Off。Humidifier：App Low／Off 可改 HA on／off，HA-only 33→60→off 的數字為 33／60／0，Fan Mode 卻一直 Off；濕度控件未識別，未送濕度 App 指令。兩類都只記錄部分功能，不能稱完整雙向成功；加濕器實際為 FanControl 映射。風扇反向數字在本輪正確，但第 13 批停在 0、12-06 run 47598540473 為 Off／0／0、run 47617203060 為 Off／75／75，四輪中兩輪數字正確，跨輪不穩定、原因未證。
 
 Lock：可見 Unlock 造成 HA locked→open，屬 unlatch，不是 unlocked；下一次可見 Lock 點擊後 30 秒仍 open，實際 FAIL_TIMEOUT_30S。之後未執行 HA 反向，沒有重試或用 HA 補寫成功。這是本輪命令失敗，不能只保留先前已配對的較好摘要，也不能概括所有門鎖不支援。
 
@@ -67,7 +67,7 @@ Bridge 診斷另外統計，不混入 standalone 的 17／8／1。原 [bridge7�
 | --- | --- | --- | --- |
 | `light_rgb` | 進 RGB 面板並點一次可見 Power | 30 個 HA 樣本仍 off，FAIL_TIMEOUT_30S；指令窗目標 UDP 標頭0，原因未定；顏色／亮度／反向未跑 | 已驗證 |
 | `cover` | 已進面板，實圖有上下箭頭、暫停、位置 Slider | 舊 collector 未識別，零功能 tap／HA 反向；屬採集器缺口 | 已驗證 |
-| `climate` | 導航後 14.xml 明示 Loading failed.(99999)、Retry | 無14.png；錯誤為 XML 證據，舊頂層 privacy 圖不是終態；未 Retry／未跑功能 | 已驗證 |
+| `climate` | 導航後 14.xml 明示 Loading failed.(99999)、Retry | 無14.png；錯誤為 XML 證據，舊頂層 privacy 圖不是終態；未 Retry／未跑功能。12-06 #21 重測同樣 99999，且有 PNG（見下） | 已驗證 |
 | `contact` | HA on/off 後各10／30秒分別 On／Off，兩態更新可見 | 磁鐵靠近／分離與 door 開閉極性有語意疑點，不是完整感測器正確性通過 | 已驗證 |
 | `motion` | 導航後13.xml為 Offline Device | router password 說明被誤判登入表單；無13.png，功能未跑 | 已驗證 |
 | `presence` | 最後 HA off 後 Close→Open，10／30秒一致 | 初始 HA off 與 HA on 三張完整PNG hash相同；on方向未證明，Close/Open語意未定 | 已驗證 |
@@ -79,10 +79,12 @@ Contact 初始 HA off 的13圖先顯示 On，14圖才穩定 Off；之後兩次 H
 
 Bridge7、bridgechild7、9a、7c onboarding 都是Canada。RGB／cover／climate有standalone3062與bridge配對成功的觀察差異，但不能宣稱完整子功能成功或根因已定。Gateway的Online device:0 item不證明reachable=false；[另一次fresh bridge實讀](../evidence/2026-12-05-entity-types/bridge-reachability-native.json)的cover／contact reachable=true，也不能解釋App標籤根因。
 
+Climate 12-06 增補（[詳細](climate-diagnostics-2026-12-06.md)、[摘要 JSON](../evidence/2026-12-06-climate/climate-runs-2026-12-06.json)）：standalone [#19／47620185293](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47620185293) 第二次 3062，49 hash、終態 15.png、fabric 1→0、HA 服務／狀態事件 0、清理已驗證；兩次一致不等於根因。bridge [#20／47620744482](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47620744482) 因 LabDefaultWifiTransportNotObservedBeforeApp 在 App 啟動前停止（BLOCKED_COMMON_LAB_PRECONDITION、18 hash、清理通過），屬環境前置失敗，不算 App 結果、不併入 bridge 統計。bridge 重測 [#21／47626403410](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47626403410) 前置通過、配對成功（fabric 1、commissioned=true），Gateway 子卡 mts150 點開後 15／16.png 皆為 Loading failed.(99999)，未點 Retry，功能 0 項、HA 事件 0、54 hash、清理已驗證。99999 兩次重現不等於根因；climate 的 App 控制仍未驗收。#21 的 14.png 同樣顯示 Online device:0 item；12-05 同一 bridge run 中面板可載入的 RGB、窗簾子卡也是 0 item，所以這個標籤本身不能解釋 99999。
+
 最後單cover bridge [47545652795](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47545652795) 已完成，head `0e59ee046dbc227a52944411737e28bee5eda1f6`，artifact15943084271，ZIP SHA256 `467bdd69a4ffe5ba3e1249c181ef24ecaf57a89aeff5b964a98489147d701642`，3,354,245 bytes。46宣告hash及本case清理驗證通過；實際03PNG/XML為Canada。此處為最新cover橋接診斷 **OFFLINE_DEVICE_NOT_RUN**，原standalone3062與bridgechild collector gap都保留歷史。[最後cover覆核](../evidence/2026-12-05-entity-types/app-cover-followup.json)。
 
 12圖為Added successfully／Done，13圖為Gateway，單次可見子卡導航後，**14PNG及XML明確顯示Offline Device對話覆蓋窗簾面板**。Router password為說明文字，沒有credential field；新frame guard已在真App停止並保留該畫面。Open／close／stop／position／HA反向全部未跑，功能commands與HA service writes皆0；**新cover selector未進入，不能稱已完成App操作驗證**。Fixture回播通過與實際功能成功分開記錄，不繞過離線對話，也不據此泛化所有窗簾不支援。
 
-本case的host stop、guest process exit及ADB reverse移除均有驗證；這不能補證先前bridgechild leak relay清理成功。最終矩陣 `pending_not_evaluated=[]`，所有本輪既定執行已有結果，沒有計畫中／執行中的實測項目；此審閱未查詢或派送CI。**採證已整理完成，功能未測、命令失敗與語意疑點仍依原始證據保留。**
+本case的host stop、guest process exit及ADB reverse移除均有驗證；這不能補證先前bridgechild leak relay清理成功。12-05 當時的矩陣 `pending_not_evaluated=[]`，當時所有既定執行已有結果；12-06 的後續執行（含 climate）另見各診斷頁；此審閱未查詢或派送CI。**採證已整理完成，功能未測、命令失敗與語意疑點仍依原始證據保留。**
 
 以上皆為官方 HA Demo 類實體的軟體實驗室結果，不包含實體手機／設備、個人供應商帳號、HAOS、遠端／雲端控制驗收主張。

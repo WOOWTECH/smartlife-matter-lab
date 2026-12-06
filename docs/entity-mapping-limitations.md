@@ -12,7 +12,7 @@
 | [light_dimmable](../evidence/2026-12-05-entity-types/native/results/light_dimmable.json) | Dimmable Light | 0x0101 r4 | 電源、亮度 |
 | [light_ct](../evidence/2026-12-05-entity-types/native/results/light_ct.json)、[light_rgb](../evidence/2026-12-05-entity-types/native/results/light_rgb.json)、[light_rgbw](../evidence/2026-12-05-entity-types/native/results/light_rgbw.json)、[light_rgbww](../evidence/2026-12-05-entity-types/native/results/light_rgbww.json) | Extended Color Light | 0x010D r5 | CT 也使用此型別；色彩及白色通道限制見下文 |
 | [cover](../evidence/2026-12-05-entity-types/native/results/cover.json) | Window Covering | 0x0202 r7 | 升降位置／停止雙向；不代表傾斜等所有指令已測 |
-| [climate](../evidence/2026-12-05-entity-types/native/results/climate.json) | Thermostat | 0x0301 r7 | 本 fixture 是溫控器；模式／設定溫度，不是 Room Air Conditioner |
+| [climate](../evidence/2026-12-05-entity-types/native/results/climate.json) | Thermostat | 0x0301 r7 | 本 fixture 是溫控器；模式／設定溫度，不是 Room Air Conditioner。server clusters 3／513／516／6／1029／29：依原始碼推導，HA `supported_features=387` 的 turn on／off 會加入 OnOff（6），`current_humidity=40` 會加入 RelativeHumidityMeasurement（1029），沒有 FanControl；這些組合與 FeatureMap 未被原 7 項檢查完整讀回（[來源審查摘要](../evidence/2026-12-06-climate/source-review-summary.json)） |
 | [fan](../evidence/2026-12-05-entity-types/native/results/fan.json) | Fan | 0x002B r5 | 電源、百分比速度；不代表所有風扇模式 |
 | [humidifier](../evidence/2026-12-05-entity-types/native/results/humidifier.json) | Fan | 0x002B r5 | 百分比代表目標濕度，並非實際風速 |
 | [switch](../evidence/2026-12-05-entity-types/native/results/switch.json) | On/Off Plug-in Unit | 0x010A r5 | 插座式開關映射 |

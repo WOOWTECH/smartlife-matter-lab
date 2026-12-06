@@ -38,13 +38,15 @@
 
 涂鴉的 [Supported Matter Device Types](https://developer.tuya.com/en/docs/iot-device-dev/Matter_Product_Feature_List?id=Kd2wjfpuhgmrw) 列有 Extended Color Light 與 Window Covering 的 App 映射，但頁面更新日期為 2024-08-19。文件列表不能替代固定 App 版本的結果。[互通文件](https://developer.tuya.com/en/docs/iot/interoperability?id=Kd5alaz2qujgj)另說明第三方產品可透過 QR 或手動設定碼加入；本實驗使用當次真正節點的手動碼。
 
-涂鴉公開的 [iOS Matter SDK error enum](https://tuya.github.io/tuyasmart_home_ios_sdk_api_reference/ios-arm64_2_thing_smart_matter_kit_8framework_2_headers_2_thing_smart_matter_kit_errors_8h_source.html) 將 `3062` 命名為 `kThingSmartMatterPidNotExist`，註解是 matter pid not exist。這是產品識別／分類映射值得檢查的線索；來源是 iOS SDK，不能直接證明 Android 7.2.3 使用相同路徑，也不能單憑名稱定位本次拒絕原因。實驗保留原開發 VID/PID，不以其他廠商身分繞過。
+涂鴉公開的 [iOS Matter SDK error enum](https://tuya.github.io/tuyasmart_home_ios_sdk_api_reference/ios-arm64_2_thing_smart_matter_kit_8framework_2_headers_2_thing_smart_matter_kit_errors_8h_source.html) 將 `3062` 命名為 `kThingSmartMatterPidNotExist`，註解是 matter pid not exist。這是產品識別／分類映射值得檢查的線索；來源是 iOS SDK，不能直接證明 Android 7.2.3 使用相同路徑，也不能單憑名稱定位本次拒絕原因。實驗保留原開發 VID/PID（DNS-SD TXT `VP=65521+32768`，即 0xFFF1／0x8000），不以其他廠商身分繞過。climate 的 standalone 在 12-05（9a）與 12-06（run 47620185293）兩次獨立 runner 都得到 3062，且 3062 前都曾短暫 fabric1；兩次一致不等於根因。bridge 子卡名稱 mts150 是否為雲端後備範本名稱只是推測。Tuya 公開的支援裝置類型清單是韌體 SDK 清單，不等於 Smart Life 對第三方溫控器提供面板。
 
 涂鴉的 [Matter Sub-Device Config File](https://developer.tuya.com/en/docs/connect-subdevices-to-gateways/tuyaos-gateway-datapoint-engine?id=Kcmcy0x2r5936) 另說明，Matter 與 Tuya DP 的轉換使用配置檔，首次接入時可由 App／相容閘道向雲端取得。這能解釋為何協定屬性可讀，仍需要另外驗證 App 的品類與面板映射；它只是架構背景，尚未證明本次拒絕或顯示問題由哪個配置造成。文件更新於 2023-06-09，不能代替本輪固定版本 App 的實測。
 
 原團隊檢查實際安裝的 [RiDDiX 2.1.0](https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v2.1.0) bundle：有色彩能力時會同時加入 XY、ColorTemperature 與 HueSaturation。改用 XY fixture 仍會加入 HS，因此不是移除 HS 的有效對照。這也排除「建構程式漏加 CT」這個特定猜測；尚未證明全部實際屬性回應正確或定位 3062。
 
 另以兩個新建、初始關閉的 CT／RGB 節點[實際讀取 ColorControl 屬性](../evidence/color-attribute-native.json)：兩者 current mireds 均為 250，CT 有效範圍 153–500，RGB 為 125–667，FeatureMap 與 colorCapabilities 相符。18 個指定欄位皆可讀，額外讀取 CT 不支援的兩個 HS 欄位所產生的錯誤原樣保留。這排除了本次「RGB 初始 CT 缺值或零值」假設；完整規範符合性、其他屬性與 3062 根因仍未證明。這項探針沒有 App 操作、HA 寫入或致動命令。
+
+standalone 失敗案例（3062 等）的終態 DNS-SD 另有一筆 DT=116（Robotic Vacuum Cleaner）的 commissionable 記錄。跨輪核對 62 個 App 案例：這筆記錄只出現在 fabric 曾升到 1 又回到 0 的 11 個案例，其餘 51 個都沒有；App 啟動前的轉播（59 個有轉播資料的案例）都只有一筆記錄。現有證據不支持它是 3062 的原因：它不在 App 啟動時的廣告中，出現時間只能界定在 App 啟動之後、清理之前（配對期間沒有 DNS-SD 快照，確切時間未觀察）；依原始碼推論是失敗後節點重置的結果，未直接觀察。見 [climate 診斷](climate-diagnostics-2026-12-06.md)〈終態的 DT=116 記錄〉。
 
 來源檔 `dist/backend/cli.js` SHA256：`ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82`。相關 bundle 行為位於 190044–190050、190101–190109；standalone／bridge 分派位於 204307 起。
 
@@ -54,7 +56,7 @@
 
 後續收集器只在本 case 已完成配對、明確 bridge 拓撲、唯一已覆核子卡片及穩定 App 前景下，點一次卡片文字位置，避開右上選單。若仍留在 Gateway 清單，不能因子名稱存在就視為已進控制面板，也不重點。子卡片的產品名稱（例如 Color Light）不代表 HA 感測器映射類型；仍須看實際子面板及 HA 因果結果。
 
-[後續真正子面板七類](../evidence/2026-12-05-entity-types/app-bridgechild-actuators.json)已完成，並有[四類二態獨立覆核](../evidence/2026-12-05-entity-types/app-bridgechild-binary.json)。RGB確實進入月亮／電源頁，但一次點擊後30筆HA狀態均off；停止後沒有補寫或重點。窗簾原生頁的箭頭、暫停、滑桿可見，舊selector未識別，這是待補測的採證缺口。溫控器子頁XML回報載入失敗99999；舊guard在存圖前停止，因此不能把啟動時的privacy PNG當作錯誤畫面。
+[後續真正子面板七類](../evidence/2026-12-05-entity-types/app-bridgechild-actuators.json)已完成，並有[四類二態獨立覆核](../evidence/2026-12-05-entity-types/app-bridgechild-binary.json)。RGB確實進入月亮／電源頁，但一次點擊後30筆HA狀態均off；停止後沒有補寫或重點。窗簾原生頁的箭頭、暫停、滑桿可見，舊selector未識別，這是待補測的採證缺口。溫控器子頁XML回報載入失敗99999；舊guard在存圖前停止，因此不能把啟動時的privacy PNG當作錯誤畫面。12-06 bridge 重測 run 47626403410 在 Wi-Fi 前置通過後再次配對成功，子卡同為 mts150，點開一次後 15／16.png 均為 Loading failed.(99999)，未點 Retry、未送功能指令；此前 run 47620744482 在 App 啟動前被環境前置擋住，不計入。99999 兩次重現不等於根因，暫時性雲端錯誤亦未完全排除。見 [climate 再測](climate-diagnostics-2026-12-06.md)。
 
 門磁兩態畫面確實改變，但「磁鐵靠近／分離」與HA door實體on=open的意義相反，不能只比對On／Off字樣就宣告完整語意正確。presence初始HAoff與之後HAon的三張完整PNG相同，只有最後HAoff改變Open高亮，故不能判兩值全通過。motion的Offline Device說明含router password，被舊guard誤分類為登入表單；修正後仍應停止於離線終態。leak在Done後ADB dumpsys逾時，尚未進子面板。
 

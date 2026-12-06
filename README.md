@@ -4,28 +4,30 @@
 
 ## 2026-12-06 接續實測
 
+[climate 溫控器再測](docs/climate-diagnostics-2026-12-06.md)：standalone run 47620185293 第二次 Error 3062（3062 前暫時 fabric1，最終 0）；bridge run 47620744482 在 App 啟動前被 Wi-Fi 前置擋住，不算 App 結果；bridge 重測 run 47626403410 前置通過、配對成功，但 Gateway 子卡 mts150 面板 Loading failed.(99999)，未點 Retry、功能 0 項。三次 HA 服務／狀態事件皆 0、清理皆已驗證。3062 與 99999 各兩次重現都不等於根因；climate 在 Smart Life 的控制仍未驗收，實體溫控器／HAOS／實體手機未測。
+
 [風扇推送／二態鎖隔離診斷](docs/push-lock-diagnostics-2026-12-06.md)：真正App新增74項風扇、60項鎖證據hash一致且兩項清理確認。風扇收到全萬用字元屬性訂閱，這輪HA75／0的數值雙向更新，但Fan Mode仍Off；兩種原生請求條件下均可推送正確模式。鎖改為不支援open的二態fixture後，Unlock到HA unlocked成功，單次Lock仍30秒逾時，未見lock.lock／目標UDP，尚未修好。另保留40／45項hash的前兩次未到功能嘗試。配對輸入、空完成頁等待與退出取證已加隔離回歸，未將軟體測試當實體驗收。
 
 [本次診斷與原始證據](docs/resume-diagnostics-2026-12-06.md)：清理專用 Android 三案例已驗證，並修正 ADB 失敗被誤判退出、缺少 reverse 證據仍預設成功的判定。新增15個 native 模式樣本未重現 Off 矛盾；不能據此宣告 App 模式已修復。新增真正 App 風扇／門鎖同輪取證，128項hash一致、兩項清理確認：風扇三指令到HA成功，但HA75%後App仍Off／0／0；門鎖Unlock到HA open，隨後Lock30秒未鎖回，未見指定lock.lock或目標UDP。原CI紅燈及第一輪前置失敗／雜湊差異保留。舊漏水清理缺證仍未驗證，實體手機／HAOS／實體設備尚未驗收。
 
-**第三十三輪曾完成 10／10 次 Smart Life → Matter → HA Core 開／關與反向同步；第三十五輪第三次、第三十七輪第六次指令未完成預期轉態。核心路徑已證明可行，跨輪穩定性、重啟與交錯驗收尚未通過。**
+**第三十三輪曾完成 10／10 次 Smart Life → Matter → HA Core 開／關與反向同步；第三十五輪第三次、第三十七輪第六次指令未完成預期轉態。單輪 10／10 只有一次，其後兩輪未達 10 次；這只證明此軟體環境中路徑曾可行，跨輪可靠度未證，重啟與交錯驗收尚未通過。**
 
 ## 26 類型實測與目前結果
 
-**[查看 26 類逐項結果表](docs/entity-results.md)**：每類分開列 native、App 配對、控制、反向顯示與阻塞，保留各輪來源與雜湊。[映射與限制](docs/entity-mapping-limitations.md)、[如何解讀結果](docs/entity-compatibility-notes.md)及[測試計畫](docs/plans/2026-12-05-entity-type-matrix.md)可一併對照。
+**[查看 26 類逐項結果表](docs/entity-results.md)**：每類分開列 native、App 配對、控制、反向顯示與阻塞，保留各輪來源與雜湊。[映射與限制](docs/entity-mapping-limitations.md)、[如何解讀結果](docs/entity-compatibility-notes.md)及[測試計畫](docs/plans/2026-12-05-entity-type-matrix.md)可一併對照。climate 於 12-06 再測：standalone 仍 3062，bridge 配對成功但子卡面板 99999，App 控制仍未驗收（[climate 再測](docs/climate-diagnostics-2026-12-06.md)）。
 
 **獨立 native Matter 已實跑 26／26 類、155 項所選檢查通過**；[逐類原始結果與實際 DeviceType](evidence/2026-12-05-entity-types/native/README.txt)均保留。真正 App 26 類也都曾進入配對流程；native 通過不等於 App 功能通過。環境為 HA Core 官方 Demo／隔離感測器 fixture、RiDDiX 2.1.0、Smart Life 7.2.3、Android 35 訪客模式，未涉及實體硬體或 HAOS。
 
 已審閱的基本雙向可行性包含[雙色溫燈](evidence/2026-12-05-entity-types/reviewed-app-single-ct.json)、[一般開關燈](evidence/2026-12-05-entity-types/app-attempt-13-main.json)及[開關](evidence/2026-12-05-entity-types/app-target7-main.json)。CT 的五個 App 指令完成開啟、亮度128、色溫2754K／5780K、關閉；一般燈與開關完成開／關及 HA→App 對應畫面。App 命令階段沒有 HA API 補寫。
 
-最新[七類重試的三類報告](evidence/2026-12-05-entity-types/app-target7-main.json)與[四類獨立覆核](evidence/2026-12-05-entity-types/app-target7-secondary.json)進一步確認：
+12-05 [七類重試的三類報告](evidence/2026-12-05-entity-types/app-target7-main.json)與[四類獨立覆核](evidence/2026-12-05-entity-types/app-target7-secondary.json)進一步確認：
 
 | 類型 | 真正 App 的本輪結果 |
 |---|---|
 | 開關 | 開／關雙向基本通過 |
 | 調光燈 | 基本開／關雙向通過；亮度控件未辨識，未測 |
-| 風扇 | App Low／Middle／Off → HA33／66／0；反向75／0數字正確，Fan Mode仍Off，部分成功 |
-| 門鎖 | Unlock → HAopen（unlatch）；接著Lock等待30秒仍open，失敗 |
+| 風扇 | App Low／Middle／Off → HA33／66／0；HA→App 反向數字四輪中兩輪正確（12-05 第 13 批停在 0、target7 的 75／0 正確；12-06 resume 的 Speed 為 0／0、push 的 Speed 為 75／75 正確）；Fan Mode 全程 Off、原因未證，部分成功 |
+| 門鎖 | openable fixture：Unlock → HAopen（unlatch）；接著Lock等待30秒仍open，失敗（12-06 二態 fixture 另見 push-lock 診斷，Lock 仍逾時） |
 | 加濕器 | Low／Off可開關；反向33／60／0數字正確，Fan Mode仍Off；獨立濕度控件未測 |
 | 溫度 | HA23.5／18.5，約11／31秒畫面仍21.50，未證明同步 |
 | 照度 | 無錯誤碼的一般配對失敗，短暫fabric1後最終0，功能未跑 |
@@ -36,7 +38,7 @@
 
 [國家欄位來源覆核](evidence/2026-12-05-entity-types/onboarding-region-audit.json)已核對61個實際 onboarding XML／PNG雜湊：52次Canada、9次United States of America（9b）。已更正部分報告原先沿用USA的錯誤；這是訪客國家選單，不是實際雲端區域的判定。
 
-第一次獨立 bridge 診斷中，[RGB／窗簾／溫控器](evidence/2026-12-05-entity-types/app-bridge-actuators.json)及[四類二態](evidence/2026-12-05-entity-types/app-bridge-binary.json)均完成加入，但停在 Gateway 唯一子卡片清單，功能未執行。[子面板七類實測的三類報告](evidence/2026-12-05-entity-types/app-bridgechild-actuators.json)與[四類二態報告](evidence/2026-12-05-entity-types/app-bridgechild-binary.json)已覆核：RGB電源逾時；窗簾面板已辨識但舊控件未測；[單項補測](evidence/2026-12-05-entity-types/app-cover-followup.json)遇Offline Device，未送功能指令；溫控器載入99999；門磁兩態畫面有更新但語意極性需注意；presence只證明一個方向變化；motion離線；leak在Done後ADB逾時。全批341個指定hash一致，[清理證據](evidence/2026-12-05-entity-types/bridgechild-cleanup-review.json)保留6類true、漏水1類false，不能稱全批清理通過。
+第一次獨立 bridge 診斷中，[RGB／窗簾／溫控器](evidence/2026-12-05-entity-types/app-bridge-actuators.json)及[四類二態](evidence/2026-12-05-entity-types/app-bridge-binary.json)均完成加入，但停在 Gateway 唯一子卡片清單，功能未執行。[子面板七類實測的三類報告](evidence/2026-12-05-entity-types/app-bridgechild-actuators.json)與[四類二態報告](evidence/2026-12-05-entity-types/app-bridgechild-binary.json)已覆核：RGB電源逾時；窗簾面板已辨識但舊控件未測；[單項補測](evidence/2026-12-05-entity-types/app-cover-followup.json)遇Offline Device，未送功能指令；溫控器載入99999（12-06 run 47626403410 重測同樣 99999，見 [climate 再測](docs/climate-diagnostics-2026-12-06.md)）；門磁兩態畫面有更新但語意極性需注意；presence只證明一個方向變化；motion離線；leak在Done後ADB逾時。全批341個指定hash一致，[清理證據](evidence/2026-12-05-entity-types/bridgechild-cleanup-review.json)保留6類true、漏水1類false，不能稱全批清理通過。
 
 [第一批 App 校準](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47521454024)的雙色燈、窗簾、溫度感測器均出現 Error 3007，fabric 0，尚未測到功能操作。三類轉送器送出 0 包，回報 `LiveDnsSourceUnavailable`；新手動模式漏啟動真正 DNS 來源的程式條件已定位並修正，新增 App 前的來源／當次 PID／實際送包檢查。回歸測試已重現修正前失敗及修正後通過，仍需以真正 App 重測確認，不能據此判定三類裝置不受支援。
 
@@ -127,7 +129,7 @@ App 點擊後，第一筆對應 HA 狀態分別在約 1.045 秒與 1.027 秒被�
 
 - [完整操作與原始判定](evidence/2026-12-05-smartlife-app/pairing-attempt-30.json)
 - [審閱結論、逐張畫面 SHA-256、適用範圍](evidence/2026-12-05-smartlife-app/reviewed-acceptance-30.json)
-- [原始 CI 截圖與 XML 產物](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47503971526/artifacts/15925894204)，GitHub 標示到期日為 2026-12-12；亦已在任務目錄保存並驗證整包雜湊。
+- [原始 CI 截圖與 XML 產物](https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47503971526/artifacts/15925894204)，GitHub 標示到期日為 2026-12-12（12-06 的 run 約 12-13 到期）；到期後 GitHub 連結失效，整包已在維護者的本機任務目錄保存並驗證雜湊，本 repo 只保留摘要與雜湊。
 
 本輪使用自有 UiDump 即時探針，清除快取、refresh 並核對前後焦點；已通過原先通知權限／首頁導覽的卡點。Wi-Fi 是預設且通過 Internet 驗證的連線；模擬行動數據已關閉。真正節點的 DNS 記錄轉播仍是這個模擬器環境的一部分，不能直接當成同 LAN 實機部署已驗證。
 
@@ -297,7 +299,7 @@ flowchart LR
 
 通訊探針不等於 Smart Life 原生配對堆疊；全程序日誌計數也不能歸因到 App。訪客模式、ARM 原生碼轉譯、模擬網路與 App 行為尚未分離，不能由這些結果推論「一定需要登入」或「實體手機不支援」。真正配對 QR 與輸入內容未公開。
 
-可選 `pairing_method=qr_then_android_control` 會先完成 App 嘗試、保存 `matter-app-final.json`，再停止 App，於**同一 Android guest、同一節點**執行 Matter.js 0.18.0 控制器。先測 mDNS 配對；若 fabric 仍為 0，才測已知 IP 配對。結果另存 `android-matter-control.json`，包含配對、開關與反向同步；驗收始終使用 App 階段快照，不能把獨立控制器建立的 fabric 算給 Smart Life。第二十輪已通過 Android Node 啟動；第二十一輪已知 IP 配對新增 fabric，但完整配對與控制仍未通過。另有 `qr_guest_dns_relay` 實驗模式，會於 App 前啟動真實 DNS 記錄的 guest 轉播，再執行相同獨立控制器對照；第二十二輪已驗證獨立控制器完成配對及雙向開關，第二十三輪 App 已建立 fabric 且節點 commissioned，App 完成畫面與控制仍待驗證。此輪關閉 runner DNS-SD proxy，改由 guest 轉播即時原始 DNS 記錄，因此比較的是公告位置與轉播方式的替換。來源僅允許同一真實節點，保留完整 TXT、PTR／subtype、SRV 及位址；每包 SHA256 與欄位 round-trip 核對，來源／封包過期即停止轉播。原始 DNS 封包與配對資料不會上傳。
+可選 `pairing_method=qr_then_android_control` 會先完成 App 嘗試、保存 `matter-app-final.json`，再停止 App，於**同一 Android guest、同一節點**執行 Matter.js 0.18.0 控制器。先測 mDNS 配對；若 fabric 仍為 0，才測已知 IP 配對。結果另存 `android-matter-control.json`，包含配對、開關與反向同步；驗收始終使用 App 階段快照，不能把獨立控制器建立的 fabric 算給 Smart Life。第二十輪已通過 Android Node 啟動；第二十一輪已知 IP 配對新增 fabric，但完整配對與控制仍未通過。另有 `qr_guest_dns_relay` 實驗模式，會於 App 前啟動真實 DNS 記錄的 guest 轉播，再執行相同獨立控制器對照；第二十二輪已驗證獨立控制器完成配對及雙向開關，第二十三輪 App 已建立 fabric 且節點 commissioned（此為當時狀態；後續第 24、25、30、33 輪已有 App 完成畫面與開關控制證據，見上文）。此輪關閉 runner DNS-SD proxy，改由 guest 轉播即時原始 DNS 記錄，因此比較的是公告位置與轉播方式的替換。來源僅允許同一真實節點，保留完整 TXT、PTR／subtype、SRV 及位址；每包 SHA256 與欄位 round-trip 核對，來源／封包過期即停止轉播。原始 DNS 封包與配對資料不會上傳。
 
 ## 前期網路對照與相機修正
 
@@ -395,7 +397,7 @@ python3 tests/check_wifi_preflight.py
 
 ## 啟動環境
 
-在 **Actions → Android Smart Life lab readiness → Run workflow** 手動啟動。沒有排程或 push 自動啟動；同時最多一輪，25 分鐘上限，產物保留 7 天。此 repo 已依擁有者指示改為公開；僅執行沒有個人帳號的隔離測試。
+在 **Actions → Android Smart Life lab readiness → Run workflow** 手動啟動。沒有排程或 push 自動啟動；同時最多一輪，此 workflow（android-lab.yml）25 分鐘上限，產物保留 7 天；entity-types.yml 為 180 分鐘、cleanup-evidence.yml 為 20 分鐘。此 repo 已依擁有者指示改為公開；僅執行沒有個人帳號的隔離測試。
 
 預設使用 Ubuntu 24.04、KVM、Android API 35 x86_64、Google Play Store 系統映像。所有 action 固定到已查核的 commit。GitHub Token 只有讀取程式碼的權限，不交給 Android；提供給設定工作的個人 Token 未加入 repo 或 Secrets。
 

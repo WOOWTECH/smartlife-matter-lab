@@ -1,0 +1,93 @@
+{
+ "source": "qa climate-diagnostics-20261206/source-review.json (static source review by previous team; no CI, no App)",
+ "source_sha256": "47ead3d1c0b06f2e5670dd11b795a89bdc33211012ec87f0ee6e9dad47c04cc1",
+ "observed_native_descriptor": {
+  "endpoint": 1,
+  "device_type": 769,
+  "device_revision": 7,
+  "server_clusters": [
+   3,
+   513,
+   516,
+   6,
+   1029,
+   29
+  ],
+  "source": "original native result"
+ },
+ "source_derived_mapping_claims": [
+  "No FAN_MODE capability in the existing fixture: ThermostatDevice, not RoomAirConditioner. Original native descriptor independently observed type769 revision7.",
+  "Existing modes off/heat/cool/heat_cool derive Heating=true,Cooling=true,AutoMode=true.",
+  "Feature387 is target-temperature1 + range2 + turn-off128 + turn-on256. Current humidity40 causes RelativeHumidityMeasurement; turn-on/off adds OnOff. No FanControl.",
+  "HA observed min/max7..35C implies source-derived heat and cool limits700..3500, local2150. These exact limits were not read back by the original seven checks.",
+  "Range targets19/25 are used only when HA mode is heat_cool/auto AND range bit is set. Initial off uses ordinary temperature22 for both setpoints; minSetpointDeadBand=0 for AutoMode.",
+  "During update in Off, pinned code nudges each available setpoint by1 centidegree (or -1 at max). For initial22 below35 this predicts2201, not2200, after update; not an actual attribute read in this task.",
+  "SystemMode maps Auto/heat_cool,Heat/heat,Cool/cool,Off/off. Setpoint writes route to climate.set_temperature; range mode routes low/high, otherwise one temperature.",
+  "Existing fixture target/range/local values are in its observed7..35C limits; source alone does not show an obvious out-of-range initial value. Full conformance was not assessed."
+ ],
+ "native_seven_check_scope": {
+  "descriptor_checks": 2,
+  "functional_checks": 5,
+  "all_passed_in_original_report": true,
+  "checks": [
+   "single endpoint, no Aggregator/BridgedBasicInformation",
+   "Thermostat769 revision7",
+   "Matter systemMode4 -> HA heat",
+   "Matter occupiedHeatingSetpoint2300 -> HA23C",
+   "HA cool -> Matter systemMode3",
+   "HA24C -> Matter occupiedCoolingSetpoint2400",
+   "HA off -> Matter systemMode0"
+  ],
+  "limits": [
+   "No Smart Life App or physical HVAC was exercised by these native checks.",
+   "No Auto/heat_cool range write or min/max boundary/deadband/unit matrix was exercised.",
+   "No complete required-attribute or FeatureMap readback was recorded.",
+   "Reverse checks poll endpoint.stateOf cached values under the ordinary controller setup; the seven-count is not seven isolated no-read subscription-push proofs.",
+   "Development commissioner did not enable production DCL attestation validation."
+  ]
+ },
+ "hypotheses_ranked": [
+  {
+   "id": "H1",
+   "priority": "first",
+   "hypothesis": "Vendor product/DeviceType fallback catalogue or panel routing differs between standalone Thermostat and bridge child.",
+   "single_variable_next": "Same published head, HA fixture, guest country, audit, defaults and identity values; change only topology standalone -> bridge. Preserve terminal PNG/XML, fabric timeline and audit; no Retry/Add-again input.",
+   "falsifiable_prediction": "Topology-dependent outcome predicts bridge reaches gateway/child while standalone3062 persists. Bridge also3062 weakens this prediction. Child99999 means functionality still untested."
+  },
+  {
+   "id": "H2",
+   "priority": "deferred_no_strong_causal_evidence",
+   "hypothesis": "Extra OnOff server changes a controller compatibility/template decision.",
+   "single_variable_next": "Only mapping.disableClimateOnOff=true in a separately labeled variant; preserve fixture/VID/PID/topology. Verify descriptor loses cluster6 and retains Thermostat.",
+   "falsifiable_prediction": "Same3062/99999 weakens OnOff-only explanation. A changed outcome suggests a cluster-composition correlation, not proof of general unsupported Thermostat."
+  },
+  {
+   "id": "H3",
+   "priority": "deferred_no_strong_causal_evidence",
+   "hypothesis": "Additional humidity measurement affects template/cluster matching.",
+   "single_variable_next": "A separately named legitimate fixture with current_humidity=None only, no fabricated readings or VID/PID edits. Verify1029 absent and remaining capability unchanged.",
+   "falsifiable_prediction": "Unchanged failure weakens humidity-cluster-only hypothesis."
+  },
+  {
+   "id": "H4",
+   "priority": "deferred_no_strong_causal_evidence",
+   "hypothesis": "Dual Heat/Cool/AutoMode capability or its optional attributes differs from a simpler panel model.",
+   "single_variable_next": "Remove only heat_cool from a separately labeled legitimate hvac_modes list, retaining off/heat/cool. Verify actual feature/attribute/controlSequence changes before interpreting App.",
+   "falsifiable_prediction": "Unchanged error weakens Auto/range capability-only explanation."
+  },
+  {
+   "id": "H5",
+   "priority": "deferred_no_strong_causal_evidence",
+   "hypothesis": "Initial Off state or the source setpoint nudge matters to panel initialization.",
+   "single_variable_next": "Same fixture capability/descriptor, initial HVAC mode heat instead of off; retain target22, current21.5 and range/limits. No App command may be credited for preconditioning.",
+   "falsifiable_prediction": "Unchanged3062/99999 weakens initial-Off-specific explanation."
+  }
+ ],
+ "next_action_recommendation": "Complete the same-head fresh bridge comparison first. Do not change fixture, VID/PID, attributes or environment merely on these source candidates. An actual safe identifiable panel is required before functional commands.",
+ "not_concluded": [
+  "3062 uniquely caused by PID registration on this Android build",
+  "99999 has the same cause as3062",
+  "All HA climate devices are unsupported",
+  "Native seven checks establish Smart Life or physical-device compatibility"
+ ]
+}
