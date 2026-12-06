@@ -46,6 +46,10 @@ on:
           - xy_only
           - hs_ct
         default: baseline
+      extended_suite:
+        description: 'Opt-in 10x repeat, App relaunch, hub restart and interleaving after basic power PASS; standalone, 1-4 of light_onoff|light_ct|switch|light_dimmable'
+        type: boolean
+        default: false
       matter_subscribe_trace:
         description: 'Observe numeric SubscribeRequest paths; requires a single profile in fan|lock, standalone and ha_service_audit=true'
         type: boolean
@@ -81,6 +85,7 @@ jobs:
       SMARTLIFE_LOCK_VARIANT: ${{ inputs.lock_variant }}
       SMARTLIFE_CLIMATE_VARIANT: ${{ inputs.climate_variant }}
       SMARTLIFE_LIGHT_VARIANT: ${{ inputs.light_variant }}
+      SMARTLIFE_EXTENDED_SUITE: ${{ inputs.extended_suite }}
       SMARTLIFE_SUBSCRIBE_TRACE: ${{ inputs.matter_subscribe_trace }}
       SMARTLIFE_MATTER_PAIRING: 'true'
       SMARTLIFE_IPV6_ULA: 'true'

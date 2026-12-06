@@ -498,6 +498,78 @@ def run(report, result, frame, adb):
         if data['status'] == 'running':
             missing = any(c['status'].startswith('NOT_TESTED') for c in data['checks'])
             data['status'] = 'PARTIAL_CONTROLS_REQUIRE_REVIEW' if missing else 'FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW'
+        # H3 opt-in only: default disabled leaves this flow unchanged.
+        import extended_suite
+        decision, reason = extended_suite.eligibility(profile, data)
+        if extended_suite.enabled():
+            data['extended_suite_decision'] = {'decision': decision, 'reason': reason}
+            save()
+        if decision == 'run':
+            def power_target(root, labels, image):
+                return control(root, labels, image, 'power', ('Turn on', 'On', 'Power'))
+
+            def relaunch_identify():
+                from smartlife_guest import choose, tap
+                old_pid = adb('shell', 'pidof', APP, check=False).strip()
+                if not old_pid:
+                    raise RuntimeError('ExtendedAppProcessNotObserved')
+                adb('shell', 'am', 'force-stop', APP)
+                if adb('shell', 'pidof', APP, check=False).strip():
+                    raise RuntimeError('ExtendedAppDidNotStop')
+                adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
+                time.sleep(10)
+                info = {'old_pid': old_pid, 'actions': []}
+                opened = skipped = False
+                deadline = time.monotonic() + 60
+                while time.monotonic() < deadline:
+                    root, labels, step = frame()
+                    lowered = {label.casefold() for label in labels}
+                    if result.get('device_name') in labels and not {'home', 'smart', 'me'}.issubset(lowered):
+                        try:
+                            root, labels, step, image = observe()
+                        except RuntimeError:
+                            time.sleep(3); continue
+                        if power_target(root, labels, image):
+                            info['panel_capture'] = step['capture']
+                            break
+                    elif {'Skip', 'Your AI Assistant for Living'}.issubset(set(labels)) and not skipped:
+                        target = choose(root, ['Skip'])
+                        if (target is None or target[0].get('resource-id') != APP + ':id/tv_skip'
+                                or any('EditText' in n.get('class', '') for n in root.iter('node'))):
+                            raise RuntimeError('ExtendedRelaunchIntroRequiresReview')
+                        step.update(action='skip_observed_startup_ai_intro', target=tap(target))
+                        info['actions'].append(step['capture']); skipped = True
+                    elif {'home', 'smart', 'me'}.issubset(lowered) and not opened:
+                        cards = [n for n in root.iter('node')
+                                 if (n.get('text') or n.get('content-desc')) == result.get('device_name')]
+                        target = choose(root, [result.get('device_name')])
+                        if len(cards) != 1 or target is None:
+                            raise RuntimeError('ExtendedRelaunchDeviceCardAmbiguous')
+                        step.update(action='open_existing_visible_device_card', target=tap(target))
+                        info['actions'].append(step['capture']); opened = True
+                    else:
+                        raise RuntimeError('ExtendedRelaunchUnknownUI')
+                    time.sleep(3)
+                else:
+                    raise RuntimeError('ExtendedRelaunchPanelTimeout')
+                new_pid = adb('shell', 'pidof', APP, check=False).strip()
+                if not new_pid or new_pid == old_pid:
+                    raise RuntimeError('ExtendedAppNewProcessNotObserved')
+                info['new_pid'] = new_pid
+                return info
+
+            def restart_hub():
+                from smartlife_hub_restart import restart_owned_hub
+                return restart_owned_hub()
+
+            def ha_call(service, body):
+                domain_name, action = service.split('.', 1)
+                request('http://127.0.0.1:18123/api/services/%s/%s' % (domain_name, action), body, token=token)
+
+            data['extended_suite'] = extended_suite.run(
+                profile, result.get('device_name'), observe, power_target, adb, snapshot,
+                ha_call, restart_hub, relaunch_identify)
+            save()
     except Exception as error:
         data.update(status='FAIL_OR_REVIEW_REQUIRED', error_type=type(error).__name__,
                     error=str(error) if re.fullmatch('[A-Za-z][A-Za-z0-9]{0,80}',str(error)) else 'SeePrivateRuntime')

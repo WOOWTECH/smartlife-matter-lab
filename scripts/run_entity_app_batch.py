@@ -15,6 +15,7 @@ from entity_profiles import catalogue, topology
 from lock_variant import validate_variant
 from climate_variant import validate_variant as validate_climate_variant
 from light_variant import validate_variant as validate_light_variant
+import extended_suite
 from instrument_matter_subscriptions import validate_trace_scope
 from android_dns_relay import cleanup_verified as relay_cleanup_verified
 from entity_audit_process import audit_argv, new_record, identity_matches, cleanup_owned_audit, diagnostics as audit_diagnostics
@@ -174,7 +175,7 @@ def run_case(repo, profile, batch):
         # Includes first-launch onboarding, pairing, panel loading and the
         # per-command 30-second observation windows. Outer timeout is a lab
         # timeout, never evidence that this device type is unsupported.
-        code = call('android_probe.py', timeout=600).returncode
+        code = call('android_probe.py', timeout=extended_suite.probe_timeout(600)).returncode
         report_file = output / 'smartlife-guest/report.json'
         if report_file.exists():
             guest = json.loads(report_file.read_text())
@@ -183,6 +184,11 @@ def run_case(repo, profile, batch):
                           app_status=guest.get('status'),
                           functional=guest.get('entity_functional', {}),
                           status='evidence_collected')
+            if extended_suite.enabled():
+                ext = guest.get('entity_functional', {})
+                result['extended_suite'] = {'decision': ext.get('extended_suite_decision'),
+                    'status': ext.get('extended_suite', {}).get('status', 'not_run'),
+                    'acceptance': 'separate_from_basic_functional_status'}
             if guest.get('status') == 'vendor_network_unavailable_before_pairing':
                 result.update(status='lab_precondition_failed',
                               lab_precondition_error='VisibleVendorNetworkUnavailableBeforePairing')
@@ -344,11 +350,13 @@ def main():
     selected_climate_variant=validate_climate_variant(items,topology())
     selected_light_variant=validate_light_variant(items,topology())
     validate_trace_scope(items,topology())
+    selected_extended=extended_suite.validate_scope(items,topology())
     batch = {'source': 'actual_smartlife_guest_app', 'profiles_requested': [p['id'] for p in items],
              'topology': topology(),
              'lock_fixture_variant':selected_lock_variant,
              'climate_fixture_variant':selected_climate_variant,
              **({'light_fixture_variant':selected_light_variant} if selected_light_variant!='baseline' else {}),
+             **({'extended_suite':{'requested':True,'allowlist':list(extended_suite.ALLOWLIST)}} if selected_extended else {}),
              'cases': [], 'status': 'running', 'physical_devices': 'not_tested',
              'independent_controller_substitution': False}
     (repo / 'artifacts/entity-types').mkdir(parents=True, exist_ok=True)
