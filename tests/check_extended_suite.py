@@ -20,11 +20,12 @@ with patch.dict(os.environ,{es.ENV:'maybe'}):
     except ValueError as e:assert str(e)=='UnknownExtendedSuiteValue'
     else:raise AssertionError
 with patch.dict(os.environ,{es.ENV:'true'}):
-    assert es.validate_scope([P(i) for i in es.ALLOWLIST],'standalone') is True
+    assert es.validate_scope([P('switch'),P('light_onoff')],'standalone') is True and es.MAX_PROFILES==2
     assert es.probe_timeout(600)==600+es.EXTRA_PROBE_SECONDS
     for profiles,topo,err in [([P('switch')],'bridge','ExtendedSuiteRequiresStandalone'),
-                              ([],'standalone','ExtendedSuiteRequiresOneToFourProfiles'),
-                              ([P(i) for i in es.ALLOWLIST]+[P('switch')],'standalone','ExtendedSuiteRequiresOneToFourProfiles'),
+                              ([],'standalone','ExtendedSuiteRequiresOneToTwoProfiles'),
+                              ([P('switch'),P('light_onoff'),P('light_ct')],'standalone','ExtendedSuiteRequiresOneToTwoProfiles'),
+                              ([P(i) for i in es.ALLOWLIST]+[P('switch')],'standalone','ExtendedSuiteRequiresOneToTwoProfiles'),
                               ([P('light_rgb')],'standalone','ExtendedSuiteProfileNotAllowListed')]:
         try:es.validate_scope(profiles,topo)
         except ValueError as e:assert str(e)==err,(str(e),err)

@@ -55,8 +55,9 @@ assert lv.readback_mismatches('hs_ct','light_rgb',{'attributes':{'supported_colo
 assert lv.readback_mismatches('baseline','light_rgb',{})=={}
 
 # Hub source facts the module docstring relies on (read-only local copy, if present).
-cli=Path('/data/pi-agent/home/work/matter-e2e-20261205/hub-runtime/install/node_modules/home-assistant-matter-hub/dist/backend/cli.js')
-if cli.exists():
+# Optional: point HUB_BUNDLE at a local copy of the hub's dist/backend/cli.js to also check the source facts.
+cli=Path(os.environ['HUB_BUNDLE']) if os.environ.get('HUB_BUNDLE') else None
+if cli and cli.exists():
     src=cli.read_text(errors='replace')
     i=src.index('var ExtendedColorLightType = (supportsColorControl')
     seg=src[i:i+400]

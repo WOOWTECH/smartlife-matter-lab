@@ -541,7 +541,9 @@ def run(report, result, frame, adb):
                     if result.get('device_name') in labels and not {'home', 'smart', 'me'}.issubset(lowered):
                         try:
                             root, labels, step, image = observe()
-                        except RuntimeError:
+                        except RuntimeError as error:
+                            if str(error) == 'VisibleDevicePanelFailure':
+                                raise  # keep the real cause; do not retry into a timeout
                             time.sleep(3); continue
                         if power_target(root, labels, image):
                             info['panel_capture'] = step['capture']
@@ -583,6 +585,10 @@ def run(report, result, frame, adb):
             data['extended_suite'] = extended_suite.run(
                 profile, result.get('device_name'), observe, power_target, adb, snapshot,
                 ha_call, restart_hub, relaunch_identify)
+            if data.get('panel_failure'):
+                # Raised during the extended phase: the basic flow had already passed, so keep it
+                # with the suite result instead of leaving it on the main report.
+                data['extended_suite']['panel_failure'] = data.pop('panel_failure')
             save()
     except Exception as error:
         data.update(status='FAIL_OR_REVIEW_REQUIRED', error_type=type(error).__name__,

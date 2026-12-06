@@ -1,0 +1,53 @@
+# 2026-12-06 全面實測補強：新增輸入、預設行為差異與驗證範圍
+
+這份文件說明 12-06 為「26 類全面實測」補上的測試工具與實驗開關。它不是驗收結果；所有 CI 結果仍保留原始 failure／NOT_ACCEPTED 規則，失敗與未測不覆寫。
+
+## 目的
+
+12-06 的盤點（[26 類結果表](../entity-results.md)）發現最大的缺口是測試範圍：「10 次重複、重啟、交錯」三項測試從未接到 26 類流程（26 類 × 3 項全部未測），橋接路徑只測了 7 類，另有感測器反向的觀察窗太短、部分面板控件辨識不到、清理驗證有缺口。這個分支補上工具與實驗開關，讓每一類、每條路徑都能產出「通過／失敗／阻擋」的證據。
+
+## 新增與放寬的 workflow 輸入
+
+所有新輸入的預設值都維持原行為；`workflow_dispatch` 輸入共 12 個（GitHub 上限 25）。
+
+| 輸入 | 預設 | 作用 | 限制 |
+| --- | --- | --- | --- |
+| `climate_variant` | `baseline` | 溫控器 fixture 變體：`minimal`、`no_onoff`、`no_humidity`、`no_auto`、`rac_fan`、`initial_heat` | 需 `profiles=climate`；變體結果獨立列出，不取代原結果 |
+| `light_variant` | `baseline` | 彩色燈 ColorControl 組成：`ct_only`、`hs_only`、`xy_only`、`hs_ct`（用來查 RGB 類 3062 是否與特性組成有關） | 只能單一 `light_rgb`／`light_rgbw`／`light_rgbww` |
+| `extended_suite` | `false` | 基本開關通過後，再做 10 次重複、App 重啟、hub 重啟、6 次交錯 | 只限 standalone；每次最多 2 類（`light_onoff`、`light_ct`、`switch`、`light_dimmable`）；每個案例的探測上限延長 1200 秒 |
+| `reverse_window` | `10,30` | HA→App 反向觀察的取樣秒數 | 可選 `10,30,60` 或 `10,30,60,90` |
+| `matter_subscribe_trace`（放寬） | `false` | 觀察 SubscribeRequest 路徑 | 單一 `fan` 或 `lock`、standalone、且 `ha_service_audit=true` |
+
+## 預設路徑上仍存在的行為差異
+
+下列差異即使不開任何新輸入也會發生，合併前必須明確接受：
+
+1. **終態對話的分類**：功能階段遇到 Offline Device 或載入失敗（99999）對話時，現在會停止、不輸入任何東西、保留畫面，狀態為 `device_offline`／`panel_loading_failed_99999`；舊版會繼續往下走並記成 `NOT_TESTED_CONTROL_NOT_IDENTIFIED` 或 `FAIL_OR_REVIEW_REQUIRED`。
+2. **輸出多了欄位**：batch 一律有 `climate_fixture_variant`、`reverse_sample_offsets`；每個 case 有 `cleanup_steps`；功能報告有 `reverse_sample_offsets`、`sample_offsets_requested`；新增狀態值 `stop_unverified`。只增不減。
+3. **清理更嚴格**：每一步（程序終止、relay stop、stack stop）都會執行並各自記錄，某一步出錯不再跳過後面；`cleanup_verified` 多了「沒有程序終止錯誤」的條件，所以舊版會判為已驗證的情況，現在可能判為未驗證。
+4. **證據解析容錯**：清理後的證據 JSON 損毀時，視為未驗證並記錄解析錯誤，不再讓整筆步驟紀錄被取代。
+
+## 離線測試
+
+在倉庫根目錄：
+
+```
+PYTHONDONTWRITEBYTECODE=1 python3 -B tests/check_<名稱>.py     # 每個 .py 各跑一次
+node --test tests/<名稱>.mjs                                      # .mjs
+```
+
+本機結果：24 通過、0 失敗；`check_dns_relay_modes.py`（缺 `zeroconf`）與 `check_lock_fixture_variant.py`（缺 `voluptuous`）在沒有這兩個套件的機器上無法執行，CI 會安裝。`check_light_fixture_variant.py` 可用環境變數 `HUB_BUNDLE` 指向本機的 hub `dist/backend/cli.js`，額外核對原始碼事實。
+
+## 仍需要 CI 才能驗證的部分
+
+- `extended_suite` 的 App 重啟後面板重新辨識、hub 重啟接線、程序終止出錯路徑（離線只覆蓋流程本身，不含真實 App 與程序）。
+- 90 秒反向觀察窗的實際耗時（每案例約多 120 秒）。
+- `light_variant`、`climate_variant` 在真實 HA 的讀回，以及 Matter 端與 Smart Life 的實際效果。
+- cover 控件辨識依即時 PNG，回放測試只能證明「沒有圖時會拒絕」。
+
+## 已知但尚未解決
+
+- `light_dimmable` 的面板畫面上只看到 Switch，沒有亮度控件；`humidifier` 的面板是 Fan Mode，沒有濕度控件（不是 selector 缺口）。
+- `matter_subscribe_trace` 只記錄 SubscribeRequest，看不到 Lock 指令本身。
+- Fan Mode 恆為 Off 的原因尚未證實。
+- 變體或改映射即使通過，也只代表「變體」可行，不能說原本的 HA 實體可用；文件中必須分開列。

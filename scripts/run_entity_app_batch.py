@@ -363,7 +363,8 @@ def cleanup_profile(repo, profile, results):
     item['relay_verified']=(relay_done or (final_relay.exists() and relay_manifest_data is not None and
             relay_cleanup_verified(relay_final,relay_manifest_data)))
     item['stack_verified']=(stack_done or (final_stack.exists() and
-            json.loads(final_stack.read_text()).get('status')=='stopped'))
+            (read_json(final_stack) or {}).get('status')=='stopped'))
+    item['errors']+=[e for e in parse_errors if e not in item['errors']]
     item['fallback_evidence_sha256']={str(p.relative_to(work/'artifacts')):
             hashlib.sha256(p.read_bytes()).hexdigest() for p in fallback_output.rglob('*') if p.is_file()}
     item['verified']=item['relay_verified'] and item['stack_verified'] and audit_done and not item['errors']

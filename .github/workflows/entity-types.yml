@@ -47,7 +47,7 @@ on:
           - hs_ct
         default: baseline
       extended_suite:
-        description: 'Opt-in 10x repeat, App relaunch, hub restart and interleaving after basic power PASS; standalone, 1-4 of light_onoff|light_ct|switch|light_dimmable'
+        description: 'Opt-in 10x repeat, App relaunch, hub restart and interleaving after basic power PASS; standalone, 1-2 of light_onoff|light_ct|switch|light_dimmable'
         type: boolean
         default: false
       matter_subscribe_trace:

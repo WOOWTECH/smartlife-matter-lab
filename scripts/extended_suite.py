@@ -18,7 +18,9 @@ import time
 
 ENV = 'SMARTLIFE_EXTENDED_SUITE'
 ALLOWLIST = ('light_onoff', 'light_ct', 'switch', 'light_dimmable')
-MAX_PROFILES = 4
+# Per run: every case may use up to 600 + EXTRA_PROBE_SECONDS seconds of probe time and the job
+# has a 180-minute timeout (emulator boot, APK and cleanup included), so more than two is unsafe.
+MAX_PROFILES = 2
 REPETITIONS = 10            # on/off taps, i.e. 5 full cycles
 INTERLEAVE_TRIALS = ('app_then_ha', 'ha_then_app') * 3
 # Upper bounds used to extend the android_probe timeout only when enabled.
@@ -41,7 +43,7 @@ def validate_scope(profiles, topology):
     if topology != 'standalone':
         raise ValueError('ExtendedSuiteRequiresStandalone')
     if not ids or len(ids) > MAX_PROFILES:
-        raise ValueError('ExtendedSuiteRequiresOneToFourProfiles')
+        raise ValueError('ExtendedSuiteRequiresOneToTwoProfiles')
     if any(i not in ALLOWLIST for i in ids):
         raise ValueError('ExtendedSuiteProfileNotAllowListed')
     return True
