@@ -36,6 +36,7 @@ from homeassistant.components.demo.switch import DemoSwitch
 from homeassistant.components.demo.valve import DemoValve
 
 from climate_variant import current_variant as current_climate_variant, fixture_kwargs as climate_fixture_kwargs
+from light_variant import current_variant as current_light_variant, fixture_kwargs as light_fixture_kwargs, COLOR_KINDS as LIGHT_VARIANT_KINDS
 
 
 def make_entity(hass, profile):
@@ -55,6 +56,13 @@ def make_entity(hass, profile):
         entity = DemoLight(uid, name, False, supported_color_modes={mode}, **extra)
         # DemoLight's constructor defaults to CT even for simple lights.
         entity._attr_color_mode = mode
+        light_variant = current_light_variant()
+        if light_variant != 'baseline' and kind in LIGHT_VARIANT_KINDS:
+            # Opt-in experiment only; baseline keeps the constructor above untouched.
+            modes, primary, lkw = light_fixture_kwargs(light_variant, kind)
+            entity = DemoLight(uid, name, False,
+                               supported_color_modes={ColorMode(m) for m in modes}, **lkw)
+            entity._attr_color_mode = ColorMode(primary)
     elif kind == 'cover':
         features = (CoverEntityFeature.OPEN | CoverEntityFeature.CLOSE |
                     CoverEntityFeature.SET_POSITION | CoverEntityFeature.STOP |

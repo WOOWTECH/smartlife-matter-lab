@@ -36,6 +36,16 @@ on:
           - rac_fan
           - initial_heat
         default: baseline
+      light_variant:
+        description: 'Colour-light ColorControl experiment; requires a single light_rgb|light_rgbw|light_rgbww profile'
+        type: choice
+        options:
+          - baseline
+          - ct_only
+          - hs_only
+          - xy_only
+          - hs_ct
+        default: baseline
       matter_subscribe_trace:
         description: 'Observe numeric SubscribeRequest paths; requires a single profile in fan|lock, standalone and ha_service_audit=true'
         type: boolean
@@ -70,6 +80,7 @@ jobs:
       SMARTLIFE_HA_SERVICE_AUDIT: ${{ inputs.ha_service_audit }}
       SMARTLIFE_LOCK_VARIANT: ${{ inputs.lock_variant }}
       SMARTLIFE_CLIMATE_VARIANT: ${{ inputs.climate_variant }}
+      SMARTLIFE_LIGHT_VARIANT: ${{ inputs.light_variant }}
       SMARTLIFE_SUBSCRIBE_TRACE: ${{ inputs.matter_subscribe_trace }}
       SMARTLIFE_MATTER_PAIRING: 'true'
       SMARTLIFE_IPV6_ULA: 'true'

@@ -11,6 +11,7 @@ import urllib.request
 from entity_profiles import selected as selected_profile, primary_entity, topology
 from lock_variant import validate_variant
 from climate_variant import validate_variant as validate_climate_variant, readback_mismatches as climate_readback_mismatches
+from light_variant import validate_variant as validate_light_variant, readback_mismatches as light_readback_mismatches, expected_matter as light_expected_matter
 from instrument_matter_subscriptions import validate_trace_scope, prepare as prepare_subscribe_trace, export_trace
 
 ROOT = Path('runtime/matter').resolve()
@@ -80,6 +81,7 @@ def start():
     profile = selected_profile()
     lock_variant = validate_variant([profile] if profile else [], selected_topology)
     climate_variant = validate_climate_variant([profile] if profile else [], selected_topology)
+    light_variant = validate_light_variant([profile] if profile else [], selected_topology)
     trace_enabled = validate_trace_scope([profile] if profile else [], selected_topology)
     ROOT.mkdir(parents=True, exist_ok=True)
     manifest = {'run': RUN, 'containers': []}
@@ -112,6 +114,8 @@ def start():
                              '-e','SMARTLIFE_ENTITY_PROFILE=lock'])
     if climate_variant!='baseline':
         fixture_args.extend(['-e','SMARTLIFE_CLIMATE_VARIANT='+climate_variant])
+    if light_variant!='baseline':
+        fixture_args.extend(['-e','SMARTLIFE_LIGHT_VARIANT='+light_variant])
     command('docker', 'run', '-d', '--name', name, '--label', 'woow.smartlife.run=' + RUN,
             '--network', 'host', '--user', owner, '--workdir', '/lab',
             '-v', str(ROOT) + ':/lab', '-v', str(Path('scripts').resolve()) + ':/scripts:ro',
@@ -132,6 +136,16 @@ def start():
             'initial_state': initial_state.get('state')}, indent=2))
         if climate_readback:
             raise RuntimeError('ClimateFixtureVariantNotApplied')
+    light_readback = None
+    if light_variant!='baseline':
+        light_readback = light_readback_mismatches(light_variant, profile['kind'], initial_state)
+        (OUT / 'light-fixture-readback.json').write_text(json.dumps({'variant': light_variant,
+            'kind': profile['kind'], 'mismatches': light_readback,
+            'expected_matter_inferred_from_hub_source': light_expected_matter(light_variant, profile['kind']),
+            'initial_state_attributes': initial_state.get('attributes', {}),
+            'initial_state': initial_state.get('state')}, indent=2))
+        if light_readback:
+            raise RuntimeError('LightFixtureVariantNotApplied')
     route = json.loads(command('ip', '-j', 'route', 'show', 'default'))
     interface = route[0]['dev']
     ula = None
@@ -230,6 +244,9 @@ def start():
             report['fixture_climate_variant']=climate_variant
             if climate_variant!='baseline':
                 report['fixture_climate_readback_verified']=climate_readback=={}
+        if light_variant!='baseline':
+            report['fixture_light_variant']=light_variant
+            report['fixture_light_readback_verified']=light_readback=={}
     (OUT / 'matter-stack.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report), flush=True)
 
