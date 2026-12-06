@@ -120,6 +120,31 @@ def visible_switch(root, device_name=NAME):
 
 
 
+def empty_completion_list(root, state, method):
+    """Observed disabled-Done skeleton; only permits bounded observation."""
+    nodes = list(root.iter('node'))
+    if (not nodes or any(n.get('package') != APP for n in nodes)
+            or method.get('focus_package') != APP or method.get('focus_stable') is not True
+            or state.get('fabric_count') != 1 or state.get('commissioned') is not True
+            or any(any(c in n.get('class', '') for c in ('EditText', 'SurfaceView', 'TextureView'))
+                   or n.get('password') == 'true' for n in nodes)):
+        return False
+    labels = {n.get(k, '').strip() for n in nodes for k in ('text', 'content-desc') if n.get(k, '').strip()}
+    if labels != {'Close', 'Add Device', 'Done'}:
+        return False
+    def find(suffix):
+        return [n for n in nodes if n.get('resource-id') == APP + ':id/' + suffix]
+    titles, lists, done = find('toolbar_title'), find('rvDeviceList'), find('btnDone')
+    return (len(titles) == len(lists) == len(done) == 1
+            and titles[0].get('text') == 'Add Device'
+            and lists[0].get('class') == 'androidx.recyclerview.widget.RecyclerView'
+            and lists[0].get('enabled') == lists[0].get('visible-to-user') == 'true'
+            and not list(lists[0])
+            and done[0].get('text') == 'Done' and done[0].get('class') == 'android.widget.Button'
+            and done[0].get('enabled') == 'false'
+            and done[0].get('visible-to-user') == done[0].get('clickable') == 'true')
+
+
 def completed_device(root, state):
     """One complete success card from this empty guest session (run24 structure)."""
     def find(scope, suffix):
@@ -156,6 +181,7 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
     result = report['post_fabric']
     index = start_index
     panel_deadline = None
+    completion_list_deadline = None
 
     def frame():
         nonlocal index
@@ -196,7 +222,8 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
         unsafe = any('[redacted' in label or 'qr' in label.casefold() or 'scan' in label.casefold() for label in labels)
         unsafe = unsafe or any(any(c in n.get('class', '') for c in ('EditText', 'SurfaceView', 'TextureView')) for n in root.iter('node'))
         safe_panel = report.get('app_completion_ui_observed') and result.get('device_name') in labels
-        safe_completion = bool(completed_device(root, step['matter_snapshot']))
+        safe_completion = (bool(completed_device(root, step['matter_snapshot']))
+                           or empty_completion_list(root, step['matter_snapshot'], step['hierarchy_capture']))
         miniapp_panel = report.get('app_completion_ui_observed') and any(n.get('resource-id') == APP + ':id/miniapp_container' for n in root.iter('node'))
         child_destination = (result.get('gateway_child_navigation') and set(packages) == {APP}
                              and step['hierarchy_capture'].get('focus_package') == APP
@@ -319,6 +346,15 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
                 time.sleep(4)
                 continue
             result['status'] = 'miniapp_panel_not_identified_within_90s'
+            return
+        if empty_completion_list(root, state, step['hierarchy_capture']):
+            if completion_list_deadline is None:
+                completion_list_deadline = time.monotonic() + 30
+            step['action'] = 'observe_empty_completion_list_without_input'
+            if time.monotonic() < completion_list_deadline:
+                time.sleep(4)
+                continue
+            result['status'] = 'empty_completion_list_not_ready_within_30s'
             return
         target = None
         if named and home:
