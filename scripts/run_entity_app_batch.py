@@ -13,6 +13,7 @@ import sys
 import time
 from entity_profiles import catalogue, topology
 from android_dns_relay import cleanup_verified as relay_cleanup_verified
+from entity_audit_process import audit_argv, process_identity, cleanup_owned_audit
 
 
 def adb(*args, timeout=30):
@@ -52,6 +53,10 @@ def run_case(repo, profile, batch):
               'real_app': 'com.tuya.smartlife', 'independent_controller_used': False}
     batch['cases'].append(result)
     processes, handles = [], []
+    audit_process = None
+    audit_requested = os.environ.get('SMARTLIFE_HA_SERVICE_AUDIT', '').lower() == 'true'
+    result['ha_service_audit'] = {'requested': audit_requested,
+                                'scope': 'selected_entity_passive_events_not_app_origin_or_completion_proof'}
     manifest = {'owner_run': os.environ['GITHUB_RUN_ID'], 'profile': key,
                 'working_directory': str(work), 'artifact_directory': str(output),
                 'processes': []}
@@ -90,6 +95,35 @@ def run_case(repo, profile, batch):
         result['guest_isolation'] = 'package_data_cleared' if installed else 'package_not_yet_installed'
         if call('matter_stack.py', 'start', timeout=180).returncode:
             raise RuntimeError('ProfileStackStartupFailed')
+        if audit_requested:
+            handle = (work / 'runtime/ha-service-audit-private.log').open('wb')
+            handles.append(handle)
+            audit_process = subprocess.Popen(audit_argv(repo, work, output, key),
+                cwd=work, env=env, stdout=handle, stderr=handle, start_new_session=True)
+            processes.append(audit_process)
+            manifest['processes'].append({'pid': audit_process.pid,
+                'script': 'entity_service_audit.mjs', 'status': 'running',
+                **(process_identity(audit_process.pid) or {})})
+            save()
+            deadline = time.monotonic() + 18
+            while time.monotonic() < deadline and audit_process.poll() is None:
+                try:
+                    meta = json.loads((output / 'ha-service-audit.json').read_text())
+                    if (meta.get('pid') == audit_process.pid and meta.get('profile') == key
+                            and meta.get('entity_id') == profile['entity_id']
+                            and meta.get('port') == 18123 and meta.get('ready') is True
+                            and all(meta.get(k) is True for k in ('connected', 'authenticated', 'subscribed'))
+                            and meta.get('failed') is False
+                            and set(meta.get('subscriptions', [])) == {'call_service', 'state_changed'}):
+                        result['ha_service_audit']['ready_before_app'] = True
+                        break
+                except (OSError, ValueError):
+                    pass
+                time.sleep(0.1)
+            else:
+                result.update(status='lab_precondition_failed',
+                              lab_precondition_error='HaServiceAuditNotReadyBeforeApp')
+                raise RuntimeError('HaServiceAuditNotReadyBeforeApp')
         start('matter_network.py', 'matter-network.log')
         start('host_probe.py', 'host-probe.log')
         if shutil.which('tcpdump'):
@@ -135,12 +169,12 @@ def run_case(repo, profile, batch):
             if android_report.exists():
                 error=json.loads(android_report.read_text()).get('error','')
                 if error in ('LabGenuineDnsRelayNotReadyBeforeApp','LabGenuineDnsRelayLostBeforeApp',
-                             'LabDefaultWifiTransportNotObservedBeforeApp'):
+                             'LabDefaultWifiTransportNotObservedBeforeApp', 'HaServiceAuditLostBeforeApp'):
                     result.update(status='lab_precondition_failed',lab_precondition_error=error)
     except subprocess.TimeoutExpired:
         result['status'] = 'case_timeout'
     except Exception as error:
-        result.update(status='case_failed', error_type=type(error).__name__,
+        result.update(status='lab_precondition_failed' if result.get('lab_precondition_error') else 'case_failed', error_type=type(error).__name__,
                       error=str(error) if re.fullmatch('[A-Za-z][A-Za-z0-9]{0,80}', str(error)) else 'SeePrivateRuntime')
     finally:
         try:
@@ -159,6 +193,22 @@ def run_case(repo, profile, batch):
                     item['status'] = 'stopped'; item['exit_code'] = proc.returncode
         for handle in handles:
             handle.close()
+        if audit_requested:
+            audit = result['ha_service_audit']
+            audit['process_stopped'] = audit_process is not None and audit_process.poll() is not None
+            audit['exit_code'] = audit_process.returncode if audit_process is not None else None
+            try:
+                meta = json.loads((output / 'ha-service-audit.json').read_text())
+                audit['verified'] = (audit.get('ready_before_app') is True
+                    and audit['process_stopped'] and audit['exit_code'] == 0
+                    and meta.get('pid') == audit_process.pid and meta.get('profile') == key
+                    and meta.get('entity_id') == profile['entity_id'] and meta.get('port') == 18123
+                    and all(meta.get(k) is True for k in ('connected', 'authenticated', 'subscribed', 'closed'))
+                    and meta.get('ready') is False and meta.get('failed') is False
+                    and set(meta.get('subscriptions', [])) == {'call_service', 'state_changed'})
+                audit['events'] = meta.get('events', {})
+            except (OSError, ValueError):
+                audit['verified'] = False
         try:
             call('smartlife_diagnostics.py', timeout=15)
         except Exception as error:
@@ -180,10 +230,11 @@ def run_case(repo, profile, batch):
         result['cleanup_verified']=(relay_ok and stack_ok and
                 result.get('relay_cleanup_exit_code')==0 and
                 result.get('stack_cleanup_exit_code')==0 and
-                'relay_cleanup_error' not in result and 'stack_cleanup_error' not in result)
+                'relay_cleanup_error' not in result and 'stack_cleanup_error' not in result
+                and (not audit_requested or result['ha_service_audit'].get('process_stopped') is True))
         result['evidence_sha256'] = {
             str(path.relative_to(output)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in output.rglob('*') if path.is_file() and path.suffix in ('.json', '.png', '.xml', '.txt')}
+            for path in output.rglob('*') if path.is_file() and path.suffix in ('.json', '.jsonl', '.png', '.xml', '.txt')}
         manifest['status'] = 'stopped'; save()
         print(json.dumps({'profile': key, 'stage': 'finished', 'status': result['status'],
                           'pairing': result.get('pairing_confirmed'),
@@ -211,9 +262,16 @@ def main():
             relay_done=(not relay_manifest.exists() or
                         relay_cleanup_verified(relay_data,json.loads(relay_manifest.read_text())))
             stack_done=done.exists() and json.loads(done.read_text()).get('status')=='stopped'
-            if relay_done and stack_done:continue
+            audit_cleanup=cleanup_owned_audit(work,os.environ['GITHUB_RUN_ID'],profile['id'])
+            audit_done=audit_cleanup['process_exit_observed'] and not audit_cleanup['errors']
+            if relay_done and stack_done and audit_done:
+                if audit_cleanup['required']:
+                    cleanup_results.append({'profile':profile['id'],'errors':[],
+                        'ha_service_audit':audit_cleanup,'relay_verified':True,
+                        'stack_verified':True,'verified':True})
+                continue
             env={**os.environ,'SMARTLIFE_ENTITY_PROFILE':profile['id']}
-            item={'profile':profile['id'],'errors':[]}
+            item={'profile':profile['id'],'errors':[], 'ha_service_audit':audit_cleanup}
             with (work/'runtime/final-cleanup-private.log').open('ab') as log:
                 # Host resources must still be stopped when the emulator/ADB is lost.
                 for script,timeout in [('android_dns_relay.py',30),('matter_stack.py',90)]:
@@ -226,7 +284,7 @@ def main():
             item['relay_verified']=(not relay_manifest.exists() or
                     relay_cleanup_verified(relay_final,json.loads(relay_manifest.read_text())))
             item['stack_verified']=done.exists() and json.loads(done.read_text()).get('status')=='stopped'
-            item['verified']=item['relay_verified'] and item['stack_verified'] and not item['errors']
+            item['verified']=item['relay_verified'] and item['stack_verified'] and audit_done and not item['errors']
             cleanup_results.append(item)
         target=repo/'artifacts/entity-types/final-cleanup.json'
         target.parent.mkdir(parents=True,exist_ok=True)
@@ -260,7 +318,9 @@ def main():
         for case in batch['cases']:
             file.write(f"| {case['profile']['id']} | {case.get('pairing_confirmed', False)} | {case.get('functional', {}).get('status', case['status'])} |\n")
     # Collecting artifacts is not an integration success signal.
-    return 0 if all(c.get('functional', {}).get('status') == 'PASS' for c in batch['cases']) else 1
+    return 0 if all(c.get('functional', {}).get('status') == 'PASS'
+                    and (not c['ha_service_audit']['requested'] or c['ha_service_audit'].get('verified') is True)
+                    for c in batch['cases']) else 1
 
 
 if __name__ == '__main__':

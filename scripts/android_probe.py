@@ -93,6 +93,13 @@ try:
    report['dns_relay_at_launch']={**report['dns_relay_before_app'],'guest':read_guest_relay()}
    if not relay_ready_for_app(report['dns_relay_at_launch']):
     raise RuntimeError('LabGenuineDnsRelayLostBeforeApp')
+  if os.environ.get('SMARTLIFE_HA_SERVICE_AUDIT', '').lower() == 'true':
+   from entity_audit_process import require_ready
+   from entity_profiles import primary_entity
+   try:
+    report['ha_service_audit_at_launch']=require_ready(Path.cwd().resolve(), os.environ['GITHUB_RUN_ID'], os.environ['SMARTLIFE_ENTITY_PROFILE'], primary_entity())
+   except Exception:
+    raise RuntimeError('HaServiceAuditLostBeforeApp') from None
   adb('shell','monkey','-p','com.tuya.smartlife','-c','android.intent.category.LAUNCHER','1');time.sleep(15)
   from smartlife_guest import fresh_hierarchy, run as run_guest
   import xml.etree.ElementTree as ET

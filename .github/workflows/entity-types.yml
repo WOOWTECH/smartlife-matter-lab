@@ -13,6 +13,10 @@ on:
           - standalone
           - bridge
         default: standalone
+      ha_service_audit:
+        description: 'Passive selected-entity HA service/state event evidence; fail before App if subscriptions are not ready'
+        type: boolean
+        default: false
       apk_url:
         description: 'Verified international Smart Life single APK HTTPS URL'
         type: string
@@ -40,6 +44,7 @@ jobs:
       SMARTLIFE_CERT_SHA256: ${{ inputs.apk_certificate_sha256 }}
       SMARTLIFE_ENTITY_PROFILES: ${{ inputs.profiles }}
       SMARTLIFE_ENTITY_TOPOLOGY: ${{ inputs.topology }}
+      SMARTLIFE_HA_SERVICE_AUDIT: ${{ inputs.ha_service_audit }}
       SMARTLIFE_MATTER_PAIRING: 'true'
       SMARTLIFE_IPV6_ULA: 'true'
       SMARTLIFE_ROUTABLE_ONLY: 'true'
