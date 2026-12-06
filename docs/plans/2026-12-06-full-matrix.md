@@ -28,7 +28,7 @@
 2. **輸出多了欄位**：batch 一律有 `climate_fixture_variant`、`reverse_sample_offsets`；每個 case 有 `cleanup_steps`；功能報告有 `reverse_sample_offsets`、`sample_offsets_requested`；新增狀態值 `stop_unverified`。只增不減。
 3. **清理更嚴格**：每一步（程序終止、relay stop、stack stop）都會執行並各自記錄，某一步出錯不再跳過後面；`cleanup_verified` 多了「沒有程序終止錯誤」的條件，所以舊版會判為已驗證的情況，現在可能判為未驗證。
 4. **證據解析容錯**：清理後的證據 JSON 損毀時，視為未驗證並記錄解析錯誤，不再讓整筆步驟紀錄被取代。
-5. **系統「沒有回應」對話**：啟動階段若畫面上只有 Android 系統（套件 `android`）的「… isn't responding」對話，現在只按「Wait」（以框架固定的 `android:id/aerr_wait` 認定，且必須同時有 `aerr_close`；絕不按 Close app），並在該步驟記 `system_dialog: anr_wait`、報告記 `system_anr_wait_taps`（只有真的點了才會出現）；連續 4 次相同畫面與動作仍會以 `repeated_visible_control_requires_review` 停止。舊版看不到 Smart Life 畫面，會以 `ui_checkpoint_requires_review` 結束（12-06 第 2 次 CI 就是這樣整批失敗）。沒有這個對話時流程與先前完全相同。
+5. **系統「沒有回應」對話**：任何畫面擷取（起始流程與配對後的控制流程共用 `capture`）遇到畫面只有 Android 系統（套件 `android`）的「… isn't responding」對話時，現在會先回應再讓流程看畫面：一律按 Wait（以框架固定的 `android:id/aerr_wait` 認定，且必須同時有 `aerr_close`）；唯一例外是實驗室自己的「Pixel Launcher isn't responding」（標題必須完全相同，且 Close app 按鈕通過同樣檢查）改按 Close app，讓系統重啟啟動器——卡住的啟動器會在每次點擊後再次跳出對話，只按 Wait 治標不治本（12-06 第 2、4 次 CI 都因此整批失敗）。Smart Life 或其他 App 的對話絕不按 Close app。每個擷取最多回應 3 次，每個對話畫面另存為 `NN-anrK.xml`，擷取中繼資料多 `system_anr_dismissed`、報告多 `system_anr_dismissals`（只有真的回應過才會出現）；仍無法排除時照舊以 `ui_checkpoint_requires_review` 結束。沒有這個對話時流程與先前完全相同。
 
 `bridge_child_discovery`（12-06 第五階段）在預設 `false` 時無新增差異：`gateway_child_card` 回傳值、batch.json 與 case 欄位都與先前相同。
 
@@ -58,6 +58,6 @@ node --test tests/<名稱>.mjs                                      # .mjs
 - `light_dimmable` 的面板畫面上只看到 Switch，沒有亮度控件；`humidifier` 的面板是 Fan Mode，沒有濕度控件（不是 selector 缺口）。
 - `matter_subscribe_trace` 只記錄 SubscribeRequest，看不到 Lock 指令本身。
 - Fan Mode 恆為 Off 的原因尚未證實。
-- 系統「沒有回應」對話只在 guest 起始流程處理；配對成功後的面板控制流程（`smartlife_control`）遇到時仍會以未辨識結束。
+- 系統「沒有回應」對話只在畫面擷取時回應；若對話在「擷取之後、點擊之前」才跳出，該次點擊會被對話吃掉，該指令可能因逾時而失敗（要看證據才知道是不是這個原因）。「Close app」關掉啟動器後系統是否會把主畫面叫到前景，尚未在 CI 驗證。
 - `valve_as_plug`：hub 的插座 OnOff 以 `state !== "off"` 判斷開啟，valve 永遠不會是 `off`，所以 `closed` 的閥門在 App 上仍顯示「開」（已讀 hub 原始碼，離線測試不模擬此行為，實際顯示要靠 CI 畫面）；因此流程先由 HA 開閥再從 App 關／開，預期 App→HA 可通過，但最後一步 HA 關閥後 App 預期仍顯示 On（與實際相反）；這是 hub 行為，實驗如實記錄，不修改。
 - 變體或改映射即使通過，也只代表「變體」可行，不能說原本的 HA 實體可用；文件中必須分開列。

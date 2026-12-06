@@ -85,6 +85,7 @@ def fresh_hierarchy():
 def capture(index, secret_values=(), screenshot=True):
     name = f'{index:02d}'
     root, method = fresh_hierarchy()
+    root, method = dismiss_system_anr(root, method, name)
     capture.last_method = method
     sensitive = False
     for node in root.iter('node'):
@@ -137,6 +138,60 @@ def system_anr_wait_target(root):
     if len(bounds) == 4 and bounds[2] > bounds[0] and bounds[3] > bounds[1]:
         return wait[0], bounds
     return None
+
+
+LAB_LAUNCHER_ANR_TITLE = "Pixel Launcher isn't responding"
+MAX_ANR_DISMISSALS = 3
+
+
+def system_anr_target(root):
+    """Pick the button that answers an Android "isn't responding" dialog.
+
+    Returns (node, bounds, dialog title) or None. Every app is answered with Wait, so
+    nothing under test is ever closed. The one exception is the lab's own Pixel Launcher:
+    it is not under test and a hung launcher raises the dialog again after every input,
+    so it is answered with Close app (the system restarts it), only when the title matches
+    exactly and the Close app button passes the same checks as Wait.
+    """
+    wait = system_anr_wait_target(root)
+    if wait is None:
+        return None
+    nodes = list(root.iter('node'))
+    titles = [n.get('text', '').strip() for n in nodes if n.get('resource-id') == 'android:id/alertTitle']
+    title = titles[0] if len(titles) == 1 else ''
+    if title == LAB_LAUNCHER_ANR_TITLE:
+        close = [n for n in nodes if n.get('resource-id') == 'android:id/aerr_close'
+                 and n.get('text', '').strip().casefold() == 'close app'
+                 and n.get('enabled') == 'true' and n.get('visible-to-user') == 'true']
+        bounds = [int(v) for v in re.findall(r'\d+', close[0].get('bounds', ''))] if len(close) == 1 else []
+        if len(bounds) == 4 and bounds[2] > bounds[0] and bounds[3] > bounds[1]:
+            return close[0], bounds, title
+    return wait[0], wait[1], title
+
+
+def dismiss_system_anr(root, method, name=None):
+    """Answer system not-responding dialogs before a caller looks at the frame.
+
+    A hung launcher can raise the dialog again after any tap, which would hide the app
+    behind a frame owned by the system. Each dialog frame is kept as NN-anrK.xml and the
+    answers are listed in the returned capture metadata; after MAX_ANR_DISMISSALS answers
+    the last frame is returned unchanged.
+    """
+    handled = []
+    while len(handled) < MAX_ANR_DISMISSALS:
+        found = system_anr_target(root)
+        if found is None:
+            break
+        node, bounds, title = found
+        if name:
+            OUT.mkdir(parents=True, exist_ok=True)
+            (OUT / f'{name}-anr{len(handled) + 1}.xml').write_text(ET.tostring(root, encoding='unicode'))
+        handled.append({'dialog': title, 'button': tap((node, bounds))})
+        time.sleep(3)
+        root, method = fresh_hierarchy()
+    if handled:
+        method = {**method, 'system_anr_dismissed': handled}
+    return root, method
 
 
 def tap(target):
@@ -320,10 +375,9 @@ def run():
             if guest_requested and any('password' in s.casefold() for s in labels) and not choose(root, ['Try as Guest', 'Try now']):
                 report['status'] = 'account_login_required'
                 break
-            anr_wait = system_anr_wait_target(root)
-            target = anr_wait or choose(root, ['Agree', 'Agree and Continue', 'Accept',
-                                               'While using the app', 'Only this time', 'Allow',
-                                               'Continue', 'Got it', 'OK'])
+            target = choose(root, ['Agree', 'Agree and Continue', 'Accept',
+                                   'While using the app', 'Only this time', 'Allow',
+                                   'Continue', 'Got it', 'OK'])
             if not target and pairing_active:
                 target = choose(root, ['Next', 'Done', 'Add Anyway', 'Add anyway'])
                 if target and target[0].get('text', '').casefold() == 'add anyway':
@@ -383,9 +437,6 @@ def run():
                     report['status'] = 'repeated_visible_control_requires_review'
                     break
                 step['target'] = tap(target)
-                if anr_wait:
-                    step['system_dialog'] = 'anr_wait'
-                    report['system_anr_wait_taps'] = report.get('system_anr_wait_taps', 0) + 1
                 unchanged = 0
             else:
                 unchanged = unchanged + 1 if labels == previous else 0
@@ -400,6 +451,10 @@ def run():
         report['status'] = 'ui_probe_error'
         report['error'] = type(exc).__name__ + ': ' + str(exc)
     finally:
+        dismissed = sum(len((step.get('hierarchy_capture') or {}).get('system_anr_dismissed', []))
+                        for step in report['steps'])
+        if dismissed:
+            report['system_anr_dismissals'] = dismissed
         report['acceptance'] = ('APP_CHECKS_PASSED_PENDING_FINAL_ACCEPTANCE' if
                                 report.get('app_pairing_confirmed') and report['ha_control'] == 'PASS'
                                 and report['reverse_sync'] == 'PASS' else
