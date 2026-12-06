@@ -318,12 +318,14 @@ def toggle_valve(state, point):
 
 # valve_as_plug: switch locator, HA expects open/closed, reverse via valve services.
 taps, writes, data, _ = run_flow(type_control, 'valve', 'workarounds_v1', switch_panel, 'closed', toggle_valve)
-assert [c['name'] for c in data['checks']] == ['app_power_on', 'app_power_off',
-                                               'ha_to_app_valve.open_valve', 'ha_to_app_valve.close_valve'], data['checks']
-for check in data['checks'][:2]:
+# Open from HA first (the hub plug is On for every non-"off" state), then close and re-open from the App.
+assert [c['name'] for c in data['checks']] == ['ha_to_app_valve.open_valve', 'app_power_off',
+                                               'app_power_on', 'ha_to_app_valve.close_valve'], data['checks']
+assert data['checks'][0]['app_inputs'] == 0 and data['checks'][3]['app_inputs'] == 0
+for check in data['checks'][1:3]:
     assert check['target']['method'] == 'reviewed_visible_switch_Power_glyph' and check['status'] == 'PASS_HA_TRANSITION'
-assert data['checks'][0]['ha_observations'][-1]['ha_state'] == 'open'
-assert data['checks'][1]['ha_observations'][-1]['ha_state'] == 'closed'
+assert data['checks'][1]['before']['ha_state'] == 'open' and data['checks'][1]['ha_observations'][-1]['ha_state'] == 'closed'
+assert data['checks'][2]['before']['ha_state'] == 'closed' and data['checks'][2]['ha_observations'][-1]['ha_state'] == 'open'
 assert writes == [('valve.open_valve', {}), ('valve.close_valve', {})], writes
 assert [t for t in taps if t[:3] == ('shell', 'input', 'tap')] == [('shell', 'input', 'tap', '540', '2195')] * 2
 assert data['profile']['id'] == 'valve' and data['profile']['kind'] == 'valve'

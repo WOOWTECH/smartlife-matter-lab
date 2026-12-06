@@ -527,9 +527,13 @@ def run(report, result, frame, adb):
             reverse('lock.unlock',{});reverse('lock.lock',{})
         elif kind == 'valve_as_plug':
             plug = mapping_experiment.VALVE_AS_PLUG
-            command('app_power_on', 'power', lambda s,b: s['ha_state']==plug['on_state'], ('Turn on','On','Power'))
+            # The hub plug reports On for every state except "off" and a valve is never "off",
+            # so a closed valve shows On. Open it from HA first (HA-only, zero App input): the
+            # plug then shows On truthfully and both App commands move the valve for real.
+            reverse(plug['on_service'],{})
             command('app_power_off', 'power', lambda s,b: s['ha_state']==plug['off_state'], ('Turn off','Off','Power'))
-            reverse(plug['on_service'],{});reverse(plug['off_service'],{})
+            command('app_power_on', 'power', lambda s,b: s['ha_state']==plug['on_state'], ('Turn on','On','Power'))
+            reverse(plug['off_service'],{})
         elif kind == 'valve':
             command('app_valve_open','open',lambda s,b:s['ha_state']=='open',('Open','Turn on'))
             command('app_valve_close','close',lambda s,b:s['ha_state']=='closed',('Close','Turn off'))
