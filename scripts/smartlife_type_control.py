@@ -75,7 +75,7 @@ def reviewed_cover_control(root, png, purpose):
             crop = icon.crop((w//2-60, h//2-65, w//2+60, h//2+65))
             mask = Image.new('L', crop.size)
             mask.putdata([255 if min(p) > 160 and max(p)-min(p) < 35 else 0
-                          for p in crop.get_flattened_data()])
+                          for p in (crop.get_flattened_data() if hasattr(crop, 'get_flattened_data') else crop.getdata())])
             bars = [part for part in _components(mask) if len(part) > 400]
             if len(bars) != 2:
                 continue
