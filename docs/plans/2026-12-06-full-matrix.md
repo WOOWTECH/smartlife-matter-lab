@@ -29,6 +29,7 @@
 3. **清理更嚴格**：每一步（程序終止、relay stop、stack stop）都會執行並各自記錄，某一步出錯不再跳過後面；`cleanup_verified` 多了「沒有程序終止錯誤」的條件，所以舊版會判為已驗證的情況，現在可能判為未驗證。
 4. **證據解析容錯**：清理後的證據 JSON 損毀時，視為未驗證並記錄解析錯誤，不再讓整筆步驟紀錄被取代。
 5. **系統「沒有回應」對話**：任何畫面擷取（起始流程與配對後的控制流程共用 `capture`）遇到畫面只有 Android 系統（套件 `android`）的「… isn't responding」對話時，現在會先回應再讓流程看畫面：一律按 Wait（以框架固定的 `android:id/aerr_wait` 認定，且必須同時有 `aerr_close`）；唯一例外是實驗室自己的「Pixel Launcher isn't responding」（標題必須完全相同，且 Close app 按鈕通過同樣檢查）改按 Close app，讓系統重啟啟動器——卡住的啟動器會在每次點擊後再次跳出對話，只按 Wait 治標不治本（12-06 第 2、4 次 CI 都因此整批失敗）。Smart Life 或其他 App 的對話絕不按 Close app。每個擷取最多回應 3 次，每個對話畫面另存為 `NN-anrK.xml`，擷取中繼資料多 `system_anr_dismissed`、報告多 `system_anr_dismissals`（只有真的回應過才會出現）；仍無法排除時照舊以 `ui_checkpoint_requires_review` 結束。沒有這個對話時流程與先前完全相同。
+6. **App 自己的「Loading...」進度對話**：配對完成後，若畫面階層只剩 App 自己的模態進度對話（`progress_dialog_bar` 一個、`progress_dialog_message` 一個且文字為 `Loading...`，沒有其他畫面元素、沒有其他套件），現在視為「已識別的載入畫面」：只觀察、不輸入，沿用 `observe_identified_panel_loading_only`，最多等 90 秒，逾時為 `native_panel_not_identified_within_90s`。舊版把它當未知畫面，直接以 `unknown_post_fabric_ui_requires_review` 結束——12-06 第 5 次 CI 的 leak（bridge）案例就是這樣：階層只抓到進度對話，同一格的截圖其實已是載入完成的面板。其他情形不變。
 
 `bridge_child_discovery`（12-06 第五階段）在預設 `false` 時無新增差異：`gateway_child_card` 回傳值、batch.json 與 case 欄位都與先前相同。
 
@@ -43,7 +44,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B tests/check_<名稱>.py     # 每個 .py �
 node --test tests/<名稱>.mjs                                      # .mjs
 ```
 
-本機結果：27 通過、0 失敗（含新增的 `check_bridge_child_discovery.py`、`check_system_anr_dialog.py`、`check_mapping_experiment.py`）；`check_dns_relay_modes.py`（缺 `zeroconf`）與 `check_lock_fixture_variant.py`（缺 `voluptuous`）在沒有這兩個套件的機器上無法執行，CI 會安裝。`check_light_fixture_variant.py` 可用環境變數 `HUB_BUNDLE` 指向本機的 hub `dist/backend/cli.js`，額外核對原始碼事實。
+本機結果：28 通過、0 失敗（含新增的 `check_bridge_child_discovery.py`、`check_system_anr_dialog.py`、`check_mapping_experiment.py`、`check_progress_dialog_loading.py`）；`check_dns_relay_modes.py`（缺 `zeroconf`）與 `check_lock_fixture_variant.py`（缺 `voluptuous`）在沒有這兩個套件的機器上無法執行，CI 會安裝。`check_light_fixture_variant.py` 可用環境變數 `HUB_BUNDLE` 指向本機的 hub `dist/backend/cli.js`，額外核對原始碼事實。
 
 ## 仍需要 CI 才能驗證的部分
 

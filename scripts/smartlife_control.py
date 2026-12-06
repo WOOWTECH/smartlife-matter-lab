@@ -57,10 +57,30 @@ def safe_panel_failure_picture(root, labels, packages, meta):
                         for n in root.iter('node')))
 
 
+APP_PROGRESS_BAR = APP + ':id/progress_dialog_bar'
+APP_PROGRESS_MESSAGE = APP + ':id/progress_dialog_message'
+
+
+def app_progress_dialog(root, labels):
+    """The App's own modal "Loading..." spinner: exactly one bar and one message, nothing else on screen.
+
+    Observed in run47659123693 capture 14: right after the single child tap the hierarchy held only this
+    dialog while the picture taken a moment later already showed the loaded panel.
+    """
+    nodes = list(root.iter('node'))
+    bars = [n for n in nodes if n.get('resource-id') == APP_PROGRESS_BAR]
+    messages = [n for n in nodes if n.get('resource-id') == APP_PROGRESS_MESSAGE]
+    return (len(bars) == 1 and len(messages) == 1
+            and all(n.get('package') == APP for n in nodes)
+            and (messages[0].get('text') or '').strip() == 'Loading...'
+            and [s.strip() for s in labels] == ['Loading...'])
+
+
 def identified_panel_loading(root, labels):
     """Observed empty/native loading destinations; this authorizes observation only."""
-    return not labels or any(n.get('package') == APP and n.get('resource-id') in {
-        APP + ':id/panel_status_layout', APP + ':id/panel_loading_back'} for n in root.iter('node'))
+    return (not labels or app_progress_dialog(root, labels)
+            or any(n.get('package') == APP and n.get('resource-id') in {
+                APP + ':id/panel_status_layout', APP + ':id/panel_loading_back'} for n in root.iter('node')))
 
 
 REVIEWED_CHILD_LABELS = {'light_rgb': 'cw7kinnselbesfp9', 'cover': 'Wi-Fi Window Covering Motor',
