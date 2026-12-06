@@ -116,6 +116,29 @@ def choose(root, labels):
     return None
 
 
+def system_anr_wait_target(root):
+    """Select only the Wait button of an Android "isn't responding" dialog.
+
+    The dialog belongs to the system (package android) and is the only window in
+    the hierarchy; it carries the framework ids aerr_close and aerr_wait. Waiting
+    keeps the app running. Close app is never selected. Anything else, including a
+    foreign package, a missing pair of buttons or several candidates, selects nothing.
+    """
+    nodes = list(root.iter('node'))
+    if {n.get('package') for n in nodes if n.get('package')} != {'android'}:
+        return None
+    close = [n for n in nodes if n.get('resource-id') == 'android:id/aerr_close']
+    wait = [n for n in nodes if n.get('resource-id') == 'android:id/aerr_wait'
+            and n.get('text', '').strip().casefold() == 'wait'
+            and n.get('enabled') == 'true' and n.get('visible-to-user') == 'true']
+    if len(close) != 1 or len(wait) != 1:
+        return None
+    bounds = [int(n) for n in re.findall(r'\d+', wait[0].get('bounds', ''))]
+    if len(bounds) == 4 and bounds[2] > bounds[0] and bounds[3] > bounds[1]:
+        return wait[0], bounds
+    return None
+
+
 def tap(target):
     node, (left, top, right, bottom) = target
     adb('shell', 'input', 'tap', str((left + right) // 2), str((top + bottom) // 2))
@@ -297,9 +320,10 @@ def run():
             if guest_requested and any('password' in s.casefold() for s in labels) and not choose(root, ['Try as Guest', 'Try now']):
                 report['status'] = 'account_login_required'
                 break
-            target = choose(root, ['Agree', 'Agree and Continue', 'Accept',
-                                   'While using the app', 'Only this time', 'Allow',
-                                   'Continue', 'Got it', 'OK'])
+            anr_wait = system_anr_wait_target(root)
+            target = anr_wait or choose(root, ['Agree', 'Agree and Continue', 'Accept',
+                                               'While using the app', 'Only this time', 'Allow',
+                                               'Continue', 'Got it', 'OK'])
             if not target and pairing_active:
                 target = choose(root, ['Next', 'Done', 'Add Anyway', 'Add anyway'])
                 if target and target[0].get('text', '').casefold() == 'add anyway':
@@ -359,6 +383,9 @@ def run():
                     report['status'] = 'repeated_visible_control_requires_review'
                     break
                 step['target'] = tap(target)
+                if anr_wait:
+                    step['system_dialog'] = 'anr_wait'
+                    report['system_anr_wait_taps'] = report.get('system_anr_wait_taps', 0) + 1
                 unchanged = 0
             else:
                 unchanged = unchanged + 1 if labels == previous else 0

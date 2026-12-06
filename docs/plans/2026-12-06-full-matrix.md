@@ -27,6 +27,7 @@
 2. **輸出多了欄位**：batch 一律有 `climate_fixture_variant`、`reverse_sample_offsets`；每個 case 有 `cleanup_steps`；功能報告有 `reverse_sample_offsets`、`sample_offsets_requested`；新增狀態值 `stop_unverified`。只增不減。
 3. **清理更嚴格**：每一步（程序終止、relay stop、stack stop）都會執行並各自記錄，某一步出錯不再跳過後面；`cleanup_verified` 多了「沒有程序終止錯誤」的條件，所以舊版會判為已驗證的情況，現在可能判為未驗證。
 4. **證據解析容錯**：清理後的證據 JSON 損毀時，視為未驗證並記錄解析錯誤，不再讓整筆步驟紀錄被取代。
+5. **系統「沒有回應」對話**：啟動階段若畫面上只有 Android 系統（套件 `android`）的「… isn't responding」對話，現在只按「Wait」（以框架固定的 `android:id/aerr_wait` 認定，且必須同時有 `aerr_close`；絕不按 Close app），並在該步驟記 `system_dialog: anr_wait`、報告記 `system_anr_wait_taps`（只有真的點了才會出現）；連續 4 次相同畫面與動作仍會以 `repeated_visible_control_requires_review` 停止。舊版看不到 Smart Life 畫面，會以 `ui_checkpoint_requires_review` 結束（12-06 第 2 次 CI 就是這樣整批失敗）。沒有這個對話時流程與先前完全相同。
 
 `bridge_child_discovery`（12-06 第五階段）在預設 `false` 時無新增差異：`gateway_child_card` 回傳值、batch.json 與 case 欄位都與先前相同。
 
@@ -39,7 +40,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B tests/check_<名稱>.py     # 每個 .py �
 node --test tests/<名稱>.mjs                                      # .mjs
 ```
 
-本機結果：25 通過、0 失敗（含新增的 `check_bridge_child_discovery.py`）；`check_dns_relay_modes.py`（缺 `zeroconf`）與 `check_lock_fixture_variant.py`（缺 `voluptuous`）在沒有這兩個套件的機器上無法執行，CI 會安裝。`check_light_fixture_variant.py` 可用環境變數 `HUB_BUNDLE` 指向本機的 hub `dist/backend/cli.js`，額外核對原始碼事實。
+本機結果：26 通過、0 失敗（含新增的 `check_bridge_child_discovery.py`、`check_system_anr_dialog.py`）；`check_dns_relay_modes.py`（缺 `zeroconf`）與 `check_lock_fixture_variant.py`（缺 `voluptuous`）在沒有這兩個套件的機器上無法執行，CI 會安裝。`check_light_fixture_variant.py` 可用環境變數 `HUB_BUNDLE` 指向本機的 hub `dist/backend/cli.js`，額外核對原始碼事實。
 
 ## 仍需要 CI 才能驗證的部分
 
@@ -53,4 +54,5 @@ node --test tests/<名稱>.mjs                                      # .mjs
 - `light_dimmable` 的面板畫面上只看到 Switch，沒有亮度控件；`humidifier` 的面板是 Fan Mode，沒有濕度控件（不是 selector 缺口）。
 - `matter_subscribe_trace` 只記錄 SubscribeRequest，看不到 Lock 指令本身。
 - Fan Mode 恆為 Off 的原因尚未證實。
+- 系統「沒有回應」對話只在 guest 起始流程處理；配對成功後的面板控制流程（`smartlife_control`）遇到時仍會以未辨識結束。
 - 變體或改映射即使通過，也只代表「變體」可行，不能說原本的 HA 實體可用；文件中必須分開列。
