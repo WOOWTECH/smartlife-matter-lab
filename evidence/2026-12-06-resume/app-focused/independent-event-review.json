@@ -1,0 +1,1206 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-06",
+  "reviewer_role": "independent_read_only_artifact_review",
+  "run": 47598540473,
+  "head_prefix": "14afdf9",
+  "artifact": 15966610065,
+  "zip_sha256_from_supplied_metadata": "52475c737f356c0c5089c2f7e682b000c1e4965f6baffdf2d66db14ea1eb0633",
+  "zip_rehashed_by_this_reviewer": false,
+  "scope": {
+    "app": "com.tuya.smartlife",
+    "app_version": "7.2.3",
+    "app_version_code": 798,
+    "android_api": 35,
+    "android_release": "15",
+    "guest_mode": true,
+    "personal_account_login": "not_run",
+    "topology": "standalone",
+    "selected_onboarding_region": "Canada",
+    "physical_devices": "not_tested",
+    "independent_controller_substitution": false,
+    "new_ci_services_or_tests_started": false,
+    "new_images_created_or_uploaded": false,
+    "repository_files_modified": false
+  },
+  "raw_ci_conclusion": "failure_preserved",
+  "raw_batch_status": "completed_all_attempts_requires_evidence_review",
+  "cases": [
+    {
+      "profile": "fan",
+      "entity_id": "fan.lab_speed",
+      "paired": true,
+      "final_fabric_count": 1,
+      "final_commissioned": true,
+      "raw_functional_status": "FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW",
+      "ha_writes_during_app_commands": 0,
+      "independent_controller_used": false,
+      "country_xml_capture": "03",
+      "case_integrity": {
+        "declared_hashes": 71,
+        "verified_hashes": 71,
+        "mismatches": []
+      },
+      "audit": {
+        "pid": 3354,
+        "node_version": "22.23.5",
+        "connected": true,
+        "authenticated": true,
+        "subscribed": true,
+        "subscriptions": [
+          "call_service",
+          "state_changed"
+        ],
+        "subscribed_at": "2026-12-06T02:32:57.898Z",
+        "finished_at": "2026-12-06T02:36:21.955Z",
+        "closed": true,
+        "failed": false,
+        "final_ready": false,
+        "stop_reason": "requested",
+        "events": {
+          "call_service": 5,
+          "state_changed": 5
+        },
+        "event_counts_match_jsonl": true,
+        "jsonl_lifecycle_records": [
+          "starting",
+          "connected",
+          "authenticated",
+          "subscribed",
+          "closed"
+        ],
+        "ready_and_launch_identity": {
+          "at_ready": {
+            "profile": "fan",
+            "at": 1796524377.9797838,
+            "manifest_checks": {
+              "owner_run": true,
+              "profile": true,
+              "working_directory": true,
+              "artifact_directory": true,
+              "one_audit_entry": true
+            },
+            "entry_checks": {
+              "argv": true,
+              "cwd": true,
+              "start_ticks": true,
+              "pid": true
+            },
+            "argv_length": 16,
+            "argv_mismatch_positions": [],
+            "process_alive": true,
+            "live_checks": {
+              "start_ticks": true,
+              "argv": true,
+              "cwd": true
+            },
+            "ownership_valid": true
+          },
+          "at_launch": {
+            "profile": "fan",
+            "at": 1796524415.9953058,
+            "manifest_checks": {
+              "owner_run": true,
+              "profile": true,
+              "working_directory": true,
+              "artifact_directory": true,
+              "one_audit_entry": true
+            },
+            "entry_checks": {
+              "argv": true,
+              "cwd": true,
+              "start_ticks": true,
+              "pid": true
+            },
+            "argv_length": 16,
+            "argv_mismatch_positions": [],
+            "process_alive": true,
+            "live_checks": {
+              "start_ticks": true,
+              "argv": true,
+              "cwd": true
+            },
+            "ownership_valid": true
+          }
+        },
+        "at_launch": {
+          "ready": true,
+          "pid": 3354,
+          "profile": "fan",
+          "subscriptions": [
+            "call_service",
+            "state_changed"
+          ],
+          "identity_verified": true
+        },
+        "process_stopped": true,
+        "exit_code": 0
+      },
+      "capture": {
+        "capture_started": true,
+        "packets_captured": 101,
+        "packets_dropped_by_kernel": 0,
+        "parsed_target_udp_headers": 101
+      },
+      "checks": [
+        {
+          "name": "app_power_on",
+          "raw_status": "PASS_HA_TRANSITION",
+          "target": {
+            "point": [
+              537,
+              750
+            ],
+            "method": "reviewed_native_Fan_Mode_Low",
+            "label": "Low",
+            "bounds": [
+              393,
+              704,
+              681,
+              796
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796524501.4242716,
+          "tap_returned_at": 1796524501.449409,
+          "before_capture": "15",
+          "after_capture": "16",
+          "window_end_at": 1796524505.9739394,
+          "window_seconds": 4.549668,
+          "udp_target_port": 15540,
+          "udp_header_count": 3,
+          "udp_offsets_after_tap_seconds": [
+            0.494143,
+            0.509641,
+            0.519988
+          ],
+          "ha_api_write": false,
+          "ha_before": {
+            "state": "off",
+            "percentage": 0
+          },
+          "ha_after": {
+            "state": "on",
+            "percentage": 33
+          },
+          "ha_observation_count": 3,
+          "ha_observation_state_counts": {
+            "off": 1,
+            "on": 2
+          },
+          "filtered_events": [
+            {
+              "event_type": "call_service",
+              "time_fired": "2026-12-06T02:35:02.035061+00:00",
+              "entity_id": "fan.lab_speed",
+              "context": {
+                "id": "01M94K8V0JWQ06HBY770J2ZG43"
+              },
+              "domain": "fan",
+              "service": "set_percentage",
+              "service_data": {
+                "percentage": 33.333333333333336
+              },
+              "seconds_after_window_start": 0.610789
+            },
+            {
+              "event_type": "state_changed",
+              "time_fired": "2026-12-06T02:35:02.035309+00:00",
+              "entity_id": "fan.lab_speed",
+              "context": {
+                "id": "01M94K8V0JWQ06HBY770J2ZG43"
+              },
+              "seconds_after_window_start": 0.611037,
+              "old_state": {
+                "state": "off",
+                "attributes": {
+                  "percentage": 0,
+                  "percentage_step": 33.333333333333336,
+                  "direction": "forward",
+                  "oscillating": false
+                }
+              },
+              "new_state": {
+                "state": "on",
+                "attributes": {
+                  "percentage": 33,
+                  "percentage_step": 33.333333333333336,
+                  "direction": "forward",
+                  "oscillating": false
+                }
+              }
+            }
+          ],
+          "audit_subscription_covers_window": true
+        },
+        {
+          "name": "app_fan_speed_medium",
+          "raw_status": "PASS_HA_TRANSITION",
+          "target": {
+            "point": [
+              858,
+              750
+            ],
+            "method": "reviewed_native_Fan_Mode_Middle",
+            "label": "Middle",
+            "bounds": [
+              715,
+              704,
+              1002,
+              796
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796524506.904771,
+          "tap_returned_at": 1796524506.9254549,
+          "before_capture": "17",
+          "after_capture": "18",
+          "window_end_at": 1796524511.4120212,
+          "window_seconds": 4.50725,
+          "udp_target_port": 15540,
+          "udp_header_count": 3,
+          "udp_offsets_after_tap_seconds": [
+            0.378361,
+            0.390484,
+            0.433093
+          ],
+          "ha_api_write": false,
+          "ha_before": {
+            "state": "on",
+            "percentage": 33
+          },
+          "ha_after": {
+            "state": "on",
+            "percentage": 66
+          },
+          "ha_observation_count": 3,
+          "ha_observation_state_counts": {
+            "on": 3
+          },
+          "filtered_events": [
+            {
+              "event_type": "call_service",
+              "time_fired": "2026-12-06T02:35:07.391370+00:00",
+              "entity_id": "fan.lab_speed",
+              "context": {
+                "id": "01M94K907ZXW1A30BQJDG4X1MN"
+              },
+              "domain": "fan",
+              "service": "set_percentage",
+              "service_data": {
+                "percentage": 66.66666666666667
+              },
+              "seconds_after_window_start": 0.486599
+            },
+            {
+              "event_type": "state_changed",
+              "time_fired": "2026-12-06T02:35:07.391620+00:00",
+              "entity_id": "fan.lab_speed",
+              "context": {
+                "id": "01M94K907ZXW1A30BQJDG4X1MN"
+              },
+              "seconds_after_window_start": 0.486849,
+              "old_state": {
+                "state": "on",
+                "attributes": {
+                  "percentage": 33,
+                  "percentage_step": 33.333333333333336,
+                  "direction": "forward",
+                  "oscillating": false
+                }
+              },
+              "new_state": {
+                "state": "on",
+                "attributes": {
+                  "percentage": 66,
+                  "percentage_step": 33.333333333333336,
+                  "direction": "forward",
+                  "oscillating": false
+                }
+              }
+            }
+          ],
+          "audit_subscription_covers_window": true
+        },
+        {
+          "name": "app_power_off",
+          "raw_status": "PASS_HA_TRANSITION",
+          "target": {
+            "point": [
+              213,
+              750
+            ],
+            "method": "reviewed_native_Fan_Mode_Off",
+            "label": "Off",
+            "bounds": [
+              70,
+              704,
+              357,
+              796
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796524512.322386,
+          "tap_returned_at": 1796524512.3427458,
+          "before_capture": "19",
+          "after_capture": "20",
+          "window_end_at": 1796524516.834073,
+          "window_seconds": 4.511687,
+          "udp_target_port": 15540,
+          "udp_header_count": 3,
+          "udp_offsets_after_tap_seconds": [
+            0.390764,
+            0.405877,
+            0.436243
+          ],
+          "ha_api_write": false,
+          "ha_before": {
+            "state": "on",
+            "percentage": 66
+          },
+          "ha_after": {
+            "state": "off",
+            "percentage": 0
+          },
+          "ha_observation_count": 3,
+          "ha_observation_state_counts": {
+            "on": 1,
+            "off": 2
+          },
+          "filtered_events": [
+            {
+              "event_type": "call_service",
+              "time_fired": "2026-12-06T02:35:12.827411+00:00",
+              "entity_id": "fan.lab_speed",
+              "context": {
+                "id": "01M94K95HVGDY9W9B3RYC4XV7Z"
+              },
+              "domain": "fan",
+              "service": "turn_off",
+              "service_data": {},
+              "seconds_after_window_start": 0.505025
+            },
+            {
+              "event_type": "state_changed",
+              "time_fired": "2026-12-06T02:35:12.827662+00:00",
+              "entity_id": "fan.lab_speed",
+              "context": {
+                "id": "01M94K95HVGDY9W9B3RYC4XV7Z"
+              },
+              "seconds_after_window_start": 0.505276,
+              "old_state": {
+                "state": "on",
+                "attributes": {
+                  "percentage": 66,
+                  "percentage_step": 33.333333333333336,
+                  "direction": "forward",
+                  "oscillating": false
+                }
+              },
+              "new_state": {
+                "state": "off",
+                "attributes": {
+                  "percentage": 0,
+                  "percentage_step": 33.333333333333336,
+                  "direction": "forward",
+                  "oscillating": false
+                }
+              }
+            }
+          ],
+          "audit_subscription_covers_window": true
+        },
+        {
+          "name": "ha_to_app_fan.turn_on",
+          "raw_status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "fan.turn_on",
+          "safe_service_data": {
+            "percentage": 75
+          },
+          "started_at": 1796524517.0390706,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "udp_header_count_until_last_capture": 0,
+          "udp_offsets_after_write_start_seconds": [],
+          "captures": [
+            {
+              "capture": "21",
+              "at": 1796524528.524842,
+              "seconds_after_ha_stable": 10.691,
+              "ha_state": "on",
+              "ha_percentage": 75,
+              "image_sha256": "fcc3c4ac6de49b94785638991c192bdb030836591e69c4d08f522b805e98771f"
+            },
+            {
+              "capture": "22",
+              "at": 1796524548.4477456,
+              "seconds_after_ha_stable": 30.604,
+              "ha_state": "on",
+              "ha_percentage": 75,
+              "image_sha256": "fcc3c4ac6de49b94785638991c192bdb030836591e69c4d08f522b805e98771f"
+            }
+          ],
+          "filtered_events": [
+            {
+              "event_type": "call_service",
+              "time_fired": "2026-12-06T02:35:17.044650+00:00",
+              "entity_id": "fan.lab_speed",
+              "context": {
+                "id": "01M94K99NMRY2XZHFVHEBT3NCD"
+              },
+              "domain": "fan",
+              "service": "turn_on",
+              "service_data": {
+                "percentage": 75
+              },
+              "seconds_after_window_start": 0.005579
+            },
+            {
+              "event_type": "state_changed",
+              "time_fired": "2026-12-06T02:35:17.044806+00:00",
+              "entity_id": "fan.lab_speed",
+              "context": {
+                "id": "01M94K99NMRY2XZHFVHEBT3NCD"
+              },
+              "seconds_after_window_start": 0.005735,
+              "old_state": {
+                "state": "off",
+                "attributes": {
+                  "percentage": 0,
+                  "percentage_step": 33.333333333333336,
+                  "direction": "forward",
+                  "oscillating": false
+                }
+              },
+              "new_state": {
+                "state": "on",
+                "attributes": {
+                  "percentage": 75,
+                  "percentage_step": 33.333333333333336,
+                  "direction": "forward",
+                  "oscillating": false
+                }
+              }
+            }
+          ],
+          "audit_subscription_covers_window": true
+        },
+        {
+          "name": "ha_to_app_fan.turn_off",
+          "raw_status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "ha_service": "fan.turn_off",
+          "safe_service_data": {},
+          "started_at": 1796524548.6560814,
+          "app_inputs": 0,
+          "ha_service_transition": "PASS",
+          "udp_header_count_until_last_capture": 3,
+          "udp_offsets_after_write_start_seconds": [
+            2.450585,
+            2.452266,
+            2.457386
+          ],
+          "captures": [
+            {
+              "capture": "23",
+              "at": 1796524560.086091,
+              "seconds_after_ha_stable": 10.647,
+              "ha_state": "off",
+              "ha_percentage": 0,
+              "image_sha256": "e1f9a4320f953ec0e7b12791e9bd00bae6cb006c3ac708208df6b546096babec"
+            },
+            {
+              "capture": "24",
+              "at": 1796524580.1318548,
+              "seconds_after_ha_stable": 30.67,
+              "ha_state": "off",
+              "ha_percentage": 0,
+              "image_sha256": "b509cde0108571aeb72f5ce31f644460a89819f9c3ffdede127ee0a5484d61d3"
+            }
+          ],
+          "filtered_events": [
+            {
+              "event_type": "call_service",
+              "time_fired": "2026-12-06T02:35:48.661060+00:00",
+              "entity_id": "fan.lab_speed",
+              "context": {
+                "id": "01M94KA8HMWZNA9PRE4Z1HGVYS"
+              },
+              "domain": "fan",
+              "service": "turn_off",
+              "service_data": {},
+              "seconds_after_window_start": 0.004979
+            },
+            {
+              "event_type": "state_changed",
+              "time_fired": "2026-12-06T02:35:48.661226+00:00",
+              "entity_id": "fan.lab_speed",
+              "context": {
+                "id": "01M94KA8HMWZNA9PRE4Z1HGVYS"
+              },
+              "seconds_after_window_start": 0.005145,
+              "old_state": {
+                "state": "on",
+                "attributes": {
+                  "percentage": 75,
+                  "percentage_step": 33.333333333333336,
+                  "direction": "forward",
+                  "oscillating": false
+                }
+              },
+              "new_state": {
+                "state": "off",
+                "attributes": {
+                  "percentage": 0,
+                  "percentage_step": 33.333333333333336,
+                  "direction": "forward",
+                  "oscillating": false
+                }
+              }
+            }
+          ],
+          "audit_subscription_covers_window": true
+        }
+      ],
+      "frames": [
+        {
+          "capture": "16",
+          "png_sha256": "9f8457da1e409f78b8308577710e3c02cfd3a9cc9df01e5248ae4a8a4776fc2a",
+          "xml_sha256": "68a1d4729ce70910380d6276ab064ad9fdef1430acea02559f993df5ca70bff8",
+          "directly_viewed": true,
+          "hierarchy_capture": {
+            "method": "own_probe_live_accessibility",
+            "instrumentation_finished": true,
+            "cache_cleared": true,
+            "focus_package": "com.tuya.smartlife",
+            "focus_stable": true,
+            "focus_matches_root": true,
+            "capture_attempt": 1,
+            "root_attempts": 2,
+            "node_count": 64,
+            "xml_bytes": 23037,
+            "elapsed_ms": 141
+          },
+          "visible_mode_selected": "Low",
+          "visible_speed_setting": 0,
+          "visible_current_speed": 0
+        },
+        {
+          "capture": "18",
+          "png_sha256": "8215938a705ce88c4885a8a7e48c1b80da4a9b89176ea4d33e6e3dcf14629f6c",
+          "xml_sha256": "3a53e782b04cfb3c338230f8b4fbeaaad007aa0680c3e95dfcd90c64a7718947",
+          "directly_viewed": true,
+          "hierarchy_capture": {
+            "method": "own_probe_live_accessibility",
+            "instrumentation_finished": true,
+            "cache_cleared": true,
+            "focus_package": "com.tuya.smartlife",
+            "focus_stable": true,
+            "focus_matches_root": true,
+            "capture_attempt": 1,
+            "root_attempts": 2,
+            "node_count": 64,
+            "xml_bytes": 23037,
+            "elapsed_ms": 133
+          },
+          "visible_mode_selected": "Middle",
+          "visible_speed_setting": 0,
+          "visible_current_speed": 0
+        },
+        {
+          "capture": "20",
+          "png_sha256": "e1f9a4320f953ec0e7b12791e9bd00bae6cb006c3ac708208df6b546096babec",
+          "xml_sha256": "5dcd4e0c1a8740876b90a39a3be5a556f61bcb8e5ee3659e14f5c469ef4fb8a8",
+          "directly_viewed": true,
+          "hierarchy_capture": {
+            "method": "own_probe_live_accessibility",
+            "instrumentation_finished": true,
+            "cache_cleared": true,
+            "focus_package": "com.tuya.smartlife",
+            "focus_stable": true,
+            "focus_matches_root": true,
+            "capture_attempt": 1,
+            "root_attempts": 2,
+            "node_count": 64,
+            "xml_bytes": 23037,
+            "elapsed_ms": 145
+          },
+          "visible_mode_selected": "Off",
+          "visible_speed_setting": 0,
+          "visible_current_speed": 0
+        },
+        {
+          "capture": "21",
+          "png_sha256": "fcc3c4ac6de49b94785638991c192bdb030836591e69c4d08f522b805e98771f",
+          "xml_sha256": "a16b6d6381f0ed1813c32206fc40f9961657b6c3523c983c1931234f716f154a",
+          "directly_viewed": true,
+          "hierarchy_capture": {
+            "method": "own_probe_live_accessibility",
+            "instrumentation_finished": true,
+            "cache_cleared": true,
+            "focus_package": "com.tuya.smartlife",
+            "focus_stable": true,
+            "focus_matches_root": true,
+            "capture_attempt": 1,
+            "root_attempts": 2,
+            "node_count": 64,
+            "xml_bytes": 23037,
+            "elapsed_ms": 131
+          },
+          "visible_mode_selected": "Off",
+          "visible_speed_setting": 0,
+          "visible_current_speed": 0
+        },
+        {
+          "capture": "22",
+          "png_sha256": "fcc3c4ac6de49b94785638991c192bdb030836591e69c4d08f522b805e98771f",
+          "xml_sha256": "6dbf99f3aaca7bc54622ca05c7712bd98cde80e16dadf223e0f73eed3228ea07",
+          "directly_viewed": false,
+          "hierarchy_capture": {
+            "method": "own_probe_live_accessibility",
+            "instrumentation_finished": true,
+            "cache_cleared": true,
+            "focus_package": "com.tuya.smartlife",
+            "focus_stable": true,
+            "focus_matches_root": true,
+            "capture_attempt": 1,
+            "root_attempts": 1,
+            "node_count": 64,
+            "xml_bytes": 23037,
+            "elapsed_ms": 64
+          },
+          "visible_mode_selected": "Off",
+          "visible_speed_setting": 0,
+          "visible_current_speed": 0,
+          "visual_basis": "Byte-identical PNG to a directly viewed frame."
+        },
+        {
+          "capture": "23",
+          "png_sha256": "e1f9a4320f953ec0e7b12791e9bd00bae6cb006c3ac708208df6b546096babec",
+          "xml_sha256": "8a3d538ad67a5f7f26a5be250f04edc1d58dadad079066870ba6f6e4c88f3585",
+          "directly_viewed": false,
+          "hierarchy_capture": {
+            "method": "own_probe_live_accessibility",
+            "instrumentation_finished": true,
+            "cache_cleared": true,
+            "focus_package": "com.tuya.smartlife",
+            "focus_stable": true,
+            "focus_matches_root": true,
+            "capture_attempt": 1,
+            "root_attempts": 1,
+            "node_count": 64,
+            "xml_bytes": 23037,
+            "elapsed_ms": 71
+          },
+          "visible_mode_selected": "Off",
+          "visible_speed_setting": 0,
+          "visible_current_speed": 0,
+          "visual_basis": "Byte-identical PNG to a directly viewed frame."
+        },
+        {
+          "capture": "24",
+          "png_sha256": "b509cde0108571aeb72f5ce31f644460a89819f9c3ffdede127ee0a5484d61d3",
+          "xml_sha256": "832e2f896f6db4cc4d8c687f8c32493a354103d4203a9738c40c6d573c77752a",
+          "directly_viewed": true,
+          "hierarchy_capture": {
+            "method": "own_probe_live_accessibility",
+            "instrumentation_finished": true,
+            "cache_cleared": true,
+            "focus_package": "com.tuya.smartlife",
+            "focus_stable": true,
+            "focus_matches_root": true,
+            "capture_attempt": 1,
+            "root_attempts": 2,
+            "node_count": 64,
+            "xml_bytes": 23037,
+            "elapsed_ms": 133
+          },
+          "visible_mode_selected": "Off",
+          "visible_speed_setting": 0,
+          "visible_current_speed": 0
+        }
+      ],
+      "cleanup": {
+        "batch_verified": true,
+        "relay_cleanup_exit_code": 0,
+        "stack_cleanup_exit_code": 0,
+        "audit_verified": true,
+        "relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true,
+        "relay_cleanup_errors": [],
+        "stack_status": "stopped",
+        "container_exit_codes": [
+          0,
+          0
+        ]
+      },
+      "reviewed_conclusion": {
+        "app_to_ha": "Three actual App taps Low/Middle/Off correspond to set_percentage(33.333...), set_percentage(66.666...), turn_off and matching HA state/context transitions; all three narrowly support App-to-HA control.",
+        "ha_to_app": "FAIL_OBSERVED_REVERSE_DISPLAY: after HA on75, captures21/22 at10.691/30.604s after HA stable show Off, Speed Setting0, Current Speed0, despite HA on75. Off/zero after subsequent HA off is already visually satisfied and does not prove a reverse transition.",
+        "numeric_panel_during_app_commands": "Captures16/18 visibly select Low/Middle but both numeric fields remain0 while HA is33/66.",
+        "historical_difference": "This run is worse than the earlier target-retry evidence where the numeric value75 was visible despite ModeOff. That earlier numeric success is not inherited here.",
+        "no_app_fix_claim": true
+      }
+    },
+    {
+      "profile": "lock",
+      "entity_id": "lock.lab_lock",
+      "paired": true,
+      "final_fabric_count": 1,
+      "final_commissioned": true,
+      "raw_functional_status": "FAIL_OR_REVIEW_REQUIRED",
+      "ha_writes_during_app_commands": 0,
+      "independent_controller_used": false,
+      "country_xml_capture": "02",
+      "case_integrity": {
+        "declared_hashes": 57,
+        "verified_hashes": 57,
+        "mismatches": []
+      },
+      "audit": {
+        "pid": 4574,
+        "node_version": "22.23.5",
+        "connected": true,
+        "authenticated": true,
+        "subscribed": true,
+        "subscriptions": [
+          "call_service",
+          "state_changed"
+        ],
+        "subscribed_at": "2026-12-06T02:36:38.341Z",
+        "finished_at": "2026-12-06T02:38:57.322Z",
+        "closed": true,
+        "failed": false,
+        "final_ready": false,
+        "stop_reason": "requested",
+        "events": {
+          "call_service": 1,
+          "state_changed": 2
+        },
+        "event_counts_match_jsonl": true,
+        "jsonl_lifecycle_records": [
+          "starting",
+          "connected",
+          "authenticated",
+          "subscribed",
+          "closed"
+        ],
+        "ready_and_launch_identity": {
+          "at_ready": {
+            "profile": "lock",
+            "at": 1796524598.390145,
+            "manifest_checks": {
+              "owner_run": true,
+              "profile": true,
+              "working_directory": true,
+              "artifact_directory": true,
+              "one_audit_entry": true
+            },
+            "entry_checks": {
+              "argv": true,
+              "cwd": true,
+              "start_ticks": true,
+              "pid": true
+            },
+            "argv_length": 16,
+            "argv_mismatch_positions": [],
+            "process_alive": true,
+            "live_checks": {
+              "start_ticks": true,
+              "argv": true,
+              "cwd": true
+            },
+            "ownership_valid": true
+          },
+          "at_launch": {
+            "profile": "lock",
+            "at": 1796524617.6937468,
+            "manifest_checks": {
+              "owner_run": true,
+              "profile": true,
+              "working_directory": true,
+              "artifact_directory": true,
+              "one_audit_entry": true
+            },
+            "entry_checks": {
+              "argv": true,
+              "cwd": true,
+              "start_ticks": true,
+              "pid": true
+            },
+            "argv_length": 16,
+            "argv_mismatch_positions": [],
+            "process_alive": true,
+            "live_checks": {
+              "start_ticks": true,
+              "argv": true,
+              "cwd": true
+            },
+            "ownership_valid": true
+          }
+        },
+        "at_launch": {
+          "ready": true,
+          "pid": 4574,
+          "profile": "lock",
+          "subscriptions": [
+            "call_service",
+            "state_changed"
+          ],
+          "identity_verified": true
+        },
+        "process_stopped": true,
+        "exit_code": 0
+      },
+      "capture": {
+        "capture_started": true,
+        "packets_captured": 94,
+        "packets_dropped_by_kernel": 0,
+        "parsed_target_udp_headers": 94
+      },
+      "checks": [
+        {
+          "name": "app_unlock_or_unlatch",
+          "raw_status": "PASS_HA_TRANSITION",
+          "target": {
+            "point": [
+              776,
+              757
+            ],
+            "method": "reviewed_native_Lock_Status_Unlock",
+            "label": "Unlock",
+            "bounds": [
+              553,
+              721,
+              1000,
+              794
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796524695.4537807,
+          "tap_returned_at": 1796524695.4738767,
+          "before_capture": "14",
+          "after_capture": "15",
+          "window_end_at": 1796524701.9587483,
+          "window_seconds": 6.504968,
+          "udp_target_port": 15540,
+          "udp_header_count": 5,
+          "udp_offsets_after_tap_seconds": [
+            0.074957,
+            0.077106,
+            0.079678,
+            0.082497,
+            0.090904
+          ],
+          "ha_api_write": false,
+          "ha_before": {
+            "state": "locked",
+            "percentage": null
+          },
+          "ha_after": {
+            "state": "open",
+            "percentage": null
+          },
+          "ha_observation_count": 5,
+          "ha_observation_state_counts": {
+            "locked": 1,
+            "opening": 2,
+            "open": 2
+          },
+          "filtered_events": [
+            {
+              "event_type": "call_service",
+              "time_fired": "2026-12-06T02:38:15.640644+00:00",
+              "entity_id": "lock.lab_lock",
+              "context": {
+                "id": "01M94KER2RSHFXY7JDYT4YRF7Q"
+              },
+              "domain": "lock",
+              "service": "open",
+              "service_data": {},
+              "seconds_after_window_start": 0.186863
+            },
+            {
+              "event_type": "state_changed",
+              "time_fired": "2026-12-06T02:38:15.641019+00:00",
+              "entity_id": "lock.lab_lock",
+              "context": {
+                "id": "01M94KER2RSHFXY7JDYT4YRF7Q"
+              },
+              "seconds_after_window_start": 0.187238,
+              "old_state": {
+                "state": "locked",
+                "attributes": {}
+              },
+              "new_state": {
+                "state": "opening",
+                "attributes": {}
+              }
+            },
+            {
+              "event_type": "state_changed",
+              "time_fired": "2026-12-06T02:38:17.641878+00:00",
+              "entity_id": "lock.lab_lock",
+              "context": {
+                "id": "01M94KER2RSHFXY7JDYT4YRF7Q"
+              },
+              "seconds_after_window_start": 2.188097,
+              "old_state": {
+                "state": "opening",
+                "attributes": {}
+              },
+              "new_state": {
+                "state": "open",
+                "attributes": {}
+              }
+            }
+          ],
+          "audit_subscription_covers_window": true
+        },
+        {
+          "name": "app_lock",
+          "raw_status": "FAIL_TIMEOUT_30S",
+          "target": {
+            "point": [
+              311,
+              757
+            ],
+            "method": "reviewed_native_Lock_Status_Lock",
+            "label": "Lock",
+            "bounds": [
+              88,
+              721,
+              535,
+              794
+            ],
+            "accessibility_clickable": "false"
+          },
+          "tap_at": 1796524702.8232963,
+          "tap_returned_at": 1796524702.84465,
+          "before_capture": "16",
+          "after_capture": "17",
+          "window_end_at": 1796524735.3556728,
+          "window_seconds": 32.532377,
+          "udp_target_port": 15540,
+          "udp_header_count": 0,
+          "udp_offsets_after_tap_seconds": [],
+          "ha_api_write": false,
+          "ha_before": {
+            "state": "open",
+            "percentage": null
+          },
+          "ha_after": {
+            "state": "open",
+            "percentage": null
+          },
+          "ha_observation_count": 30,
+          "ha_observation_state_counts": {
+            "open": 30
+          },
+          "filtered_events": [],
+          "audit_subscription_covers_window": true
+        }
+      ],
+      "frames": [
+        {
+          "capture": "14",
+          "png_sha256": "e99218a575c8f9cf383b1a84329601a5ca94b9cae9fe5dd2e62b320f2dfd9bd9",
+          "xml_sha256": "3c38bbe9f61d6b3e91e9cf4d670742d925ea499d274c5face6472ecb767340f1",
+          "directly_viewed": false,
+          "hierarchy_capture": {
+            "method": "own_probe_live_accessibility",
+            "instrumentation_finished": true,
+            "cache_cleared": true,
+            "focus_package": "com.tuya.smartlife",
+            "focus_stable": true,
+            "focus_matches_root": true,
+            "capture_attempt": 1,
+            "root_attempts": 1,
+            "node_count": 48,
+            "xml_bytes": 17416,
+            "elapsed_ms": 49
+          },
+          "visible_mode_selected": "Lock",
+          "visual_basis": "Byte-identical PNG to a directly viewed frame."
+        },
+        {
+          "capture": "15",
+          "png_sha256": "e99218a575c8f9cf383b1a84329601a5ca94b9cae9fe5dd2e62b320f2dfd9bd9",
+          "xml_sha256": "e0b0cb109d1b6e30422652b149571a32c09b816fd1eeef3a39d8767079fc62e6",
+          "directly_viewed": false,
+          "hierarchy_capture": {
+            "method": "own_probe_live_accessibility",
+            "instrumentation_finished": true,
+            "cache_cleared": true,
+            "focus_package": "com.tuya.smartlife",
+            "focus_stable": true,
+            "focus_matches_root": true,
+            "capture_attempt": 1,
+            "root_attempts": 2,
+            "node_count": 48,
+            "xml_bytes": 17416,
+            "elapsed_ms": 124
+          },
+          "visible_mode_selected": "Lock",
+          "visual_basis": "Byte-identical PNG to a directly viewed frame."
+        },
+        {
+          "capture": "16",
+          "png_sha256": "e99218a575c8f9cf383b1a84329601a5ca94b9cae9fe5dd2e62b320f2dfd9bd9",
+          "xml_sha256": "09912e75be22df6f89914e06d7f9f81ff488b679551057e8b1f3fec864119ebc",
+          "directly_viewed": false,
+          "hierarchy_capture": {
+            "method": "own_probe_live_accessibility",
+            "instrumentation_finished": true,
+            "cache_cleared": true,
+            "focus_package": "com.tuya.smartlife",
+            "focus_stable": true,
+            "focus_matches_root": true,
+            "capture_attempt": 1,
+            "root_attempts": 1,
+            "node_count": 48,
+            "xml_bytes": 17416,
+            "elapsed_ms": 62
+          },
+          "visible_mode_selected": "Lock",
+          "visual_basis": "Byte-identical PNG to a directly viewed frame."
+        },
+        {
+          "capture": "17",
+          "png_sha256": "e99218a575c8f9cf383b1a84329601a5ca94b9cae9fe5dd2e62b320f2dfd9bd9",
+          "xml_sha256": "61026ddc44bb50e5f5080bf2283b2f4fcd78f8803f5dde063250b36a05661c5c",
+          "directly_viewed": true,
+          "hierarchy_capture": {
+            "method": "own_probe_live_accessibility",
+            "instrumentation_finished": true,
+            "cache_cleared": true,
+            "focus_package": "com.tuya.smartlife",
+            "focus_stable": true,
+            "focus_matches_root": true,
+            "capture_attempt": 1,
+            "root_attempts": 1,
+            "node_count": 48,
+            "xml_bytes": 17416,
+            "elapsed_ms": 59
+          },
+          "visible_mode_selected": "Lock"
+        }
+      ],
+      "cleanup": {
+        "batch_verified": true,
+        "relay_cleanup_exit_code": 0,
+        "stack_cleanup_exit_code": 0,
+        "audit_verified": true,
+        "relay_process_exit_observed": true,
+        "adb_reverse_removed_verified": true,
+        "relay_cleanup_errors": [],
+        "stack_status": "stopped",
+        "container_exit_codes": [
+          0,
+          0
+        ]
+      },
+      "reviewed_conclusion": {
+        "unlock_or_unlatch": "Received lock.open0.186863s after tap; matching context locked→opening→open, open at2.188097s. Correctness is limited to the existing OPEN-capable fixture semantics.",
+        "lock": "FAIL_TIMEOUT_30S: no lock.lock or other selected-entity service/state event after Lock tap; no target UDP in the32.532377s tap-to-timeout-capture window, while all30 HA polls remainedopen. Audit was subscribed before and closed normally afterward.",
+        "ui": "All14/15/16/17 PNGs byte-identical; directly viewed17 shows Lock visually selected although HAopen. This also existed before the Lock tap.",
+        "bounded_inference": "Evidence places the unobserved second-command progress before the observed target-network/HA-service boundary; it does not support a received lock.lock being ignored by the HA fixture. A selected-control no-op, input handling, App state handling, or pre-host transmission issue remain unresolved.",
+        "not_proven": [
+          "Whether the App internally accepted the second tap",
+          "Whether the App attempted a packet that did not reach this capture point",
+          "A unique vendor bug or subscription root cause",
+          "Physical lock behavior"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Filtered HA call_service is an invocation event, not by itself completion or App-origin proof; matching state events and controlled tap/HA-write timelines are assessed separately.",
+    "Subscriptions cover call_service/state_changed event types, but persisted events are filtered to the selected entity and approved domain/service/data fields. Absence is limited to this filter and connection evidence.",
+    "UDP counts are timestamped headers involving port 15540 at the host capture point, not decrypted Matter command or subscription contents. Zero captured target packets does not prove zero traffic elsewhere.",
+    "ADB tap return and visible target bounds do not prove the vendor UI accepted or emitted a command. The lock root cause is not uniquely identified.",
+    "This run does not read Matter FanControl attributes with an independent controller. Earlier fresh-session native mode results cannot establish this App session server state or a fix.",
+    "Thirty-second reverse observation is the measured window, not a proven upper bound on negotiated reporting latency.",
+    "Identical PNG bytes alone do not prove stale capture. UI hierarchy freshness/focus checks and screenshots are recorded separately.",
+    "No raw CI result is rewritten to PASS; software fixture results do not establish physical-device or production behavior."
+  ],
+  "source_sha256": {
+    "entity-types/fan/entity-functional.json": "1b47a1efb44142506d071f4574bcd26098186b725a39056a887e619af2d0236c",
+    "entity-types/fan/ha-service-audit.json": "e390ac7f28bcfb894ab2d8908d4c4f39245a7ebe8f8213dd5a0dee125478b9df",
+    "entity-types/fan/ha-service-identity.json": "3907db63230a7d9883a7b5ee89b8771f510977e258d80fa90b4363cb694b5870",
+    "entity-types/fan/ha-service-events.jsonl": "86af25a8c2d8800977442a5ca1fcd69c38c2f444d49c6b02377bf8b7cec9ccd3",
+    "entity-types/fan/android-report.json": "370361a9f1af546d95f292af03c036680d33014e3faa61004e126941e8c093b0",
+    "entity-types/fan/matter-capture-status.json": "6384ec443dbd6a967dbd14982e651c570a73dfa9df4534c46dbf66525e1883d5",
+    "entity-types/fan/matter-udp.txt": "e609f32ba84fd92c744a90849df72ebebcfeaeddf59153a6f2296a63769a95b2",
+    "entity-types/fan/matter-final.json": "38f868f9ad7e0aa133bc266a96147146aad6923de5755746d0346b4bac49093e",
+    "entity-types/fan/matter-cleanup.json": "22b7ed0aab5f220ef4055089e9dd0118ce44e2a613b7b8be9fa92c7a6f49d648",
+    "entity-types/fan/matter-container-status.json": "b7aa57de72ee9907f68f0651b492f0e19dea2b4a41e0e613b043745113ba5138",
+    "entity-types/fan/guest-dns-relay.json": "61b5ee6350a227d32704652c5166abc462ec34385b0f421eca16fe0f23615cc9",
+    "entity-types/fan/smartlife-guest/report.json": "98c371ec1ee3d6ea40f1a4f4c39e58b29beedc0e2ce11071245eabdd0f248b97",
+    "entity-types/fan/smartlife-guest/03.xml": "09f9327df036348c1603fefe94a0fae4d95a715bbba355a95abe3b8421fa8819",
+    "entity-types/lock/entity-functional.json": "dc99f0a3f9097b1dc2a7db18fb8526e8d5779da4fa651939c5b1540c6621ba07",
+    "entity-types/lock/ha-service-audit.json": "e2638b4de367057e04d51dbe5acfbd740ade9c9aad1b4c4d3d22ad78a0fd4985",
+    "entity-types/lock/ha-service-identity.json": "ff5e5e18b9f844bfc9a877a9b12cef0b85ccf66f95e750599454ebf626ade8e6",
+    "entity-types/lock/ha-service-events.jsonl": "f521c24f4019c3b2aeaf83abb772aa883362c2ceb13fa075b8fd7a20e612a4fa",
+    "entity-types/lock/android-report.json": "87d0543bbd8d4674c41896536a3f0cf905c0358932d6e070fca2711a9d59a0c6",
+    "entity-types/lock/matter-capture-status.json": "23e1d92ef1ffc04bdf47f05879082b6fdb7e96a1d1a518423d5502977f91ee53",
+    "entity-types/lock/matter-udp.txt": "b3accc58a65d6837db7a58aa473b7f2884e0ebfaa673378fbf46dfed8a25fe26",
+    "entity-types/lock/matter-final.json": "ad21c887995d1f53b4f82916cd612b48cdb94d768d98ee335d5d527489382bde",
+    "entity-types/lock/matter-cleanup.json": "22b7ed0aab5f220ef4055089e9dd0118ce44e2a613b7b8be9fa92c7a6f49d648",
+    "entity-types/lock/matter-container-status.json": "b7aa57de72ee9907f68f0651b492f0e19dea2b4a41e0e613b043745113ba5138",
+    "entity-types/lock/guest-dns-relay.json": "7a41fd26a38a98103c7083e259fc266936ab8fdedb7af119df00f80f3ff86664",
+    "entity-types/lock/smartlife-guest/report.json": "9a39738b2b7be23dcfffa12417348cda6f39cb7d157f0ba4fe578e33c9402b5e",
+    "entity-types/lock/smartlife-guest/02.xml": "95fb54ac59bfbaf1c217907d7808ee1fe5c105eb090fd9225a59b138c1dadb3a",
+    "entity-types/batch.json": "f936b442d3d10e6f8192aba650a2e1881e4ca7a311154131ad684681e623291f",
+    "entity-types/final-cleanup.json": "1e0b095e03ea0abb064f6665d433e3f95eb59390e3a4fbc00c26f66450b66faf",
+    "integrity-audit.json": "0d313f928f816d9dec8b8c285e5fa87925cf7155f335b7864008a40140be72fa"
+  },
+  "integrity_summary": {
+    "independently_verified_case_hashes": 128,
+    "mismatches": 0,
+    "original_evidence_modified": false
+  },
+  "final_cleanup": {
+    "profiles": [
+      {
+        "profile": "fan",
+        "errors": [],
+        "ha_service_audit": {
+          "required": true,
+          "process_exit_observed": true,
+          "force_killed": false,
+          "errors": []
+        },
+        "relay_verified": true,
+        "stack_verified": true,
+        "verified": true
+      },
+      {
+        "profile": "lock",
+        "errors": [],
+        "ha_service_audit": {
+          "required": true,
+          "process_exit_observed": true,
+          "force_killed": false,
+          "errors": []
+        },
+        "relay_verified": true,
+        "stack_verified": true,
+        "verified": true
+      }
+    ],
+    "all_verified": true
+  },
+  "observer_filter_source_review": {
+    "repository_relative_path": "scripts/entity_service_audit.mjs",
+    "sha256_at_review": "2d6a6457b37e4357c8fca6302886ae0615b59cd5dfb7a62cd6a1b6c71f085e76",
+    "lines": {
+      "lock_services_allowlist": 14,
+      "entity_and_target_filter": "97-115",
+      "subscriptions_and_double_ack": "213-225"
+    },
+    "lock_lock_is_allowed": true,
+    "source_review_is_not_a_replacement_for_ci_source_attestation": true
+  }
+}

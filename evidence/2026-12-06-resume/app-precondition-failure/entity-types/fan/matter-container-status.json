@@ -1,0 +1,14 @@
+[
+  {
+    "container": "woow-smartlife-hub-47597378518",
+    "running_before_cleanup": true,
+    "exit_code": 0,
+    "startup_errors": []
+  },
+  {
+    "container": "woow-smartlife-ha-47597378518",
+    "running_before_cleanup": true,
+    "exit_code": 0,
+    "startup_errors": []
+  }
+]

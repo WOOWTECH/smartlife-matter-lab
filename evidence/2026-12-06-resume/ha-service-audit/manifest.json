@@ -1,0 +1,83 @@
+{
+  "owner": "service-audit-20261206",
+  "directories": [
+    "/data/pi-agent/home/work/smartlife-github-lab-20261205/qa/service-audit-20261206"
+  ],
+  "processes": [
+    {
+      "name": "ha",
+      "pid": 1819088,
+      "start_ticks": "2301357572",
+      "argv": [
+        "/data/pi-agent/home/work/matter-e2e-20261205/ha-runtime/bin/python",
+        "-u",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/repo/scripts/entity_lab_ha.py"
+      ],
+      "status": "stopped",
+      "exit_code": 0,
+      "gone": true
+    },
+    {
+      "name": "audit",
+      "pid": 1819157,
+      "start_ticks": "2301357753",
+      "argv": [
+        "/usr/bin/node",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/repo/scripts/entity_service_audit.mjs",
+        "--catalogue",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/repo/fixtures/entity-types.json",
+        "--profile",
+        "fan",
+        "--token-file",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/qa/service-audit-20261206/private/ha-token",
+        "--port",
+        "21123",
+        "--output",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/qa/service-audit-20261206/events.jsonl",
+        "--ready",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/qa/service-audit-20261206/ready.json",
+        "--duration",
+        "30"
+      ],
+      "status": "stopped",
+      "exit_code": 0,
+      "gone": true
+    }
+  ],
+  "ha_port": 21123,
+  "hub_started": false,
+  "matter_started": false,
+  "app_started": false,
+  "cleanup": {
+    "all_owned_pids_gone": true,
+    "listeners_remaining": [],
+    "tcp_time_wait": [
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp",
+        "port": 21123
+      }
+    ],
+    "errors": [],
+    "completed": true
+  }
+}

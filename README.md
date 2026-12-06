@@ -2,6 +2,10 @@
 
 用 GitHub Actions 建立可重跑的 Android 測試環境，目標是實際驗證 **Smart Life → Matter → HA**，以及 HA 狀態回傳 App。
 
+## 2026-12-06 接續實測
+
+[本次診斷與原始證據](docs/resume-diagnostics-2026-12-06.md)：清理專用 Android 三案例已驗證，並修正 ADB 失敗被誤判退出、缺少 reverse 證據仍預設成功的判定。新增15個 native 模式樣本未重現 Off 矛盾；不能據此宣告 App 模式已修復。新增真正 App 風扇／門鎖同輪取證，128項hash一致、兩項清理確認：風扇三指令到HA成功，但HA75%後App仍Off／0／0；門鎖Unlock到HA open，隨後Lock30秒未鎖回，未見指定lock.lock或目標UDP。原CI紅燈及第一輪前置失敗／雜湊差異保留。舊漏水清理缺證仍未驗證，實體手機／HAOS／實體設備尚未驗收。
+
 **第三十三輪曾完成 10／10 次 Smart Life → Matter → HA Core 開／關與反向同步；第三十五輪第三次、第三十七輪第六次指令未完成預期轉態。核心路徑已證明可行，跨輪穩定性、重啟與交錯驗收尚未通過。**
 
 ## 26 類型實測與目前結果

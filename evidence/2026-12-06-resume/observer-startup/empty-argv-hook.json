@@ -1,0 +1,47 @@
+{
+  "scope": "Offline fault injection using completed real HA-only fixture paths/identity; no new process/service started",
+  "baseline_real_integration": "report.json",
+  "baseline_sha256": "a43010b53438046dcb75b322aed806eccb36d54cde2414fa0212d2476dd1d6fc",
+  "helper_sha256": "bc60d9a4c14a8e323590093dfbe2c8e571b71a843c70898282af05e7f5307eda",
+  "cases": [
+    {
+      "case": "old_manifest_empty_argv_but_live_identity_complete",
+      "result": "REJECTED",
+      "safe_error": "AuditProcessOwnershipMismatch",
+      "live_identity_read": false,
+      "expected": "REJECTED"
+    },
+    {
+      "case": "expected_argv_manifest_and_live_complete_identity",
+      "result": "PASS",
+      "safe_error": null,
+      "live_identity_read": true,
+      "expected": "PASS"
+    },
+    {
+      "case": "expected_argv_manifest_but_live_argv_still_empty",
+      "result": "REJECTED",
+      "safe_error": "AuditProcessIdentityChanged",
+      "live_identity_read": true,
+      "expected": "REJECTED"
+    },
+    {
+      "case": "expected_argv_manifest_but_live_birth_ticks_changed",
+      "result": "REJECTED",
+      "safe_error": "AuditProcessIdentityChanged",
+      "live_identity_read": true,
+      "expected": "REJECTED"
+    },
+    {
+      "case": "expected_argv_manifest_but_live_cwd_changed",
+      "result": "REJECTED",
+      "safe_error": "AuditProcessIdentityChanged",
+      "live_identity_read": true,
+      "expected": "REJECTED"
+    }
+  ],
+  "passed": 5,
+  "interpretation": "Persisting a transient empty argv causes permanent manifest-expected mismatch before live PID inspection. Persist expected argv and stable birth ticks, then compare full live argv/cwd/ticks after subscription readiness. Do not accept live empty argv.",
+  "limits": "Parent observed real transient empty argv separately; this local HA-only launch itself did not reproduce the race. Historical CI private manifest absent, so historical exact mismatch remains unproven.",
+  "original_manifest_unchanged": true
+}

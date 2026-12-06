@@ -1,0 +1,91 @@
+{
+  "owner": "mode-diagnostics-20261206",
+  "directories": [
+    "/data/pi-agent/home/work/smartlife-github-lab-20261205/qa/mode-diagnostics-20261206"
+  ],
+  "processes": [
+    {
+      "name": "ha",
+      "pid": 1765268,
+      "argv": [
+        "/data/pi-agent/home/work/matter-e2e-20261205/ha-runtime/bin/python",
+        "-u",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/repo/scripts/entity_lab_ha.py"
+      ],
+      "start_ticks": "2301283286",
+      "status": "stopped",
+      "log": "private/ha.log"
+    },
+    {
+      "name": "hub",
+      "pid": 1765392,
+      "argv": [
+        "/usr/bin/node",
+        "/data/pi-agent/home/work/matter-e2e-20261205/hub-runtime/install/node_modules/home-assistant-matter-hub/dist/backend/cli.js",
+        "start"
+      ],
+      "start_ticks": "2301283487",
+      "status": "stopped",
+      "log": "private/hub.log"
+    },
+    {
+      "name": "controller-fan",
+      "pid": 1766719,
+      "argv": [
+        "/usr/bin/node",
+        "--preserve-symlinks-main",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/qa/mode-diagnostics-20261206/controller.mjs",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/qa/mode-diagnostics-20261206/private/fan/input.json",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/qa/mode-diagnostics-20261206/results/fan.json"
+      ],
+      "start_ticks": "2301284323",
+      "status": "stopped",
+      "log": "private/fan/controller.log",
+      "exit_code": 0
+    },
+    {
+      "name": "controller-humidifier",
+      "pid": 1767911,
+      "argv": [
+        "/usr/bin/node",
+        "--preserve-symlinks-main",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/qa/mode-diagnostics-20261206/controller.mjs",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/qa/mode-diagnostics-20261206/private/humidifier/input.json",
+        "/data/pi-agent/home/work/smartlife-github-lab-20261205/qa/mode-diagnostics-20261206/results/humidifier.json"
+      ],
+      "start_ticks": "2301285824",
+      "status": "stopped",
+      "log": "private/humidifier/controller.log",
+      "exit_code": 0
+    }
+  ],
+  "capacity_upper_bound_bytes": 268435456,
+  "ports": [
+    19540,
+    19541,
+    19542,
+    19543,
+    21123,
+    21482
+  ],
+  "preflight_all_ports_free_ipv4_ipv6": true,
+  "nodes": [
+    {
+      "profile": "fan",
+      "bridge_id": "bceee45afdf146a0aee120c452d3fe81",
+      "port": 19540,
+      "status": "deleted_verified_404"
+    },
+    {
+      "profile": "humidifier",
+      "bridge_id": "a312abc43da14f02a5004721acd6f400",
+      "port": 19542,
+      "status": "deleted_verified_404"
+    }
+  ],
+  "cleanup": {
+    "completed": true,
+    "errors": [],
+    "at": 1796522090.168481
+  }
+}

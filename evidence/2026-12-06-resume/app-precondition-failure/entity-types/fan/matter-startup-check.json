@@ -1,0 +1,10 @@
+{
+  "bridge_status": "running",
+  "status_reason": "",
+  "configured_port": 15540,
+  "device_count": 1,
+  "udp_listeners": [
+    "UNCONN 0      0                                0.0.0.0:15540 0.0.0.0:*",
+    "UNCONN 0      0                                   [::]:15540    [::]:*"
+  ]
+}

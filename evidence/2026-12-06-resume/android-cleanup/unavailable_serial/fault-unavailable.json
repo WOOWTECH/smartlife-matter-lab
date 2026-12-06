@@ -1,0 +1,20 @@
+{
+  "status": "active",
+  "scope": "ACTUAL_ANDROID_PROCESS_FIXTURE_NOT_SMARTLIFE_OR_MATTER",
+  "cleanup_status": "unverified",
+  "cleanup_started_at": 1796522826.5265484,
+  "cleanup_owner_run": "47596378450",
+  "cleanup_case": "unavailable_serial",
+  "process_exit_observed": false,
+  "force_killed": false,
+  "guest_final": {},
+  "adb_reverse_removed_verified": false,
+  "cleanup_errors": [
+    {
+      "stage": "device_state",
+      "error_type": "AdbNonzeroExit",
+      "exit_code": 1
+    }
+  ],
+  "cleanup_finished_at": 1796522826.5283294
+}

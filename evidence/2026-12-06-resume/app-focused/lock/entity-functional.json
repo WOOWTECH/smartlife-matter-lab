@@ -1,0 +1,616 @@
+{
+  "profile": {
+    "id": "lock",
+    "entity_id": "lock.lab_lock",
+    "name": "Lab Lock",
+    "kind": "lock"
+  },
+  "source": "actual_smartlife_app",
+  "checks": [
+    {
+      "name": "app_unlock_or_unlatch",
+      "before_capture": "14",
+      "before": {
+        "at": 1796524695.2394855,
+        "fabric_count": 1,
+        "bridge_status": "running",
+        "commissioned": true,
+        "ha_state": "locked",
+        "brightness": null,
+        "friendly_name": "Lab Lock",
+        "entity_id": "lock.lab_lock",
+        "ha_attributes": {
+          "friendly_name": "Lab Lock",
+          "supported_features": 1
+        }
+      },
+      "ha_api_write": false,
+      "target": {
+        "point": [
+          776,
+          757
+        ],
+        "method": "reviewed_native_Lock_Status_Unlock",
+        "label": "Unlock",
+        "bounds": [
+          553,
+          721,
+          1000,
+          794
+        ],
+        "accessibility_clickable": "false"
+      },
+      "tap_at": 1796524695.4537807,
+      "ha_observations": [
+        {
+          "at": 1796524695.4768786,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "locked",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524696.4807556,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "opening",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524697.4847434,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "opening",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524698.4883006,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524699.4920318,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        }
+      ],
+      "tap_returned_at": 1796524695.4738767,
+      "status": "PASS_HA_TRANSITION",
+      "after_capture": "15",
+      "after": {
+        "at": 1796524701.9587483,
+        "fabric_count": 1,
+        "bridge_status": "running",
+        "commissioned": true,
+        "ha_state": "open",
+        "brightness": null,
+        "friendly_name": "Lab Lock",
+        "entity_id": "lock.lab_lock",
+        "ha_attributes": {
+          "friendly_name": "Lab Lock",
+          "supported_features": 1
+        }
+      },
+      "after_image_sha256": "e99218a575c8f9cf383b1a84329601a5ca94b9cae9fe5dd2e62b320f2dfd9bd9"
+    },
+    {
+      "name": "app_lock",
+      "before_capture": "16",
+      "before": {
+        "at": 1796524702.6126618,
+        "fabric_count": 1,
+        "bridge_status": "running",
+        "commissioned": true,
+        "ha_state": "open",
+        "brightness": null,
+        "friendly_name": "Lab Lock",
+        "entity_id": "lock.lab_lock",
+        "ha_attributes": {
+          "friendly_name": "Lab Lock",
+          "supported_features": 1
+        }
+      },
+      "ha_api_write": false,
+      "target": {
+        "point": [
+          311,
+          757
+        ],
+        "method": "reviewed_native_Lock_Status_Lock",
+        "label": "Lock",
+        "bounds": [
+          88,
+          721,
+          535,
+          794
+        ],
+        "accessibility_clickable": "false"
+      },
+      "tap_at": 1796524702.8232963,
+      "ha_observations": [
+        {
+          "at": 1796524702.8475108,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524703.8513947,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524704.8554611,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524705.8592355,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524706.8629127,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524707.8666177,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524708.8710146,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524709.8751245,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524710.8788526,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524711.8824408,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524712.8863528,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524713.8901515,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524714.8942165,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524715.8979223,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524716.9008803,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524717.9044542,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524718.907702,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524719.9112065,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524720.9144905,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524721.918229,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524722.9217682,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524723.9254704,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524724.9291239,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524725.9329643,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524726.9371965,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524727.9411685,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524728.9447162,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524729.948389,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524730.9516926,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        },
+        {
+          "at": 1796524731.9555457,
+          "fabric_count": 1,
+          "bridge_status": "running",
+          "commissioned": true,
+          "ha_state": "open",
+          "brightness": null,
+          "friendly_name": "Lab Lock",
+          "entity_id": "lock.lab_lock",
+          "ha_attributes": {
+            "friendly_name": "Lab Lock",
+            "supported_features": 1
+          }
+        }
+      ],
+      "tap_returned_at": 1796524702.84465,
+      "status": "FAIL_TIMEOUT_30S",
+      "after_capture": "17",
+      "after": {
+        "at": 1796524735.3556728,
+        "fabric_count": 1,
+        "bridge_status": "running",
+        "commissioned": true,
+        "ha_state": "open",
+        "brightness": null,
+        "friendly_name": "Lab Lock",
+        "entity_id": "lock.lab_lock",
+        "ha_attributes": {
+          "friendly_name": "Lab Lock",
+          "supported_features": 1
+        }
+      },
+      "after_image_sha256": "e99218a575c8f9cf383b1a84329601a5ca94b9cae9fe5dd2e62b320f2dfd9bd9"
+    }
+  ],
+  "status": "FAIL_OR_REVIEW_REQUIRED",
+  "ha_writes_during_app_commands": 0,
+  "independent_controller_used": false,
+  "error_type": "RuntimeError",
+  "error": "AppCommandTransitionTimeout"
+}

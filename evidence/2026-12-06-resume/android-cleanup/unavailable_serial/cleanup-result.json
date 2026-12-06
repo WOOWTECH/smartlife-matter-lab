@@ -1,0 +1,20 @@
+{
+  "status": "active",
+  "scope": "ACTUAL_ANDROID_PROCESS_FIXTURE_NOT_SMARTLIFE_OR_MATTER",
+  "cleanup_status": "verified",
+  "cleanup_started_at": 1796522826.597145,
+  "cleanup_owner_run": "47596378450",
+  "cleanup_case": "unavailable_serial",
+  "process_exit_observed": true,
+  "force_killed": false,
+  "guest_final": {
+    "pid": 2841,
+    "status": "stopped",
+    "scope": "cleanup_process_fixture_not_matter_or_app",
+    "mode": "term"
+  },
+  "adb_reverse_removed_verified": true,
+  "cleanup_errors": [],
+  "cleanup_finished_at": 1796522826.92214,
+  "process_observation": "absent"
+}

@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: exact catalogue selection; unknown, duplicate or unsupported entity rejected
+ok 1 - exact catalogue selection; unknown, duplicate or unsupported entity rejected
+  ---
+  duration_ms: 1.58275
+  type: 'test'
+  ...
+# Subtest: service retains bounded numbers and context, never secret/account/whole body
+ok 2 - service retains bounded numbers and context, never secret/account/whole body
+  ---
+  duration_ms: 1.248376
+  type: 'test'
+  ...
+# Subtest: other entity, mixed target, area target, arbitrary service/domain rejected
+ok 3 - other entity, mixed target, area target, arbitrary service/domain rejected
+  ---
+  duration_ms: 0.41531
+  type: 'test'
+  ...
+# Subtest: malformed/nested strings and out-of-range service data omitted
+ok 4 - malformed/nested strings and out-of-range service data omitted
+  ---
+  duration_ms: 0.292339
+  type: 'test'
+  ...
+# Subtest: state transitions retain exact selected identity and only approved attributes
+ok 5 - state transitions retain exact selected identity and only approved attributes
+  ---
+  duration_ms: 0.527283
+  type: 'test'
+  ...
+# Subtest: null state allowed, malformed time and arbitrary event rejected
+ok 6 - null state allowed, malformed time and arbitrary event rejected
+  ---
+  duration_ms: 0.228262
+  type: 'test'
+  ...
+# Subtest: lock code never retained
+ok 7 - lock code never retained
+  ---
+  duration_ms: 0.271511
+  type: 'test'
+  ...
+# Subtest: fixture value is admitted only for selected numeric/binary sensor
+ok 8 - fixture value is admitted only for selected numeric/binary sensor
+  ---
+  duration_ms: 0.213736
+  type: 'test'
+  ...
+# Subtest: CLI requires new absolute destinations, bounded port/duration and no token argv
+ok 9 - CLI requires new absolute destinations, bounded port/duration and no token argv
+  ---
+  duration_ms: 2.89962
+  type: 'test'
+  ...
+# Subtest: ready requires both acknowledgements and safely closes; no service commands sent
+ok 10 - ready requires both acknowledgements and safely closes; no service commands sent
+  ---
+  duration_ms: 30.072727
+  type: 'test'
+  ...
+# Subtest: subscription failure does not become ready and does not log server error body
+ok 11 - subscription failure does not become ready and does not log server error body
+  ---
+  duration_ms: 4.590435
+  type: 'test'
+  ...
+# Subtest: auth rejection and unexpected close are failed, not successful empty traces
+ok 12 - auth rejection and unexpected close are failed, not successful empty traces
+  ---
+  duration_ms: 4.84213
+  type: 'test'
+  ...
+# Subtest: pre-ready cancellation fails, existing output never overwritten
+ok 13 - pre-ready cancellation fails, existing output never overwritten
+  ---
+  duration_ms: 3.275028
+  type: 'test'
+  ...
+# Subtest: wrong subscription id/type cannot smuggle an accepted entity event
+ok 14 - wrong subscription id/type cannot smuggle an accepted entity event
+  ---
+  duration_ms: 4.386157
+  type: 'test'
+  ...
+# Subtest: duration ends automatically with bounded close
+ok 15 - duration ends automatically with bounded close
+  ---
+  duration_ms: 1004.906695
+  type: 'test'
+  ...
+# Subtest: event output limit still persists final failed/closed metadata
+ok 16 - event output limit still persists final failed/closed metadata
+  ---
+  duration_ms: 91.927825
+  type: 'test'
+  ...
+# Subtest: unresponsive close is a bounded failure, never claims closed
+ok 17 - unresponsive close is a bounded failure, never claims closed
+  ---
+  duration_ms: 2006.226069
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3166.704634

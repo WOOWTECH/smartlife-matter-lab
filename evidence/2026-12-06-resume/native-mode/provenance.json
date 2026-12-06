@@ -1,0 +1,15 @@
+{
+  "runner_adapted_from": "qa/bridge-reachability-20261205/run_reachability_probe.py",
+  "runner_parent_sha256": "9b89d7a8149e6675e02c76147b564c1c16d92e936133d5fe60d49c70f6e0b6c9",
+  "existing_runtime_reused": true,
+  "native_sources_modified": false,
+  "new_scope": "FanControl mode coherence attributes after HA services, absent from original155 checks.",
+  "ports": [
+    21123,
+    21482,
+    19540,
+    19541,
+    19542,
+    19543
+  ]
+}

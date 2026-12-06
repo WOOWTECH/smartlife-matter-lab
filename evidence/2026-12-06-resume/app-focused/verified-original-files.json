@@ -1,0 +1,650 @@
+{
+  "run": 47598540473,
+  "artifact": 15966610065,
+  "zip_sha256": "52475c737f356c0c5089c2f7e682b000c1e4965f6baffdf2d66db14ea1eb0633",
+  "hashes_verified": 128,
+  "original_files": [
+    {
+      "profile": "fan",
+      "file": "matter-capture-status.json",
+      "sha256": "6384ec443dbd6a967dbd14982e651c570a73dfa9df4534c46dbf66525e1883d5"
+    },
+    {
+      "profile": "fan",
+      "file": "matter-final.json",
+      "sha256": "38f868f9ad7e0aa133bc266a96147146aad6923de5755746d0346b4bac49093e"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-diagnostic-counts.json",
+      "sha256": "248203223fdb45d6d33091fcf6a7da19f624bf7702cd66be1aae6eb0d493946f"
+    },
+    {
+      "profile": "fan",
+      "file": "matter-startup-check.json",
+      "sha256": "cb66a924f68f43898d96e62cf271992e2aee053fe9976d83d3feb7e84e18dad2"
+    },
+    {
+      "profile": "fan",
+      "file": "wifi-state.json",
+      "sha256": "156e46f08c26716d2d96873a9cd2780066c8bc5e71a89bb030c410883e6085dd"
+    },
+    {
+      "profile": "fan",
+      "file": "ha-service-audit.json",
+      "sha256": "e390ac7f28bcfb894ab2d8908d4c4f39245a7ebe8f8213dd5a0dee125478b9df"
+    },
+    {
+      "profile": "fan",
+      "file": "matter-observations.jsonl",
+      "sha256": "f6f7fc7972b3db133a71fc197509df61932e784fae02b7aca98267d9f71e8b96"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-ui.xml",
+      "sha256": "12c65cd9168cbb98e596ab16e84601ddc46a3178a7a4a32d47dc1431cbb5bcc6"
+    },
+    {
+      "profile": "fan",
+      "file": "guest-dns-relay.json",
+      "sha256": "61b5ee6350a227d32704652c5166abc462ec34385b0f421eca16fe0f23615cc9"
+    },
+    {
+      "profile": "fan",
+      "file": "matter-udp.txt",
+      "sha256": "e609f32ba84fd92c744a90849df72ebebcfeaeddf59153a6f2296a63769a95b2"
+    },
+    {
+      "profile": "fan",
+      "file": "matter-stack.json",
+      "sha256": "46a145a2fb764726d12c7f6abd87087e80ecb7da212ec9de940ed4cbef583113"
+    },
+    {
+      "profile": "fan",
+      "file": "ha-service-identity.json",
+      "sha256": "3907db63230a7d9883a7b5ee89b8771f510977e258d80fa90b4363cb694b5870"
+    },
+    {
+      "profile": "fan",
+      "file": "android-report.json",
+      "sha256": "370361a9f1af546d95f292af03c036680d33014e3faa61004e126941e8c093b0"
+    },
+    {
+      "profile": "fan",
+      "file": "matter-network-host.json",
+      "sha256": "d8eefb57a480d11c9316baefcee5f4e212b57b3c0d647cba64073d7e22766bf1"
+    },
+    {
+      "profile": "fan",
+      "file": "ha-service-events.jsonl",
+      "sha256": "86af25a8c2d8800977442a5ca1fcd69c38c2f444d49c6b02377bf8b7cec9ccd3"
+    },
+    {
+      "profile": "fan",
+      "file": "matter-container-status.json",
+      "sha256": "b7aa57de72ee9907f68f0651b492f0e19dea2b4a41e0e613b043745113ba5138"
+    },
+    {
+      "profile": "fan",
+      "file": "matter-cleanup.json",
+      "sha256": "22b7ed0aab5f220ef4055089e9dd0118ce44e2a613b7b8be9fa92c7a6f49d648"
+    },
+    {
+      "profile": "fan",
+      "file": "apk-verification.json",
+      "sha256": "9903977211b61510a10ff82051a4d67677a0932bc79486a751400f21a61413fc"
+    },
+    {
+      "profile": "fan",
+      "file": "entity-functional.json",
+      "sha256": "1b47a1efb44142506d071f4574bcd26098186b725a39056a887e619af2d0236c"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife.png",
+      "sha256": "57796ac6f165462d1a03497369f1163b432a509d0d8f4e8fa4488cf64d40a3f6"
+    },
+    {
+      "profile": "fan",
+      "file": "host-probe.json",
+      "sha256": "2a1776f0a364ec22c8208dc60da0b2d787f6ad553dbf287a5acdaf90f36bff33"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/04.xml",
+      "sha256": "c2e2272f64837c70ea9832275be2afddcc59b8360cfdd1eca357d194d20774fd"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/19.xml",
+      "sha256": "4f49aa960d1e49bf71eeb440385b8dd70322f127e9775d8da8943a33232af9ba"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/report.json",
+      "sha256": "98c371ec1ee3d6ea40f1a4f4c39e58b29beedc0e2ce11071245eabdd0f248b97"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/01.xml",
+      "sha256": "593630e6573f01b4bdb66e41195f9b5b5f5de05ef6e18605cdb41cdbac80867a"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/00.png",
+      "sha256": "57796ac6f165462d1a03497369f1163b432a509d0d8f4e8fa4488cf64d40a3f6"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/14.xml",
+      "sha256": "a22d1c3db84004d61ffc385dc85fc332649e038a2355759291a99894918457b6"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/23.png",
+      "sha256": "e1f9a4320f953ec0e7b12791e9bd00bae6cb006c3ac708208df6b546096babec"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/23.xml",
+      "sha256": "8a3d538ad67a5f7f26a5be250f04edc1d58dadad079066870ba6f6e4c88f3585"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/16.xml",
+      "sha256": "68a1d4729ce70910380d6276ab064ad9fdef1430acea02559f993df5ca70bff8"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/12.xml",
+      "sha256": "11eb1083f0f578d42ddb6cf9609e5afa397fb1eabe9d3d7dd84a5f5ecce24f22"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/12.png",
+      "sha256": "7acdaa748f39372328d6b683e21dd81058ed48b44e2c49c25739b2de6f229a1f"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/08.png",
+      "sha256": "68581e76e8da70c66e92f76121b73db8ecd80e357c4416900843876078b2b5ea"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/13.xml",
+      "sha256": "c9a0be099fc23cb634d95f6eb3fcffb2cbd5f59e8715b774dd8865e5ccfb5e41"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/22.png",
+      "sha256": "fcc3c4ac6de49b94785638991c192bdb030836591e69c4d08f522b805e98771f"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/24.png",
+      "sha256": "b509cde0108571aeb72f5ce31f644460a89819f9c3ffdede127ee0a5484d61d3"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/07.xml",
+      "sha256": "421b5dd94f05d511619282f71895e175e3bc4e180ee774043d6651b00b14c056"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/17.png",
+      "sha256": "9f8457da1e409f78b8308577710e3c02cfd3a9cc9df01e5248ae4a8a4776fc2a"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/11.png",
+      "sha256": "62e9ebbead8a240a2fda94a409754cda4efbcddb17a90647b616351e3de47d68"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/15.png",
+      "sha256": "e1f9a4320f953ec0e7b12791e9bd00bae6cb006c3ac708208df6b546096babec"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/22.xml",
+      "sha256": "6dbf99f3aaca7bc54622ca05c7712bd98cde80e16dadf223e0f73eed3228ea07"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/06.png",
+      "sha256": "975129d08e1fdf634dc0a7cc9261fadbf7af05e77e3ca9c261fa5024cef62150"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/05.png",
+      "sha256": "b15b9ff9fe35db39a96d85d161d93338f0b335c6817d4b5e8a9ad418599dc4bc"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/18.png",
+      "sha256": "8215938a705ce88c4885a8a7e48c1b80da4a9b89176ea4d33e6e3dcf14629f6c"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/02.png",
+      "sha256": "1bf6d1628a1c2115cfe62c673b258ee631a3f59c7e6f5b11898f3bf29c425e03"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/17.xml",
+      "sha256": "3a79fb7f805b3b681ab33b5a164ba8b9ad6eeb39248aea30fdbdee6886309252"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/24.xml",
+      "sha256": "832e2f896f6db4cc4d8c687f8c32493a354103d4203a9738c40c6d573c77752a"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/03.xml",
+      "sha256": "09f9327df036348c1603fefe94a0fae4d95a715bbba355a95abe3b8421fa8819"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/03.png",
+      "sha256": "0c939d4c24b74e99f05be55121b49d0d2356e121e48cd173dc08bc8e65854413"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/02.xml",
+      "sha256": "375ebc2647fb7d46b3c1cd125ab029015b7fbd4e17062e180c59117b15afcc9e"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/09.xml",
+      "sha256": "b3dc868cf82a522a17a67849b91c40468d332271c84b70e1ad643cd8cb3434dc"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/19.png",
+      "sha256": "8215938a705ce88c4885a8a7e48c1b80da4a9b89176ea4d33e6e3dcf14629f6c"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/20.xml",
+      "sha256": "5dcd4e0c1a8740876b90a39a3be5a556f61bcb8e5ee3659e14f5c469ef4fb8a8"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/14.png",
+      "sha256": "e1f9a4320f953ec0e7b12791e9bd00bae6cb006c3ac708208df6b546096babec"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/04.png",
+      "sha256": "8e89e77c8257c688fe3c1b8ed9c9db36d2162ae542b5483d956b580c4d1903be"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/15.xml",
+      "sha256": "0ddd937436c23a14c27dae8472671729397385968d50d375abce29ef2c0a70a5"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/05.xml",
+      "sha256": "0ed905afa38a30017b0f2e92f5cb220fd1425039071db3ec431f70292088ab94"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/08.xml",
+      "sha256": "766252a7bb0051a5932d369fa8161e5c0bb5813375e6b551041f8288450cc443"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/21.png",
+      "sha256": "fcc3c4ac6de49b94785638991c192bdb030836591e69c4d08f522b805e98771f"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/11.xml",
+      "sha256": "39e002711c0b6a9294482a30cf2583f28f341c14a6c1fdbc12119dd95b5aed07"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/16.png",
+      "sha256": "9f8457da1e409f78b8308577710e3c02cfd3a9cc9df01e5248ae4a8a4776fc2a"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/06.xml",
+      "sha256": "42cacb6d7f81d06860a4a37e2a0b900edf089aa44568f7e401241df3dba525b9"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/18.xml",
+      "sha256": "3a53e782b04cfb3c338230f8b4fbeaaad007aa0680c3e95dfcd90c64a7718947"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/10.png",
+      "sha256": "d26176a2b0f11a952cbeae64e0b9d58072b2074d8c459cf9b5e6edb87c629d3e"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/01.png",
+      "sha256": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/13.png",
+      "sha256": "2c3405faa36a93650a0b78ab95341fbdcfb91d91b682188f41c914c6f919ff5c"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/10.xml",
+      "sha256": "ed15ae5bf9668d5e34180457ace8e73b5605f72fd0a5f5ee9804b1e9544f1e9e"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/20.png",
+      "sha256": "e1f9a4320f953ec0e7b12791e9bd00bae6cb006c3ac708208df6b546096babec"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/00.xml",
+      "sha256": "09984f34f14d30f310deefa64b6fee8f09ceb5e4e666d4634d854992bfe8b2d0"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/07.png",
+      "sha256": "4d348a94597bc96365e0956124f8be67391cebd2a8b6cdadcc89ce84ea69ada6"
+    },
+    {
+      "profile": "fan",
+      "file": "smartlife-guest/21.xml",
+      "sha256": "a16b6d6381f0ed1813c32206fc40f9961657b6c3523c983c1931234f716f154a"
+    },
+    {
+      "profile": "lock",
+      "file": "matter-capture-status.json",
+      "sha256": "23e1d92ef1ffc04bdf47f05879082b6fdb7e96a1d1a518423d5502977f91ee53"
+    },
+    {
+      "profile": "lock",
+      "file": "matter-final.json",
+      "sha256": "ad21c887995d1f53b4f82916cd612b48cdb94d768d98ee335d5d527489382bde"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-diagnostic-counts.json",
+      "sha256": "bf9bc4b215400ac6562bdc725a2ed88dd5438331169b36331ac87fa14fb0874e"
+    },
+    {
+      "profile": "lock",
+      "file": "matter-startup-check.json",
+      "sha256": "cb66a924f68f43898d96e62cf271992e2aee053fe9976d83d3feb7e84e18dad2"
+    },
+    {
+      "profile": "lock",
+      "file": "wifi-state.json",
+      "sha256": "2959f002e288476fb3dcf6fb54d72c1ede7ac83a5c73529626c5a14e86789bf5"
+    },
+    {
+      "profile": "lock",
+      "file": "ha-service-audit.json",
+      "sha256": "e2638b4de367057e04d51dbe5acfbd740ade9c9aad1b4c4d3d22ad78a0fd4985"
+    },
+    {
+      "profile": "lock",
+      "file": "matter-observations.jsonl",
+      "sha256": "fd6a9624168d1f51fa1efbb4b43aa90df01b31effa8d14f7c65d700ca3b92200"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-ui.xml",
+      "sha256": "c875fe8b468d220c29fabef4365e296f70f9e3f6d3f5957af265657a545d6686"
+    },
+    {
+      "profile": "lock",
+      "file": "guest-dns-relay.json",
+      "sha256": "7a41fd26a38a98103c7083e259fc266936ab8fdedb7af119df00f80f3ff86664"
+    },
+    {
+      "profile": "lock",
+      "file": "matter-udp.txt",
+      "sha256": "b3accc58a65d6837db7a58aa473b7f2884e0ebfaa673378fbf46dfed8a25fe26"
+    },
+    {
+      "profile": "lock",
+      "file": "matter-stack.json",
+      "sha256": "2ca24ae8ebe8261b499e1b74fd6e6fd905a692a2e0e2760bedbe38c4eaa2ef51"
+    },
+    {
+      "profile": "lock",
+      "file": "ha-service-identity.json",
+      "sha256": "ff5e5e18b9f844bfc9a877a9b12cef0b85ccf66f95e750599454ebf626ade8e6"
+    },
+    {
+      "profile": "lock",
+      "file": "android-report.json",
+      "sha256": "87d0543bbd8d4674c41896536a3f0cf905c0358932d6e070fca2711a9d59a0c6"
+    },
+    {
+      "profile": "lock",
+      "file": "matter-network-host.json",
+      "sha256": "976bab7179fa37aef3512804f9f909c5ef2502bdd66be78f55e6460715907a04"
+    },
+    {
+      "profile": "lock",
+      "file": "ha-service-events.jsonl",
+      "sha256": "f521c24f4019c3b2aeaf83abb772aa883362c2ceb13fa075b8fd7a20e612a4fa"
+    },
+    {
+      "profile": "lock",
+      "file": "matter-container-status.json",
+      "sha256": "b7aa57de72ee9907f68f0651b492f0e19dea2b4a41e0e613b043745113ba5138"
+    },
+    {
+      "profile": "lock",
+      "file": "matter-cleanup.json",
+      "sha256": "22b7ed0aab5f220ef4055089e9dd0118ce44e2a613b7b8be9fa92c7a6f49d648"
+    },
+    {
+      "profile": "lock",
+      "file": "apk-verification.json",
+      "sha256": "9903977211b61510a10ff82051a4d67677a0932bc79486a751400f21a61413fc"
+    },
+    {
+      "profile": "lock",
+      "file": "entity-functional.json",
+      "sha256": "dc99f0a3f9097b1dc2a7db18fb8526e8d5779da4fa651939c5b1540c6621ba07"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife.png",
+      "sha256": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86"
+    },
+    {
+      "profile": "lock",
+      "file": "host-probe.json",
+      "sha256": "401896fc93a3db6040e433e0e49c4beff092075955604968dc593e0ad62bb79d"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/04.xml",
+      "sha256": "608bdcd3aecac5882f1744ac481d695e0f1a46ef36b797422ccdd06495c85393"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/report.json",
+      "sha256": "9a39738b2b7be23dcfffa12417348cda6f39cb7d157f0ba4fe578e33c9402b5e"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/01.xml",
+      "sha256": "451ea0f6ecf4b9789e2b9d1c92dcfea8f8c065f053f4acdfec37aa18ab1a0cd9"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/00.png",
+      "sha256": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/14.xml",
+      "sha256": "3c38bbe9f61d6b3e91e9cf4d670742d925ea499d274c5face6472ecb767340f1"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/09.png",
+      "sha256": "1030231e98cfd0476ada0de8379fa621daab827c99d479667aceea205feea31b"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/16.xml",
+      "sha256": "09912e75be22df6f89914e06d7f9f81ff488b679551057e8b1f3fec864119ebc"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/12.xml",
+      "sha256": "ceb8083df3a4faa2b0a62f157f6b7a3e4b93059780e7072076b30568128d5fed"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/12.png",
+      "sha256": "e99218a575c8f9cf383b1a84329601a5ca94b9cae9fe5dd2e62b320f2dfd9bd9"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/13.xml",
+      "sha256": "131a484625cb338d974aed32a8228ff47a94bbf58026e15b2c1daa1c2510549c"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/07.xml",
+      "sha256": "b0935ab575d42498b71eb8faebcf3bb7800e687f47da5c29304791164a8b04c5"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/17.png",
+      "sha256": "e99218a575c8f9cf383b1a84329601a5ca94b9cae9fe5dd2e62b320f2dfd9bd9"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/11.png",
+      "sha256": "58d0f2c445d5e5213184b036268398989f7dc2bee11a564e1adb5b9afebf9681"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/15.png",
+      "sha256": "e99218a575c8f9cf383b1a84329601a5ca94b9cae9fe5dd2e62b320f2dfd9bd9"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/06.png",
+      "sha256": "b9b320fe33363368487deebe956d8c725249c01e6bf518bf530e6be89c09d47a"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/05.png",
+      "sha256": "08c9f65446f1216dfe8a5b1d33d534a540353057e85cad5f3b3b17211bf28c9c"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/02.png",
+      "sha256": "f4af4ddc577d901465b7af1925c5dfbd18b10351952d05cc19a3debfe3371e3d"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/17.xml",
+      "sha256": "61026ddc44bb50e5f5080bf2283b2f4fcd78f8803f5dde063250b36a05661c5c"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/03.xml",
+      "sha256": "a4b9db4be435e2c3471599ee88afd7288f97ea009f41036cae531034456bad36"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/03.png",
+      "sha256": "0906546ca4277c00cd6a8a1da51a6cc6c8b9bed84afc2d8296eec672680acae4"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/02.xml",
+      "sha256": "95fb54ac59bfbaf1c217907d7808ee1fe5c105eb090fd9225a59b138c1dadb3a"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/09.xml",
+      "sha256": "e5700042eff7b4ef179c9adc5eaa71d93c1b785f0c6b5e20b5d120bf62d28578"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/14.png",
+      "sha256": "e99218a575c8f9cf383b1a84329601a5ca94b9cae9fe5dd2e62b320f2dfd9bd9"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/04.png",
+      "sha256": "d90370cc1c05b1a05da8520e00df3582cefa8645d044a93f86975eb5cdb2d67c"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/15.xml",
+      "sha256": "e0b0cb109d1b6e30422652b149571a32c09b816fd1eeef3a39d8767079fc62e6"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/05.xml",
+      "sha256": "f4a8631de0681cb19f969d6a0bb2a7e883e646aa1748f2589e54982ca3ab079e"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/08.xml",
+      "sha256": "7a9ccb315ab3e9ccaa60af7976a47fd11fc6df41f79f308f89e336ff545c17ab"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/11.xml",
+      "sha256": "74e5eea45b8ef0cac95235621309552e806a0937ddafffc04f23308c60e17c55"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/16.png",
+      "sha256": "e99218a575c8f9cf383b1a84329601a5ca94b9cae9fe5dd2e62b320f2dfd9bd9"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/06.xml",
+      "sha256": "c507497b222fe7aa25537ba7fbaf713110ffbe2ae7773b35f67c1af006870281"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/10.png",
+      "sha256": "58d0f2c445d5e5213184b036268398989f7dc2bee11a564e1adb5b9afebf9681"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/01.png",
+      "sha256": "b76c820561a918c7812c0f155070c218854981f6551d9b07e3b817582caac8c4"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/13.png",
+      "sha256": "e99218a575c8f9cf383b1a84329601a5ca94b9cae9fe5dd2e62b320f2dfd9bd9"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/10.xml",
+      "sha256": "8ba160b43da6100651e37417c530224c5ffb0f1e6b8ba50c52ba04e91dcba5fc"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/00.xml",
+      "sha256": "194a733ec88232612865d07eafb77b8eec9aa28fe8cb26dbff8e0ad97b4a2d7c"
+    },
+    {
+      "profile": "lock",
+      "file": "smartlife-guest/07.png",
+      "sha256": "1386d5e1fa327bdb55329a1ae0232ca6e84239c997eae49e863ab0ff2e4579d8"
+    }
+  ],
+  "new_binary_images_uploaded": false,
+  "original_binary_images_retained_in_ci_and_private_qa": true
+}

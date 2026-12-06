@@ -1,0 +1,51 @@
+{
+  "services": {
+    "D1B131DB64ED5B9B._matterc._udp.local.": {
+      "server": "02FFD0CE908B0000.local.",
+      "port": 15540,
+      "addresses": [
+        "10.0.137.116",
+        "fd00:574f:4f57::1"
+      ],
+      "public_discovery_txt": {
+        "DT": "43",
+        "D": "3858",
+        "CM": "1",
+        "VP": "65521+32768"
+      }
+    }
+  },
+  "reflector": {
+    "status": "not_requested",
+    "forwarded": {}
+  },
+  "dns_relay": {
+    "status": "stopped",
+    "packet_count": 1,
+    "service_counts": {
+      "commissionable": 1
+    },
+    "record_counts": {
+      "PTR": 12,
+      "A": 1,
+      "AAAA": 1,
+      "TXT": 1,
+      "SRV": 1
+    },
+    "packet_sha256": [
+      "335c64ec351d8f1cfeb91bbf767b52ca01c70100129095757bab80e734adb5a9"
+    ],
+    "server_sha256": "a8661957f1923feb996a8e77ff83cd933517d7d7ad131eacca057308712fd826",
+    "source_fields_match": true,
+    "full_txt_rdata_match": true,
+    "subtype_ptr_values_match": true,
+    "source_ttls_aged": true,
+    "snapshot_count": 38,
+    "max_packet_count": 1,
+    "produced_packets_by_kind": {
+      "commissionable": 37,
+      "operational": 0
+    },
+    "current_packet_count": 0
+  }
+}

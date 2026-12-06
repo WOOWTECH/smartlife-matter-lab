@@ -1,0 +1,13 @@
+{
+  "status": "signature_and_package_verified",
+  "apk_certificate_sha256": "0fc361999cc0c35ba8aca57daa5593a20cf55727702ea85ad7b3228949f888fe",
+  "apk_badging": [
+    "package: name='com.tuya.smartlife' versionCode='798' versionName='7.2.3' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+    "install-location:'auto'",
+    "sdkVersion:'23'",
+    "targetSdkVersion:'35'",
+    "uses-permission: name='android.permission.ACCESS_BACKGROUND_LOCATION'",
+    "optional-permission: name='android.permission.ACCESS_BACKGROUND_LOCATION'"
+  ],
+  "build_tools": "37.0.0"
+}

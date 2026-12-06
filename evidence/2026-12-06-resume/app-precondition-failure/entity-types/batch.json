@@ -1,0 +1,63 @@
+{
+  "source": "actual_smartlife_guest_app",
+  "profiles_requested": [
+    "fan",
+    "lock"
+  ],
+  "topology": "standalone",
+  "cases": [
+    {
+      "profile": {
+        "id": "fan",
+        "entity_id": "fan.lab_speed",
+        "name": "Lab Fan",
+        "kind": "fan"
+      },
+      "topology": "standalone",
+      "status": "lab_precondition_failed",
+      "started_at": 1796523557.8624454,
+      "real_app": "com.tuya.smartlife",
+      "independent_controller_used": false,
+      "ha_service_audit": {
+        "requested": true,
+        "scope": "selected_entity_passive_events_not_app_origin_or_completion_proof",
+        "ready_before_app": true,
+        "process_stopped": true,
+        "exit_code": 0,
+        "verified": true,
+        "events": {
+          "call_service": 0,
+          "state_changed": 0
+        }
+      },
+      "guest_isolation": "package_not_yet_installed",
+      "probe_exit_code": 1,
+      "lab_precondition_error": "HaServiceAuditLostBeforeApp",
+      "relay_cleanup_exit_code": 0,
+      "stack_cleanup_exit_code": 0,
+      "finished_at": 1796523655.4082384,
+      "cleanup_verified": true,
+      "evidence_sha256": {
+        "matter-capture-status.json": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503",
+        "matter-final.json": "ae576741c1be57b26b87d9e1b3dc111f4cece670bde019ef406d3c10fabfc9d9",
+        "matter-startup-check.json": "6dcc21c52775ae4546286950f0e3299a958a512175f32ad56076797945b3acb7",
+        "wifi-state.json": "faf41ee0cf1f31fe3de5c477bd80aafb14b83456748b9a03f9a044fa58f4edca",
+        "ha-service-audit.json": "86a42b078278adef71756a68b9cca2287bcc05df6126b22c61743d1a4e461918",
+        "matter-observations.jsonl": "899eb589aa1a152210fe5e2c87429c41960a8d37c05c54ce726828d15a618a34",
+        "guest-dns-relay.json": "c6918e92cf25f985d51d9fe87472def29b1502349409535c5002795a62888fa7",
+        "matter-udp.txt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "matter-stack.json": "46a145a2fb764726d12c7f6abd87087e80ecb7da212ec9de940ed4cbef583113",
+        "android-report.json": "451f2ad5ef70e6003c6dc50f502fb23a08bf3183457853c0f61d53dac2167bee",
+        "matter-network-host.json": "fb769b9e58afeb4330d8424be89caad52bd940002946ad2089f722de444c5663",
+        "ha-service-events.jsonl": "fbb2a7f8bed699325f7ca7b2811b7e0510eeece2b0bf1e1e30d3d3dca520ac35",
+        "matter-container-status.json": "3905222114cd89f89c54cef50f3a2d5de8b9db8cb8b176c2dbee27ac48417831",
+        "matter-cleanup.json": "dae5ea70c826b43ff1916599181592c1bc2afb724532262f3ff135b6e515d4b8",
+        "apk-verification.json": "9903977211b61510a10ff82051a4d67677a0932bc79486a751400f21a61413fc",
+        "host-probe.json": "4808fab3ea21f54b398790b9266bcfe2ad062f8dd5266c738e3b8016a56dfde2"
+      }
+    }
+  ],
+  "status": "BLOCKED_COMMON_LAB_PRECONDITION",
+  "physical_devices": "not_tested",
+  "independent_controller_substitution": false
+}

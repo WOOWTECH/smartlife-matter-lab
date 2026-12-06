@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-06",
+  "reviewer": "main independent artifact/hash/PNG review; not owner manual acceptance",
+  "status": "ACTUAL_APP_CONTROL_PARTIAL_REVERSE_SYNC_FAILED",
+  "run": 47598540473,
+  "head": "14afdf90683442330dab18318dd386188290dbcd",
+  "artifact": 15966610065,
+  "zip_sha256": "52475c737f356c0c5089c2f7e682b000c1e4965f6baffdf2d66db14ea1eb0633",
+  "ci_conclusion_preserved": "failure",
+  "physical_devices": "NOT_TESTED",
+  "haos": "NOT_TESTED",
+  "hashes_verified": 128,
+  "profiles": {
+    "fan": {
+      "pairing_confirmed": true,
+      "observer_verified": true,
+      "case_cleanup_verified": true,
+      "commands": [
+        {
+          "name": "app_power_on",
+          "status": "PASS_HA_TRANSITION",
+          "tap_at": 1796524501.4242716,
+          "observed_until": 1796524505.9739394,
+          "target_udp_headers": 3,
+          "selected_service_events": [
+            {
+              "domain": "fan",
+              "service": "set_percentage",
+              "service_data": {
+                "percentage": 33.333333333333336
+              },
+              "time_fired": "2026-12-06T02:35:02.035061+00:00",
+              "context": {
+                "id": "01M94K8V0JWQ06HBY770J2ZG43"
+              }
+            }
+          ],
+          "ha_sample_count": 3,
+          "ha_sample_states": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "name": "app_fan_speed_medium",
+          "status": "PASS_HA_TRANSITION",
+          "tap_at": 1796524506.904771,
+          "observed_until": 1796524511.4120212,
+          "target_udp_headers": 3,
+          "selected_service_events": [
+            {
+              "domain": "fan",
+              "service": "set_percentage",
+              "service_data": {
+                "percentage": 66.66666666666667
+              },
+              "time_fired": "2026-12-06T02:35:07.391370+00:00",
+              "context": {
+                "id": "01M94K907ZXW1A30BQJDG4X1MN"
+              }
+            }
+          ],
+          "ha_sample_count": 3,
+          "ha_sample_states": [
+            "on"
+          ]
+        },
+        {
+          "name": "app_power_off",
+          "status": "PASS_HA_TRANSITION",
+          "tap_at": 1796524512.322386,
+          "observed_until": 1796524516.834073,
+          "target_udp_headers": 3,
+          "selected_service_events": [
+            {
+              "domain": "fan",
+              "service": "turn_off",
+              "service_data": {},
+              "time_fired": "2026-12-06T02:35:12.827411+00:00",
+              "context": {
+                "id": "01M94K95HVGDY9W9B3RYC4XV7Z"
+              }
+            }
+          ],
+          "ha_sample_count": 3,
+          "ha_sample_states": [
+            "off",
+            "on"
+          ]
+        }
+      ],
+      "ha_writes_during_app_commands": 0,
+      "independent_controller_used": false,
+      "capture": {
+        "capture_started": true,
+        "packets_captured": 101,
+        "packets_dropped_by_kernel": 0
+      },
+      "ha_to_app_on75": {
+        "status": "FAIL_OBSERVED_APP_OFF_NUMERIC0",
+        "app_inputs": 0,
+        "ha_service_transition": "PASS",
+        "frames": [
+          {
+            "capture": "21",
+            "seconds_after_ha_stable": 10.691,
+            "ha_state": "on",
+            "ha_percentage": 75,
+            "png_sha256": "fcc3c4ac6de49b94785638991c192bdb030836591e69c4d08f522b805e98771f",
+            "visual_mode_selected": "Off",
+            "visual_speed_setting": 0,
+            "visual_current_speed": 0
+          },
+          {
+            "capture": "22",
+            "seconds_after_ha_stable": 30.604,
+            "ha_state": "on",
+            "ha_percentage": 75,
+            "png_sha256": "fcc3c4ac6de49b94785638991c192bdb030836591e69c4d08f522b805e98771f",
+            "visual_mode_selected": "Off",
+            "visual_speed_setting": 0,
+            "visual_current_speed": 0
+          }
+        ],
+        "frames21_22_png_identical": true
+      },
+      "directly_viewed_frames": [
+        "18.png",
+        "21.png"
+      ],
+      "interpretation": "App Low/Middle/Off caused selected HA services and transitions; reverse on75 remained Off/0/0 after about10.7/30.6s. Not full bidirectional pass."
+    },
+    "lock": {
+      "pairing_confirmed": true,
+      "observer_verified": true,
+      "case_cleanup_verified": true,
+      "commands": [
+        {
+          "name": "app_unlock_or_unlatch",
+          "status": "PASS_HA_TRANSITION",
+          "tap_at": 1796524695.4537807,
+          "observed_until": 1796524701.9587483,
+          "target_udp_headers": 5,
+          "selected_service_events": [
+            {
+              "domain": "lock",
+              "service": "open",
+              "service_data": {},
+              "time_fired": "2026-12-06T02:38:15.640644+00:00",
+              "context": {
+                "id": "01M94KER2RSHFXY7JDYT4YRF7Q"
+              }
+            }
+          ],
+          "ha_sample_count": 5,
+          "ha_sample_states": [
+            "locked",
+            "open",
+            "opening"
+          ]
+        },
+        {
+          "name": "app_lock",
+          "status": "FAIL_TIMEOUT_30S",
+          "tap_at": 1796524702.8232963,
+          "observed_until": 1796524735.3556728,
+          "target_udp_headers": 0,
+          "selected_service_events": [],
+          "ha_sample_count": 30,
+          "ha_sample_states": [
+            "open"
+          ]
+        }
+      ],
+      "ha_writes_during_app_commands": 0,
+      "independent_controller_used": false,
+      "capture": {
+        "capture_started": true,
+        "packets_captured": 94,
+        "packets_dropped_by_kernel": 0
+      },
+      "directly_viewed_frames": [
+        "17.png"
+      ],
+      "visual_after_failed_lock": "Lock remains selected while HA open",
+      "interpretation": "Unlock observed lock.open then opening/open with matching context. Subsequent Lock window had no selected lock.lock event,0 target UDP and30 HA samples all open. Narrows failure before observed HA lock invocation; UI/input/transport semantics not uniquely determined."
+    }
+  },
+  "limitations": [
+    "Only selected explicit entity/service allowlist events are saved; missing event is not a proof about all HA services.",
+    "call_service alone is invocation, not success/App origin; correlate command phase, context and actual transitions.",
+    "UDP header presence cannot identify an encrypted Matter command.",
+    "No new same-session native FanControl read/subscription trace was taken; server push versus App report consumption remains unresolved.",
+    "Historical successful numeric reverse display is retained separately; this session failed numeric reverse display.",
+    "No independent controller or test HA service writes during App commands."
+  ],
+  "final_cleanup": {
+    "profiles": [
+      {
+        "profile": "fan",
+        "errors": [],
+        "ha_service_audit": {
+          "required": true,
+          "process_exit_observed": true,
+          "force_killed": false,
+          "errors": []
+        },
+        "relay_verified": true,
+        "stack_verified": true,
+        "verified": true
+      },
+      {
+        "profile": "lock",
+        "errors": [],
+        "ha_service_audit": {
+          "required": true,
+          "process_exit_observed": true,
+          "force_killed": false,
+          "errors": []
+        },
+        "relay_verified": true,
+        "stack_verified": true,
+        "verified": true
+      }
+    ],
+    "all_verified": true
+  }
+}

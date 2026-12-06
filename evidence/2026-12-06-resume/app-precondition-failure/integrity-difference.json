@@ -1,0 +1,134 @@
+{
+  "run": 47597378518,
+  "artifact": 15965980958,
+  "zip_sha256": "eca335c25c38446048db2524431fb14a4c51c81eec4021099a7449880f5dbf71",
+  "status": "INTEGRITY_DIFFERENCE_PRESERVED_NOT_APP_ACCEPTANCE",
+  "matches": 15,
+  "mismatches": [
+    {
+      "profile": "fan",
+      "file": "guest-dns-relay.json",
+      "expected": "c6918e92cf25f985d51d9fe87472def29b1502349409535c5002795a62888fa7",
+      "actual": "3c926e2aa15feb1308629ffb39eb4b10ed87a23ee3b430e9b91e882f26ab78e2",
+      "match": false
+    }
+  ],
+  "batch_status": "BLOCKED_COMMON_LAB_PRECONDITION",
+  "app_launched": false,
+  "lock_attempted": false,
+  "checks": [
+    {
+      "profile": "fan",
+      "file": "matter-capture-status.json",
+      "expected": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503",
+      "actual": "e6bac01aff1c804545a88d5c0c7fe546f8244610b108e469f0116c6e2abac503",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "matter-final.json",
+      "expected": "ae576741c1be57b26b87d9e1b3dc111f4cece670bde019ef406d3c10fabfc9d9",
+      "actual": "ae576741c1be57b26b87d9e1b3dc111f4cece670bde019ef406d3c10fabfc9d9",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "matter-startup-check.json",
+      "expected": "6dcc21c52775ae4546286950f0e3299a958a512175f32ad56076797945b3acb7",
+      "actual": "6dcc21c52775ae4546286950f0e3299a958a512175f32ad56076797945b3acb7",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "wifi-state.json",
+      "expected": "faf41ee0cf1f31fe3de5c477bd80aafb14b83456748b9a03f9a044fa58f4edca",
+      "actual": "faf41ee0cf1f31fe3de5c477bd80aafb14b83456748b9a03f9a044fa58f4edca",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "ha-service-audit.json",
+      "expected": "86a42b078278adef71756a68b9cca2287bcc05df6126b22c61743d1a4e461918",
+      "actual": "86a42b078278adef71756a68b9cca2287bcc05df6126b22c61743d1a4e461918",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "matter-observations.jsonl",
+      "expected": "899eb589aa1a152210fe5e2c87429c41960a8d37c05c54ce726828d15a618a34",
+      "actual": "899eb589aa1a152210fe5e2c87429c41960a8d37c05c54ce726828d15a618a34",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "guest-dns-relay.json",
+      "expected": "c6918e92cf25f985d51d9fe87472def29b1502349409535c5002795a62888fa7",
+      "actual": "3c926e2aa15feb1308629ffb39eb4b10ed87a23ee3b430e9b91e882f26ab78e2",
+      "match": false
+    },
+    {
+      "profile": "fan",
+      "file": "matter-udp.txt",
+      "expected": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "actual": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "matter-stack.json",
+      "expected": "46a145a2fb764726d12c7f6abd87087e80ecb7da212ec9de940ed4cbef583113",
+      "actual": "46a145a2fb764726d12c7f6abd87087e80ecb7da212ec9de940ed4cbef583113",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "android-report.json",
+      "expected": "451f2ad5ef70e6003c6dc50f502fb23a08bf3183457853c0f61d53dac2167bee",
+      "actual": "451f2ad5ef70e6003c6dc50f502fb23a08bf3183457853c0f61d53dac2167bee",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "matter-network-host.json",
+      "expected": "fb769b9e58afeb4330d8424be89caad52bd940002946ad2089f722de444c5663",
+      "actual": "fb769b9e58afeb4330d8424be89caad52bd940002946ad2089f722de444c5663",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "ha-service-events.jsonl",
+      "expected": "fbb2a7f8bed699325f7ca7b2811b7e0510eeece2b0bf1e1e30d3d3dca520ac35",
+      "actual": "fbb2a7f8bed699325f7ca7b2811b7e0510eeece2b0bf1e1e30d3d3dca520ac35",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "matter-container-status.json",
+      "expected": "3905222114cd89f89c54cef50f3a2d5de8b9db8cb8b176c2dbee27ac48417831",
+      "actual": "3905222114cd89f89c54cef50f3a2d5de8b9db8cb8b176c2dbee27ac48417831",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "matter-cleanup.json",
+      "expected": "dae5ea70c826b43ff1916599181592c1bc2afb724532262f3ff135b6e515d4b8",
+      "actual": "dae5ea70c826b43ff1916599181592c1bc2afb724532262f3ff135b6e515d4b8",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "apk-verification.json",
+      "expected": "9903977211b61510a10ff82051a4d67677a0932bc79486a751400f21a61413fc",
+      "actual": "9903977211b61510a10ff82051a4d67677a0932bc79486a751400f21a61413fc",
+      "match": true
+    },
+    {
+      "profile": "fan",
+      "file": "host-probe.json",
+      "expected": "4808fab3ea21f54b398790b9266bcfe2ad062f8dd5266c738e3b8016a56dfde2",
+      "actual": "4808fab3ea21f54b398790b9266bcfe2ad062f8dd5266c738e3b8016a56dfde2",
+      "match": true
+    }
+  ],
+  "explanation": "Fallback retried already verified relay/stack because separate audit identity failed; relay report was overwritten after emulator shutdown. Original expected digest and changed file retained; original bytes not reconstructed."
+}

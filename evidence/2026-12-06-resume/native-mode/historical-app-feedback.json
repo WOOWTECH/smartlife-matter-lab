@@ -1,0 +1,38 @@
+{
+  "scope": "fixed visually reviewed historical frames only; not a general image classifier",
+  "rows": [
+    {
+      "profile": "fan",
+      "capture": "21",
+      "png_sha256": "37675d9ab6db3a7faf9c3e0fe78d4189b3e143bb6a183d28d78960463a725f83",
+      "xml_sha256": "be556f9f5547da185321ef6232e06df18585fe2a1eab6a404a2afc6471e6f250",
+      "ha_state": "on",
+      "ha_numeric_value": 75,
+      "mode_fill_ratios": {
+        "Off": 0.924671,
+        "Low": 0.032684,
+        "Middle": 0.072224,
+        "High": 0.048206,
+        "Automatic": 0.092643
+      },
+      "verdict": "RED_APP_OFF_SELECTION_WHILE_HA_ON"
+    },
+    {
+      "profile": "humidifier",
+      "capture": "22",
+      "png_sha256": "70a6a839abc2015cf353003077da0197c4276238ed889fe4134cae9a05c60012",
+      "xml_sha256": "425a11887351d74a4d3a5c3fd8c103720053c1cab64f6c705f9df651ea61e281",
+      "ha_state": "on",
+      "ha_numeric_value": 60,
+      "mode_fill_ratios": {
+        "Off": 0.924671,
+        "Low": 0.032684,
+        "Middle": 0.072224,
+        "High": 0.048206,
+        "Automatic": 0.092643
+      },
+      "verdict": "RED_APP_OFF_SELECTION_WHILE_HA_ON"
+    }
+  ],
+  "app_restarted_or_input_sent": false
+}

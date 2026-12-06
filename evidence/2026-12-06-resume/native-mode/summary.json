@@ -1,0 +1,71 @@
+{
+  "scope": "independent_fan_mode_diagnostic_not_SmartLife",
+  "topology": "standalone_single_entity",
+  "profiles": [
+    {
+      "id": "fan",
+      "status": "PASS",
+      "result": "results/fan.json",
+      "sha256": "1b739bb0fa9ce4720b4396487fc14fcb17c01b0fcc5b21c9f297c6104eee2b49"
+    },
+    {
+      "id": "humidifier",
+      "status": "PASS",
+      "result": "results/humidifier.json",
+      "sha256": "a0c5974873ce29bf94724536d8f855cd54548686ad550c3fe422378ab79debc4"
+    }
+  ],
+  "started_at": 1796522038.8762712,
+  "source": {
+    "ha": "2026.9.1",
+    "hub": "2.1.0",
+    "matter_js": "0.18.0",
+    "hub_cli_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82"
+  },
+  "network_changes": false,
+  "dependencies_installed": false,
+  "matter_actuator_commands_sent": 0,
+  "ha_service_writes": "bounded_fixture_services_per_profile",
+  "ports_preflight_free": true,
+  "capacity_upper_bound_bytes": 268435456,
+  "registered_catalogue_entities": 26,
+  "initial_selected_ha_states": {
+    "fan": "off",
+    "humidifier": "off"
+  },
+  "finished_at": 1796522088.9643571,
+  "cleanup": {
+    "completed": true,
+    "errors": [],
+    "at": 1796522090.168481,
+    "task_port_listeners_remaining": [],
+    "tcp_time_wait": [
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp6",
+        "port": 21482
+      },
+      {
+        "table": "tcp6",
+        "port": 21482
+      },
+      {
+        "table": "tcp6",
+        "port": 21482
+      }
+    ],
+    "all_owned_processes_gone": true
+  },
+  "preserved_inputs": {
+    "count": 39,
+    "all_unchanged": true
+  },
+  "status": "PASS"
+}

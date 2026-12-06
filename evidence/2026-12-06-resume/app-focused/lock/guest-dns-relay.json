@@ -1,0 +1,93 @@
+{
+  "requested": true,
+  "status": "active",
+  "runtime": {
+    "completed": true,
+    "ok": true,
+    "status": "node_version_smoke_passed",
+    "stage": "guest_node_version",
+    "host_node_version": "v22.23.5",
+    "guest_node_version": "v22.23.5",
+    "dependency_count": 7,
+    "total_bytes": 131032016,
+    "cleanup_required": true,
+    "privateguestroot": "/data/local/tmp/woow-matter-controller",
+    "scope": "node_version_only",
+    "policy_changed": false
+  },
+  "source_transport": "owned_adb_reverse_for_dns_source_only",
+  "source_url": "http://127.0.0.1:18887/matter-dns/v1.json",
+  "launched_pid": 7756,
+  "guest": {
+    "status": "active",
+    "pid": 7756,
+    "role": "guest_relay_of_genuine_lab_dns_records",
+    "source_url": "http://127.0.0.1:18887/matter-dns/v1.json",
+    "policy_changed": false,
+    "frames_sent": 1,
+    "loopback_frames_received": 0,
+    "source_packet_sha256": [
+      "0272fee92008de05df43e7c774c54bb0dbd6c13bcd4e1e0ed52d123536ed5b89"
+    ],
+    "interfaces": [
+      {
+        "name": "wlan0",
+        "address": "10.0.2.16",
+        "bind": true,
+        "join": true,
+        "sent": 1,
+        "loopback": 0
+      }
+    ],
+    "errors": [],
+    "source_age_seconds": 1.403921365737915,
+    "expired_packets_skipped": 0,
+    "source_kinds": [
+      "commissionable"
+    ],
+    "source_generated_at": 1796524610.5040786,
+    "last_round_sent": 1
+  },
+  "cleanup_status": "verified",
+  "cleanup_started_at": 1796524736.962315,
+  "cleanup_owner_run": "47598540473",
+  "cleanup_case": "lock",
+  "process_exit_observed": true,
+  "force_killed": false,
+  "guest_final": {
+    "status": "stopped",
+    "pid": 7756,
+    "role": "guest_relay_of_genuine_lab_dns_records",
+    "source_url": "http://127.0.0.1:18887/matter-dns/v1.json",
+    "policy_changed": false,
+    "frames_sent": 118,
+    "loopback_frames_received": 118,
+    "source_packet_sha256": [
+      "2cfe0ee859001844c88c250dda98f994c58629c0f573bf674421d1b495e9ff10",
+      "b6701ac23adaeac2a2cd152fbaeab38b252a56d39a6b1775c24fa08e57b31260"
+    ],
+    "interfaces": [
+      {
+        "name": "wlan0",
+        "address": "10.0.2.16",
+        "bind": true,
+        "join": true,
+        "sent": 118,
+        "loopback": 118
+      }
+    ],
+    "errors": [],
+    "source_age_seconds": 1.2648906707763672,
+    "expired_packets_skipped": 0,
+    "source_kinds": [
+      "operational",
+      "commissionable"
+    ],
+    "source_generated_at": 1796524734.5401094,
+    "last_round_sent": 2
+  },
+  "adb_reverse_removed_verified": true,
+  "cleanup_errors": [],
+  "process_observation": "absent",
+  "cleanup_finished_at": 1796524737.224075
+}

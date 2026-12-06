@@ -1,0 +1,20 @@
+{
+  "run": "47598540473",
+  "containers": [
+    "woow-smartlife-ha-47598540473",
+    "woow-smartlife-hub-47598540473"
+  ],
+  "lab_ipv6": {
+    "address": "fd00:574f:4f57::1/128",
+    "interface": "enp39s0",
+    "removed": true
+  },
+  "removed_link_local": [
+    {
+      "address": "fe80::8ff:f5ff:fe0b:4f41/64",
+      "interface": "enp39s0",
+      "restored": true
+    }
+  ],
+  "status": "stopped"
+}

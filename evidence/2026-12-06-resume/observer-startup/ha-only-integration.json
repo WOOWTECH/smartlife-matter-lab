@@ -1,0 +1,65 @@
+{
+  "scope": "real HA-only symlink/identity integration, no Hub/Matter/App/CI",
+  "fake_github_actions_set": false,
+  "status": "NOT_REPRODUCED_LOCAL_NODE",
+  "port": 18123,
+  "started_at": 1796523944.2008064,
+  "immediate_comparison": {
+    "actual_exists": true,
+    "entry_start_ticks_is_digits": true,
+    "entry_argv_equals_expected": true,
+    "entry_cwd_equals_work": true,
+    "computed_output_equals_output": true,
+    "computed_repo_equals_repo": true,
+    "helper_rebuilt_argv_equals_entry": true,
+    "current_fields_equal_entry": {
+      "start_ticks": true,
+      "argv": true,
+      "cwd": true
+    },
+    "argv_mismatch_indices": []
+  },
+  "ready_metadata_observed": true,
+  "after_ready_comparison": {
+    "actual_exists": true,
+    "entry_start_ticks_is_digits": true,
+    "entry_argv_equals_expected": true,
+    "entry_cwd_equals_work": true,
+    "computed_output_equals_output": true,
+    "computed_repo_equals_repo": true,
+    "helper_rebuilt_argv_equals_entry": true,
+    "current_fields_equal_entry": {
+      "start_ticks": true,
+      "argv": true,
+      "cwd": true
+    },
+    "argv_mismatch_indices": []
+  },
+  "require_ready_result": {
+    "ready": true,
+    "pid": 1880423,
+    "profile": "fan",
+    "subscriptions": [
+      "call_service",
+      "state_changed"
+    ],
+    "identity_verified": true
+  },
+  "require_ready": "PASS",
+  "node_version": "v22.23.5",
+  "cleanup": {
+    "all_owned_pids_gone": true,
+    "errors": [],
+    "listeners_remaining": [],
+    "time_wait_tables": [
+      "tcp",
+      "tcp"
+    ]
+  },
+  "source_sha256": {
+    "entity_audit_process.py": "90de36df5b1a0bec3cf325d1aa80e8de80249ef360d7966489e78b8080c92d22",
+    "entity_service_audit.mjs": "d083009943356ab2228e028c7aacf496dcf93e06a650bb8406b3aa73fa4b5e53",
+    "run.py": "dfea31b0c82b41e41777a5d3b5010a61472f3ee708f6d7fa0e12de73c96e82f8"
+  },
+  "finished_at": 1796523946.7445488
+}

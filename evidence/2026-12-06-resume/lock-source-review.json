@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "scope": "Static source and existing evidence review only; no new probe/service/App/CI execution; ongoing CI47597378518 not inspected.",
+  "historical_run": {
+    "id": "47539317439",
+    "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
+    "artifact": "15941623021",
+    "zip_sha256": "5a89e5be665b139fb31ee20eb008f84de7ac3f5e17aaf1b7fdabe13cb94958a1",
+    "country": "Canada",
+    "topology": "standalone",
+    "app": "Smart Life7.2.3",
+    "ha": "2026.9.1",
+    "hub": "RiDDiX2.1.0"
+  },
+  "historical_integrity": {
+    "declared_case_hashes_verified": 53,
+    "cleanup_verified": true
+  },
+  "historical_app_commands": [
+    {
+      "name": "app_unlock_or_unlatch",
+      "tap_at": 1796486872.0358555,
+      "tap_returned_at": 1796486872.0612166,
+      "target": {
+        "point": [
+          776,
+          757
+        ],
+        "method": "reviewed_native_Lock_Status_Unlock",
+        "label": "Unlock",
+        "bounds": [
+          553,
+          721,
+          1000,
+          794
+        ],
+        "accessibility_clickable": "false"
+      },
+      "tap_inside_recorded_bounds": true,
+      "ha_api_write": false,
+      "before_state": "locked",
+      "after_state": "open",
+      "status": "PASS_HA_TRANSITION",
+      "ha_observations": [
+        {
+          "at": 1796486872.0647025,
+          "state": "locked"
+        },
+        {
+          "at": 1796486873.0684047,
+          "state": "opening"
+        },
+        {
+          "at": 1796486874.072652,
+          "state": "opening"
+        },
+        {
+          "at": 1796486875.0766675,
+          "state": "open"
+        },
+        {
+          "at": 1796486876.0807166,
+          "state": "open"
+        }
+      ],
+      "observed_target_udp_headers": 5,
+      "udp_window_seconds": 6.577,
+      "before_capture": "14",
+      "after_capture": "15"
+    },
+    {
+      "name": "app_lock",
+      "tap_at": 1796486879.5456731,
+      "tap_returned_at": 1796486879.582745,
+      "target": {
+        "point": [
+          311,
+          757
+        ],
+        "method": "reviewed_native_Lock_Status_Lock",
+        "label": "Lock",
+        "bounds": [
+          88,
+          721,
+          535,
+          794
+        ],
+        "accessibility_clickable": "false"
+      },
+      "tap_inside_recorded_bounds": true,
+      "ha_api_write": false,
+      "before_state": "open",
+      "after_state": "open",
+      "status": "FAIL_TIMEOUT_30S",
+      "ha_observations": [
+        {
+          "at": 1796486879.5864964,
+          "state": "open"
+        },
+        {
+          "at": 1796486880.5907562,
+          "state": "open"
+        },
+        {
+          "at": 1796486881.5945842,
+          "state": "open"
+        },
+        {
+          "at": 1796486882.5988545,
+          "state": "open"
+        },
+        {
+          "at": 1796486883.6024203,
+          "state": "open"
+        },
+        {
+          "at": 1796486884.6065059,
+          "state": "open"
+        },
+        {
+          "at": 1796486885.6103451,
+          "state": "open"
+        },
+        {
+          "at": 1796486886.6141067,
+          "state": "open"
+        },
+        {
+          "at": 1796486887.6183376,
+          "state": "open"
+        },
+        {
+          "at": 1796486888.6219172,
+          "state": "open"
+        },
+        {
+          "at": 1796486889.626147,
+          "state": "open"
+        },
+        {
+          "at": 1796486890.6299238,
+          "state": "open"
+        },
+        {
+          "at": 1796486891.634197,
+          "state": "open"
+        },
+        {
+          "at": 1796486892.6379364,
+          "state": "open"
+        },
+        {
+          "at": 1796486893.6416168,
+          "state": "open"
+        },
+        {
+          "at": 1796486894.6453207,
+          "state": "open"
+        },
+        {
+          "at": 1796486895.6492083,
+          "state": "open"
+        },
+        {
+          "at": 1796486896.6533403,
+          "state": "open"
+        },
+        {
+          "at": 1796486897.6573982,
+          "state": "open"
+        },
+        {
+          "at": 1796486898.6611478,
+          "state": "open"
+        },
+        {
+          "at": 1796486899.6649494,
+          "state": "open"
+        },
+        {
+          "at": 1796486900.6691751,
+          "state": "open"
+        },
+        {
+          "at": 1796486901.6734297,
+          "state": "open"
+        },
+        {
+          "at": 1796486902.6771111,
+          "state": "open"
+        },
+        {
+          "at": 1796486903.6809237,
+          "state": "open"
+        },
+        {
+          "at": 1796486904.6846683,
+          "state": "open"
+        },
+        {
+          "at": 1796486905.688752,
+          "state": "open"
+        },
+        {
+          "at": 1796486906.6925232,
+          "state": "open"
+        },
+        {
+          "at": 1796486907.6963432,
+          "state": "open"
+        },
+        {
+          "at": 1796486908.7005062,
+          "state": "open"
+        }
+      ],
+      "observed_target_udp_headers": 0,
+      "udp_window_seconds": 32.542,
+      "before_capture": "16",
+      "after_capture": "17"
+    }
+  ],
+  "actual_panel_review": {
+    "frames_directly_viewed": [
+      "16.png",
+      "17.png"
+    ],
+    "finding": "Lock remains visually selected before and after the failed Lock tap, while HA is open. Both taps are inside their XML semantic option bounds. ADB input completion does not certify App handler dispatch.",
+    "frames14_15_16_png_byte_identical": true,
+    "no_new_images_created": true
+  },
+  "packet_capture": {
+    "capture_started": true,
+    "packets_captured": 94,
+    "packets_dropped_by_kernel": 0
+  },
+  "native_existing_evidence": {
+    "source_sha256": "06458d496a0f9a3307a91e103f41422c1b1db4a069035621e78851719512aee0",
+    "profile_status": "PASS",
+    "actual_sequence": [
+      "unlockDoor -> HA open (~2140ms)",
+      "lockDoor after open -> HA locked (~2135ms)",
+      "unboltDoor -> HA unlocked (~2138ms)",
+      "HA unlock/lock/open -> Matter lockState 2/1/3"
+    ],
+    "checks": [
+      {
+        "name": "standalone_descriptor",
+        "status": "PASS",
+        "details": {
+          "functional_endpoints": 1,
+          "aggregator": false,
+          "bridged_basic_information": false
+        },
+        "elapsed_ms": 0
+      },
+      {
+        "name": "expected_device_type",
+        "status": "PASS",
+        "details": {
+          "expected_name": "DoorLockDevice",
+          "expected_id": 10,
+          "observed": [
+            {
+              "deviceType": 10,
+              "revision": 4
+            }
+          ]
+        },
+        "elapsed_ms": 8
+      },
+      {
+        "name": "matter_unlock_to_ha",
+        "status": "PASS",
+        "details": {
+          "ha": {
+            "state": "open",
+            "attributes": {
+              "supported_features": 1
+            }
+          },
+          "expected_native_state": "open",
+          "lab_mapping_lock_without_pin": true
+        },
+        "elapsed_ms": 2140
+      },
+      {
+        "name": "matter_lock_to_ha",
+        "status": "PASS",
+        "details": {
+          "ha": {
+            "state": "locked",
+            "attributes": {
+              "supported_features": 1
+            }
+          },
+          "expected_native_state": "locked",
+          "lab_mapping_lock_without_pin": true
+        },
+        "elapsed_ms": 2135
+      },
+      {
+        "name": "matter_unbolt_to_ha_unlock",
+        "status": "PASS",
+        "details": {
+          "ha": {
+            "state": "unlocked",
+            "attributes": {
+              "supported_features": 1
+            }
+          }
+        },
+        "elapsed_ms": 2138
+      },
+      {
+        "name": "ha_unlock_to_matter",
+        "status": "PASS",
+        "details": {
+          "matter_lock_state": 2
+        },
+        "elapsed_ms": 2011
+      },
+      {
+        "name": "ha_lock_to_matter",
+        "status": "PASS",
+        "details": {
+          "matter_lock_state": 1
+        },
+        "elapsed_ms": 2005
+      },
+      {
+        "name": "ha_open_to_matter_unlatched",
+        "status": "PASS",
+        "details": {
+          "matter_lock_state": 3
+        },
+        "elapsed_ms": 2007
+      }
+    ],
+    "limitations": "Independent native controller, not App session or proof of App subscriptions. Strict retest provenance retained; no rerun."
+  },
+  "source_evidence": [
+    {
+      "file": "home-assistant-matter-hub/dist/backend/cli.js",
+      "sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+      "line_ranges": [
+        "167663-167701",
+        "190151-190164",
+        "190204-190238"
+      ],
+      "finding": "OPEN-capable no-PIN path selects Unbolting behavior; unlockDoor calls configured unlatch=lock.open; unboltDoor calls lock.unlock; lockDoor calls lock.lock without a state==locked early return; HA open/opening maps to Unlatched."
+    },
+    {
+      "file": "home-assistant-matter-hub/dist/backend/cli.js",
+      "sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+      "line_ranges": [
+        "150393-150396",
+        "167665-167678"
+      ],
+      "finding": "callAction asserts HA availability before service dispatch; HA changes update DoorLock state. A lock.lock event absent from HA does not prove which upstream layer rejected or omitted it."
+    },
+    {
+      "file": "homeassistant/components/demo/lock.py",
+      "sha256": "5f078f543de07d14f243be4627fe01f731b28785e7f63ce9206a16ea7e9aa23c",
+      "line_ranges": [
+        "11",
+        "35-48",
+        "86-114"
+      ],
+      "finding": "Fixture defaults jam_on_operation=false; async_lock unconditionally emits locking then locked after two seconds, including initial open; open emits opening then open."
+    },
+    {
+      "file": "repo/scripts/entity_lab_ha.py",
+      "sha256": "d2be8683d9baad27dd821edd47073611da024d85303c9a6e4b502c935c3d1ead",
+      "line_ranges": [
+        "81-82"
+      ],
+      "finding": "DemoLock initialized locked and openable=True."
+    },
+    {
+      "file": "repo/scripts/entity_protocol_matrix.mjs",
+      "sha256": "b76330bc8466c1be1b006dfc10468d7a872413a92e663f957dc11e5442b89e30",
+      "line_ranges": [
+        "273-301"
+      ],
+      "finding": "Existing final native test explicitly executes unlockDoor then lockDoor, and separate unbolt/reverse state checks."
+    },
+    {
+      "file": "repo/scripts/matter_stack.py",
+      "sha256": "1a3676c90f836f783063907f6bf7ad88b7956695fc0685634f2276d40cdb4333",
+      "line_ranges": [
+        "135-138"
+      ],
+      "finding": "Current lab lock profile explicitly selects lockWithoutPin=True; source context only, not newly read live node configuration."
+    }
+  ],
+  "excluded_as_blanket_explanations": [
+    "Fixture cannot lock from open: contradicted by existing actual native open->locked and unconditional DemoLock.async_lock source.",
+    "A normal fixture lock operation inherently needs >30 seconds: source delay is two seconds and existing native transition is ~2.1 seconds.",
+    "Unlock producing HA open is necessarily a mapping bug: expected configured Unbolting/unlatch semantics.",
+    "LockDoor handler always ignores commands after open: selected handler has no such early return and native sequence succeeded.",
+    "All lock devices or all Smart Life lock support are unsupported: this is one software fixture/App build/session."
+  ],
+  "remaining_hypotheses": [
+    {
+      "hypothesis": "App keeps stale/binary-only Lock selection after Unlatched and suppresses another selected-option tap",
+      "support": "Actual panel stays Lock; second window0 target UDP and no HA transition.",
+      "limit": "Cannot prove vendor selection logic or enum3 handling without same-session evidence; no decompilation performed."
+    },
+    {
+      "hypothesis": "Touch delivery/App dispatch or network path failed before captured target traffic",
+      "support": "ADB returned and semantic bounds are correct but no packet observed in that window.",
+      "limit": "Successful adb input is not App acknowledgement; capture scope is only target-port headers."
+    },
+    {
+      "hypothesis": "Matter command rejected before HA action, e.g session/access/availability or command semantics",
+      "support": "Permitted by general architecture; no supporting command-level trace in historical run.",
+      "limit": "New target UDP is not proof of an encrypted LockDoor command."
+    },
+    {
+      "hypothesis": "HA service handler failed/cancelled or another service counteracted locking",
+      "support": "Still distinguishable using new call_service/context/state trail.",
+      "limit": "Historical0UDP and healthy native path make this less supported, not impossible."
+    }
+  ],
+  "new_event_decision_rules": [
+    {
+      "observation": "lock.lock event then locking->locked with matching context",
+      "interpretation": "Reached HA service layer and transitioned. Correlate actual App tap interval and zero test HA writes before attributing phase; context alone is not App-origin proof."
+    },
+    {
+      "observation": "lock.lock event but no locking/locked",
+      "interpretation": "Service invocation occurred; investigate execution error/cancellation or competing subsequent events. call_service is emitted before handler execution."
+    },
+    {
+      "observation": "No lock.lock event; new target UDP",
+      "interpretation": "No selected HA lock service observed; inspect command path/session/semantics, cannot decode command from headers."
+    },
+    {
+      "observation": "No lock.lock event and0 target UDP",
+      "interpretation": "Supports a stop before HA service/captured transport, including UI selected-option no-op; does not uniquely identify cause."
+    },
+    {
+      "observation": "lock.open or lock.unlock instead of lock.lock",
+      "interpretation": "Different service semantics reached HA; compare source command mapping and App tap, not blanket fixture failure."
+    }
+  ],
+  "observer_preconditions": "Interpret absence only if exact selected observer ready before App, stayed valid, cleanly closed withexit0, and complete JSONL/hash verified; explicit entity-target/service allowlist may omit other addressing forms.",
+  "files_sha256": {
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/entity-functional.json": "cbee3c1051ab804da5248c2f88006668ed83cabadbc0c5c4ccb7a224599b731c",
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/smartlife-guest/report.json": "43de6c42d295730f711004a5c9b903b50235acf80e06b303ff005a3be0b33551",
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/matter-udp.txt": "d3dc5034ed10eb6dc3fe611357ce5176a0f99cf0507728702794f3d5f0538841",
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/matter-capture-status.json": "23e1d92ef1ffc04bdf47f05879082b6fdb7e96a1d1a518423d5502977f91ee53",
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/matter-final.json": "0def6329a9ef4b0f1e423945f5329fb85d83bf475243aa0db44a70d5c689fc88",
+    "repo/evidence/2026-12-05-entity-types/native/results/lock.json": "06458d496a0f9a3307a91e103f41422c1b1db4a069035621e78851719512aee0",
+    "repo/evidence/2026-12-05-entity-types/native/retests.json": "79003bff364c83ad349cc7b33c531e7b5871b3d113ff0584e4823910a75c0367",
+    "repo/evidence/2026-12-05-entity-types/app-target7-main.json": "61e139472585533498a72d3f5759b924c387da0236563b4d45e8b15f25d03c7f",
+    "repo/scripts/entity_protocol_matrix.mjs": "b76330bc8466c1be1b006dfc10468d7a872413a92e663f957dc11e5442b89e30",
+    "repo/scripts/entity_lab_ha.py": "d2be8683d9baad27dd821edd47073611da024d85303c9a6e4b502c935c3d1ead",
+    "repo/scripts/matter_stack.py": "1a3676c90f836f783063907f6bf7ad88b7956695fc0685634f2276d40cdb4333",
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/smartlife-guest/14.xml": "93c067ef637563c9f4935cb93c0f41f9cf4776c6899c13fc42f4bb2ea930f278",
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/smartlife-guest/14.png": "8f6a5109edddef248df5f56553ebcb91c3838dc7967a5e406097a1c15ce97ddb",
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/smartlife-guest/15.xml": "975ade13fc510ac411cb0800db66407f1e693aeaab48b167355213d401c2509d",
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/smartlife-guest/15.png": "8f6a5109edddef248df5f56553ebcb91c3838dc7967a5e406097a1c15ce97ddb",
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/smartlife-guest/16.xml": "8708251d9e903a66414bd9c9e289e3ff71a099e27c8b9d56b4237fb81e0cf660",
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/smartlife-guest/16.png": "8f6a5109edddef248df5f56553ebcb91c3838dc7967a5e406097a1c15ce97ddb",
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/smartlife-guest/17.xml": "51e9e76b57bf7d939246fa756efb797b2c3f93aeca555d36de26429506358c87",
+    "qa/entity-app-target7-retry-47539317439/entity-types/lock/smartlife-guest/17.png": "14157e4e6e2b10e1798b0ba0ac39a8b76159a3c614fd5588120cd6780fef77c1"
+  }
+}

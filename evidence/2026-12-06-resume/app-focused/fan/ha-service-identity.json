@@ -1,0 +1,54 @@
+{
+  "at_ready": {
+    "profile": "fan",
+    "at": 1796524377.9797838,
+    "manifest_checks": {
+      "owner_run": true,
+      "profile": true,
+      "working_directory": true,
+      "artifact_directory": true,
+      "one_audit_entry": true
+    },
+    "entry_checks": {
+      "argv": true,
+      "cwd": true,
+      "start_ticks": true,
+      "pid": true
+    },
+    "argv_length": 16,
+    "argv_mismatch_positions": [],
+    "process_alive": true,
+    "live_checks": {
+      "start_ticks": true,
+      "argv": true,
+      "cwd": true
+    },
+    "ownership_valid": true
+  },
+  "at_launch": {
+    "profile": "fan",
+    "at": 1796524415.9953058,
+    "manifest_checks": {
+      "owner_run": true,
+      "profile": true,
+      "working_directory": true,
+      "artifact_directory": true,
+      "one_audit_entry": true
+    },
+    "entry_checks": {
+      "argv": true,
+      "cwd": true,
+      "start_ticks": true,
+      "pid": true
+    },
+    "argv_length": 16,
+    "argv_mismatch_positions": [],
+    "process_alive": true,
+    "live_checks": {
+      "start_ticks": true,
+      "argv": true,
+      "cwd": true
+    },
+    "ownership_valid": true
+  }
+}

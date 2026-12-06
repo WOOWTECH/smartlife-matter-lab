@@ -1,0 +1,459 @@
+{
+  "profile": "fan",
+  "entity_id": "fan.lab_speed",
+  "status": "PASS",
+  "scope": "independent_native_mode_diagnostic_only",
+  "smartlife_app_tested": false,
+  "physical_device_tested": false,
+  "topology": "standalone_single_entity",
+  "matter_actuator_commands_sent": 0,
+  "ha_service_writes": 3,
+  "samples": [
+    {
+      "stage": "initial_off",
+      "at": "2026-12-06T01:54:11.726Z",
+      "seconds_after_ha_stable": 0.034,
+      "ha": {
+        "state": "off",
+        "attributes": {
+          "percentage": 0,
+          "preset_mode": null,
+          "supported_features": 63
+        }
+      },
+      "on_off": false,
+      "fan_control": {
+        "fanMode": {
+          "status": "READ",
+          "value": 0
+        },
+        "fanModeSequence": {
+          "status": "READ",
+          "value": 2
+        },
+        "percentSetting": {
+          "status": "READ",
+          "value": 0
+        },
+        "percentCurrent": {
+          "status": "READ",
+          "value": 0
+        },
+        "speedMax": {
+          "status": "READ",
+          "value": 3
+        },
+        "speedSetting": {
+          "status": "READ",
+          "value": 0
+        },
+        "speedCurrent": {
+          "status": "READ",
+          "value": 0
+        }
+      },
+      "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+    },
+    {
+      "stage": "ha_on_percentage75_0.25s",
+      "at": "2026-12-06T01:54:12.013Z",
+      "seconds_after_ha_stable": 0.28,
+      "ha": {
+        "state": "on",
+        "attributes": {
+          "percentage": 75,
+          "preset_mode": null,
+          "supported_features": 63
+        }
+      },
+      "on_off": true,
+      "fan_control": {
+        "fanMode": {
+          "status": "READ",
+          "value": 3
+        },
+        "fanModeSequence": {
+          "status": "READ",
+          "value": 2
+        },
+        "percentSetting": {
+          "status": "READ",
+          "value": 75
+        },
+        "percentCurrent": {
+          "status": "READ",
+          "value": 75
+        },
+        "speedMax": {
+          "status": "READ",
+          "value": 3
+        },
+        "speedSetting": {
+          "status": "READ",
+          "value": 3
+        },
+        "speedCurrent": {
+          "status": "READ",
+          "value": 3
+        }
+      },
+      "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+    },
+    {
+      "stage": "ha_on_percentage75_2s",
+      "at": "2026-12-06T01:54:13.783Z",
+      "seconds_after_ha_stable": 2.05,
+      "ha": {
+        "state": "on",
+        "attributes": {
+          "percentage": 75,
+          "preset_mode": null,
+          "supported_features": 63
+        }
+      },
+      "on_off": true,
+      "fan_control": {
+        "fanMode": {
+          "status": "READ",
+          "value": 3
+        },
+        "fanModeSequence": {
+          "status": "READ",
+          "value": 2
+        },
+        "percentSetting": {
+          "status": "READ",
+          "value": 75
+        },
+        "percentCurrent": {
+          "status": "READ",
+          "value": 75
+        },
+        "speedMax": {
+          "status": "READ",
+          "value": 3
+        },
+        "speedSetting": {
+          "status": "READ",
+          "value": 3
+        },
+        "speedCurrent": {
+          "status": "READ",
+          "value": 3
+        }
+      },
+      "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+    },
+    {
+      "stage": "ha_on_percentage75_10s",
+      "at": "2026-12-06T01:54:21.759Z",
+      "seconds_after_ha_stable": 10.026,
+      "ha": {
+        "state": "on",
+        "attributes": {
+          "percentage": 75,
+          "preset_mode": null,
+          "supported_features": 63
+        }
+      },
+      "on_off": true,
+      "fan_control": {
+        "fanMode": {
+          "status": "READ",
+          "value": 3
+        },
+        "fanModeSequence": {
+          "status": "READ",
+          "value": 2
+        },
+        "percentSetting": {
+          "status": "READ",
+          "value": 75
+        },
+        "percentCurrent": {
+          "status": "READ",
+          "value": 75
+        },
+        "speedMax": {
+          "status": "READ",
+          "value": 3
+        },
+        "speedSetting": {
+          "status": "READ",
+          "value": 3
+        },
+        "speedCurrent": {
+          "status": "READ",
+          "value": 3
+        }
+      },
+      "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+    },
+    {
+      "stage": "ha_off_0.25s",
+      "at": "2026-12-06T01:54:22.039Z",
+      "seconds_after_ha_stable": 0.276,
+      "ha": {
+        "state": "off",
+        "attributes": {
+          "percentage": 0,
+          "preset_mode": null,
+          "supported_features": 63
+        }
+      },
+      "on_off": false,
+      "fan_control": {
+        "fanMode": {
+          "status": "READ",
+          "value": 0
+        },
+        "fanModeSequence": {
+          "status": "READ",
+          "value": 2
+        },
+        "percentSetting": {
+          "status": "READ",
+          "value": 0
+        },
+        "percentCurrent": {
+          "status": "READ",
+          "value": 0
+        },
+        "speedMax": {
+          "status": "READ",
+          "value": 3
+        },
+        "speedSetting": {
+          "status": "READ",
+          "value": 0
+        },
+        "speedCurrent": {
+          "status": "READ",
+          "value": 0
+        }
+      },
+      "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+    },
+    {
+      "stage": "ha_off_2s",
+      "at": "2026-12-06T01:54:23.790Z",
+      "seconds_after_ha_stable": 2.027,
+      "ha": {
+        "state": "off",
+        "attributes": {
+          "percentage": 0,
+          "preset_mode": null,
+          "supported_features": 63
+        }
+      },
+      "on_off": false,
+      "fan_control": {
+        "fanMode": {
+          "status": "READ",
+          "value": 0
+        },
+        "fanModeSequence": {
+          "status": "READ",
+          "value": 2
+        },
+        "percentSetting": {
+          "status": "READ",
+          "value": 0
+        },
+        "percentCurrent": {
+          "status": "READ",
+          "value": 0
+        },
+        "speedMax": {
+          "status": "READ",
+          "value": 3
+        },
+        "speedSetting": {
+          "status": "READ",
+          "value": 0
+        },
+        "speedCurrent": {
+          "status": "READ",
+          "value": 0
+        }
+      },
+      "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+    }
+  ],
+  "service_actions": [
+    {
+      "service": "fan.turn_off",
+      "body": {},
+      "before": {
+        "state": "off",
+        "attributes": {
+          "percentage": 0,
+          "preset_mode": null,
+          "supported_features": 63
+        }
+      },
+      "after": {
+        "state": "off",
+        "attributes": {
+          "percentage": 0,
+          "preset_mode": null,
+          "supported_features": 63
+        }
+      },
+      "at_ms": 1796522050683
+    },
+    {
+      "service": "fan.turn_on",
+      "body": {
+        "percentage": 75
+      },
+      "before": {
+        "state": "off",
+        "attributes": {
+          "percentage": 0,
+          "preset_mode": null,
+          "supported_features": 63
+        }
+      },
+      "after": {
+        "state": "on",
+        "attributes": {
+          "percentage": 75,
+          "preset_mode": null,
+          "supported_features": 63
+        }
+      },
+      "at_ms": 1796522051728
+    },
+    {
+      "service": "fan.turn_off",
+      "body": {},
+      "before": {
+        "state": "on",
+        "attributes": {
+          "percentage": 75,
+          "preset_mode": null,
+          "supported_features": 63
+        }
+      },
+      "after": {
+        "state": "off",
+        "attributes": {
+          "percentage": 0,
+          "preset_mode": null,
+          "supported_features": 63
+        }
+      },
+      "at_ms": 1796522061761
+    }
+  ],
+  "started_at": "2026-12-06T01:54:10.652Z",
+  "read_method": "Fresh endpoint.getStateOf calls, not cached stateOf values",
+  "status_definition": "PASS means diagnostic reads and cleanup completed; mode coherence has a separate RED/GREEN signal.",
+  "initial_ha": {
+    "state": "off",
+    "attributes": {
+      "percentage": 0,
+      "preset_mode": null,
+      "supported_features": 63
+    }
+  },
+  "commissioning_completed": true,
+  "identity": {
+    "vendorId": 65521,
+    "productId": 32768,
+    "vendorName": "riddix",
+    "productName": "MatterHub",
+    "nodeLabel": "Lab Fan"
+  },
+  "descriptor": [
+    {
+      "endpoint": 0,
+      "device_types": [
+        {
+          "deviceType": 22,
+          "revision": 5
+        }
+      ],
+      "server_list": [
+        31,
+        40,
+        48,
+        51,
+        60,
+        62,
+        63,
+        101,
+        29
+      ],
+      "parts_list": [
+        1
+      ]
+    },
+    {
+      "endpoint": 1,
+      "device_types": [
+        {
+          "deviceType": 43,
+          "revision": 5
+        }
+      ],
+      "server_list": [
+        3,
+        4,
+        514,
+        6,
+        29
+      ],
+      "parts_list": []
+    }
+  ],
+  "fan_control_metadata": {
+    "featureMap": {
+      "multiSpeed": true,
+      "auto": true,
+      "rocking": true,
+      "wind": false,
+      "step": true,
+      "airflowDirection": true
+    },
+    "attributeList": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      65528,
+      65529,
+      65531,
+      65532,
+      65533
+    ],
+    "clusterRevision": 6
+  },
+  "final_ha": {
+    "state": "off",
+    "attributes": {
+      "percentage": 0,
+      "preset_mode": null,
+      "supported_features": 63
+    }
+  },
+  "mode_off_with_ha_on": false,
+  "red_signal_samples": 0,
+  "controller_closed": true,
+  "finished_at": "2026-12-06T01:54:23.878Z",
+  "hub_after": {
+    "status": "running",
+    "device_count": 1,
+    "commissioned": true,
+    "fabric_count": 1
+  },
+  "owned_bridge_deleted": true,
+  "deleted_node_get_404": true
+}

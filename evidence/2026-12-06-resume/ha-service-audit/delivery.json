@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "scope": "Passive observer implementation and one HA-only native smoke; no new Hub, Matter, Smart Life or CI execution",
+  "node_version": "22.23.5",
+  "built_in_WebSocket_available": true,
+  "ha_version": "2026.9.1",
+  "offline_tests": {
+    "initial_cases": 15,
+    "initial_pass": 15,
+    "final_cases": 17,
+    "final_pass": 17,
+    "final_fail": 0,
+    "added_cases": [
+      "bounded output final metadata",
+      "unresponsive close timeout"
+    ]
+  },
+  "ha_only_smoke": {
+    "call_service_events": 2,
+    "state_changed_events": 2,
+    "matching_context_pairs": 2,
+    "commands": [
+      "fan.turn_on percentage75",
+      "fan.turn_off"
+    ],
+    "source_sha256_at_execution": {
+      "entity_service_audit.mjs": "09b85be25a94675aa0fcdf95b1258aa2efd061b0b305935b6236eb09cba299c9",
+      "check_entity_service_audit.mjs": "3c06b7e766b3ca3c05c380b64a3bf6b96d8b11ff0f615088eb5bf975e4de4581",
+      "entity_lab_ha.py": "d2be8683d9baad27dd821edd47073611da024d85303c9a6e4b502c935c3d1ead",
+      "entity-types.json": "2ef34e86f2615008807fc683f8305161c8bdaab35ba795318a0aa20547e1a456"
+    },
+    "raw_result": "report.json",
+    "events": "events.jsonl",
+    "final_metadata": "ready.json"
+  },
+  "post_smoke_changes": {
+    "scope": "Failure/close finalization only: persist metadata even when event file reaches cap; establish close timer before socket.close. Normal event filtering/auth/subscription path unchanged.",
+    "tested": "17 offline tests and Node syntax check",
+    "ha_smoke_repeated": false
+  },
+  "official_documentation": {
+    "url": "https://developers.home-assistant.io/docs/api/websocket/",
+    "resolved_url": "https://contributors.home-assistant.io/core/internals/websocket-api/",
+    "verified": "auth_required/auth/auth_ok, subscribe_events with explicit event_type and result acknowledgements"
+  },
+  "pinned_source": {
+    "file": "homeassistant/core.py",
+    "sha256": "2d92d136433488735db82b7fea044908c9689e7f3b87f5f43aac6fce319473bc",
+    "lines": "2938-2952",
+    "finding": "EVENT_CALL_SERVICE emitted before _execute_service; invocation does not certify successful completion."
+  },
+  "interface": {
+    "args": [
+      "--catalogue ABS_JSON",
+      "--profile CATALOGUE_ID",
+      "--token-file ABS_FILE",
+      "--port 18123",
+      "--output NEW_ABS_JSONL",
+      "--ready NEW_ABS_JSON",
+      "--duration 300"
+    ],
+    "loopback_host": "127.0.0.1",
+    "duration_max_seconds": 900,
+    "close_timeout_seconds": 2,
+    "startup_timeout_seconds": 15,
+    "output_max_bytes": 1048576,
+    "event_limit": 4096,
+    "ready_predicate": "ready===true && connected===true && authenticated===true && subscribed===true && failed===false && pid===owned PID; subscriptions both call_service,state_changed",
+    "stop": "SIGTERM exact owned PID; await exit and re-read ready metadata: ready=false, closed=true, failed=false. killed/watchdog process must not be called clean closure."
+  },
+  "privacy": {
+    "persisted_selected_entity_only": true,
+    "mixed_targets_rejected": true,
+    "arbitrary_service_data_not_persisted": true,
+    "lock_code_not_persisted": true,
+    "context_user_id_not_persisted": true,
+    "raw_messages_headers_bodies_not_persisted": true
+  },
+  "limitations": [
+    "Subscription ACK does not prove event production: verify actual events separately.",
+    "call_service proves HA service invocation, not success, Matter command receipt, App origin or physical effect.",
+    "Absence of an event is not absence of command if observer not ready/closed/failed or target/service excluded.",
+    "Events with area/device/label/mixed entity targets are deliberately rejected.",
+    "Status attributes are limited to explicit approved enums/numbers; unrecognized values are omitted or state event rejected."
+  ],
+  "cleanup": {
+    "all_owned_pids_gone": true,
+    "processes": [
+      {
+        "name": "ha",
+        "pid": 1819088,
+        "start_ticks": "2301357572",
+        "gone": true
+      },
+      {
+        "name": "audit",
+        "pid": 1819157,
+        "start_ticks": "2301357753",
+        "gone": true
+      }
+    ],
+    "listeners_remaining": [],
+    "tcp_time_wait_reported_separately": true
+  },
+  "protected39_unchanged": true,
+  "files_sha256": {
+    "repo/scripts/entity_service_audit.mjs": "d083009943356ab2228e028c7aacf496dcf93e06a650bb8406b3aa73fa4b5e53",
+    "repo/tests/check_entity_service_audit.mjs": "f01405675f2d03b47d161fc4e14bf795b712cbaa50e10396211dd85527279d09",
+    "qa/service-audit-20261206/run_ha_only.py": "89fd4ce16819cf1dd6b0ff21e0b31bb64628a3160e3f68176a073d3ac5d4a4b9",
+    "qa/service-audit-20261206/report.json": "409a53e4435ddaf36a4458a766d14fa9ba39d20d2d966db912bee9b194d9fcf3",
+    "qa/service-audit-20261206/events.jsonl": "a19d7c49749ff5341753d30fdf6b26f3933f4a45dd87dba953c1000a48312141",
+    "qa/service-audit-20261206/ready.json": "70b7da5a2f15f159d68ae080f82bc75062b38098c430689edd507cb1ce8a7ee8",
+    "qa/service-audit-20261206/manifest.json": "2fdb1e30596d26ab7d7f1e0d409f495e0badfaafdf841ea79e18a16f0042c4f1",
+    "qa/service-audit-20261206/offline-tests.tap": "6ab53097a6ed7e719ea7da7bfb9a4f62470bbf654d90e7b39c7b0351334c2aab",
+    "qa/service-audit-20261206/capacity-check.txt": "4881d94cfd6d83016386465ba8aacc72b830f76a4aab89af8783a1a2c5db9ed8",
+    "qa/mode-diagnostics-20261206/report.json": "e62a7d19f388acc5570229e84abce37a6970b1243a900dc55363e1706b6d2d5e"
+  }
+}

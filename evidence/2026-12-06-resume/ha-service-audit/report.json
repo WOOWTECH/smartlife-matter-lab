@@ -1,0 +1,96 @@
+{
+  "scope": "HA-only native fixture validates passive WS event audit, no Hub/Matter/App",
+  "status": "EVENTS_OBSERVED",
+  "ha_version": "2026.9.1",
+  "node_version": "22.23.5",
+  "entity_id": "fan.lab_speed",
+  "ha_commands": [
+    {
+      "domain": "fan",
+      "service": "turn_on",
+      "service_data": {
+        "percentage": 75
+      },
+      "at": 1796522783.747786,
+      "ha_state_after": {
+        "state": "on",
+        "percentage": 75
+      }
+    },
+    {
+      "domain": "fan",
+      "service": "turn_off",
+      "service_data": {},
+      "at": 1796522784.0524337,
+      "ha_state_after": {
+        "state": "off",
+        "percentage": 0
+      }
+    }
+  ],
+  "started_at": 1796522781.7352633,
+  "ready_before_services": true,
+  "call_service_events": 2,
+  "state_changed_events": 2,
+  "call_service_observed": true,
+  "context_matches": [
+    {
+      "service": "turn_on",
+      "context_id": "01M94HMD05KP0WC6NQCH2YAN70",
+      "matching_new_states": [
+        "on"
+      ]
+    },
+    {
+      "service": "turn_off",
+      "context_id": "01M94HMD9PT406GDMZM2YJJHKE",
+      "matching_new_states": [
+        "off"
+      ]
+    }
+  ],
+  "limits": [
+    "call_service is invocation, not execution-success proof",
+    "Context correlation is not proof of App or Matter origin",
+    "No new Smart Life, Hub, Matter or physical-device execution"
+  ],
+  "cleanup": {
+    "all_owned_pids_gone": true,
+    "listeners_remaining": [],
+    "tcp_time_wait": [
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp",
+        "port": 21123
+      }
+    ],
+    "errors": [],
+    "completed": true
+  },
+  "finished_at": 1796522784.9277272,
+  "source_sha256": {
+    "entity_service_audit.mjs": "09b85be25a94675aa0fcdf95b1258aa2efd061b0b305935b6236eb09cba299c9",
+    "check_entity_service_audit.mjs": "3c06b7e766b3ca3c05c380b64a3bf6b96d8b11ff0f615088eb5bf975e4de4581",
+    "entity_lab_ha.py": "d2be8683d9baad27dd821edd47073611da024d85303c9a6e4b502c935c3d1ead",
+    "entity-types.json": "2ef34e86f2615008807fc683f8305161c8bdaab35ba795318a0aa20547e1a456"
+  }
+}

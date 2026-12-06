@@ -1,0 +1,23 @@
+{
+  "scope": "Actual short-lived host Node fixture only; no HA/Matter/App",
+  "observed_by": "main terminal command python subprocess.Popen + process_identity",
+  "pid": 1880292,
+  "spawn_argv": [
+    "node",
+    "-e",
+    "setInterval(()=>{},1000)"
+  ],
+  "immediate_argv": [],
+  "settled_after_seconds": 0.2,
+  "settled_argv": [
+    "node",
+    "-e",
+    "setInterval(()=>{},1000)"
+  ],
+  "same_start_ticks": true,
+  "cleanup": {
+    "terminate_wait_returncode": -15,
+    "pid_gone_now": true
+  },
+  "inference_limit": "Original CI private manifest not captured; confirms a possible startup race, not its unique historical cause."
+}

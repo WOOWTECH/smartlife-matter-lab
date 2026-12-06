@@ -1,0 +1,24 @@
+{
+  "at": 1796523652.1912885,
+  "fabric_count": 0,
+  "bridge_status": "running",
+  "commissioned": false,
+  "ha_state": "off",
+  "brightness": null,
+  "friendly_name": "Lab Fan",
+  "entity_id": "fan.lab_speed",
+  "ha_attributes": {
+    "preset_modes": [
+      "auto",
+      "smart",
+      "whoosh"
+    ],
+    "direction": "forward",
+    "oscillating": false,
+    "percentage": 0,
+    "percentage_step": 33.333333333333336,
+    "preset_mode": null,
+    "friendly_name": "Lab Fan",
+    "supported_features": 63
+  }
+}

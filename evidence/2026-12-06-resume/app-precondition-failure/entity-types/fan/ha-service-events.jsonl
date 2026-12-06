@@ -1,0 +1,5 @@
+{"record":"starting","entity_id":"fan.lab_speed","received_at":"2026-12-06T02:19:37.205Z"}
+{"record":"connected","received_at":"2026-12-06T02:19:37.242Z"}
+{"record":"authenticated","received_at":"2026-12-06T02:19:37.251Z"}
+{"record":"subscribed","subscriptions":["call_service","state_changed"],"received_at":"2026-12-06T02:19:37.254Z"}
+{"record":"closed","closed":true,"received_at":"2026-12-06T02:20:52.005Z"}

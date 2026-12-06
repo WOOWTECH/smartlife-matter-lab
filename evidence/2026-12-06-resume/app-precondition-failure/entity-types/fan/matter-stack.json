@@ -1,0 +1,24 @@
+{
+  "status": "ready",
+  "ha_core": "2026.9.1",
+  "hub": "RiDDiX 2.1.0",
+  "entity": "fan.lab_speed",
+  "entity_state": "see_snapshot",
+  "device_count": 1,
+  "server_mode": true,
+  "topology": "standalone",
+  "matter_port": 15540,
+  "interface": "enp39s0",
+  "lab_ipv6_ula": "fd00:574f:4f57::1/128",
+  "network_change": "Assign real runner IPv6 ULA before starting Hub",
+  "routable_addresses_only": true,
+  "initial_fabric_count": 0,
+  "attestation": "Development/test certificates; Smart Life acceptance is unverified.",
+  "entity_profile": {
+    "id": "fan",
+    "entity_id": "fan.lab_speed",
+    "name": "Lab Fan",
+    "kind": "fan"
+  },
+  "fixture_lock_without_pin": false
+}

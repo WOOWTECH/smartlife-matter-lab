@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-06",
+  "scope": "diagnostics only; no physical acceptance",
+  "original_native_matrix": {
+    "profiles": 26,
+    "selected_checks": 155,
+    "unchanged": true
+  },
+  "android_cleanup": {
+    "run": 47596378450,
+    "head": "978ec30956be7ec7d4b9f372e55e635144f8c393",
+    "artifact": 15964369510,
+    "zip_sha256": "8e1965b20362fcec390c1a0fb2dde75acf73c4c7570c620535c56273b74a4833",
+    "cases": 3,
+    "verified_file_hashes": 5,
+    "status": "PASS_ANDROID_CLEANUP_CONTRACT_ONLY",
+    "app_or_matter_control_test": false,
+    "physical_devices": false,
+    "old_leak_cleanup": "UNVERIFIED_UNCHANGED"
+  },
+  "native_mode": {
+    "profiles": [
+      "fan",
+      "humidifier"
+    ],
+    "new_samples": 15,
+    "status": "NATIVE_MODE_OFF_NOT_REPRODUCED_APP_ISSUE_UNRESOLVED",
+    "same_session_as_historical_app": false
+  },
+  "ha_only_audit": {
+    "call_service_events": 2,
+    "state_changed_events": 2,
+    "context_pairs": 2,
+    "app_origin_proven": false,
+    "service_completion_proven_by_call_service_alone": false,
+    "owned_processes_gone": true
+  },
+  "physical_availability": {
+    "local_adb": "not_installed",
+    "usb_android_phone": "not_observed",
+    "docker": "not_installed",
+    "tailscale_daemon": "not_running",
+    "test_ha_endpoint": "not_provided",
+    "owner_unlock_login": "still_required_if_physical_test",
+    "state": "NOT_CONFIRMED_DO_NOT_INFER_NO_PHYSICAL_DEVICES_EXIST"
+  },
+  "focused_app_precondition_failure": {
+    "run": 47597378518,
+    "head": "9d506e4c16ae8530ef14bcdba571a53a2956dce2",
+    "profiles": [
+      "fan",
+      "lock"
+    ],
+    "status": "BLOCKED_COMMON_LAB_PRECONDITION",
+    "observer": "selected_entity_passive_events",
+    "physical_devices": false,
+    "app_launched": false,
+    "lock_attempted": false,
+    "artifact": 15965980958,
+    "zip_sha256": "eca335c25c38446048db2524431fb14a4c51c81eec4021099a7449880f5dbf71",
+    "matching_case_hashes": 15,
+    "mismatching_case_hashes": 1,
+    "original_result_preserved": true
+  },
+  "focused_app": {
+    "run": 47598540473,
+    "head": "14afdf90683442330dab18318dd386188290dbcd",
+    "profiles": [
+      "fan",
+      "lock"
+    ],
+    "status": "ACTUAL_APP_CONTROL_PARTIAL_REVERSE_SYNC_FAILED",
+    "observer": "selected_entity_filtered_passive_events",
+    "physical_devices": false,
+    "ci_conclusion": "failure",
+    "artifact": 15966610065,
+    "zip_sha256": "52475c737f356c0c5089c2f7e682b000c1e4965f6baffdf2d66db14ea1eb0633",
+    "hashes_verified": 128,
+    "pairing_completed": 2,
+    "cleanup_verified": 2,
+    "fan_app_commands_with_ha_transitions": 3,
+    "fan_reverse_on75": "Off/0/0 after10.7and30.6seconds",
+    "lock_unlock": "lock.open -> opening -> open",
+    "lock_lock": "30secondsopen;0selectedlock.lock;0targetUDP",
+    "physical_acceptance": false
+  },
+  "observer_startup": {
+    "actual_short_node_empty_cmdline_observed": true,
+    "ha_only_same_layout_integration": "PASS",
+    "controlled_hook_cases_passed": 5,
+    "historical_ci_unique_cause": "UNPROVEN_PRIVATE_MANIFEST_NOT_CAPTURED",
+    "fix": "expected argv and actual start ticks; full live identity still required after ACKs",
+    "observer_offline_tests": 17,
+    "identity_tests": 9,
+    "fallback_cases": 4
+  },
+  "reviewed_outcome": "app-focused/reviewed-outcome.json",
+  "independent_review": {
+    "agent": "original Helmholtz",
+    "file": "app-focused/independent-event-review.json",
+    "sha256": "c0a55b543ccdce6122819ce8cadd10ca82ac42fee6737c016a023c92a371f695",
+    "matches_main_review": true
+  }
+}

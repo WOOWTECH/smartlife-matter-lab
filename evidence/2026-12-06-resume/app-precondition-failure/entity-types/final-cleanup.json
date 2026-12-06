@@ -1,0 +1,31 @@
+{
+  "profiles": [
+    {
+      "profile": "fan",
+      "errors": [
+        {
+          "script": "android_dns_relay.py",
+          "error_type": "CalledProcessError"
+        },
+        {
+          "script": "matter_stack.py",
+          "error_type": "CalledProcessError"
+        }
+      ],
+      "ha_service_audit": {
+        "required": false,
+        "process_exit_observed": false,
+        "force_killed": false,
+        "errors": [
+          {
+            "error_type": "RuntimeError"
+          }
+        ]
+      },
+      "relay_verified": false,
+      "stack_verified": true,
+      "verified": false
+    }
+  ],
+  "all_verified": false
+}

@@ -1,0 +1,887 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "status": "NATIVE_MODE_OFF_NOT_REPRODUCED_APP_ISSUE_UNRESOLVED",
+  "scope": "Fresh standalone native Matter reads after bounded HA fixture services; no new Smart Life execution or physical-device claim.",
+  "source_versions": {
+    "ha": "2026.9.1",
+    "hub": "2.1.0",
+    "matter_js": "0.18.0",
+    "hub_cli_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82"
+  },
+  "new_coverage": "Original155 checks read power/percentage, not this coherent FanControl mode/speed attribute set after HA reverse writes.",
+  "native_samples": 15,
+  "sample_results": [
+    {
+      "profile": "fan",
+      "entity_id": "fan.lab_speed",
+      "samples": [
+        {
+          "stage": "initial_off",
+          "at": "2026-12-06T01:54:11.726Z",
+          "seconds_after_ha_stable": 0.034,
+          "ha": {
+            "state": "off",
+            "attributes": {
+              "percentage": 0,
+              "preset_mode": null,
+              "supported_features": 63
+            }
+          },
+          "on_off": false,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 0
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 0
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 0
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 0
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 0
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_on_percentage75_0.25s",
+          "at": "2026-12-06T01:54:12.013Z",
+          "seconds_after_ha_stable": 0.28,
+          "ha": {
+            "state": "on",
+            "attributes": {
+              "percentage": 75,
+              "preset_mode": null,
+              "supported_features": 63
+            }
+          },
+          "on_off": true,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 3
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 75
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 75
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 3
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_on_percentage75_2s",
+          "at": "2026-12-06T01:54:13.783Z",
+          "seconds_after_ha_stable": 2.05,
+          "ha": {
+            "state": "on",
+            "attributes": {
+              "percentage": 75,
+              "preset_mode": null,
+              "supported_features": 63
+            }
+          },
+          "on_off": true,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 3
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 75
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 75
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 3
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_on_percentage75_10s",
+          "at": "2026-12-06T01:54:21.759Z",
+          "seconds_after_ha_stable": 10.026,
+          "ha": {
+            "state": "on",
+            "attributes": {
+              "percentage": 75,
+              "preset_mode": null,
+              "supported_features": 63
+            }
+          },
+          "on_off": true,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 3
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 75
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 75
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 3
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_off_0.25s",
+          "at": "2026-12-06T01:54:22.039Z",
+          "seconds_after_ha_stable": 0.276,
+          "ha": {
+            "state": "off",
+            "attributes": {
+              "percentage": 0,
+              "preset_mode": null,
+              "supported_features": 63
+            }
+          },
+          "on_off": false,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 0
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 0
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 0
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 0
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 0
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_off_2s",
+          "at": "2026-12-06T01:54:23.790Z",
+          "seconds_after_ha_stable": 2.027,
+          "ha": {
+            "state": "off",
+            "attributes": {
+              "percentage": 0,
+              "preset_mode": null,
+              "supported_features": 63
+            }
+          },
+          "on_off": false,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 0
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 0
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 0
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 0
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 0
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        }
+      ],
+      "matter_actuator_commands_sent": 0,
+      "ha_service_writes": 3,
+      "deleted_node_get_404": true
+    },
+    {
+      "profile": "humidifier",
+      "entity_id": "humidifier.lab_humidifier",
+      "samples": [
+        {
+          "stage": "initial_off",
+          "at": "2026-12-06T01:54:26.522Z",
+          "seconds_after_ha_stable": 0.025,
+          "ha": {
+            "state": "off",
+            "attributes": {
+              "humidity": 33,
+              "current_humidity": 35,
+              "mode": "normal",
+              "supported_features": 1
+            }
+          },
+          "on_off": false,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 0
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 0
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 0
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 0
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 0
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_on_target33_0.25s",
+          "at": "2026-12-06T01:54:26.806Z",
+          "seconds_after_ha_stable": 0.279,
+          "ha": {
+            "state": "on",
+            "attributes": {
+              "humidity": 33,
+              "current_humidity": 35,
+              "mode": "normal",
+              "supported_features": 1
+            }
+          },
+          "on_off": true,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 1
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 33
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 33
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 1
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 1
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_on_target33_2s",
+          "at": "2026-12-06T01:54:28.571Z",
+          "seconds_after_ha_stable": 2.044,
+          "ha": {
+            "state": "on",
+            "attributes": {
+              "humidity": 33,
+              "current_humidity": 35,
+              "mode": "normal",
+              "supported_features": 1
+            }
+          },
+          "on_off": true,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 1
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 33
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 33
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 1
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 1
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_on_target33_10s",
+          "at": "2026-12-06T01:54:36.571Z",
+          "seconds_after_ha_stable": 10.044,
+          "ha": {
+            "state": "on",
+            "attributes": {
+              "humidity": 33,
+              "current_humidity": 35,
+              "mode": "normal",
+              "supported_features": 1
+            }
+          },
+          "on_off": true,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 1
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 33
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 33
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 1
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 1
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_target60_0.25s",
+          "at": "2026-12-06T01:54:36.862Z",
+          "seconds_after_ha_stable": 0.278,
+          "ha": {
+            "state": "on",
+            "attributes": {
+              "humidity": 60,
+              "current_humidity": 35,
+              "mode": "normal",
+              "supported_features": 1
+            }
+          },
+          "on_off": true,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 2
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 60
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 60
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 2
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 2
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_target60_2s",
+          "at": "2026-12-06T01:54:38.615Z",
+          "seconds_after_ha_stable": 2.031,
+          "ha": {
+            "state": "on",
+            "attributes": {
+              "humidity": 60,
+              "current_humidity": 35,
+              "mode": "normal",
+              "supported_features": 1
+            }
+          },
+          "on_off": true,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 2
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 60
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 60
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 2
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 2
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_target60_10s",
+          "at": "2026-12-06T01:54:46.627Z",
+          "seconds_after_ha_stable": 10.043,
+          "ha": {
+            "state": "on",
+            "attributes": {
+              "humidity": 60,
+              "current_humidity": 35,
+              "mode": "normal",
+              "supported_features": 1
+            }
+          },
+          "on_off": true,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 2
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 60
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 60
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 2
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 2
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_off_0.25s",
+          "at": "2026-12-06T01:54:46.913Z",
+          "seconds_after_ha_stable": 0.276,
+          "ha": {
+            "state": "off",
+            "attributes": {
+              "humidity": 60,
+              "current_humidity": 35,
+              "mode": "normal",
+              "supported_features": 1
+            }
+          },
+          "on_off": false,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 0
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 0
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 0
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 0
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 0
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        },
+        {
+          "stage": "ha_off_2s",
+          "at": "2026-12-06T01:54:48.672Z",
+          "seconds_after_ha_stable": 2.035,
+          "ha": {
+            "state": "off",
+            "attributes": {
+              "humidity": 60,
+              "current_humidity": 35,
+              "mode": "normal",
+              "supported_features": 1
+            }
+          },
+          "on_off": false,
+          "fan_control": {
+            "fanMode": {
+              "status": "READ",
+              "value": 0
+            },
+            "fanModeSequence": {
+              "status": "READ",
+              "value": 2
+            },
+            "percentSetting": {
+              "status": "READ",
+              "value": 0
+            },
+            "percentCurrent": {
+              "status": "READ",
+              "value": 0
+            },
+            "speedMax": {
+              "status": "READ",
+              "value": 3
+            },
+            "speedSetting": {
+              "status": "READ",
+              "value": 0
+            },
+            "speedCurrent": {
+              "status": "READ",
+              "value": 0
+            }
+          },
+          "coherence_signal": "NO_OFF_WITH_ON_CONTRADICTION_IN_THIS_SAMPLE"
+        }
+      ],
+      "matter_actuator_commands_sent": 0,
+      "ha_service_writes": 5,
+      "deleted_node_get_404": true
+    }
+  ],
+  "historical_app": {
+    "run": "47539317439",
+    "head": "74f8caf354f68b89c43a2400f82df1cfe7a32c65",
+    "artifact": "15941623021",
+    "zip_sha256": "5a89e5be665b139fb31ee20eb008f84de7ac3f5e17aaf1b7fdabe13cb94958a1",
+    "feedback": {
+      "scope": "fixed visually reviewed historical frames only; not a general image classifier",
+      "rows": [
+        {
+          "profile": "fan",
+          "capture": "21",
+          "png_sha256": "37675d9ab6db3a7faf9c3e0fe78d4189b3e143bb6a183d28d78960463a725f83",
+          "xml_sha256": "be556f9f5547da185321ef6232e06df18585fe2a1eab6a404a2afc6471e6f250",
+          "ha_state": "on",
+          "ha_numeric_value": 75,
+          "mode_fill_ratios": {
+            "Off": 0.924671,
+            "Low": 0.032684,
+            "Middle": 0.072224,
+            "High": 0.048206,
+            "Automatic": 0.092643
+          },
+          "verdict": "RED_APP_OFF_SELECTION_WHILE_HA_ON"
+        },
+        {
+          "profile": "humidifier",
+          "capture": "22",
+          "png_sha256": "70a6a839abc2015cf353003077da0197c4276238ed889fe4134cae9a05c60012",
+          "xml_sha256": "425a11887351d74a4d3a5c3fd8c103720053c1cab64f6c705f9df651ea61e281",
+          "ha_state": "on",
+          "ha_numeric_value": 60,
+          "mode_fill_ratios": {
+            "Off": 0.924671,
+            "Low": 0.032684,
+            "Middle": 0.072224,
+            "High": 0.048206,
+            "Automatic": 0.092643
+          },
+          "verdict": "RED_APP_OFF_SELECTION_WHILE_HA_ON"
+        }
+      ],
+      "app_restarted_or_input_sent": false
+    },
+    "check_expected_exit": 1,
+    "red_signal_preserved": true
+  },
+  "checks": {
+    "synthetic_red_signal_cases": 4,
+    "actual_historical_red_frames": 2,
+    "native_read_samples": 15,
+    "native_off_with_on_contradictions": 0,
+    "protected_inputs_unchanged": 39
+  },
+  "source_evidence": [
+    {
+      "file": "home-assistant-matter-hub/dist/backend/cli.js",
+      "sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+      "line_ranges": [
+        "183105-183112",
+        "183169-183225",
+        "183624-183635",
+        "188287-188292",
+        "188318-188331"
+      ],
+      "finding": "HA changes trigger update; one patch sets fanMode and percentage/speed; humidifier on uses target humidity percentage, off uses zero."
+    },
+    {
+      "file": "@matter/node/src/endpoint/Endpoint.ts",
+      "sha256": "ebdcd3df72469579ca3e232f2c6b62683972cf4bedb700778fd3fed221e69963",
+      "line_ranges": [
+        "385-399",
+        "1493-1512"
+      ],
+      "finding": "getStateOf performs a Matter Read; normal data-version filtering may reuse unchanged cached values, so this is not evidence of Smart Life subscriptions or delivery."
+    }
+  ],
+  "hypotheses_not_tested": [
+    {
+      "hypothesis": "App mode-option binding or display cache differs from numeric binding",
+      "prediction": "Same-session native read could show non-Off while App stays Off; current probe and historical App session are separate."
+    },
+    {
+      "hypothesis": "Prior App-origin Matter writes alter later behavior",
+      "prediction": "A bounded Low/Middle/Off Matter-write history followed by HA changes could reproduce native mode inconsistency; this probe sent no Matter actuator writes."
+    },
+    {
+      "hypothesis": "Attribute subscription selection or report consumption differs from explicit reads",
+      "prediction": "A no-poll native subscription trace may separate general server reporting from explicit reads, but cannot reveal the encrypted App SubscribeRequest."
+    }
+  ],
+  "limitations": [
+    "No App fix demonstrated.",
+    "Fresh-controller history differs from the original App session.",
+    "No claim that original155 checks were all push subscriptions.",
+    "No physical-device or complete Matter conformance validation."
+  ],
+  "cleanup": {
+    "completed": true,
+    "errors": [],
+    "at": 1796522090.168481,
+    "task_port_listeners_remaining": [],
+    "tcp_time_wait": [
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp",
+        "port": 21123
+      },
+      {
+        "table": "tcp6",
+        "port": 21482
+      },
+      {
+        "table": "tcp6",
+        "port": 21482
+      },
+      {
+        "table": "tcp6",
+        "port": 21482
+      }
+    ],
+    "all_owned_processes_gone": true
+  },
+  "owned_processes": [
+    {
+      "name": "ha",
+      "pid": 1765268,
+      "start_ticks": "2301283286",
+      "gone_verified": true
+    },
+    {
+      "name": "hub",
+      "pid": 1765392,
+      "start_ticks": "2301283487",
+      "gone_verified": true
+    },
+    {
+      "name": "controller-fan",
+      "pid": 1766719,
+      "start_ticks": "2301284323",
+      "gone_verified": true
+    },
+    {
+      "name": "controller-humidifier",
+      "pid": 1767911,
+      "start_ticks": "2301285824",
+      "gone_verified": true
+    }
+  ],
+  "owned_nodes_deleted_404": 2,
+  "capacity_upper_bound_bytes": 268435456,
+  "retained_regular_bytes": 198127,
+  "files_sha256": {
+    "results/fan.json": "1b739bb0fa9ce4720b4396487fc14fcb17c01b0fcc5b21c9f297c6104eee2b49",
+    "results/humidifier.json": "a0c5974873ce29bf94724536d8f855cd54548686ad550c3fe422378ab79debc4",
+    "summary.json": "0b2e9a3564b65e0f58357f809debe478535dcabe338b9b7a39c39c822ca443ee",
+    "manifest.json": "21cf70277928538ebb763ef7fb0e8dd69b40ac25401726876f7a05701f27c52e",
+    "provenance.json": "c2dce117acfdf12da702a69cc540be5c70929fa7ed885c84590252c6745abdd3",
+    "fan-feedback.json": "95c4a2f54f450b45ac8c92d86673a2ca2a23e81cd0f20f291b38261dc37defc8",
+    "humidifier-feedback.json": "db00afffa834bab1efbf6a7739f7aed2a53d89e3b4b9540bcb0ab14871dd7eb9",
+    "historical-app-feedback.json": "6fe756973436f0c8ae3ea1d4ea6bdfdb005ea595d5eda34dff8b2dcb7012ac1a",
+    "check_mode_feedback.py": "ec092e1b6fb29e7c5a9034f9f344ebe9106e0d4676c4a178139cc27dfa2600f5",
+    "check_historical_app_signal.py": "a5e1587d60f95cfad5dd62efc9173567a5532fbf1e3e23a9f3d93bb105e68f74",
+    "fan-mode.mjs": "23580ab44d1f0935452d7011624dfb91de1eced0b803c5652d15158fd6c5d238",
+    "run_mode_probe.py": "23042ee42bb1f8554c078878146678661c1d468f3a72769b28ab7f27ae2e1820",
+    "capacity-check.txt": "a413b64d74f06fd4a7387a86ec299aa56ab3864a72bed3451078c598aa488c2e"
+  }
+}

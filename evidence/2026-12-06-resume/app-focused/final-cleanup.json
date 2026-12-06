@@ -1,0 +1,31 @@
+{
+  "profiles": [
+    {
+      "profile": "fan",
+      "errors": [],
+      "ha_service_audit": {
+        "required": true,
+        "process_exit_observed": true,
+        "force_killed": false,
+        "errors": []
+      },
+      "relay_verified": true,
+      "stack_verified": true,
+      "verified": true
+    },
+    {
+      "profile": "lock",
+      "errors": [],
+      "ha_service_audit": {
+        "required": true,
+        "process_exit_observed": true,
+        "force_killed": false,
+        "errors": []
+      },
+      "relay_verified": true,
+      "stack_verified": true,
+      "verified": true
+    }
+  ],
+  "all_verified": true
+}

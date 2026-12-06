@@ -1,0 +1,44 @@
+{
+  "app_tested_head": "14afdf90683442330dab18318dd386188290dbcd",
+  "cleanup_tested_head": "978ec30956be7ec7d4b9f372e55e635144f8c393",
+  "files_sha256": {
+    "scripts/android_dns_relay.py": "a034898d430199b4d86c1e8f3801cea606e4ca099535c2c680c0b12bf991da5c",
+    "scripts/entity_audit_process.py": "e0d832a169d9c1f811718654b4fc7d73a37841003f65e8d6e03eb5f1e33646a1",
+    "scripts/entity_service_audit.mjs": "2d6a6457b37e4357c8fca6302886ae0615b59cd5dfb7a62cd6a1b6c71f085e76",
+    "scripts/run_entity_app_batch.py": "3bf816f5b84e6a6be5495004100b8137b581d91a71e6b065825b5b0cc0adede1",
+    "scripts/android_probe.py": "bf7495d59464fd9dee6b2274bcb4f9abbba7a12518d2f4fbc9ffa0c2168641bf",
+    "scripts/run_cleanup_android_diagnostic.py": "9a908e466531a3523132fceb8f6c2e307c6118406eb43cd184c08bfb3f9c68f7",
+    "fixtures/cleanup-process-fixture.mjs": "e0f80816bc41bf7154ca56c74f51679decd1625acf1989a299dfef0eb4339c1c",
+    "tests/check_dns_cleanup_evidence.py": "ac748ee6462e11d1171ac16648361da123e037e030810d9f034e71e343aa7464",
+    "tests/check_dns_forward_ownership.py": "92d27454e1a7061d618626f3947d14e0504115952bf981238ea39c0d1630715b",
+    "tests/check_dns_relay_modes.py": "fbdaa3812475840ccbc2b8a5aa8fe7f3404020c3f45c9b9972347430ff2e7ade",
+    "tests/check_cleanup_fallback.py": "1347521c0f880db526915296e76742f47ff88786e189f4d04b7178a160c92f66",
+    "tests/check_entity_audit_process.py": "35b59eb50efd056e7ca3a2cef5a5ac9de9d8dd28c150dcd9065a96276de42012",
+    "tests/check_entity_service_audit.mjs": "f01405675f2d03b47d161fc4e14bf795b712cbaa50e10396211dd85527279d09",
+    ".github/workflows/cleanup-evidence.yml": "565c3b503c3c1024617bf0ea543c243c986c14ddca4925bc32419481b1ed46cd",
+    ".github/workflows/entity-types.yml": "8be76f0dabadbac9c9f82f17325a8c1ce741f2e120baf25823b831faa2f02eec"
+  },
+  "checks": {
+    "observer_tests": {
+      "pass": 17,
+      "fail": 0
+    },
+    "process_identity_tests": {
+      "pass": 9,
+      "fail": 0
+    },
+    "cleanup_failure_fallback_cases": {
+      "pass": 4,
+      "fail": 0
+    },
+    "cleanup_evidence_unittest_methods": {
+      "pass": 4,
+      "fail": 0
+    },
+    "actual_android_cleanup_cases": {
+      "pass": 3,
+      "fail": 0
+    },
+    "actual_app_integration": "PARTIAL_CONTROL_REVERSE_SYNC_AND_LOCK_FAILED_CI_RED"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "scope": "ACTUAL_ANDROID_PROCESS_FIXTURE_NOT_SMARTLIFE_OR_MATTER",
+  "run": "47596378450",
+  "physical_devices": false,
+  "app_installed": false,
+  "vendor_login": false,
+  "cases": [
+    {
+      "case": "normal_term",
+      "status": "PASS",
+      "live_pid_observed": 2575,
+      "cleanup_verified": true,
+      "independent_proc_absent": true,
+      "independent_reverse_absent": true,
+      "force_killed": false
+    },
+    {
+      "case": "forced_kill",
+      "status": "PASS",
+      "live_pid_observed": 2638,
+      "cleanup_verified": true,
+      "independent_proc_absent": true,
+      "independent_reverse_absent": true,
+      "force_killed": true
+    },
+    {
+      "case": "unavailable_serial",
+      "status": "PASS",
+      "live_pid_observed": 2841,
+      "fault_injection": "manifest serial set to a positively unattached emulator, then restored",
+      "fault_exit_code": 2,
+      "cleanup_verified": true,
+      "independent_proc_absent": true,
+      "independent_reverse_absent": true,
+      "force_killed": false
+    }
+  ],
+  "status": "PASS_ANDROID_CLEANUP_CONTRACT_ONLY",
+  "node_runtime": {
+    "completed": true,
+    "ok": true,
+    "status": "node_version_smoke_passed",
+    "stage": "guest_node_version",
+    "host_node_version": "v22.23.5",
+    "guest_node_version": "v22.23.5",
+    "dependency_count": 7,
+    "total_bytes": 131032016,
+    "cleanup_required": true,
+    "privateguestroot": "/data/local/tmp/woow-matter-controller",
+    "scope": "node_version_only",
+    "policy_changed": false
+  },
+  "final_owned_resource_checks": [
+    {
+      "case": "normal_term",
+      "proc_absent": true,
+      "reverse_absent": true
+    },
+    {
+      "case": "forced_kill",
+      "proc_absent": true,
+      "reverse_absent": true
+    },
+    {
+      "case": "unavailable_serial",
+      "proc_absent": true,
+      "reverse_absent": true
+    }
+  ],
+  "all_owned_resources_verified_absent": true
+}

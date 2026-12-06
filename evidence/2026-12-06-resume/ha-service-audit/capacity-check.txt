@@ -1,0 +1,1 @@
+{"allowed": true, "available_bytes": 38454030336, "expected_additional_bytes": 268435456, "reserve_bytes": 32212254720, "projected_available_bytes": 38185594880, "free_inodes": 11752219, "read_only": false, "reason": "capacity-preflight-passed", "note": "Observation only; concurrent jobs can consume space. Recheck before each bulk operation. No files removed."}

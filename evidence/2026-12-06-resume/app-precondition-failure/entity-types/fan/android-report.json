@@ -1,0 +1,188 @@
+{
+  "status": "failed",
+  "smart_life_app": "installed",
+  "smart_life_login": "not_run",
+  "smart_life_matter_pairing": "not_run",
+  "ha_control": "not_run",
+  "reverse_sync": "not_run",
+  "android": {
+    "ro.build.version.release": "15",
+    "ro.build.version.sdk": "35",
+    "ro.product.cpu.abilist": "x86_64,arm64-v8a",
+    "ro.dalvik.vm.native.bridge": "libndk_translation.so"
+  },
+  "network_inventory": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 state UNKNOWN qlen 1000\n    inet6 ::1/128 scope host \n       valid_lft forever preferred_lft forever\n2: dummy0: <BROADCAST,NOARP,UP,LOWER_UP> mtu 1500 state UNKNOWN qlen 1000\n    inet6 fe80::8cc0:f1ff:fe12:322c/64 scope link \n       valid_lft forever preferred_lft forever\n15: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP qlen 1000\n    inet6 fec0::5054:ff:fe12:3456/64 scope site dynamic mngtmpaddr \n       valid_lft 86392sec preferred_lft 14392sec\n    inet6 fe80::5054:ff:fe12:3456/64 scope link \n       valid_lft forever preferred_lft forever\n16: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP qlen 1000\n    inet6 fec0::352:a282:5d35:f3e9/64 scope site temporary dynamic \n       valid_lft 86372sec preferred_lft 14372sec\n    inet6 fec0::5e7:9ea8:e6dc:a978/64 scope site dynamic mngtmpaddr stable-privacy \n       valid_lft 86372sec preferred_lft 14372sec\n    inet6 fe80::7667:1481:3572:d6f3/64 scope link stable-privacy \n       valid_lft forever preferred_lft forever\n",
+  "google_play_installed": true,
+  "wifi_preflight": {
+    "at": 1796523619.950515,
+    "stage": "before_network_baseline_after_12",
+    "identity": "own_probe_not_vendor_app",
+    "wifi_enabled": true,
+    "active_wifi": false,
+    "active_ethernet": false,
+    "active_cellular": false,
+    "active_vpn": false,
+    "active_internet": false,
+    "active_validated": false,
+    "any_wifi": true,
+    "wifi_internet": true,
+    "wifi_validated": true,
+    "completed": true,
+    "status": "observed",
+    "internet_validation_required": true,
+    "ready": false,
+    "mobile_data_setting": "0",
+    "latest_sample_ready": false,
+    "consecutive_ready_samples": 0,
+    "deadline_reached": false
+  },
+  "network_probe": {},
+  "probe_wall_seconds": 0.0,
+  "transport_status": "not_run_in_entity_batch",
+  "apk_certificate_sha256": "0fc361999cc0c35ba8aca57daa5593a20cf55727702ea85ad7b3228949f888fe",
+  "apk_badging": [
+    "package: name='com.tuya.smartlife' versionCode='798' versionName='7.2.3' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+    "install-location:'auto'",
+    "sdkVersion:'23'",
+    "targetSdkVersion:'35'",
+    "uses-permission: name='android.permission.ACCESS_BACKGROUND_LOCATION'",
+    "optional-permission: name='android.permission.ACCESS_BACKGROUND_LOCATION'"
+  ],
+  "bluetooth_setting": "1",
+  "pregranted_lab_permissions": {
+    "android.permission.ACCESS_COARSE_LOCATION": true,
+    "android.permission.ACCESS_FINE_LOCATION": true,
+    "android.permission.BLUETOOTH_SCAN": true,
+    "android.permission.BLUETOOTH_CONNECT": true,
+    "android.permission.BLUETOOTH_ADVERTISE": true,
+    "android.permission.POST_NOTIFICATIONS": true,
+    "android.permission.CAMERA": true
+  },
+  "location_setting": "true",
+  "dns_relay_before_app": {
+    "requested": true,
+    "status": "active",
+    "runtime": {
+      "completed": true,
+      "ok": true,
+      "status": "node_version_smoke_passed",
+      "stage": "guest_node_version",
+      "host_node_version": "v22.23.5",
+      "guest_node_version": "v22.23.5",
+      "dependency_count": 7,
+      "total_bytes": 131032016,
+      "cleanup_required": true,
+      "privateguestroot": "/data/local/tmp/woow-matter-controller",
+      "scope": "node_version_only",
+      "policy_changed": false
+    },
+    "source_transport": "owned_adb_reverse_for_dns_source_only",
+    "source_url": "http://127.0.0.1:18887/matter-dns/v1.json",
+    "launched_pid": 5881,
+    "guest": {
+      "status": "active",
+      "pid": 5881,
+      "role": "guest_relay_of_genuine_lab_dns_records",
+      "source_url": "http://127.0.0.1:18887/matter-dns/v1.json",
+      "policy_changed": false,
+      "frames_sent": 1,
+      "loopback_frames_received": 0,
+      "source_packet_sha256": [
+        "c587960b68e7881fd8d24978c4d84c198222092fbdf2b81ca8457ae775593e64"
+      ],
+      "interfaces": [
+        {
+          "name": "wlan0",
+          "address": "10.0.2.16",
+          "bind": true,
+          "join": true,
+          "sent": 1,
+          "loopback": 0
+        }
+      ],
+      "errors": [],
+      "source_age_seconds": 0.5292565822601318,
+      "expired_packets_skipped": 0,
+      "source_kinds": [
+        "commissionable"
+      ],
+      "source_generated_at": 1796523643.5247433,
+      "last_round_sent": 1
+    }
+  },
+  "wifi_before_app": {
+    "at": 1796523651.3718274,
+    "stage": "immediately_before_app_after_2",
+    "identity": "own_probe_not_vendor_app",
+    "wifi_enabled": true,
+    "active_wifi": true,
+    "active_ethernet": false,
+    "active_cellular": false,
+    "active_vpn": false,
+    "active_internet": true,
+    "active_validated": true,
+    "any_wifi": true,
+    "wifi_internet": true,
+    "wifi_validated": true,
+    "completed": true,
+    "status": "observed",
+    "internet_validation_required": true,
+    "ready": true,
+    "mobile_data_setting": "0",
+    "latest_sample_ready": true,
+    "consecutive_ready_samples": 2,
+    "deadline_reached": false
+  },
+  "dns_relay_at_launch": {
+    "requested": true,
+    "status": "active",
+    "runtime": {
+      "completed": true,
+      "ok": true,
+      "status": "node_version_smoke_passed",
+      "stage": "guest_node_version",
+      "host_node_version": "v22.23.5",
+      "guest_node_version": "v22.23.5",
+      "dependency_count": 7,
+      "total_bytes": 131032016,
+      "cleanup_required": true,
+      "privateguestroot": "/data/local/tmp/woow-matter-controller",
+      "scope": "node_version_only",
+      "policy_changed": false
+    },
+    "source_transport": "owned_adb_reverse_for_dns_source_only",
+    "source_url": "http://127.0.0.1:18887/matter-dns/v1.json",
+    "launched_pid": 5881,
+    "guest": {
+      "status": "active",
+      "pid": 5881,
+      "role": "guest_relay_of_genuine_lab_dns_records",
+      "source_url": "http://127.0.0.1:18887/matter-dns/v1.json",
+      "policy_changed": false,
+      "frames_sent": 5,
+      "loopback_frames_received": 4,
+      "source_packet_sha256": [
+        "fbc69792b1976b74a38b30568f3030aef034fd276a678faa00d0816d00817f5f"
+      ],
+      "interfaces": [
+        {
+          "name": "wlan0",
+          "address": "10.0.2.16",
+          "bind": true,
+          "join": true,
+          "sent": 5,
+          "loopback": 4
+        }
+      ],
+      "errors": [],
+      "source_age_seconds": 0.598834753036499,
+      "expired_packets_skipped": 0,
+      "source_kinds": [
+        "commissionable"
+      ],
+      "source_generated_at": 1796523649.5251653,
+      "last_round_sent": 1
+    }
+  },
+  "error": "HaServiceAuditLostBeforeApp"
+}

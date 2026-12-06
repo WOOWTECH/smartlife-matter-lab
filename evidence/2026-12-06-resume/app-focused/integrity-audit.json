@@ -1,0 +1,64 @@
+{
+  "run": 47598540473,
+  "artifact": 15966610065,
+  "zip_sha256": "52475c737f356c0c5089c2f7e682b000c1e4965f6baffdf2d66db14ea1eb0633",
+  "entries": 134,
+  "uncompressed_bytes": 7126088,
+  "batch_status": "completed_all_attempts_requires_evidence_review",
+  "profiles": [
+    {
+      "profile": "fan",
+      "paired": true,
+      "app_status": "FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW",
+      "status": "evidence_collected",
+      "cleanup": true,
+      "verified_hashes": 71,
+      "checks": [
+        {
+          "name": "app_power_on",
+          "status": "PASS_HA_TRANSITION"
+        },
+        {
+          "name": "app_fan_speed_medium",
+          "status": "PASS_HA_TRANSITION"
+        },
+        {
+          "name": "app_power_off",
+          "status": "PASS_HA_TRANSITION"
+        },
+        {
+          "name": "ha_to_app_fan.turn_on",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "app_inputs": 0
+        },
+        {
+          "name": "ha_to_app_fan.turn_off",
+          "status": "VISUAL_REVIEW_REQUIRED",
+          "direction": "ha_to_app",
+          "app_inputs": 0
+        }
+      ]
+    },
+    {
+      "profile": "lock",
+      "paired": true,
+      "app_status": "FAIL_OR_REVIEW_REQUIRED",
+      "status": "evidence_collected",
+      "cleanup": true,
+      "verified_hashes": 57,
+      "checks": [
+        {
+          "name": "app_unlock_or_unlatch",
+          "status": "PASS_HA_TRANSITION"
+        },
+        {
+          "name": "app_lock",
+          "status": "FAIL_TIMEOUT_30S"
+        }
+      ]
+    }
+  ],
+  "verified_hashes": 128,
+  "visual_review": "NOT_PERFORMED"
+}
