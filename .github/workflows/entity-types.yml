@@ -54,6 +54,10 @@ on:
         description: 'Observe numeric SubscribeRequest paths; requires a single profile in fan|lock, standalone and ha_service_audit=true'
         type: boolean
         default: false
+      bridge_child_discovery:
+        description: 'Opt-in, bridge topology only (one or more profiles): tap the single Gateway child card once even if its label is unreviewed and record the label; no further App input on that panel'
+        type: boolean
+        default: false
       reverse_window:
         description: 'HA->App observation offsets in seconds after HA settles; default keeps historical 10,30'
         type: choice
@@ -96,6 +100,7 @@ jobs:
       SMARTLIFE_EXTENDED_SUITE: ${{ inputs.extended_suite }}
       SMARTLIFE_SUBSCRIBE_TRACE: ${{ inputs.matter_subscribe_trace }}
       SMARTLIFE_REVERSE_OFFSETS: ${{ inputs.reverse_window }}
+      SMARTLIFE_BRIDGE_CHILD_DISCOVERY: ${{ inputs.bridge_child_discovery }}
       SMARTLIFE_MATTER_PAIRING: 'true'
       SMARTLIFE_IPV6_ULA: 'true'
       SMARTLIFE_ROUTABLE_ONLY: 'true'

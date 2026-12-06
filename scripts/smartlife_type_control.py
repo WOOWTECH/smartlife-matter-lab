@@ -300,7 +300,15 @@ def run(report, result, frame, adb):
                                 'method': 'visible_named_control', 'label': node.get('text') or node.get('content-desc'), 'bounds': bounds})
         return choices[0] if len(choices) == 1 else None
 
+    # Opt-in bridge discovery opened a child whose label is not reviewed: every
+    # App input below needs a reviewed locator, so name/slider/visual guesses are refused.
+    unreviewed = bool(result.get('bridge_child_discovery'))
+    if unreviewed:
+        data['app_input_policy'] = 'refused_unreviewed_bridge_child_discovery_panel'
+
     def control(root, labels, image, purpose, names=()):
+        if unreviewed:
+            return None
         if profile['kind'] == 'cover':
             reviewed = reviewed_cover_control(root, image, purpose)
             if reviewed:
@@ -463,7 +471,7 @@ def run(report, result, frame, adb):
                             if len(bounds)==4 and 250<=bounds[1]<bounds[3]<=500:
                                 tab={'point':[(bounds[0]+bounds[2])//2,(bounds[1]+bounds[3])//2],
                                      'method':'reviewed_visible_light_Color_tab','bounds':bounds}
-                    if tab:
+                    if tab and not unreviewed:
                         data['checks'].append({'name':'open_visible_color_tab','capture':step['capture'],'target':tab,'status':'NAVIGATION_ONLY'})
                         adb('shell','input','tap',*map(str,tab['point'])); time.sleep(2)
                     command('app_select_green', 'green', lambda s,b: 85<=s['ha_attributes'].get('hs_color',[-1000])[0]<=155)

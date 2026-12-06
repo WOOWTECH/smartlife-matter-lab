@@ -4,6 +4,7 @@ Only the single disposable WOOW Lab Light is eligible for control. Unknown
 panels stop for review; no vendor internals or independent controller are used.
 """
 from pathlib import Path
+import os
 import re
 import time
 from matter_stack import snapshot, request, ROOT
@@ -62,12 +63,39 @@ def identified_panel_loading(root, labels):
         APP + ':id/panel_status_layout', APP + ':id/panel_loading_back'} for n in root.iter('node'))
 
 
-def gateway_child_card(root, profile_id):
-    """One reviewed Gateway card in an already commissioned single-entity lab."""
-    expected = {'light_rgb': 'cw7kinnselbesfp9', 'cover': 'Wi-Fi Window Covering Motor',
-                'climate': 'mts150', 'contact': 'Color Light', 'leak': 'Color Light',
-                'motion': 'Occupancy Sensor', 'presence': 'Occupancy Sensor'}.get(profile_id)
-    if expected is None:
+REVIEWED_CHILD_LABELS = {'light_rgb': 'cw7kinnselbesfp9', 'cover': 'Wi-Fi Window Covering Motor',
+                         'climate': 'mts150', 'contact': 'Color Light', 'leak': 'Color Light',
+                         'motion': 'Occupancy Sensor', 'presence': 'Occupancy Sensor'}
+# An unreviewed caption must never be an App action; discovery records labels only.
+DISCOVERY_REJECTED_LABELS = frozenset({
+    'add', 'add device', 'scan', 'log in', 'login', 'sign in', 'sign up', 'register', 'retry',
+    'try again', 'cancel', 'ok', 'confirm', 'done', 'next', 'skip', 'close', 'back', 'delete',
+    'remove', 'settings', 'share', 'edit', 'more', 'home', 'gateway', 'smart', 'me'})
+DISCOVERY_ENV = 'SMARTLIFE_BRIDGE_CHILD_DISCOVERY'
+
+
+def bridge_child_discovery_enabled():
+    """Opt-in only; anything except true/false fails closed."""
+    value = (os.environ.get(DISCOVERY_ENV, '') or 'false').lower()
+    if value not in ('true', 'false'):
+        raise ValueError('UnknownBridgeChildDiscoveryValue')
+    return value == 'true'
+
+
+def discovery_label_allowed(label):
+    folded = label.strip().casefold()
+    return (bool(folded) and len(folded) <= 64 and folded not in DISCOVERY_REJECTED_LABELS
+            and '[redacted' not in folded and not folded.startswith('online device'))
+
+
+def gateway_child_card(root, profile_id, discovery=False):
+    """One reviewed Gateway card in an already commissioned single-entity lab.
+
+    With discovery=True an unreviewed profile may use the same single card,
+    returning label_reviewed=False; reviewed profiles still require their label.
+    """
+    expected = REVIEWED_CHILD_LABELS.get(profile_id)
+    if expected is None and not discovery:
         return None
     nodes = [n for n in root.iter('node') if n.get('package') == APP
              and n.get('enabled') == 'true' and n.get('visible-to-user') == 'true']
@@ -89,9 +117,20 @@ def gateway_child_card(root, profile_id):
             continue
         if (box[0] <= caption[0] < caption[2] <= box[2] and box[1]+210 <= caption[1] < caption[3] <= box[3]-25):
             cards.append((node, box, caption))
-    if len(cards) != 1 or cards[0][0].get('text', '').strip() != expected:
+    if len(cards) != 1:
         return None
     node, box, caption = cards[0]
+    text = node.get('text', '').strip()
+    if expected is None:
+        if not discovery_label_allowed(text):
+            return None
+        return {'label': text, 'label_reviewed': False,
+                'point': [(caption[0]+caption[2])//2, (caption[1]+caption[3])//2],
+                'bounds': caption, 'card_bounds': box, 'online_device_label': counters[0],
+                'method': 'unreviewed_single_gateway_child_caption_discovery',
+                'accessibility_clickable': node.get('clickable')}
+    if text != expected:
+        return None
     return {'label': expected, 'point': [(caption[0]+caption[2])//2, (caption[1]+caption[3])//2],
             'bounds': caption, 'card_bounds': box, 'online_device_label': counters[0],
             'method': 'reviewed_single_gateway_child_caption',
@@ -259,7 +298,7 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
                 and state.get('commissioned') is True and set(step['packages']) == {APP}
                 and step['hierarchy_capture'].get('focus_package') == APP
                 and step['hierarchy_capture'].get('focus_stable') is True and step.get('screen_image')):
-            child = gateway_child_card(root, profile['id'])
+            child = gateway_child_card(root, profile['id'], discovery=bridge_child_discovery_enabled())
             if child:
                 navigation = {'name': 'open_single_bridge_child', 'status': 'NAVIGATION_ONLY',
                               'source_capture': step['capture'], 'target': child, 'ha_api_write': False}
@@ -267,8 +306,16 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
                 result['gateway_parent_name'] = result['device_name']
                 result['gateway_child_navigation'] = navigation
                 result['device_name'] = child['label']
-                result['identity_source'] = 'single_success_card_then_one_reviewed_gateway_child'
-                step['action'] = 'open_single_reviewed_gateway_child_once'
+                if child.get('label_reviewed') is False:
+                    # Opt-in discovery: record the observed label; later App input is refused.
+                    result['bridge_child_discovery'] = {'label': child['label'], 'label_reviewed': False,
+                                                        'method': child['method'],
+                                                        'source_capture': step['capture']}
+                    result['identity_source'] = 'single_success_card_then_one_unreviewed_gateway_child_discovery'
+                    step['action'] = 'open_single_unreviewed_gateway_child_once'
+                else:
+                    result['identity_source'] = 'single_success_card_then_one_reviewed_gateway_child'
+                    step['action'] = 'open_single_reviewed_gateway_child_once'
                 adb('shell', 'input', 'tap', *map(str, child['point']))
                 time.sleep(3)
                 panel_deadline = None
@@ -331,6 +378,10 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
         # The observed run25 transition was an empty miniapp WebView six seconds
         # after Done. Let that identified destination load; never tap empty content.
         miniapp = any(n.get('resource-id') == APP + ':id/miniapp_container' for n in root.iter('node'))
+        if result.get('bridge_child_discovery') and miniapp and named:
+            # No measured/visual guess on an unreviewed child panel.
+            result['status'] = 'unreviewed_discovery_panel_input_refused'
+            return
         if miniapp and named and report.get('app_pairing_confirmed') and step.get('screen_image'):
             from smartlife_visual import locate_power
             raw_image = (Path('artifacts/smartlife-guest') / step['screen_image']).read_bytes()
@@ -357,6 +408,10 @@ def run(report, start_index, secrets, capture, choose, tap, adb):
             result['status'] = 'empty_completion_list_not_ready_within_30s'
             return
         target = None
+        if result.get('bridge_child_discovery') and (named or completion):
+            # Re-opening or confirming anything after an unreviewed child click would be a second input.
+            result['status'] = 'unreviewed_discovery_panel_input_refused'
+            return
         if named and home:
             target = choose(root, [device_name])
         elif added_name and completion:

@@ -18,6 +18,7 @@ from light_variant import validate_variant as validate_light_variant
 import extended_suite
 from instrument_matter_subscriptions import validate_trace_scope
 from reverse_window import selected_offsets
+from smartlife_control import bridge_child_discovery_enabled
 from android_dns_relay import cleanup_verified as relay_cleanup_verified
 from entity_audit_process import audit_argv, new_record, identity_matches, cleanup_owned_audit, diagnostics as audit_diagnostics
 
@@ -185,6 +186,9 @@ def run_case(repo, profile, batch):
                           app_status=guest.get('status'),
                           functional=guest.get('entity_functional', {}),
                           status='evidence_collected')
+            discovery = guest.get('post_fabric', {}).get('bridge_child_discovery')
+            if discovery:
+                result['bridge_child_discovery'] = discovery
             if extended_suite.enabled():
                 ext = guest.get('entity_functional', {})
                 result['extended_suite'] = {'decision': ext.get('extended_suite_decision'),
@@ -403,6 +407,8 @@ def main():
     validate_trace_scope(items,topology())
     selected_extended=extended_suite.validate_scope(items,topology())
     reverse_offsets=selected_offsets()  # invalid input fails before any lab resource starts
+    if bridge_child_discovery_enabled() and topology()!='bridge':
+        raise ValueError('BridgeChildDiscoveryRequiresBridge')
     batch = {'source': 'actual_smartlife_guest_app', 'profiles_requested': [p['id'] for p in items],
              'topology': topology(),
              'lock_fixture_variant':selected_lock_variant,

@@ -17,6 +17,7 @@
 | `extended_suite` | `false` | 基本開關通過後，再做 10 次重複、App 重啟、hub 重啟、6 次交錯 | 只限 standalone；每次最多 2 類（`light_onoff`、`light_ct`、`switch`、`light_dimmable`）；每個案例的探測上限延長 1200 秒 |
 | `reverse_window` | `10,30` | HA→App 反向觀察的取樣秒數 | 可選 `10,30,60` 或 `10,30,60,90` |
 | `matter_subscribe_trace`（放寬） | `false` | 觀察 SubscribeRequest 路徑 | 單一 `fan` 或 `lock`、standalone、且 `ha_service_audit=true` |
+| `bridge_child_discovery` | `false` | bridge 拓撲下，子卡標籤不在已審查清單時，仍只點一次閘道頁上唯一的子卡，並在 case 結果留下 `bridge_child_discovery`（`label`、`label_reviewed:false`、`method`、`source_capture`）；之後對該面板不做任何 App 輸入（控件一律 `NOT_TESTED_CONTROL_NOT_IDENTIFIED`，再開啟／Done／視覺定位改成 `unreviewed_discovery_panel_input_refused`） | 只限 bridge（否則啟動前以 `BridgeChildDiscoveryRequiresBridge` 失敗）；單一或多 profile 皆可；7 個已審查 profile 仍要求標籤相符；標籤不得空白或為 Add／Scan／Log in／Sign up／Retry／Cancel 等動作字樣 |
 
 ## 預設路徑上仍存在的行為差異
 
@@ -27,6 +28,8 @@
 3. **清理更嚴格**：每一步（程序終止、relay stop、stack stop）都會執行並各自記錄，某一步出錯不再跳過後面；`cleanup_verified` 多了「沒有程序終止錯誤」的條件，所以舊版會判為已驗證的情況，現在可能判為未驗證。
 4. **證據解析容錯**：清理後的證據 JSON 損毀時，視為未驗證並記錄解析錯誤，不再讓整筆步驟紀錄被取代。
 
+`bridge_child_discovery`（12-06 第五階段）在預設 `false` 時無新增差異：`gateway_child_card` 回傳值、batch.json 與 case 欄位都與先前相同。
+
 ## 離線測試
 
 在倉庫根目錄：
@@ -36,7 +39,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B tests/check_<名稱>.py     # 每個 .py �
 node --test tests/<名稱>.mjs                                      # .mjs
 ```
 
-本機結果：24 通過、0 失敗；`check_dns_relay_modes.py`（缺 `zeroconf`）與 `check_lock_fixture_variant.py`（缺 `voluptuous`）在沒有這兩個套件的機器上無法執行，CI 會安裝。`check_light_fixture_variant.py` 可用環境變數 `HUB_BUNDLE` 指向本機的 hub `dist/backend/cli.js`，額外核對原始碼事實。
+本機結果：25 通過、0 失敗（含新增的 `check_bridge_child_discovery.py`）；`check_dns_relay_modes.py`（缺 `zeroconf`）與 `check_lock_fixture_variant.py`（缺 `voluptuous`）在沒有這兩個套件的機器上無法執行，CI 會安裝。`check_light_fixture_variant.py` 可用環境變數 `HUB_BUNDLE` 指向本機的 hub `dist/backend/cli.js`，額外核對原始碼事實。
 
 ## 仍需要 CI 才能驗證的部分
 
