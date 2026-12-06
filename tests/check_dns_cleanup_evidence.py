@@ -14,6 +14,44 @@ import android_dns_relay as subject
 
 
 class CleanupEvidence(unittest.TestCase):
+    def test_proc_disappears_during_read_requires_later_positive_absence(self):
+        for recover in (True, False):
+            with self.subTest(recover=recover), TemporaryDirectory(prefix='dns-proc-race-') as temp:
+                manifest, out = Path(temp)/'manifest.json', Path(temp)/'report.json'
+                script = subject.GUEST_ROOT+'/android_dns_relay.mjs'
+                manifest.write_text(json.dumps({'owner_run':'42', 'case':'fan', 'pid':123,
+                    'serial':'emulator-5554', 'guest_script':script, 'adb_reverse':None}))
+                probes = 0
+                signals = []
+                def adb(*args, **kwargs):
+                    nonlocal probes
+                    if args == ('get-state',):
+                        return SimpleNamespace(returncode=0, stdout='device\n')
+                    if len(args) == 2 and '/proc/123' in args[1]:
+                        probes += 1
+                        if probes == 1:
+                            return SimpleNamespace(returncode=0, stdout='WOOW_PRESENT\nnode\0'+script+'\0')
+                        if probes == 2 or not recover:
+                            return SimpleNamespace(returncode=1, stdout='WOOW_PRESENT\n')
+                        return SimpleNamespace(returncode=0, stdout='WOOW_ABSENT\n')
+                    if args[:2] == ('shell', 'kill'):
+                        signals.append(args)
+                        return SimpleNamespace(returncode=0, stdout='')
+                    if args[:2] == ('shell', 'cat'):
+                        return SimpleNamespace(returncode=0, stdout='{"pid":123,"status":"stopped"}')
+                    raise AssertionError(args)
+                with patch.dict(os.environ, {'GITHUB_RUN_ID':'42', 'SMARTLIFE_ENTITY_PROFILE':'fan'}), \
+                     patch.object(subject, 'MANIFEST', manifest), patch.object(subject, 'OUT', out), \
+                     patch.object(subject, 'adb', adb), patch.object(subject.time, 'sleep', lambda _: None):
+                    verified = subject.stop()
+                report = json.loads(out.read_text())
+                self.assertIs(verified, recover)
+                self.assertIs(report['process_exit_observed'], recover)
+                self.assertEqual(signals, [('shell','kill','-TERM','123')])
+                errors = [e for e in report['cleanup_errors'] if e['stage']=='process_probe']
+                self.assertTrue(errors, 'Transient probe errors must remain in evidence')
+                self.assertIs(all(e.get('resolved_by_positive_absence') is True for e in errors), recover)
+
     def test_proof_requires_current_run_case_and_all_required_fields(self):
         manifest = {'owner_run':'42', 'case':'fan', 'adb_reverse':{'remote':'tcp:18887','local':'tcp:18888'}}
         report = {'cleanup_status':'verified', 'cleanup_owner_run':'42', 'cleanup_case':'fan',

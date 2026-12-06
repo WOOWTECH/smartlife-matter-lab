@@ -10,6 +10,7 @@ import time
 import urllib.request
 from entity_profiles import selected as selected_profile, primary_entity, topology
 from lock_variant import validate_variant
+from instrument_matter_subscriptions import validate_trace_scope, prepare as prepare_subscribe_trace, export_trace
 
 ROOT = Path('runtime/matter').resolve()
 OUT = Path('artifacts')
@@ -77,11 +78,28 @@ def start():
     selected_topology = topology()
     profile = selected_profile()
     lock_variant = validate_variant([profile] if profile else [], selected_topology)
+    trace_enabled = validate_trace_scope([profile] if profile else [], selected_topology)
     ROOT.mkdir(parents=True, exist_ok=True)
     manifest = {'run': RUN, 'containers': []}
     manifest_path = ROOT / 'processes.json'
     manifest_path.write_text(json.dumps(manifest))
     owner = f'{os.getuid()}:{os.getgid()}'
+    trace_mounts=[]
+    if trace_enabled:
+        source_name='woow-smartlife-trace-source-'+RUN
+        manifest['containers'].append(source_name);manifest['subscribe_trace']=True
+        manifest_path.write_text(json.dumps(manifest))
+        bundle_path='/install/node_modules/home-assistant-matter-hub/dist/backend/cli.js'
+        original=command('docker','run','--rm','--name',source_name,
+            '--label','woow.smartlife.run='+RUN,'--network','none','--read-only',
+            '--entrypoint','cat',HUB_IMAGE,bundle_path).encode()
+        import hashlib
+        observed={'enabled':True,'owner_run':RUN,'observed_bundle_sha256':hashlib.sha256(original).hexdigest()}
+        (OUT/'matter-subscribe-instrumentation.json').write_text(json.dumps(observed,indent=2))
+        observed.update(prepare_subscribe_trace(original,ROOT,RUN))
+        (OUT/'matter-subscribe-instrumentation.json').write_text(json.dumps(observed,indent=2))
+        trace_mounts=['-v',str(ROOT/'hub-traced-cli.js')+':'+bundle_path+':ro',
+            '-v',str(ROOT/'matter_subscribe_trace.mjs')+':'+str(Path(bundle_path).with_name('matter_subscribe_trace.mjs'))+':ro']
     name = 'woow-smartlife-ha-' + RUN
     manifest['containers'].append(name)
     manifest_path.write_text(json.dumps(manifest))
@@ -130,13 +148,16 @@ def start():
         'HAMH_STORAGE_LOCATION=/lab/hub-data', 'HAMH_HTTP_PORT=18482',
         'HAMH_HTTP_IP_WHITELIST=127.0.0.1', 'HAMH_MDNS_NETWORK_INTERFACE=' + interface,
         'HAMH_DISABLE_LOG_COLORS=true', 'APP_VERSION=2.1.0',
-        'NODE_OPTIONS=--max-old-space-size=512']) + '\n')
+        'NODE_OPTIONS=--max-old-space-size=512',
+        *(['WOOW_MATTER_SUBSCRIBE_TRACE=true','WOOW_MATTER_TRACE_OWNER='+RUN,
+           'WOOW_MATTER_TRACE_FILE=/lab/matter-subscribe-paths.jsonl'] if trace_enabled else [])]) + '\n')
     envfile.chmod(0o600)
     name = 'woow-smartlife-hub-' + RUN
     manifest['containers'].append(name)
     manifest_path.write_text(json.dumps(manifest))
     command('docker', 'run', '-d', '--name', name, '--label', 'woow.smartlife.run=' + RUN,
             '--network', 'host', '--user', owner, '-v', str(ROOT) + ':/lab',
+            *trace_mounts,
             '--env-file', str(envfile), '--entrypoint', 'node', HUB_IMAGE,
             '/install/node_modules/home-assistant-matter-hub/dist/backend/cli.js', 'start')
     until(lambda: request('http://127.0.0.1:18482/api/matter') is not None)
@@ -164,6 +185,14 @@ def start():
                          and value.get('deviceCount') == 1
                          and commissioning.get('manualPairingCode')) else None
     bridge = until(ready)
+    if trace_enabled:
+        try:
+            first=json.loads((ROOT/'matter-subscribe-paths.jsonl').read_text().splitlines()[0])
+            assert first['record']=='trace_started' and first['owner_run']==RUN
+        except (OSError,ValueError,IndexError,AssertionError,KeyError):
+            raise RuntimeError('MatterSubscribeTraceNotInitializedBeforeApp') from None
+        observed['startup_trace_observed']=True
+        (OUT/'matter-subscribe-instrumentation.json').write_text(json.dumps(observed,indent=2))
     code = bridge['commissioning']['manualPairingCode']
     print('::add-mask::' + code)
     qr = bridge['commissioning']['qrPairingCode']
@@ -242,7 +271,11 @@ def stop():
         if details.returncode:
             continue
         item = json.loads(details.stdout)[0]
-        assert item['Config']['Labels']['woow.smartlife.run'] == RUN
+        if (item.get('Config', {}).get('Labels') or {}).get('woow.smartlife.run') != RUN:
+            raise RuntimeError('ContainerOwnershipMismatchBeforeStop')
+        container_id = item.get('Id')
+        if not isinstance(container_id, str) or not re.fullmatch(r'[0-9a-f]{64}', container_id):
+            raise RuntimeError('ContainerIdentityMissingBeforeStop')
         # Application logs can contain pairing material: keep them in runtime only.
         logs = subprocess.run(['docker', 'logs', name], capture_output=True, text=True)
         (ROOT / (name + '.log')).write_text(logs.stdout + logs.stderr)
@@ -251,10 +284,41 @@ def stop():
             for line in (logs.stdout + logs.stderr).splitlines():
                 if any(word in line for word in ('ModuleNotFoundError:', 'ImportError:', 'TypeError:', 'PermissionError:')):
                     errors.append(line[:500])
-        diagnostics.append({'container': name, 'running_before_cleanup': item['State']['Running'],
-                            'exit_code': item['State']['ExitCode'], 'startup_errors': errors[-5:]})
-        command('docker', 'stop', '--time', '20', name)
-        command('docker', 'rm', name)
+        diagnostic = {'container': name, 'running_before_cleanup': item['State']['Running'],
+                      'exit_code_before_cleanup': item['State']['ExitCode'],
+                      'running_after_stop': None, 'exit_code': None,
+                      'owner_verified_after_stop': False,
+                      'container_id_verified_after_stop': False,
+                      'remove_completed': False, 'startup_errors': errors[-5:]}
+        diagnostics.append(diagnostic)
+        try:
+            # Use the inspected ID so reuse of the name cannot target a replacement.
+            command('docker', 'stop', '--time', '20', container_id)
+            stopped_items = json.loads(command('docker', 'inspect', container_id))
+            if not isinstance(stopped_items, list) or len(stopped_items) != 1:
+                raise RuntimeError('ContainerPostStopInspectMalformed')
+            stopped = stopped_items[0]
+            diagnostic['container_id_verified_after_stop'] = stopped.get('Id') == container_id
+            labels = stopped.get('Config', {}).get('Labels') or {}
+            diagnostic['owner_verified_after_stop'] = labels.get('woow.smartlife.run') == RUN
+            state = stopped.get('State', {})
+            running, exit_code = state.get('Running'), state.get('ExitCode')
+            diagnostic['running_after_stop'] = running if type(running) is bool else None
+            diagnostic['exit_code'] = exit_code if type(exit_code) is int else None
+            if (not diagnostic['container_id_verified_after_stop']
+                    or not diagnostic['owner_verified_after_stop']
+                    or running is not False or type(exit_code) is not int):
+                raise RuntimeError('ContainerPostStopOwnershipOrStateUnverified')
+            # A nonzero exit remains evidence of abnormal termination, but the
+            # verified stopped, owned container can still be removed safely.
+            command('docker', 'rm', container_id)
+            diagnostic['remove_completed'] = True
+        except Exception as error:
+            diagnostic['stop_error_type'] = type(error).__name__
+            raise
+        finally:
+            # Preserve measured failure evidence even if cleanup cannot complete.
+            (OUT / 'matter-container-status.json').write_text(json.dumps(diagnostics, indent=2))
     for address in manifest.get('removed_link_local', []):
         command('sudo', '-n', 'ip', '-6', 'addr', 'replace', address['address'], 'dev', address['interface'], 'nodad')
         address['restored'] = True
@@ -263,6 +327,8 @@ def stop():
         command('sudo', '-n', 'ip', '-6', 'addr', 'del', config['address'], 'dev', config['interface'])
         manifest['lab_ipv6']['removed'] = True
     manifest['status'] = 'stopped'
+    if manifest.get('subscribe_trace'):
+        export_trace(ROOT,OUT,RUN)
     (OUT / 'matter-cleanup.json').write_text(json.dumps(manifest, indent=2))
     (OUT / 'matter-container-status.json').write_text(json.dumps(diagnostics, indent=2))
 

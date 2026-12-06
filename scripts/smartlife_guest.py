@@ -122,6 +122,48 @@ def tap(target):
     return node.get('text') or node.get('content-desc')
 
 
+def submit_generated_setup_code(root, setup_code):
+    """Type once, inspect only in memory, and submit from the same visible form."""
+    def control(tree, resource, label=None):
+        candidates = [n for n in tree.iter('node')
+                      if n.get('package') == 'com.tuya.smartlife'
+                      and n.get('resource-id') == 'com.tuya.smartlife:id/' + resource
+                      and n.get('enabled') == 'true'
+                      and n.get('visible-to-user') == 'true'
+                      and (label is None or n.get('text') == label)]
+        if len(candidates) != 1:
+            return None
+        node = candidates[0]
+        bounds = [int(v) for v in re.findall(r'\d+', node.get('bounds', ''))]
+        if len(bounds) != 4 or bounds[2] <= bounds[0] or bounds[3] <= bounds[1]:
+            return None
+        return node, bounds
+
+    field = control(root, 'et_input')
+    if not field:
+        raise RuntimeError('SetupCodeFieldUnavailable')
+    tap(field)
+    adb('shell', 'input', 'text', setup_code)
+    # Back can leave this page if the IME has not opened. Next is visible above
+    # the keyboard; do not dismiss it or retype the credential.
+    for attempt in range(4):
+        populated, _ = fresh_hierarchy()
+        title_present = any('setup code of matter device' in n.get('text', '').casefold()
+                            and n.get('package') == 'com.tuya.smartlife'
+                            for n in populated.iter('node'))
+        entered = control(populated, 'et_input')
+        if not title_present or not entered:
+            raise RuntimeError('SetupCodeFormUnavailableAfterInput')
+        if re.sub(r'\D', '', entered[0].get('text', '')) == setup_code:
+            next_button = control(populated, 'btn_next', 'Next')
+            if next_button:
+                tap(next_button)
+                return True
+        if attempt < 3:
+            time.sleep(.5)
+    raise RuntimeError('SetupCodeInputOrNextNotReady')
+
+
 def run():
     OUT.mkdir(parents=True, exist_ok=True)
     report = {'app': 'com.tuya.smartlife', 'mode': 'guest_only',
@@ -220,22 +262,7 @@ def run():
                     report['status'] = 'matter_setup_code_required'
                     break
                 if not code_submitted:
-                    field = next(n for n in root.iter('node') if 'EditText' in n.get('class', ''))
-                    bounds = [int(v) for v in re.findall(r'\d+', field.get('bounds', ''))]
-                    tap((field, bounds))
-                    adb('shell', 'input', 'text', setup_code)
-                    adb('shell', 'input', 'keyevent', '4')
-                    time.sleep(1)
-                    # Inspect in memory; do not retain the populated setup-code screen.
-                    populated, _ = fresh_hierarchy()
-                    entered = next(n for n in populated.iter('node') if 'EditText' in n.get('class', ''))
-                    report['setup_code_input_matches_generated'] = re.sub(r'\D', '', entered.get('text', '')) == setup_code
-                    if not report['setup_code_input_matches_generated']:
-                        raise RuntimeError('App input does not match generated setup code')
-                    next_button = choose(populated, ['Next'])
-                    if not next_button:
-                        raise RuntimeError('Next button unavailable after entering real setup code')
-                    tap(next_button)
+                    report['setup_code_input_matches_generated'] = submit_generated_setup_code(root, setup_code)
                     code_submitted = True
                     report['matter_pairing'] = 'real_setup_code_submitted_not_confirmed'
                     step['action'] = 'submit_generated_lab_setup_code'

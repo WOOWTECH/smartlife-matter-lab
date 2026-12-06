@@ -13,6 +13,7 @@ import sys
 import time
 from entity_profiles import catalogue, topology
 from lock_variant import validate_variant
+from instrument_matter_subscriptions import validate_trace_scope
 from android_dns_relay import cleanup_verified as relay_cleanup_verified
 from entity_audit_process import audit_argv, new_record, identity_matches, cleanup_owned_audit, diagnostics as audit_diagnostics
 
@@ -58,6 +59,9 @@ def run_case(repo, profile, batch):
     processes, handles = [], []
     audit_process = None
     audit_requested = os.environ.get('SMARTLIFE_HA_SERVICE_AUDIT', '').lower() == 'true'
+    trace_requested = os.environ.get('SMARTLIFE_SUBSCRIBE_TRACE', '').lower() == 'true'
+    result['matter_subscribe_trace']={'requested':trace_requested,
+        'scope':'received_numeric_paths_before_validation_not_acceptance_or_delivery_proof'}
     result['ha_service_audit'] = {'requested': audit_requested,
                                 'scope': 'selected_entity_passive_events_not_app_origin_or_completion_proof'}
     manifest = {'owner_run': os.environ['GITHUB_RUN_ID'], 'profile': key,
@@ -231,6 +235,10 @@ def run_case(repo, profile, batch):
         except Exception as error:
             result['stack_cleanup_error'] = type(error).__name__
         result['finished_at'] = time.time()
+        if trace_requested:
+            trace_summary=output/'matter-subscribe-trace-summary.json'
+            result['matter_subscribe_trace']['summary']=(json.loads(trace_summary.read_text())
+                if trace_summary.exists() else {'status':'UNVERIFIED_SUMMARY_MISSING'})
         relay_manifest=work/'runtime/android-controller/dns-relay-process.json'
         relay_report=output/'guest-dns-relay.json'
         relay_data=json.loads(relay_report.read_text()) if relay_report.exists() else {}
@@ -327,6 +335,7 @@ def main():
     signal.signal(signal.SIGTERM, interrupted)
     items = choose_profiles(args.profiles)
     selected_lock_variant=validate_variant(items,topology())
+    validate_trace_scope(items,topology())
     batch = {'source': 'actual_smartlife_guest_app', 'profiles_requested': [p['id'] for p in items],
              'topology': topology(),
              'lock_fixture_variant':selected_lock_variant,
@@ -353,6 +362,8 @@ def main():
     # Collecting artifacts is not an integration success signal.
     return 0 if all(c.get('functional', {}).get('status') == 'PASS'
                     and (not c['ha_service_audit']['requested'] or c['ha_service_audit'].get('verified') is True)
+                    and (not c['matter_subscribe_trace']['requested'] or
+                         c['matter_subscribe_trace'].get('summary',{}).get('status')=='COMPLETE_SANITIZED_TRACE')
                     for c in batch['cases']) else 1
 
 

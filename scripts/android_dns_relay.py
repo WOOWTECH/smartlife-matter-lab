@@ -160,7 +160,7 @@ def stop():
                 time.sleep(.2)
                 for _ in range(8):
                     observed=process()
-                    if observed!='owned':break
+                    if observed in ('absent','foreign'):break
                     time.sleep(.25)
                 if observed=='owned':
                     killed=call('signal_kill','shell','kill','-KILL',pid)
@@ -168,10 +168,17 @@ def stop():
                     time.sleep(.2)
                     for _ in range(4):
                         observed=process()
-                        if observed!='owned':break
+                        if observed in ('absent','foreign'):break
                         time.sleep(.25)
             report['process_observation']=observed
             report['process_exit_observed']=observed=='absent'
+            if observed=='absent':
+                # A disappearing /proc entry can fail between test-d and cat.
+                # Keep that error, and resolve only after a later successful,
+                # explicit absence observation. Never infer exit from failure.
+                for item in report['cleanup_errors']:
+                    if item['stage']=='process_probe':
+                        item['resolved_by_positive_absence']=True
             if observed!='absent':error('process_exit','OwnedProcessExitNotObserved')
             if pid and time.monotonic()<deadline:
                 final=call('final_report','shell','cat',GUEST_ROOT+'/dns-relay-report.json')
@@ -189,7 +196,9 @@ def stop():
                 after=call('reverse_verify','reverse','--list')
                 report['adb_reverse_removed_verified']=(after is not None and not reverse_targets(after.stdout))
         verified=(report['process_exit_observed'] and report['adb_reverse_removed_verified']
-                  and not report['cleanup_errors'])
+                  and not any(not (item['stage']=='process_probe' and
+                                   item.get('resolved_by_positive_absence') is True)
+                              for item in report['cleanup_errors']))
         report['cleanup_status']='verified' if verified else 'unverified'
         return verified
     finally:

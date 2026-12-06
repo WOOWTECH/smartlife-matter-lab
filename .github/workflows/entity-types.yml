@@ -24,6 +24,10 @@ on:
           - openable
           - binary_no_open
         default: openable
+      matter_subscribe_trace:
+        description: 'Observe numeric SubscribeRequest paths; requires profiles=fan, standalone and ha_service_audit=true'
+        type: boolean
+        default: false
       apk_url:
         description: 'Verified international Smart Life single APK HTTPS URL'
         type: string
@@ -53,6 +57,7 @@ jobs:
       SMARTLIFE_ENTITY_TOPOLOGY: ${{ inputs.topology }}
       SMARTLIFE_HA_SERVICE_AUDIT: ${{ inputs.ha_service_audit }}
       SMARTLIFE_LOCK_VARIANT: ${{ inputs.lock_variant }}
+      SMARTLIFE_SUBSCRIBE_TRACE: ${{ inputs.matter_subscribe_trace }}
       SMARTLIFE_MATTER_PAIRING: 'true'
       SMARTLIFE_IPV6_ULA: 'true'
       SMARTLIFE_ROUTABLE_ONLY: 'true'
