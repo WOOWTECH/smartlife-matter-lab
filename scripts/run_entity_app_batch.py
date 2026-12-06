@@ -14,6 +14,7 @@ import time
 from entity_profiles import catalogue, topology
 from lock_variant import validate_variant
 from instrument_matter_subscriptions import validate_trace_scope
+from reverse_window import selected_offsets
 from android_dns_relay import cleanup_verified as relay_cleanup_verified
 from entity_audit_process import audit_argv, new_record, identity_matches, cleanup_owned_audit, diagnostics as audit_diagnostics
 
@@ -385,9 +386,11 @@ def main():
     items = choose_profiles(args.profiles)
     selected_lock_variant=validate_variant(items,topology())
     validate_trace_scope(items,topology())
+    reverse_offsets=selected_offsets()  # invalid input fails before any lab resource starts
     batch = {'source': 'actual_smartlife_guest_app', 'profiles_requested': [p['id'] for p in items],
              'topology': topology(),
              'lock_fixture_variant':selected_lock_variant,
+             'reverse_sample_offsets':list(reverse_offsets),
              'cases': [], 'status': 'running', 'physical_devices': 'not_tested',
              'independent_controller_substitution': False}
     (repo / 'artifacts/entity-types').mkdir(parents=True, exist_ok=True)

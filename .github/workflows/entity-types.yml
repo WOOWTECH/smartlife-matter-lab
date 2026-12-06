@@ -28,6 +28,14 @@ on:
         description: 'Observe numeric SubscribeRequest paths; requires profiles=fan, standalone and ha_service_audit=true'
         type: boolean
         default: false
+      reverse_window:
+        description: 'HA->App observation offsets in seconds after HA settles; default keeps historical 10,30'
+        type: choice
+        options:
+          - '10,30'
+          - '10,30,60'
+          - '10,30,60,90'
+        default: '10,30'
       apk_url:
         description: 'Verified international Smart Life single APK HTTPS URL'
         type: string
@@ -58,6 +66,7 @@ jobs:
       SMARTLIFE_HA_SERVICE_AUDIT: ${{ inputs.ha_service_audit }}
       SMARTLIFE_LOCK_VARIANT: ${{ inputs.lock_variant }}
       SMARTLIFE_SUBSCRIBE_TRACE: ${{ inputs.matter_subscribe_trace }}
+      SMARTLIFE_REVERSE_OFFSETS: ${{ inputs.reverse_window }}
       SMARTLIFE_MATTER_PAIRING: 'true'
       SMARTLIFE_IPV6_ULA: 'true'
       SMARTLIFE_ROUTABLE_ONLY: 'true'

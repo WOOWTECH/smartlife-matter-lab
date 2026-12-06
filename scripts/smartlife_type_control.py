@@ -10,6 +10,7 @@ from entity_profiles import selected
 from matter_stack import ROOT, request, snapshot
 from smartlife_visual import locate_power, _components, _box
 from smartlife_control import terminal_panel_failure, account_form
+from reverse_window import selected_offsets
 
 APP = 'com.tuya.smartlife'
 
@@ -378,6 +379,9 @@ def run(report, result, frame, adb):
         return True
 
     token = (ROOT / 'ha-token').read_text().strip()
+    # Validated before any App/HA action; default '10,30' keeps historical sampling.
+    offsets = selected_offsets()
+    data['reverse_sample_offsets'] = list(offsets)
 
     def ha(service, body):
         return request('http://127.0.0.1:18123/api/services/' + service.replace('.', '/'),
@@ -418,7 +422,8 @@ def run(report, result, frame, adb):
         # Keep HA-only reverse tests open long enough to observe slow App panels.
         # Both captures are fresh; there are still zero App inputs in this phase.
         settled_at = time.monotonic()
-        for offset in (10, 30):
+        check['sample_offsets_requested'] = list(offsets)
+        for offset in offsets:
             remaining = offset - (time.monotonic() - settled_at)
             if remaining > 0:
                 time.sleep(remaining)
