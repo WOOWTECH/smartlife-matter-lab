@@ -9,6 +9,7 @@ from PIL import Image, ImageChops
 from entity_profiles import selected
 from matter_stack import ROOT, request, snapshot
 from smartlife_visual import locate_power, _components, _box
+from smartlife_control import terminal_panel_failure, account_form
 
 APP = 'com.tuya.smartlife'
 
@@ -256,6 +257,14 @@ def run(report, result, frame, adb):
     def observe():
         root, labels, step = frame()
         meta = step.get('hierarchy_capture', {})
+        # A terminal dialog (e.g. Offline Device) over the panel: stop with an
+        # explicit state, keep the frame, never type or tap anything.
+        panel_failure = terminal_panel_failure(labels)
+        if panel_failure and not account_form(root, labels):
+            data['panel_failure'] = {'state': panel_failure, 'capture': step.get('capture'),
+                                     'app_inputs': 0}
+            save()
+            raise RuntimeError('VisibleDevicePanelFailure')
         if (set(step.get('packages', [])) != {APP} or result.get('device_name') not in labels
                 or meta.get('focus_package') != APP or not meta.get('focus_stable')
                 or any('EditText' in n.get('class', '') for n in root.iter('node'))):
@@ -501,6 +510,8 @@ def run(report, result, frame, adb):
     except Exception as error:
         data.update(status='FAIL_OR_REVIEW_REQUIRED', error_type=type(error).__name__,
                     error=str(error) if re.fullmatch('[A-Za-z][A-Za-z0-9]{0,80}',str(error)) else 'SeePrivateRuntime')
+        if data.get('panel_failure'):
+            data['status'] = data['panel_failure']['state']
     finally:
         report['ha_control'] = ('FAIL' if any(c.get('status','').startswith('FAIL') for c in data['checks']) else 'REQUIRES_REVIEW')
         report['reverse_sync'] = 'REQUIRES_VISUAL_REVIEW' if any(c.get('direction')=='ha_to_app' for c in data['checks']) else 'not_run'
