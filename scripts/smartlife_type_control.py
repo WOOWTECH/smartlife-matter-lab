@@ -11,6 +11,7 @@ from matter_stack import ROOT, request, snapshot
 from smartlife_visual import locate_power, _components, _box
 from smartlife_control import terminal_panel_failure, account_form
 from reverse_window import selected_offsets
+import mapping_experiment
 
 APP = 'com.tuya.smartlife'
 
@@ -250,6 +251,13 @@ def run(report, result, frame, adb):
             'independent_controller_used': False}
     report['entity_functional'] = data
     result['status'] = 'entity_functional_tests'
+    # Mapping experiment (opt-in): only the expected HA states/reverse services and
+    # the existing reviewed locator family change; profile identity stays original.
+    flow_kind = mapping_experiment.flow_kind(profile)
+    locator_kind = mapping_experiment.locator_kind(profile)
+    if mapping_experiment.current() != 'none':
+        data['mapping_experiment'] = {'name': mapping_experiment.current(), 'effective_flow_kind': flow_kind,
+                                      'locator_kind': locator_kind, 'variant_not_original_profile': True}
     output = Path('artifacts/entity-functional.json')
 
     def save():
@@ -309,14 +317,14 @@ def run(report, result, frame, adb):
     def control(root, labels, image, purpose, names=()):
         if unreviewed:
             return None
-        if profile['kind'] == 'cover':
+        if locator_kind == 'cover':
             reviewed = reviewed_cover_control(root, image, purpose)
             if reviewed:
                 return reviewed
         target = named(root, names) if names else None
         if target:
             return target
-        target = reviewed_native_control(root, profile['kind'], purpose, names)
+        target = reviewed_native_control(root, locator_kind, purpose, names)
         if target:
             return target
         if purpose in ('brightness','speed','position','humidity'):
@@ -337,16 +345,16 @@ def run(report, result, frame, adb):
                                     'method':'unambiguous_native_range_midpoint','bounds':bounds,'range':[low,high]})
             if len(sliders)==1:
                 return sliders[0]
-        if purpose == 'power' and (profile['kind'].startswith('light_') or profile['kind'] in ('switch','fan','humidifier')):
+        if purpose == 'power' and (locator_kind.startswith('light_') or locator_kind in ('switch','fan','humidifier')):
             measured = locate_power(image)
             if measured:
                 l, t, r, b = measured['bounds']
                 return {**measured, 'point': [(l+r)//2, (t+b)//2]}
-        if profile['kind'].startswith('light_') and purpose == 'brightness' and any('%' in s for s in labels):
+        if locator_kind.startswith('light_') and purpose == 'brightness' and any('%' in s for s in labels):
             return point_for_light(image, purpose)
-        if profile['kind'] == 'light_ct' and purpose in ('warm', 'cool') and 'Temperature' in labels:
+        if locator_kind == 'light_ct' and purpose in ('warm', 'cool') and 'Temperature' in labels:
             return point_for_light(image, purpose)
-        if profile['kind'] in ('light_rgb', 'light_rgbw', 'light_rgbww') and purpose in ('green', 'blue') and 'Color' in labels:
+        if locator_kind in ('light_rgb', 'light_rgbw', 'light_rgbww') and purpose in ('green', 'blue') and 'Color' in labels:
             return point_for_light(image, purpose)
         return None
 
@@ -448,7 +456,7 @@ def run(report, result, frame, adb):
     save()
     try:
         observe()
-        kind = profile['kind']
+        kind = flow_kind
         if kind in ('sensor', 'binary_sensor'):
             for value in profile['values']:
                 reverse('matter_lab.set_fixture', {'value': value})
@@ -517,6 +525,11 @@ def run(report, result, frame, adb):
             command('app_unlock_or_unlatch','unlock',lambda s,b:s['ha_state'] in ('unlocked','open'),('Unlock','Unlock door'))
             command('app_lock','lock',lambda s,b:s['ha_state']=='locked',('Lock','Lock door'))
             reverse('lock.unlock',{});reverse('lock.lock',{})
+        elif kind == 'valve_as_plug':
+            plug = mapping_experiment.VALVE_AS_PLUG
+            command('app_power_on', 'power', lambda s,b: s['ha_state']==plug['on_state'], ('Turn on','On','Power'))
+            command('app_power_off', 'power', lambda s,b: s['ha_state']==plug['off_state'], ('Turn off','Off','Power'))
+            reverse(plug['on_service'],{});reverse(plug['off_service'],{})
         elif kind == 'valve':
             command('app_valve_open','open',lambda s,b:s['ha_state']=='open',('Open','Turn on'))
             command('app_valve_close','close',lambda s,b:s['ha_state']=='closed',('Close','Turn off'))
