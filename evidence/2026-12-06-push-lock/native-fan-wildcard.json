@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "status": "PASS_NATIVE_ATTRIBUTE_WILDCARD_PUSH",
+  "scope": "Fresh native host fan session; attribute wildcard and min0/max65535 isolation. Not a full App request replica or an App fix.",
+  "versions": {
+    "ha": "2026.9.1",
+    "hub": "2.1.0",
+    "matter_js": "0.18.0",
+    "hub_cli_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82"
+  },
+  "fixture": {
+    "profile": "fan",
+    "registered_catalogue_entities": 26,
+    "topology": "standalone_single_entity",
+    "initial_ha": {
+      "state": "off",
+      "percentage": 0
+    },
+    "matter_actuator_commands_sent": 0,
+    "ha_service_writes": 2
+  },
+  "subscription": {
+    "paths": [
+      {}
+    ],
+    "requested_min_interval_seconds": 0,
+    "requested_max_interval_seconds": 65535,
+    "keep_subscriptions": false,
+    "sustain": false,
+    "include_known_versions": true,
+    "event_path_count": 0,
+    "app_event_path_count": 1,
+    "full_App_request_replica": false,
+    "established_at_ms": 1796538505787,
+    "negotiated_max_interval_seconds": 60
+  },
+  "request_differences_from_observed_App": [
+    "App event_path_count is 1; actual event paths were not recorded, so native event requests are omitted.",
+    "App data-version filters, accepted max interval and downstream report contents were not captured. Native includeKnownVersions=true is not claimed identical.",
+    "Native host controller, fresh fabric and session differ from Android App."
+  ],
+  "native_negotiated_max_interval_seconds": 60,
+  "App_negotiated_interval_known": false,
+  "initial_priming_report_count": 1,
+  "later_report_count": 2,
+  "transitions": [
+    {
+      "stage": "ha_on75",
+      "initial_priming_excluded": true,
+      "report_batches": [
+        2
+      ],
+      "callback_latency_from_ha_service_start_ms": 136,
+      "callback_latency_from_observed_ha_state_ms": 128,
+      "delivered_values": {
+        "onOff": true,
+        "fanMode": 3,
+        "percentSetting": 75,
+        "percentCurrent": 75,
+        "speedSetting": 3,
+        "speedCurrent": 3
+      },
+      "all_expected_attributes_reported": true,
+      "observation_bound_ms": 65000
+    },
+    {
+      "stage": "ha_off0",
+      "initial_priming_excluded": true,
+      "report_batches": [
+        3
+      ],
+      "callback_latency_from_ha_service_start_ms": 122,
+      "callback_latency_from_observed_ha_state_ms": 118,
+      "delivered_values": {
+        "onOff": false,
+        "fanMode": 0,
+        "percentSetting": 0,
+        "percentCurrent": 0,
+        "speedSetting": 0,
+        "speedCurrent": 0
+      },
+      "all_expected_attributes_reported": true,
+      "observation_bound_ms": 65000
+    }
+  ],
+  "no_polling_evidence": {
+    "reads_by_phase": {
+      "commissioning": 4,
+      "setup": 4
+    },
+    "subscribes_by_phase": {
+      "subscription_priming": 1
+    },
+    "invokes_by_phase": {
+      "commissioning": 10
+    },
+    "writes_by_phase": {},
+    "auto_subscribe": false,
+    "sustain": false,
+    "automatic_resubscribe": false,
+    "bootstrap_with_read": false,
+    "setup_get_state_calls": 4
+  },
+  "observation_guard": "Process-local actual ClientInteraction wrappers counted setup methods; during observation any read/subscribe/invoke/write throws. Original runtime files unchanged.",
+  "public_value_allowlist": {
+    "endpoint": 1,
+    "clusters": {
+      "514": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "6": [
+        0
+      ]
+    },
+    "ignored_other_items_count": 137,
+    "other_values_recorded": false
+  },
+  "cleanup": {
+    "completed": true,
+    "errors": [],
+    "at": 1796538512.1200056,
+    "task_port_listeners_remaining": [],
+    "tcp_time_wait": [
+      {
+        "table": "tcp",
+        "port": 22123
+      },
+      {
+        "table": "tcp",
+        "port": 22123
+      }
+    ],
+    "all_owned_processes_gone": true,
+    "processes": [
+      {
+        "name": "ha",
+        "pid": 2605834,
+        "start_ticks": "2302928697",
+        "exit_code": 0,
+        "proc_exists": false
+      },
+      {
+        "name": "hub",
+        "pid": 2605937,
+        "start_ticks": "2302928899",
+        "exit_code": 0,
+        "proc_exists": false
+      },
+      {
+        "name": "controller-fan",
+        "pid": 2606474,
+        "start_ticks": "2302929738",
+        "exit_code": 0,
+        "proc_exists": false
+      }
+    ],
+    "subscription_closed": true,
+    "controller_closed": true,
+    "owned_node_deleted_get404": true,
+    "time_wait_is_not_listener": true,
+    "reuseaddr_not_used": true
+  },
+  "preserved": {
+    "protected_files": {
+      "count": 39,
+      "all_unchanged": true
+    },
+    "previous_QA_sources_and_reports_unchanged": true,
+    "pinned_native_client_source_hashes_unchanged": true,
+    "repo_modified": false,
+    "dependencies_installed_or_copied": false,
+    "images_created_or_uploaded": false,
+    "ci_started": false
+  },
+  "interpretation": [
+    "This fresh native server session delivered fanMode, percentage, speed and OnOff changes through a wildcard subscription with requested min0/max65535, without polling or resubscription.",
+    "Wildcard attribute paths and these requested intervals alone do not necessarily prevent fanMode push on this pinned publisher.",
+    "Native max60 is the response in this experiment only, not an inferred App SubscribeResponse.",
+    "This does not establish the App session report payload or whether its Fan Mode control follows received state. Event paths, session/transport behavior and UI state handling remain unisolated."
+  ],
+  "source_hashes": {
+    "home-assistant-matter-hub/dist/backend/cli.js": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "@matter/node/src/node/client/ClientNodeInteraction.ts": "61e5303d6ab2d7755d1a18da28b032447fd895517f7703b11272fe565a67a446",
+    "@matter/node/dist/esm/node/client/ClientNodeInteraction.js": "dc05c9185227c89b9ccfa82f48dd3bfe338f524fcc84bcdf429a331e3945bf8c",
+    "@matter/node/src/behavior/system/network/NetworkClient.ts": "8ab0bc6e4e5f55669ce7a138f3c2274b09ec241c05d25edc1e66b9c1231c1ee5",
+    "@matter/node/dist/esm/behavior/system/network/NetworkClient.js": "2f8096fd8306fa25e6848dc77ab4edd9086d684639f1fc32ae7e16e1636b1a18",
+    "@matter/protocol/src/action/client/ClientInteraction.ts": "511c95fca5a57bcd230fca40cfd8aa1ed53b2849c9871d0a4fe526d85384c037",
+    "@matter/protocol/dist/esm/action/client/ClientInteraction.js": "b4792dc98d68a5a88a017375b919c47680ba4b00e317c14ae42f64652e0c19da",
+    "@matter/protocol/src/action/client/subscription/ClientSubscription.ts": "54108becd1b52d8781d2f8b8c8e224c0310c887cef2567a6bb5e32053e1b7e71",
+    "@matter/protocol/dist/esm/action/client/subscription/ClientSubscription.js": "1e84740a1e079e37c7facff77e2c4c81d1c006c6e7d7be4941cc057450f37d81",
+    "@matter/protocol/src/action/client/subscription/PeerSubscription.ts": "767a81fb3592ace6d7bf0b93e74ba6b4db49fdafe002482c00a8760da38d2f09",
+    "@matter/protocol/dist/esm/action/client/subscription/PeerSubscription.js": "39230290b8926b28e8f9cb9bbca59a982595df46c2b61bd407f648058c9a038e",
+    "@matter/protocol/src/action/response/ReadResult.ts": "8f91b65d8e6fd4e189f046a6b63c666fba23d52eb4def53e128d98617acc65ce",
+    "@matter/protocol/src/action/request/Subscribe.ts": "817b4582e4ac4f1a8c5d1143ad5360586e5742ab5bbc4cc0b3da2a83229b9322"
+  },
+  "QA_source_hashes": {
+    "run_wildcard_probe.py": "f2ec712d00b9ef7515fb5f33a66a393650c6df66584f932db772dd41528e4414",
+    "fan-push.mjs": "96cec50aeea59fe738468c9ccb96e17c6bc3df06c12c7711fb771125814e5b54",
+    "provenance.json": "4c9678ac646064402c8a9237f74780cc59917c27ea12f00865d897f1d1e6c5fb",
+    "preserved-input-hashes.json": "8ec3f209c5a2b5f8faf5c0056dcb01dd3db9bd8ac9a0526779dd3c3113eb44a9",
+    "capacity-guard-provenance.json": "9aa817856f8cddb1f146a3287a43680bb9c72cadd2eb508f4f24d6b690a82a28",
+    "results/fan.json": "32270eca7f7272c96b024d4272eeac6f3ef9ac4ab90c109a2ccf67cbf05d7e4d",
+    "summary.json": "9402cb68816bf5eb93c08876168b1dd7cd0ed0cc6a2086624e906d9b50663b8d",
+    "manifest.json": "0f2ac58a9d91348fcdf82bc143bac54deed549ff4749b427f921976152e7027f"
+  },
+  "commands": {
+    "run": "PYTHONDONTWRITEBYTECODE=1 <existing-ha-python> -u qa/wildcard-push-20261206/run_wildcard_probe.py",
+    "run_exit_code": 0,
+    "python_AST": "PASS",
+    "node_syntax": "PASS"
+  },
+  "manifest": "manifest.json",
+  "capacity_guard_provenance": "capacity-guard-provenance.json"
+}

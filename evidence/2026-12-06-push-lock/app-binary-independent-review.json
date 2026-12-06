@@ -1,0 +1,130 @@
+{
+  "scope": "Independent read-only actual SmartLife binary_no_open review, separate from native diagnostic.",
+  "run": 47617918941,
+  "case_hashes_verified": 60,
+  "all_case_hashes_match": true,
+  "pairing_confirmed": true,
+  "variant": "binary_no_open",
+  "raw_functional_status": "FAIL_OR_REVIEW_REQUIRED",
+  "result": "UNLOCK_REACHES_UNLOCKED_LOCK_TIMEOUT_WITH_NO_OBSERVED_SECOND_TARGET_UDP_OR_HA_SERVICE",
+  "ha_writes_during_app_commands": 0,
+  "independent_controller_used": false,
+  "tap_windows": [
+    {
+      "command": "app_unlock_or_unlatch",
+      "status": "PASS_HA_TRANSITION",
+      "tap_at": 1796538732.0632832,
+      "after_capture_at": 1796538738.681715,
+      "duration_seconds": 6.618431806564331,
+      "target_udp_count": 5,
+      "target_udp_offsets_seconds": [
+        0.069274,
+        0.073184,
+        0.080938,
+        0.085364,
+        0.092269
+      ],
+      "HA_services": [
+        "lock.unlock"
+      ],
+      "HA_state_events": [
+        "unlocking",
+        "unlocked"
+      ],
+      "HA_poll_count": 5,
+      "HA_poll_states": [
+        "locked",
+        "unlocking",
+        "unlocked"
+      ],
+      "ha_api_write": false,
+      "before": "locked",
+      "after": "unlocked"
+    },
+    {
+      "command": "app_lock",
+      "status": "FAIL_TIMEOUT_30S",
+      "tap_at": 1796538739.6460927,
+      "after_capture_at": 1796538772.3070953,
+      "duration_seconds": 32.66100263595581,
+      "target_udp_count": 0,
+      "target_udp_offsets_seconds": [],
+      "HA_services": [],
+      "HA_state_events": [],
+      "HA_poll_count": 30,
+      "HA_poll_states": [
+        "unlocked"
+      ],
+      "ha_api_write": false,
+      "before": "unlocked",
+      "after": "unlocked"
+    }
+  ],
+  "audit": {
+    "started_at": "2026-12-06T06:29:26.560Z",
+    "finished_at": "2026-12-06T06:32:54.292Z",
+    "connected": true,
+    "authenticated": true,
+    "subscribed": true,
+    "closed": true,
+    "failed": false,
+    "events": {
+      "call_service": 1,
+      "state_changed": 2
+    },
+    "identity_ready": true,
+    "identity_launch": true,
+    "process_exit_code": 0
+  },
+  "images": {
+    "direct_review_capture": "16",
+    "visible_mode": "Lock selected",
+    "16_17_app_roi": [
+      0,
+      136,
+      1080,
+      2337
+    ],
+    "16_17_app_roi_pixel_difference": false,
+    "16_17_full_difference_bbox": [
+      933,
+      51,
+      966,
+      84
+    ],
+    "17_18_19_whole_file_equal": true,
+    "interpretation": "Same visible Lock selection before unlock and after HA unlocked, including after Lock timeout. Original image data unchanged.",
+    "viewer_caveat": "Multi-image preview can display a sparse delta; equality is verified from original pixels and hashes, not inferred from preview blackness."
+  },
+  "packet_capture": {
+    "capture_started": true,
+    "packets_captured": 94,
+    "packets_dropped_by_kernel": 0
+  },
+  "cleanup_verified": true,
+  "source_evidence_sha256": {
+    "entity-functional.json": "b0a804b90936bb92587f47f89d87ca8378451a20b75c0d385cd24c141d52e700",
+    "smartlife-guest/report.json": "11ee90bcd392c7a3ba6ff77125d9e4273beed5a873c467fbbce1b7f18524bd4a",
+    "ha-service-audit.json": "92ea1f3d6b6d784e55828af2752e2a0d1ff37afbe1d7e5fbe0f995ef8cd79f3f",
+    "ha-service-events.jsonl": "16ef1258bcfce151ab924d72a809fd6f907c29b6493b04aaa2bdef5b055dd61d",
+    "ha-service-identity.json": "84187163bf6a7a7f4be99913f60368ee90e79040933dfeb7f7b2a3b24a191df5",
+    "matter-udp.txt": "b6fb51aaced3ac43331874d47a2d4a82d452ba4afb18b191f8a3920cbc7c68ab",
+    "matter-capture-status.json": "23e1d92ef1ffc04bdf47f05879082b6fdb7e96a1d1a518423d5502977f91ee53",
+    "matter-final.json": "86cf8348eba263d494788ff313afec2bad48516e17e1f3664ae8843882a12543",
+    "matter-container-status.json": "8420e0c0db4bcbcadb49251449a94ff2332c8069d77c4920af8f04988fc2c323",
+    "guest-dns-relay.json": "0e443fd2e988b02384317a34214014c2d8f71b4f630a02fb07008f8b50d32bc8",
+    "smartlife-guest/16.xml": "b0d5820665c33e7a1484e412887906e01d94f2be570101ff19ebec6a26529378",
+    "smartlife-guest/16.png": "6117cbb566b36fe5d17395313b29e3c6e1a700b29102c0c38b0b6d7f65aa9175",
+    "smartlife-guest/17.xml": "658bc4803222fc26c5bac37217d21e6e9c10fa745712d6a7e20cca71907839bf",
+    "smartlife-guest/17.png": "eca07fc919f33a1663d7d3e405f23568a7685ff28b815fa36348f3acb6d89d82",
+    "smartlife-guest/18.xml": "17cd25ed065289199059c8c7d509d57b350b1d2899e39b9941c35808042bbe56",
+    "smartlife-guest/18.png": "eca07fc919f33a1663d7d3e405f23568a7685ff28b815fa36348f3acb6d89d82",
+    "smartlife-guest/19.xml": "2678afab6203026428c87f0b4248c8a0937b75ee14ef6da56d620ceeb6a3e184",
+    "smartlife-guest/19.png": "eca07fc919f33a1663d7d3e405f23568a7685ff28b815fa36348f3acb6d89d82"
+  },
+  "limitations": [
+    "Packet counts concern target UDP15540 only; they do not identify encrypted commands or exclude traffic outside the capture.",
+    "No lock.lock or target UDP was observed after the second tap. This does not establish a unique UI/tap/transport root cause.",
+    "Original openable failure and earlier binary harness failures remain unchanged. Native success is a separate session and not App or physical acceptance."
+  ]
+}

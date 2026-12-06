@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "scope": "Independent fresh native fan subscription push isolation on existing host runtimes; not SmartLife or a physical-device fix.",
+  "overall": "NATIVE_PUSH_CONFIRMED_APP_FAILURE_UNRESOLVED",
+  "captured_app_feedback": {
+    "source_run": 47598540473,
+    "verdict": "RED",
+    "captures": [
+      "21",
+      "22"
+    ],
+    "ha_percentage": 75,
+    "app_selected_mode": "Off",
+    "app_speed_setting": 0,
+    "app_current_speed": 0,
+    "command_exit_code": 1,
+    "report": "captured-feedback.json",
+    "sha256": "d589febf6db49f0082850dc556d96ed883d0fb82959276e7b3d7c4880d0ee94a"
+  },
+  "native": {
+    "versions": {
+      "ha": "2026.9.1",
+      "hub": "2.1.0",
+      "matter_js": "0.18.0",
+      "hub_cli_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82"
+    },
+    "topology": "standalone_single_entity",
+    "profile": "fan",
+    "registered_catalogue_entities": 26,
+    "tested_profiles": 1,
+    "matter_actuator_commands_sent": 0,
+    "ha_service_writes": 2,
+    "commissioned": true,
+    "fabric_count": 1,
+    "subscription": {
+      "paths": [
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 0
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 1
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 2
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 3
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 4
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 5
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 6
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 6,
+          "attributeId": 0
+        }
+      ],
+      "requested_min_interval_seconds": 2,
+      "requested_max_interval_seconds": 10,
+      "keep_subscriptions": false,
+      "sustain": false,
+      "include_known_versions": true,
+      "established_at_ms": 1796535415354,
+      "negotiated_max_interval_seconds": 10
+    },
+    "initial_priming_report_count": 1,
+    "later_report_count": 2,
+    "initial_values": {
+      "onOff": false,
+      "fanMode": 0,
+      "percentSetting": 0,
+      "percentCurrent": 0,
+      "speedMax": 3,
+      "speedSetting": 0,
+      "speedCurrent": 0
+    },
+    "push_transitions": [
+      {
+        "stage": "ha_on75",
+        "from_ha_service_start_ms": 159,
+        "from_observed_ha_state_ms": 148,
+        "report_batch": 2,
+        "delivered_values": {
+          "fanMode": 3,
+          "percentSetting": 75,
+          "percentCurrent": 75,
+          "speedSetting": 3,
+          "speedCurrent": 3,
+          "onOff": true
+        }
+      },
+      {
+        "stage": "ha_off0",
+        "from_ha_service_start_ms": 146,
+        "from_observed_ha_state_ms": 142,
+        "report_batch": 3,
+        "delivered_values": {
+          "fanMode": 0,
+          "percentSetting": 0,
+          "percentCurrent": 0,
+          "speedSetting": 0,
+          "speedCurrent": 0,
+          "onOff": false
+        }
+      }
+    ],
+    "no_polling_evidence": {
+      "mechanism": "Process-local wrappers around actual ClientInteraction read/subscribe/invoke/write methods, verified during setup. During push observation any invocation increments counters then throws. No installed package file was patched.",
+      "reads_by_phase": {
+        "commissioning": 4,
+        "setup": 4
+      },
+      "subscribes_by_phase": {
+        "subscription_priming": 1
+      },
+      "invokes_by_phase": {
+        "commissioning": 10
+      },
+      "writes_by_phase": {},
+      "automatic_subscription": false,
+      "sustain": false,
+      "automatic_resubscribe": false,
+      "bootstrap_with_read": false,
+      "priming_separate_from_later_updates": true,
+      "setup_get_state_calls": 4
+    },
+    "result": "results/fan.json",
+    "result_sha256": "4a8fa6453bb0306704c419133c9989cb11d8f967d99f525c39d6315bd2e14d9a"
+  },
+  "source_hashes": {
+    "home-assistant-matter-hub/dist/backend/cli.js": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "@matter/node/src/node/client/ClientNodeInteraction.ts": "61e5303d6ab2d7755d1a18da28b032447fd895517f7703b11272fe565a67a446",
+    "@matter/node/dist/esm/node/client/ClientNodeInteraction.js": "dc05c9185227c89b9ccfa82f48dd3bfe338f524fcc84bcdf429a331e3945bf8c",
+    "@matter/node/src/behavior/system/network/NetworkClient.ts": "8ab0bc6e4e5f55669ce7a138f3c2274b09ec241c05d25edc1e66b9c1231c1ee5",
+    "@matter/node/dist/esm/behavior/system/network/NetworkClient.js": "2f8096fd8306fa25e6848dc77ab4edd9086d684639f1fc32ae7e16e1636b1a18",
+    "@matter/protocol/src/action/client/ClientInteraction.ts": "511c95fca5a57bcd230fca40cfd8aa1ed53b2849c9871d0a4fe526d85384c037",
+    "@matter/protocol/dist/esm/action/client/ClientInteraction.js": "b4792dc98d68a5a88a017375b919c47680ba4b00e317c14ae42f64652e0c19da",
+    "@matter/protocol/src/action/client/subscription/ClientSubscription.ts": "54108becd1b52d8781d2f8b8c8e224c0310c887cef2567a6bb5e32053e1b7e71",
+    "@matter/protocol/dist/esm/action/client/subscription/ClientSubscription.js": "1e84740a1e079e37c7facff77e2c4c81d1c006c6e7d7be4941cc057450f37d81",
+    "@matter/protocol/src/action/client/subscription/PeerSubscription.ts": "767a81fb3592ace6d7bf0b93e74ba6b4db49fdafe002482c00a8760da38d2f09",
+    "@matter/protocol/dist/esm/action/client/subscription/PeerSubscription.js": "39230290b8926b28e8f9cb9bbca59a982595df46c2b61bd407f648058c9a038e",
+    "@matter/protocol/src/action/response/ReadResult.ts": "8f91b65d8e6fd4e189f046a6b63c666fba23d52eb4def53e128d98617acc65ce",
+    "@matter/protocol/src/action/request/Subscribe.ts": "817b4582e4ac4f1a8c5d1143ad5360586e5742ab5bbc4cc0b3da2a83229b9322"
+  },
+  "source_anchor_report": "source-review.json",
+  "source_anchor_report_sha256": "ffbf57dbe600a9fff1b1bd186c775f86558271afc04b18984fe080ad7d826457",
+  "cleanup": {
+    "processes": [
+      {
+        "name": "ha",
+        "pid": 2445276,
+        "start_ticks": "2302619653",
+        "proc_exists": false,
+        "recorded_status": "stopped"
+      },
+      {
+        "name": "hub",
+        "pid": 2445341,
+        "start_ticks": "2302619854",
+        "proc_exists": false,
+        "recorded_status": "stopped"
+      },
+      {
+        "name": "controller-fan",
+        "pid": 2445742,
+        "start_ticks": "2302620661",
+        "proc_exists": false,
+        "recorded_status": "stopped"
+      }
+    ],
+    "all_owned_processes_gone": true,
+    "controller_closed": true,
+    "subscription_closed": true,
+    "owned_node_deleted_get404": true,
+    "task_port_listeners": [],
+    "tcp_time_wait_at_runner_cleanup": [
+      {
+        "table": "tcp",
+        "port": 22123
+      },
+      {
+        "table": "tcp",
+        "port": 22123
+      }
+    ],
+    "tcp_time_wait_at_final_readonly_check": [],
+    "time_wait_is_not_listener": true,
+    "reuseaddr_not_used": true
+  },
+  "preserved": {
+    "protected_files_count": 39,
+    "all_hashes_unchanged": true,
+    "original_26_results_155_checks_not_repeated": true,
+    "original_fixture_and_catalogue_unchanged": true,
+    "repository_changes": false,
+    "dependencies_installed": false,
+    "runtimes_copied": false,
+    "images_created_or_uploaded": false,
+    "ci_started": false
+  },
+  "interpretation": [
+    "The native publisher can send the requested fan mode, percentage, speed and OnOff changes through a real Matter subscription in this fresh session without repeated read or resubscription.",
+    "A universal inability of this pinned publisher to push these attributes is contradicted by this experiment. This does not establish how the App subscribed or what that other session reported.",
+    "The remaining App hypotheses include absent/different/replaced subscriptions, session/transport delivery differences, and attribute/UI mapping or state handling. Actual App SubscribeRequest paths/intervals/keepSubscriptions and separate acceptance/report evidence would discriminate them.",
+    "Native host controller, fresh fabric and explicit2/10-second request differ from the Android App session. Do not infer that the App negotiated these intervals or that the30-second App display failure is fixed."
+  ],
+  "commands": {
+    "captured_red_feedback": "PYTHONDONTWRITEBYTECODE=1 <existing-ha-python> qa/resume-push-20261206/check_captured_feedback.py",
+    "native_probe": "PYTHONDONTWRITEBYTECODE=1 <existing-ha-python> -u qa/resume-push-20261206/run_push_probe.py",
+    "native_probe_exit_code": 0,
+    "node_syntax_check_exit_code": 0
+  },
+  "qa_source_hashes": {
+    "fan-push.mjs": "2a040012ba9cc7296257064b4539486253c767b1f9baec9d9ce631e3bcf8939f",
+    "run_push_probe.py": "80b761564f2d8832a8cd05a0d4011e52e4b87c9a47e3904439e096d71e65d68a",
+    "check_captured_feedback.py": "13871d071e1c66bcbc1c512445e3b8fdb782dc52dda5eb68456560993bd987d5",
+    "provenance.json": "31c47c813576519a47009a47d3f7a84e8aa446e037a8f8d9315a4abc7a8a44ac",
+    "summary.json": "1b747c3c7cfa1681d49847a3785a479a94084c1c11727fb6b10da85830f561c5",
+    "preserved-input-hashes.json": "8ec3f209c5a2b5f8faf5c0056dcb01dd3db9bd8ac9a0526779dd3c3113eb44a9"
+  }
+}

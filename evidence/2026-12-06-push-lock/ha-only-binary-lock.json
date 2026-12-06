@@ -1,0 +1,69 @@
+{
+  "scope": "HA-only real native DemoLock binary capability; no Hub/Matter/App/physical",
+  "variant": "binary_no_open",
+  "port": 23123,
+  "commands": [
+    {
+      "service": "lock.unlock",
+      "started_at": 1796535434.9465506,
+      "observed_state": "unlocked",
+      "supported_features": 0
+    },
+    {
+      "service": "lock.lock",
+      "started_at": 1796535436.9547913,
+      "observed_state": "locked",
+      "supported_features": 0
+    }
+  ],
+  "orchestrator_pid": 2446656,
+  "status": "PASS_HA_ONLY_BINARY_UNLOCK_LOCK",
+  "started_at": 1796535433.0348516,
+  "initial": {
+    "state": "locked",
+    "supported_features": 0
+  },
+  "cleanup": {
+    "all_owned_pids_gone": true,
+    "listeners_remaining": [],
+    "errors": []
+  },
+  "audit_final": {
+    "schema_version": 1,
+    "profile": "lock",
+    "entity_id": "lock.lab_lock",
+    "pid": 2446752,
+    "node_version": "22.23.5",
+    "transport": "node_builtin_websocket_loopback",
+    "port": 23123,
+    "connected": true,
+    "authenticated": true,
+    "subscribed": true,
+    "subscriptions": [
+      "call_service",
+      "state_changed"
+    ],
+    "ready": false,
+    "closed": true,
+    "failed": false,
+    "started_at": "2026-12-06T05:37:14.900Z",
+    "events": {
+      "call_service": 2,
+      "state_changed": 4
+    },
+    "call_service_is_completion_proof": false,
+    "other_entity_events_recorded": false,
+    "status": "closed",
+    "stop_reason": "requested",
+    "finished_at": "2026-12-06T05:37:18.966Z",
+    "elapsed_ms": 4067,
+    "updated_at": "2026-12-06T05:37:18.967Z"
+  },
+  "finished_at": 1796535439.538022,
+  "source_sha256": {
+    "scripts/entity_lab_ha.py": "d2be8683d9baad27dd821edd47073611da024d85303c9a6e4b502c935c3d1ead",
+    "scripts/entity_lab_binary_lock.py": "e703c5d03fb2da82a6f8c17690a94ffd17ad1ce199fdc1c6c86391af7d5671d9",
+    "scripts/lock_variant.py": "5f4846938a168813715cecf9fad1f3e1c55692bf91e85ce76809ad60c1b7c147",
+    "scripts/entity_service_audit.mjs": "2d6a6457b37e4357c8fca6302886ae0615b59cd5dfb7a62cd6a1b6c71f085e76"
+  }
+}

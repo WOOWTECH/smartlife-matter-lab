@@ -1,0 +1,208 @@
+{
+  "scope": "Independent read-only actual SmartLife artifact review; no App/controller run performed by reviewer.",
+  "run": 47617203060,
+  "case_hashes_verified": 74,
+  "all_case_hashes_match": true,
+  "raw_status": "FUNCTIONAL_EVIDENCE_REQUIRES_VISUAL_REVIEW",
+  "reviewed_result": "APP_COMMANDS_AND_NUMERIC_REVERSE_OBSERVED_MODE_REVERSE_MISMATCH",
+  "trace": [
+    {
+      "record": "trace_started",
+      "schema_version": 1,
+      "scope": "numeric_attribute_paths_only",
+      "owner_run": "47617203060",
+      "at": "2026-12-06T06:20:34.538Z"
+    },
+    {
+      "record": "subscribe_request_paths",
+      "min_interval": 0,
+      "max_interval": 65535,
+      "keep_subscriptions": false,
+      "fabric_filtered": true,
+      "attribute_paths": [
+        {
+          "endpointId": null,
+          "clusterId": null,
+          "attributeId": null
+        }
+      ],
+      "omitted_attribute_paths": 0,
+      "event_path_count": 1,
+      "owner_run": "47617203060",
+      "at": "2026-12-06T06:22:57.414Z"
+    },
+    {
+      "record": "trace_closed",
+      "request_records": 1,
+      "limited": false,
+      "write_errors": 0,
+      "owner_run": "47617203060",
+      "at": "2026-12-06T06:24:28.063Z"
+    }
+  ],
+  "trace_semantics": "Received SubscribeRequest before validation only; no SubscribeResponse/report payload recorded. One all-wildcard attribute path includes FanControl but does not prove delivery. Event path count1, paths unknown.",
+  "App_negotiated_interval_known": false,
+  "audit": {
+    "connected": true,
+    "authenticated": true,
+    "subscribed": true,
+    "closed": true,
+    "failed": false,
+    "events": {
+      "call_service": 5,
+      "state_changed": 5
+    },
+    "identity_ready_valid": true,
+    "identity_launch_valid": true,
+    "app_vs_fixture_service_count": [
+      3,
+      2
+    ]
+  },
+  "checks": [
+    {
+      "name": "app_power_on",
+      "status": "PASS_HA_TRANSITION",
+      "ha_api_write": false,
+      "before_percentage": 0,
+      "after_percentage": 33,
+      "service": "fan.set_percentage",
+      "service_data": {
+        "percentage": 33.333333333333336
+      }
+    },
+    {
+      "name": "app_fan_speed_medium",
+      "status": "PASS_HA_TRANSITION",
+      "ha_api_write": false,
+      "before_percentage": 33,
+      "after_percentage": 66,
+      "service": "fan.set_percentage",
+      "service_data": {
+        "percentage": 66.66666666666667
+      }
+    },
+    {
+      "name": "app_power_off",
+      "status": "PASS_HA_TRANSITION",
+      "ha_api_write": false,
+      "before_percentage": 66,
+      "after_percentage": 0,
+      "service": "fan.turn_off",
+      "service_data": {}
+    },
+    {
+      "name": "ha_to_app_fan.turn_on",
+      "app_inputs": 0,
+      "ha_service_transition": "PASS",
+      "captures": [
+        {
+          "capture": "21",
+          "ha_percentage": 75,
+          "seconds_after_ha_stable": 10.643,
+          "app_numeric_values": [
+            75,
+            75
+          ],
+          "visual_mode": "Off",
+          "image_sha256": "71aa1f113688a0efb84feecd6f9c911df0d1d5e0cd1bd1db899d6c2722a34ea1",
+          "numeric_source": "two numeric TextView values from original capture XML; PNG independently reviewed"
+        },
+        {
+          "capture": "22",
+          "ha_percentage": 75,
+          "seconds_after_ha_stable": 30.684,
+          "app_numeric_values": [
+            75,
+            75
+          ],
+          "visual_mode": "Off",
+          "image_sha256": "277e333f6351c81cfc840fbdf03ec86c2865a85d8800c892ffa37042a6e92ce5",
+          "numeric_source": "two numeric TextView values from original capture XML; PNG independently reviewed"
+        }
+      ]
+    },
+    {
+      "name": "ha_to_app_fan.turn_off",
+      "app_inputs": 0,
+      "ha_service_transition": "PASS",
+      "captures": [
+        {
+          "capture": "23",
+          "ha_percentage": 0,
+          "seconds_after_ha_stable": 10.705,
+          "app_numeric_values": [
+            0,
+            0
+          ],
+          "visual_mode": "Off",
+          "image_sha256": "a5c9793b5732e507fc8641623eb0dd7be39e4dcfd885274b9e131ffb8c482237",
+          "numeric_source": "two numeric TextView values from original capture XML; PNG independently reviewed"
+        },
+        {
+          "capture": "24",
+          "ha_percentage": 0,
+          "seconds_after_ha_stable": 30.701,
+          "app_numeric_values": [
+            0,
+            0
+          ],
+          "visual_mode": "Off",
+          "image_sha256": "a5c9793b5732e507fc8641623eb0dd7be39e4dcfd885274b9e131ffb8c482237",
+          "numeric_source": "two numeric TextView values from original capture XML; PNG independently reviewed"
+        }
+      ]
+    }
+  ],
+  "preview_correction": {
+    "21_22_app_roi": [
+      0,
+      136,
+      1080,
+      2337
+    ],
+    "21_22_app_roi_pixel_difference": false,
+    "21_22_full_difference_bbox": [
+      933,
+      51,
+      966,
+      84
+    ],
+    "23_24_bytes_identical": true,
+    "original_PNG_black_frames": false,
+    "single_original_22_view_reviewed": true,
+    "images_modified_or_generated": false,
+    "note": "Multi-image viewer displayed transient black regions, contradicted by original image pixel data. Single image22 showed the complete Off+75/75 panel."
+  },
+  "cleanup_verified": true,
+  "capture": {
+    "capture_started": true,
+    "packets_captured": 141,
+    "packets_dropped_by_kernel": 0
+  },
+  "source_evidence_sha256": {
+    "matter-subscribe-paths.jsonl": "7d0651583c0ccc417883073cae0739d35e2197350ba93846dd7e9410ceeabdc8",
+    "matter-subscribe-trace-summary.json": "9686aef5c70c8013ca43a3b61b85bcdc51ced051db863145eccb839f88b19e08",
+    "matter-subscribe-instrumentation.json": "08aaa1ea559fe9783363f823bd0038c991e918003bde6e3ed583fbf2913a1257",
+    "ha-service-audit.json": "4ef88b2634f2997c1f843132bd57cbf129226d4885f67a4656e3944f593e7bda",
+    "ha-service-events.jsonl": "121380e4f23e4b0f2f0d7a88708af85cdc053266ae201cfa7f2735af5e76cdf2",
+    "ha-service-identity.json": "20b51063ccfd11c0b9a0c5ec90831a77ccb095b082bf67d60f83ccf2b36f8d6d",
+    "entity-functional.json": "4e69cc23b2e25d342011b855b8003cedceb4bcfdb4ca4e019f2a904e43c97c74",
+    "matter-capture-status.json": "ff132303dbb59ea83349dc6b5f048799982ea58de3083f4f75caa9b60fb4775b",
+    "matter-container-status.json": "e5ac63a316131a01e96d278ecd4e85b004cb2d29057e72998fbde91574ad507f",
+    "guest-dns-relay.json": "90514bfcbd10e8bc029a5366ff454b5279b1287e7e0fc8cacee62992216bb2bf",
+    "smartlife-guest/21.png": "71aa1f113688a0efb84feecd6f9c911df0d1d5e0cd1bd1db899d6c2722a34ea1",
+    "smartlife-guest/21.xml": "111ec2d976eebe815bb668cd9167515f7c81a6a66dcf85c1181d5de9a2a6dd82",
+    "smartlife-guest/22.png": "277e333f6351c81cfc840fbdf03ec86c2865a85d8800c892ffa37042a6e92ce5",
+    "smartlife-guest/22.xml": "7d8b1871a9ccd8a96333bbf59bc4b7af68e1b3efd6051a098e75652a02835021",
+    "smartlife-guest/23.png": "a5c9793b5732e507fc8641623eb0dd7be39e4dcfd885274b9e131ffb8c482237",
+    "smartlife-guest/23.xml": "045e40ed0f7548a23b850dfc6325c2a3f06ca3ec7ef254fa5265bee716a63f3b",
+    "smartlife-guest/24.png": "a5c9793b5732e507fc8641623eb0dd7be39e4dcfd885274b9e131ffb8c482237",
+    "smartlife-guest/24.xml": "bdee00711222ba38d62b387fb3469b2e17fa2f5c2544824575878a9dd883c8b5"
+  },
+  "limitations": [
+    "FanMode remains Off when HA is on75. Full reverse semantic consistency has not passed.",
+    "Compared with earlier run47598540473, this session has visible numeric75/75 updates; do not erase earlier numeric failure.",
+    "No physical-device acceptance; native probe is a separate session."
+  ]
+}

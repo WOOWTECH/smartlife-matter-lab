@@ -1,0 +1,10 @@
+{
+  "checked_at": 1796537636.8243604,
+  "scope": "local host only; no remote scan or device operation",
+  "adb_available": false,
+  "docker_available": false,
+  "usb_android_driver_paths": [],
+  "test_ha_endpoint_supplied": false,
+  "owner_phone_unlock_vendor_login_supplied": false,
+  "does_not_prove_no_devices_exist_elsewhere": true
+}

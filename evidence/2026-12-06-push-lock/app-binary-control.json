@@ -1,0 +1,358 @@
+{
+  "scope": "Actual SmartLife Android emulator; binary software lock, not physical",
+  "run": 47617918941,
+  "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47617918941",
+  "head": "582fe67e34d2cee9deea42a3ae684116369e87f4",
+  "artifact": 15974237227,
+  "zip_sha256": "f1d0ed42ae07aa2a7e502710089940b355146410c9ece53bfb420d7ce531889d",
+  "case_hashes_verified": 60,
+  "ci_conclusion": "failure_preserved",
+  "variant": "binary_no_open",
+  "supported_features": 0,
+  "app_pairing_confirmed": true,
+  "result": "UNLOCK_PASS_LOCK_TIMEOUT_PERSISTS",
+  "checks": [
+    {
+      "name": "app_unlock_or_unlatch",
+      "status": "PASS_HA_TRANSITION",
+      "target": {
+        "point": [
+          776,
+          757
+        ],
+        "method": "reviewed_native_Lock_Status_Unlock",
+        "label": "Unlock",
+        "bounds": [
+          553,
+          721,
+          1000,
+          794
+        ],
+        "accessibility_clickable": "false"
+      },
+      "tap_at": 1796538732.0632832,
+      "tap_returned_at": 1796538732.0987136,
+      "observed_until": 1796538738.681715,
+      "duration_seconds": 6.618,
+      "ha_api_write": false,
+      "ha_observations": [
+        {
+          "at": 1796538732.10234,
+          "state": "locked"
+        },
+        {
+          "at": 1796538733.1062279,
+          "state": "unlocking"
+        },
+        {
+          "at": 1796538734.1098926,
+          "state": "unlocking"
+        },
+        {
+          "at": 1796538735.1136646,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538736.120094,
+          "state": "unlocked"
+        }
+      ],
+      "selected_service_events": [
+        {
+          "record": "event",
+          "event_type": "call_service",
+          "time_fired": "2026-12-06T06:32:12.251454+00:00",
+          "entity_id": "lock.lab_lock",
+          "context": {
+            "id": "01M950V3PVNTHT3S6VC1DR36VH"
+          },
+          "domain": "lock",
+          "service": "unlock",
+          "service_data": {},
+          "received_at": "2026-12-06T06:32:12.259Z"
+        }
+      ],
+      "target_udp_packets_in_window": 5,
+      "before_capture": "16",
+      "after_capture": "17",
+      "after_image_sha256": "eca07fc919f33a1663d7d3e405f23568a7685ff28b815fa36348f3acb6d89d82"
+    },
+    {
+      "name": "app_lock",
+      "status": "FAIL_TIMEOUT_30S",
+      "target": {
+        "point": [
+          311,
+          757
+        ],
+        "method": "reviewed_native_Lock_Status_Lock",
+        "label": "Lock",
+        "bounds": [
+          88,
+          721,
+          535,
+          794
+        ],
+        "accessibility_clickable": "false"
+      },
+      "tap_at": 1796538739.6460927,
+      "tap_returned_at": 1796538739.6720626,
+      "observed_until": 1796538772.3070953,
+      "duration_seconds": 32.661,
+      "ha_api_write": false,
+      "ha_observations": [
+        {
+          "at": 1796538739.675287,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538740.6790314,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538741.6841161,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538742.688438,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538743.6939042,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538744.6980803,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538745.703796,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538746.7083561,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538747.7121215,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538748.7160482,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538749.7198358,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538750.723693,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538751.727497,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538752.73155,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538753.73533,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538754.7395103,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538755.743461,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538756.7474046,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538757.7512312,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538758.7550676,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538759.7589216,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538760.7627208,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538761.7668443,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538762.7707853,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538763.7745812,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538764.7789176,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538765.7826366,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538766.7864678,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538767.7904208,
+          "state": "unlocked"
+        },
+        {
+          "at": 1796538768.7942004,
+          "state": "unlocked"
+        }
+      ],
+      "selected_service_events": [],
+      "target_udp_packets_in_window": 0,
+      "before_capture": "18",
+      "after_capture": "19",
+      "after_image_sha256": "eca07fc919f33a1663d7d3e405f23568a7685ff28b815fa36348f3acb6d89d82"
+    }
+  ],
+  "ha_writes_during_app_commands": 0,
+  "independent_controller_used": false,
+  "reverse_sync": "not_run_after_lock_failure",
+  "ha_service_audit": {
+    "requested": true,
+    "scope": "selected_entity_passive_events_not_app_origin_or_completion_proof",
+    "ready_before_app": true,
+    "process_stopped": true,
+    "exit_code": 0,
+    "verified": true,
+    "events": {
+      "call_service": 1,
+      "state_changed": 2
+    }
+  },
+  "visual_review": {
+    "captures17_18_19_byte_identical": true,
+    "mode_highlight": "Lock",
+    "ha_actual_state": "unlocked",
+    "review": "Lock-highlighted panel remains unchanged after successful unlock and failed Lock; not proof that Lock command was issued"
+  },
+  "capture": {
+    "capture_started": true,
+    "packets_captured": 94,
+    "packets_dropped_by_kernel": 0
+  },
+  "cleanup_verified": true,
+  "relay": {
+    "cleanup_status": "verified",
+    "process_observation": "absent",
+    "process_exit_observed": true,
+    "adb_reverse_removed_verified": true,
+    "cleanup_errors": []
+  },
+  "container_status": [
+    {
+      "container": "woow-smartlife-hub-47617918941",
+      "running_before_cleanup": true,
+      "exit_code_before_cleanup": 0,
+      "running_after_stop": false,
+      "exit_code": 0,
+      "owner_verified_after_stop": true,
+      "container_id_verified_after_stop": true,
+      "remove_completed": true,
+      "startup_errors": []
+    },
+    {
+      "container": "woow-smartlife-ha-47617918941",
+      "running_before_cleanup": true,
+      "exit_code_before_cleanup": 0,
+      "running_after_stop": false,
+      "exit_code": 0,
+      "owner_verified_after_stop": true,
+      "container_id_verified_after_stop": true,
+      "remove_completed": true,
+      "startup_errors": []
+    }
+  ],
+  "interpretation": [
+    "Removing Open/Unbolting capability did not eliminate the observed Lock timeout in this session.",
+    "Lock phase had no selected lock.lock and no target UDP; the visible tap alone does not establish a Matter command.",
+    "The unknown App decoded value, UI control state and delivery path still need separate evidence.",
+    "Prior openable failure and both earlier prefunctional attempts are retained."
+  ],
+  "evidence_sha256": {
+    "matter-capture-status.json": "23e1d92ef1ffc04bdf47f05879082b6fdb7e96a1d1a518423d5502977f91ee53",
+    "matter-final.json": "86cf8348eba263d494788ff313afec2bad48516e17e1f3664ae8843882a12543",
+    "smartlife-diagnostic-counts.json": "e12404200d680f90f42602de44e31d45dfc01b2079c2f47ab5913b55573218bd",
+    "matter-startup-check.json": "cb66a924f68f43898d96e62cf271992e2aee053fe9976d83d3feb7e84e18dad2",
+    "wifi-state.json": "beeabd89b9bb930633c10ca66ee2f5fbdf0167e61351d4a2243e73c268b0d0fd",
+    "ha-service-audit.json": "92ea1f3d6b6d784e55828af2752e2a0d1ff37afbe1d7e5fbe0f995ef8cd79f3f",
+    "matter-observations.jsonl": "2cf71e5285423753f9d22b3c98579bbdc645a913ea7b3ebd52c0932164dafa5d",
+    "smartlife-ui.xml": "0fdc694d8c32567afa358cb416af3bb5a24f0aab97a8831cddbff421db2eae4c",
+    "guest-dns-relay.json": "0e443fd2e988b02384317a34214014c2d8f71b4f630a02fb07008f8b50d32bc8",
+    "matter-udp.txt": "b6fb51aaced3ac43331874d47a2d4a82d452ba4afb18b191f8a3920cbc7c68ab",
+    "matter-stack.json": "428652b20fc0f6be262a0b7efd8b8aefb3ee0f89405ebfd1b0477d1f2e206558",
+    "ha-service-identity.json": "84187163bf6a7a7f4be99913f60368ee90e79040933dfeb7f7b2a3b24a191df5",
+    "android-report.json": "2e4ad93e14b99e6a8f57856b183d7e59f3949a13bce3121c557a010ed4e0f566",
+    "matter-network-host.json": "27ee668a0ab6fdacd84b793a89e4a596adddd89e6a4715945dd5ce763e2a722b",
+    "ha-service-events.jsonl": "16ef1258bcfce151ab924d72a809fd6f907c29b6493b04aaa2bdef5b055dd61d",
+    "matter-container-status.json": "8420e0c0db4bcbcadb49251449a94ff2332c8069d77c4920af8f04988fc2c323",
+    "matter-cleanup.json": "9962c8e240c13243ed22458c7937b06b04518f9b79abe722ed8b846f71a5841e",
+    "apk-verification.json": "9903977211b61510a10ff82051a4d67677a0932bc79486a751400f21a61413fc",
+    "entity-functional.json": "b0a804b90936bb92587f47f89d87ca8378451a20b75c0d385cd24c141d52e700",
+    "smartlife.png": "57796ac6f165462d1a03497369f1163b432a509d0d8f4e8fa4488cf64d40a3f6",
+    "host-probe.json": "ec7f391c1a5f534d505782dc7010efe79859a23e7598b5fc7e986b5cfc212941",
+    "smartlife-guest/04.xml": "3db3f92e4cb3935bcb41182f6b57f61f037d8fa27c8519413c263e16656252d2",
+    "smartlife-guest/19.xml": "2678afab6203026428c87f0b4248c8a0937b75ee14ef6da56d620ceeb6a3e184",
+    "smartlife-guest/report.json": "11ee90bcd392c7a3ba6ff77125d9e4273beed5a873c467fbbce1b7f18524bd4a",
+    "smartlife-guest/01.xml": "ca35fe3cc1e129b084bcb5b46fca763c5e1eec61bf4d3e51deadbe9b952ca228",
+    "smartlife-guest/00.png": "57796ac6f165462d1a03497369f1163b432a509d0d8f4e8fa4488cf64d40a3f6",
+    "smartlife-guest/14.xml": "ba89416c1194df6441b745ef1ecdffadd25bbb1c8121bd03061a3df0559a3ef6",
+    "smartlife-guest/16.xml": "b0d5820665c33e7a1484e412887906e01d94f2be570101ff19ebec6a26529378",
+    "smartlife-guest/12.xml": "e7f7116063d823da804c01354b8f1bb3d5bc581d27697ebfd59f50ef728a56af",
+    "smartlife-guest/12.png": "0cb8b8fa3c88364099b88f66af9921f8e3d076a5f1f3ba4d3df59db7c753b70c",
+    "smartlife-guest/08.png": "2bed95eb2a868a9313b6035a7b09471b5a5c9750ba2928db7e830c22654282d4",
+    "smartlife-guest/13.xml": "20d5ce73dc15ee80a29439b04ee272d593135d7c4ed475bd7ed1d9b13d971f5a",
+    "smartlife-guest/07.xml": "2d120dbd80b839216e90498112a8226ecc326971bcfa246af61acddef072fbc3",
+    "smartlife-guest/17.png": "eca07fc919f33a1663d7d3e405f23568a7685ff28b815fa36348f3acb6d89d82",
+    "smartlife-guest/11.png": "f35d450c5669e64ec4d5c4bae955c650ead9b175e5fb380c33636b8fb1f1e7dd",
+    "smartlife-guest/15.png": "6117cbb566b36fe5d17395313b29e3c6e1a700b29102c0c38b0b6d7f65aa9175",
+    "smartlife-guest/06.png": "1b791734a290b55709c8df989f9d5127e426fe0bf75438a24112d257f4d3074c",
+    "smartlife-guest/05.png": "5ac56b2431ecebef80c0bd26d036f32271819626278ca40636d383649ecd0d31",
+    "smartlife-guest/18.png": "eca07fc919f33a1663d7d3e405f23568a7685ff28b815fa36348f3acb6d89d82",
+    "smartlife-guest/02.png": "598a7cac484a48912e2782547711e7de514e4d4cf5fa23e01987f20c008baafb",
+    "smartlife-guest/17.xml": "658bc4803222fc26c5bac37217d21e6e9c10fa745712d6a7e20cca71907839bf",
+    "smartlife-guest/03.xml": "3dca10f027ee0df1481ef71aed7afc3976f19c9614a3eeb5fbdcdf5a303b3ef4",
+    "smartlife-guest/03.png": "635c0c020374d0a07b6725bc1733e348b285ce3018f3c04d30d2f219753fe5d5",
+    "smartlife-guest/02.xml": "0c9ee6b1ee75f39c1969ffdfbc85cd987ef4025aec05839ad2af5840a871dcfe",
+    "smartlife-guest/09.xml": "789cf59424be71750a9a45cd9e49b15426152fc68e93a50c32ca03d22029ec6c",
+    "smartlife-guest/19.png": "eca07fc919f33a1663d7d3e405f23568a7685ff28b815fa36348f3acb6d89d82",
+    "smartlife-guest/14.png": "6117cbb566b36fe5d17395313b29e3c6e1a700b29102c0c38b0b6d7f65aa9175",
+    "smartlife-guest/04.png": "100cc5e42c744307df3b826a0650c75fb736645807744f9587d4d48add8f8f0f",
+    "smartlife-guest/15.xml": "3b3ca3b7c82024f11c4ea5af0eb51d7d06f20de9aab0268b71cdbda40e4f0e65",
+    "smartlife-guest/05.xml": "0f156c19032c1c73252dbb1d57df2dd9c2da8a8a80d9098cabd4d005efe1ccb9",
+    "smartlife-guest/08.xml": "bff9e5f974429cc9112199dcd06cdebf8f9ea56d84bdc24cfe3eb06a9b341d97",
+    "smartlife-guest/11.xml": "81c6590313ea81818494e3ed4c2ad00e2c4335d3accb63cc8e433c510c616f57",
+    "smartlife-guest/16.png": "6117cbb566b36fe5d17395313b29e3c6e1a700b29102c0c38b0b6d7f65aa9175",
+    "smartlife-guest/06.xml": "f20cbe19c6607515cf93a7cfddb8feb945c645d0cc94f537e3f7b17876e7ffbb",
+    "smartlife-guest/18.xml": "17cd25ed065289199059c8c7d509d57b350b1d2899e39b9941c35808042bbe56",
+    "smartlife-guest/10.png": "13dd255446c405a2ae5a1ff694db2f22863efea9543ccb3d42b151c7753a20dd",
+    "smartlife-guest/01.png": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86",
+    "smartlife-guest/10.xml": "914e3830c353816d7d6a849050a5534f77396d1dbdc0918f91f326288c83b182",
+    "smartlife-guest/00.xml": "df14264dc9887cb0d80a43d872f25656b32fff8186261ca7240271cf390af688",
+    "smartlife-guest/07.png": "817ddf1c3ba62714ee3b09fb127e2062639d2da007bdfc585c28dd6891e1e3b3"
+  }
+}

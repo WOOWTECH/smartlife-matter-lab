@@ -1,0 +1,367 @@
+{
+  "scope": "Real SmartLife7.2.3 Android35 emulator with native software fan; not physical",
+  "run": 47617203060,
+  "url": "https://github.com/WOOWTECH/smartlife-matter-lab/actions/runs/47617203060",
+  "head": "582fe67e34d2cee9deea42a3ae684116369e87f4",
+  "artifact": 15973493744,
+  "zip_sha256": "9ecf4c34b30ca3393aa985a87940c4df1d9ccb991a8c336adcf79310055ecee9",
+  "verified_case_hashes": 74,
+  "ci_conclusion": "failure_preserved",
+  "app_pairing_confirmed": true,
+  "result": "PARTIAL_REVERSE_NUMBERS_UPDATE_MODE_REMAINS_OFF",
+  "checks": [
+    {
+      "name": "app_power_on",
+      "status": "PASS_HA_TRANSITION",
+      "ha_api_write": false,
+      "tap_at": 1796538186.9067702,
+      "tap_returned_at": 1796538186.930444,
+      "after_image_sha256": "88b5c79ebbca468b631817c0f1c0a38183d63db6a87cd54814d703c3cc8a7cc1",
+      "observed_ha": {
+        "state": "on",
+        "percentage": 33
+      },
+      "before_capture": "15",
+      "after_capture": "16"
+    },
+    {
+      "name": "app_fan_speed_medium",
+      "status": "PASS_HA_TRANSITION",
+      "ha_api_write": false,
+      "tap_at": 1796538192.3940623,
+      "tap_returned_at": 1796538192.4168425,
+      "after_image_sha256": "5d0af9ca1628005a3945eb45408c76a565c423b7411dd8564f8f216a4df36e1d",
+      "observed_ha": {
+        "state": "on",
+        "percentage": 66
+      },
+      "before_capture": "17",
+      "after_capture": "18"
+    },
+    {
+      "name": "app_power_off",
+      "status": "PASS_HA_TRANSITION",
+      "ha_api_write": false,
+      "tap_at": 1796538197.8598144,
+      "tap_returned_at": 1796538197.889173,
+      "after_image_sha256": "4e0df65451e522f5346960b6358406f5603521d73276360936883061dc182918",
+      "observed_ha": {
+        "state": "off",
+        "percentage": 0
+      },
+      "before_capture": "19",
+      "after_capture": "20"
+    },
+    {
+      "name": "ha_to_app_fan.turn_on",
+      "status": "VISUAL_REVIEW_REQUIRED",
+      "direction": "ha_to_app",
+      "app_inputs": 0,
+      "ha_service": "fan.turn_on",
+      "body": {
+        "percentage": 75
+      },
+      "started_at": 1796538202.623354,
+      "reviewed_captures": [
+        {
+          "capture": "21",
+          "seconds_after_ha_stable": 10.643,
+          "ha_state": "on",
+          "ha_percentage": 75,
+          "ui_speed_setting": 75,
+          "ui_current_speed": 75,
+          "ui_mode_highlight": "Off",
+          "png_sha256": "71aa1f113688a0efb84feecd6f9c911df0d1d5e0cd1bd1db899d6c2722a34ea1",
+          "visual_review": "PASS_NUMBERS_MODE_STILL_OFF"
+        },
+        {
+          "capture": "22",
+          "seconds_after_ha_stable": 30.684,
+          "ha_state": "on",
+          "ha_percentage": 75,
+          "ui_speed_setting": 75,
+          "ui_current_speed": 75,
+          "ui_mode_highlight": "Off",
+          "png_sha256": "277e333f6351c81cfc840fbdf03ec86c2865a85d8800c892ffa37042a6e92ce5",
+          "visual_review": "PASS_NUMBERS_MODE_STILL_OFF"
+        }
+      ]
+    },
+    {
+      "name": "ha_to_app_fan.turn_off",
+      "status": "VISUAL_REVIEW_REQUIRED",
+      "direction": "ha_to_app",
+      "app_inputs": 0,
+      "ha_service": "fan.turn_off",
+      "body": {},
+      "started_at": 1796538234.319703,
+      "reviewed_captures": [
+        {
+          "capture": "23",
+          "seconds_after_ha_stable": 10.705,
+          "ha_state": "off",
+          "ha_percentage": 0,
+          "ui_speed_setting": 0,
+          "ui_current_speed": 0,
+          "ui_mode_highlight": "Off",
+          "png_sha256": "a5c9793b5732e507fc8641623eb0dd7be39e4dcfd885274b9e131ffb8c482237",
+          "visual_review": "PASS_NUMBERS_MODE_STILL_OFF"
+        },
+        {
+          "capture": "24",
+          "seconds_after_ha_stable": 30.701,
+          "ha_state": "off",
+          "ha_percentage": 0,
+          "ui_speed_setting": 0,
+          "ui_current_speed": 0,
+          "ui_mode_highlight": "Off",
+          "png_sha256": "a5c9793b5732e507fc8641623eb0dd7be39e4dcfd885274b9e131ffb8c482237",
+          "visual_review": "PASS_NUMBERS_MODE_STILL_OFF"
+        }
+      ]
+    }
+  ],
+  "trace": {
+    "enabled": true,
+    "owner_run": "47617203060",
+    "status": "COMPLETE_SANITIZED_TRACE",
+    "subscribe_requests": 1,
+    "trace_sha256": "7d0651583c0ccc417883073cae0739d35e2197350ba93846dd7e9410ceeabdc8"
+  },
+  "received_requests": [
+    {
+      "record": "subscribe_request_paths",
+      "min_interval": 0,
+      "max_interval": 65535,
+      "keep_subscriptions": false,
+      "fabric_filtered": true,
+      "attribute_paths": [
+        {
+          "endpointId": null,
+          "clusterId": null,
+          "attributeId": null
+        }
+      ],
+      "omitted_attribute_paths": 0,
+      "event_path_count": 1,
+      "owner_run": "47617203060",
+      "at": "2026-12-06T06:22:57.414Z"
+    }
+  ],
+  "instrumentation": {
+    "enabled": true,
+    "owner_run": "47617203060",
+    "observed_bundle_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "scope": "isolated_github_lab_numeric_subscription_paths",
+    "original_bundle_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "instrumented_bundle_sha256": "a22cdb0694fd1373a4953077a8aa2b1e3f684a6a717a1159146e5c2dd0ccf89a",
+    "hook_sha256": "30b17460be0a5ccc786dba01915fa431bc93812cef8a22a3067078c73ed19b5c",
+    "original_bundle_modified": false,
+    "anchor_count": 1,
+    "startup_trace_observed": true
+  },
+  "trace_semantics": "received before validation; not acceptance/report delivery proof; event paths not collected",
+  "ha_service_audit": {
+    "requested": true,
+    "scope": "selected_entity_passive_events_not_app_origin_or_completion_proof",
+    "ready_before_app": true,
+    "process_stopped": true,
+    "exit_code": 0,
+    "verified": true,
+    "events": {
+      "call_service": 5,
+      "state_changed": 5
+    }
+  },
+  "service_events": [
+    {
+      "record": "event",
+      "event_type": "call_service",
+      "time_fired": "2026-12-06T06:23:07.531885+00:00",
+      "entity_id": "fan.lab_speed",
+      "context": {
+        "id": "01M950AFRBAVZ3BMEZ42G7Q011"
+      },
+      "domain": "fan",
+      "service": "set_percentage",
+      "service_data": {
+        "percentage": 33.333333333333336
+      },
+      "received_at": "2026-12-06T06:23:07.535Z"
+    },
+    {
+      "record": "event",
+      "event_type": "call_service",
+      "time_fired": "2026-12-06T06:23:12.908664+00:00",
+      "entity_id": "fan.lab_speed",
+      "context": {
+        "id": "01M950AN0CQC7PY90TWJQ3TG3Z"
+      },
+      "domain": "fan",
+      "service": "set_percentage",
+      "service_data": {
+        "percentage": 66.66666666666667
+      },
+      "received_at": "2026-12-06T06:23:12.912Z"
+    },
+    {
+      "record": "event",
+      "event_type": "call_service",
+      "time_fired": "2026-12-06T06:23:18.333313+00:00",
+      "entity_id": "fan.lab_speed",
+      "context": {
+        "id": "01M950AT9X306QYQBJ3J1891X7"
+      },
+      "domain": "fan",
+      "service": "turn_off",
+      "service_data": {},
+      "received_at": "2026-12-06T06:23:18.336Z"
+    },
+    {
+      "record": "event",
+      "event_type": "call_service",
+      "time_fired": "2026-12-06T06:23:22.628208+00:00",
+      "entity_id": "fan.lab_speed",
+      "context": {
+        "id": "01M950AYG41ZAREXKDZHKQPJWY"
+      },
+      "domain": "fan",
+      "service": "turn_on",
+      "service_data": {
+        "percentage": 75
+      },
+      "received_at": "2026-12-06T06:23:22.629Z"
+    },
+    {
+      "record": "event",
+      "event_type": "call_service",
+      "time_fired": "2026-12-06T06:23:54.324136+00:00",
+      "entity_id": "fan.lab_speed",
+      "context": {
+        "id": "01M950BXEMKT3YYRB31NTWHRRH"
+      },
+      "domain": "fan",
+      "service": "turn_off",
+      "service_data": {},
+      "received_at": "2026-12-06T06:23:54.325Z"
+    }
+  ],
+  "cleanup_verified": true,
+  "container_status": [
+    {
+      "container": "woow-smartlife-hub-47617203060",
+      "running_before_cleanup": true,
+      "exit_code_before_cleanup": 0,
+      "running_after_stop": false,
+      "exit_code": 0,
+      "owner_verified_after_stop": true,
+      "container_id_verified_after_stop": true,
+      "remove_completed": true,
+      "startup_errors": []
+    },
+    {
+      "container": "woow-smartlife-ha-47617203060",
+      "running_before_cleanup": true,
+      "exit_code_before_cleanup": 0,
+      "running_after_stop": false,
+      "exit_code": 0,
+      "owner_verified_after_stop": true,
+      "container_id_verified_after_stop": true,
+      "remove_completed": true,
+      "startup_errors": []
+    }
+  ],
+  "visual_integrity": {
+    "previews_initially_rendered_as_black": "viewer limitation; source PNGs contain full UI",
+    "captures21_22_app_viewport_0_136_1080_2337_pixel_identical": true,
+    "captures23_24_complete_files_identical": true,
+    "original_pngs_modified": false
+  },
+  "original_failure_preserved": {
+    "run": 47598540473,
+    "ha75_app_off_0_0": true,
+    "not_retroactively_changed": true
+  },
+  "interpretation": [
+    "App sent a wildcard attribute subscription; cannot claim no FanControl paths were requested.",
+    "This session updates numeric UI at approximately10/30s; mode Off remains inconsistent with HA75.",
+    "Cross-session variation does not establish a fix, repeatability or cause.",
+    "No outgoing ReportData or App-side decoded/mapped values collected; delivery versus UI mapping remains unlocated."
+  ],
+  "evidence_sha256": {
+    "matter-capture-status.json": "ff132303dbb59ea83349dc6b5f048799982ea58de3083f4f75caa9b60fb4775b",
+    "matter-final.json": "cf59a26e1fcffc4d697ee1bb66768670f312fb0d045e92ddf96c8cacb667abb1",
+    "smartlife-diagnostic-counts.json": "928d1fcfea3741601cababfbe11f06e900ce728cdfdbb6f3404b4c08f85d5931",
+    "matter-startup-check.json": "6dcc21c52775ae4546286950f0e3299a958a512175f32ad56076797945b3acb7",
+    "wifi-state.json": "0b333b7fb6b950ba99bc4988b47b1522b4edb5d8494d0bb162284414bf850958",
+    "ha-service-audit.json": "4ef88b2634f2997c1f843132bd57cbf129226d4885f67a4656e3944f593e7bda",
+    "matter-observations.jsonl": "438944e1eec21c9f6bc5bccd7e6d0f59efe4409777a46ed2cd5611a6649956d3",
+    "smartlife-ui.xml": "e0328900de2f87e56ac89283d78196ecb112652d247c9f9023342a73771f47cc",
+    "guest-dns-relay.json": "90514bfcbd10e8bc029a5366ff454b5279b1287e7e0fc8cacee62992216bb2bf",
+    "matter-udp.txt": "c7a326fbfd5488981c01c5277d4506f2c2135c59c4d3defb3cacd2d280b70e85",
+    "matter-stack.json": "46a145a2fb764726d12c7f6abd87087e80ecb7da212ec9de940ed4cbef583113",
+    "ha-service-identity.json": "20b51063ccfd11c0b9a0c5ec90831a77ccb095b082bf67d60f83ccf2b36f8d6d",
+    "android-report.json": "31bf84e0131edffad0c0404a5383aecd6fc9816ee4e92642f37f85b9b134df45",
+    "matter-network-host.json": "ebf82751e792682d744b8faeaae38a543ac261dacc05cd658f2df32562003b45",
+    "matter-subscribe-instrumentation.json": "08aaa1ea559fe9783363f823bd0038c991e918003bde6e3ed583fbf2913a1257",
+    "ha-service-events.jsonl": "121380e4f23e4b0f2f0d7a88708af85cdc053266ae201cfa7f2735af5e76cdf2",
+    "matter-container-status.json": "e5ac63a316131a01e96d278ecd4e85b004cb2d29057e72998fbde91574ad507f",
+    "matter-cleanup.json": "42a9f7c3458710f6dd3833e88b0e33c2088e7f5b047e5fbc599933480b28d63e",
+    "matter-subscribe-trace-summary.json": "9686aef5c70c8013ca43a3b61b85bcdc51ced051db863145eccb839f88b19e08",
+    "apk-verification.json": "9903977211b61510a10ff82051a4d67677a0932bc79486a751400f21a61413fc",
+    "entity-functional.json": "4e69cc23b2e25d342011b855b8003cedceb4bcfdb4ca4e019f2a904e43c97c74",
+    "smartlife.png": "57796ac6f165462d1a03497369f1163b432a509d0d8f4e8fa4488cf64d40a3f6",
+    "matter-subscribe-paths.jsonl": "7d0651583c0ccc417883073cae0739d35e2197350ba93846dd7e9410ceeabdc8",
+    "host-probe.json": "8695a31a65fe3976af27b762e56fc11856148bca73c300929264f06cd14a3883",
+    "smartlife-guest/04.xml": "b6226acd973c5b687910143476e211e58b148042c756dc0b7eb453f17899fdf0",
+    "smartlife-guest/19.xml": "95e0e2c9a3ff029cb99e610b48774c5b9567869705e365453a8b6b71a15a74e1",
+    "smartlife-guest/report.json": "9758fa1585bdd705fa33cec2c0bc18fc4b789369816e48dc62dfc8d013c97254",
+    "smartlife-guest/01.xml": "6578204a629895cf45cc90815cee45f1f454e865848427d6335400a6d16a43d3",
+    "smartlife-guest/00.png": "57796ac6f165462d1a03497369f1163b432a509d0d8f4e8fa4488cf64d40a3f6",
+    "smartlife-guest/14.xml": "962586e9022c9c083af6a7eff65214ca520957394a34bcfa1ddcd69d2269fe0e",
+    "smartlife-guest/23.png": "a5c9793b5732e507fc8641623eb0dd7be39e4dcfd885274b9e131ffb8c482237",
+    "smartlife-guest/23.xml": "045e40ed0f7548a23b850dfc6325c2a3f06ca3ec7ef254fa5265bee716a63f3b",
+    "smartlife-guest/16.xml": "bee671cc0e8299436a0899a15b96faae5b79a69209b71ab71702b49f3d087a27",
+    "smartlife-guest/12.xml": "3fc5cd82e6705cdbaa455ab62e133c42bb8ec62cb5150737ff5de0d809536b2e",
+    "smartlife-guest/12.png": "b2fc81386200abbb8f35fa5e62edeaf8eef05a159e45ffab1b1b9f9d9bb85498",
+    "smartlife-guest/08.png": "5f3b7a3cf9de04009b266693a717a696d1e28f5ef6a5be2558c00ddfcee6c6bd",
+    "smartlife-guest/13.xml": "d8d8746e0da3d03c205ade1bdb1c16b0c2a3fe56d6bec51b585183782176daca",
+    "smartlife-guest/22.png": "277e333f6351c81cfc840fbdf03ec86c2865a85d8800c892ffa37042a6e92ce5",
+    "smartlife-guest/24.png": "a5c9793b5732e507fc8641623eb0dd7be39e4dcfd885274b9e131ffb8c482237",
+    "smartlife-guest/07.xml": "78ae28f302e295a1a1d99e5ddce9ccb286b2a28fd367a4f531e2d5b09a1b7291",
+    "smartlife-guest/17.png": "88b5c79ebbca468b631817c0f1c0a38183d63db6a87cd54814d703c3cc8a7cc1",
+    "smartlife-guest/11.png": "3945c748bee1c736c7da27e30ac7dd2c9b565aef8f1eded2e2f32a26d3072498",
+    "smartlife-guest/15.png": "4e0df65451e522f5346960b6358406f5603521d73276360936883061dc182918",
+    "smartlife-guest/22.xml": "7d8b1871a9ccd8a96333bbf59bc4b7af68e1b3efd6051a098e75652a02835021",
+    "smartlife-guest/06.png": "68a25e2b27ad3e91e8726095cdb26af2075bc446bf8c786fac50452edaab6485",
+    "smartlife-guest/05.png": "a7dff1de3538a340d243bdd0947772f47e440a120de9f2e433bc16bd788baf34",
+    "smartlife-guest/18.png": "5d0af9ca1628005a3945eb45408c76a565c423b7411dd8564f8f216a4df36e1d",
+    "smartlife-guest/02.png": "364da73f773276d58a45a7a9d02b53a50b06058d9eeba1543272de0367141c01",
+    "smartlife-guest/17.xml": "d5470aea065228038d43202509877a02d48d102ce80ef5dca7bab46fc54d43db",
+    "smartlife-guest/24.xml": "bdee00711222ba38d62b387fb3469b2e17fa2f5c2544824575878a9dd883c8b5",
+    "smartlife-guest/03.xml": "dec7a5f5fdce19c31314bc710ef408f96eeeb65fb68d2d3cc7cee984b93a1d29",
+    "smartlife-guest/03.png": "53206a39d744a0f73dd7f574a60a35599dca9cadbfdeeeebaaa83866db675bdd",
+    "smartlife-guest/02.xml": "b9776914cece3f7a331f7e92ff7bd5c6ee0d7f9a8f85da221d55576dcd09ef0e",
+    "smartlife-guest/09.xml": "0d7d5b026e4ab16c2d72adc9a051003f24007a91eda10eac046544b2a20f6e40",
+    "smartlife-guest/19.png": "5d0af9ca1628005a3945eb45408c76a565c423b7411dd8564f8f216a4df36e1d",
+    "smartlife-guest/20.xml": "49872bd4d3ad2ea192dcd77dc8d52cd94e4f2f962a26f3d431cdd9ca827669ae",
+    "smartlife-guest/14.png": "4e0df65451e522f5346960b6358406f5603521d73276360936883061dc182918",
+    "smartlife-guest/04.png": "1495635a9eefe201355131fcbb45afc235356abe0d484fe4b94eee889c65c266",
+    "smartlife-guest/15.xml": "750329d6ad5395d7c35794bc72a3f7cebfe5d7f0abd364e8a4ef92a451a0d127",
+    "smartlife-guest/05.xml": "0a5d716f8506769ddce2ec8a601a5f6b3a07e273265a0c4e9fa82ebaccdae67d",
+    "smartlife-guest/08.xml": "cf5255c3940aa996c69314b5f1639fc678110885ba3d7e4ebd0bfadb65e56318",
+    "smartlife-guest/21.png": "71aa1f113688a0efb84feecd6f9c911df0d1d5e0cd1bd1db899d6c2722a34ea1",
+    "smartlife-guest/11.xml": "0d1a24a689963a46978a6c33ece030bfe49ba16ab3c0884a01ea1260c3108b64",
+    "smartlife-guest/16.png": "88b5c79ebbca468b631817c0f1c0a38183d63db6a87cd54814d703c3cc8a7cc1",
+    "smartlife-guest/06.xml": "579599056515618a475c68302bf9048bfaff86de4b97206d33fd093f62e5278d",
+    "smartlife-guest/18.xml": "eed09b4eb62e66058467f4a090783040db19e45bfdeec05aed36d11583b919e6",
+    "smartlife-guest/10.png": "8360b43249fa7fbe0906ce64063e38894fd5815b38667187045eb2f0b9c76adc",
+    "smartlife-guest/01.png": "8f0c3c84ed919292205cef46778d09879d94547ee6ab5bbd41cccae2998a9e86",
+    "smartlife-guest/13.png": "4e0df65451e522f5346960b6358406f5603521d73276360936883061dc182918",
+    "smartlife-guest/10.xml": "652ad8a627316d4a25720ab05d2898ef3e643f92532e05ef1b401bfacc6169f0",
+    "smartlife-guest/20.png": "4e0df65451e522f5346960b6358406f5603521d73276360936883061dc182918",
+    "smartlife-guest/00.xml": "1eded8e04f49ce78f22f865a3f26cc7aa3981287c306360a66cd469d77f276d5",
+    "smartlife-guest/07.png": "0a727fb50904625e0ed96f9cd626e02d306ade5b61acc88a947c8e78dd58ac20",
+    "smartlife-guest/21.xml": "111ec2d976eebe815bb668cd9167515f7c81a6a66dcf85c1181d5de9a2a6dd82"
+  }
+}

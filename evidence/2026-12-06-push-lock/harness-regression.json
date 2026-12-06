@@ -1,0 +1,30 @@
+{
+  "scope": "Harness diagnosis only; not App/physical acceptance",
+  "red_reproduced": {
+    "setup_code_entry": "Back without IME leaves form; old next(EditText) raises StopIteration",
+    "relay_cleanup": "owned TERM then proc read exit1 ends observation before explicit absence",
+    "trace_privacy": "unknown lifecycle fields rejected after red canary export"
+  },
+  "green_verified": {
+    "setup_code_entry": 4,
+    "dns_cleanup_evidence": 5,
+    "entity_audit_process": 9,
+    "trace_js": 4,
+    "trace_python": "pinned bundle/scope/schema cases",
+    "owner_and_fallback": "pass",
+    "lock_fixture": "original1/binary0 tested using existing HA3.14 runtime",
+    "matter_stop_status": 8,
+    "original_team_review": "no blocking issues in guest/relay; post-stop ID/owner/state proof checked independently",
+    "empty_completion_list": 4,
+    "actual_empty_completion_capture_replay": "run47616390198 capture12 matches exact readonly guard"
+  },
+  "old_failure_retained": {
+    "run": 47614242814,
+    "case_hashes": 40,
+    "cleanup_verified": false,
+    "pairing": false,
+    "functional_not_tested": true
+  },
+  "physical": "BLOCKED: usable test HA endpoint/access and owner-controlled same-LAN phone/unlock/vendor login not supplied",
+  "root_cause_limit": "IME Back and proc disappearance are reproduced mechanisms, not unique proven causes from old incomplete snapshots"
+}

@@ -1,0 +1,21 @@
+{
+  "run": 47614242814,
+  "artifact": 15971989812,
+  "zip_sha256": "09532ea7ef8a9013f00161eab44b6cc102494ec2361f4a77b54f88571f77449d",
+  "entries": 47,
+  "uncompressed_bytes": 2526542,
+  "batch_status": "BLOCKED_PREVIOUS_PROFILE_CLEANUP",
+  "profiles": [
+    {
+      "profile": "lock",
+      "paired": false,
+      "app_status": "ui_probe_error",
+      "status": "evidence_collected",
+      "cleanup": false,
+      "verified_hashes": 40,
+      "checks": []
+    }
+  ],
+  "verified_hashes": 40,
+  "visual_review": "NOT_PERFORMED"
+}

@@ -1,0 +1,3 @@
+{"record":"trace_started","schema_version":1,"scope":"numeric_attribute_paths_only","owner_run":"47617203060","at":"2026-12-06T06:20:34.538Z"}
+{"record":"subscribe_request_paths","min_interval":0,"max_interval":65535,"keep_subscriptions":false,"fabric_filtered":true,"attribute_paths":[{"endpointId":null,"clusterId":null,"attributeId":null}],"omitted_attribute_paths":0,"event_path_count":1,"owner_run":"47617203060","at":"2026-12-06T06:22:57.414Z"}
+{"record":"trace_closed","request_records":1,"limited":false,"write_errors":0,"owner_run":"47617203060","at":"2026-12-06T06:24:28.063Z"}

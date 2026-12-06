@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "scope": "instrumented native fan calibration; not SmartLife, not a physical device, not an App fix",
+  "status": "PASS_INSTRUMENTED_NATIVE_CALIBRATION",
+  "owner": "20261206",
+  "prepare": {
+    "enabled": true,
+    "scope": "isolated_github_lab_numeric_subscription_paths",
+    "owner_run": "20261206",
+    "original_bundle_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "instrumented_bundle_sha256": "a22cdb0694fd1373a4953077a8aa2b1e3f684a6a717a1159146e5c2dd0ccf89a",
+    "hook_sha256": "30b17460be0a5ccc786dba01915fa431bc93812cef8a22a3067078c73ed19b5c",
+    "original_bundle_modified": false,
+    "anchor_count": 1,
+    "actual_execution_scope": "native_host_calibration_not_GitHub_or_App",
+    "prepare_source_sha256": "9ea187bd697c6ee983f8cabe1357df2d6fdd927013e0ef524804c4ba6c5cd063"
+  },
+  "export": {
+    "enabled": true,
+    "owner_run": "20261206",
+    "status": "COMPLETE_SANITIZED_TRACE",
+    "subscribe_requests": 1,
+    "trace_sha256": "7b5dd46c15abe56cbe9b59bc0716b7c0517645840ca483f995a37b4957ca5c2e"
+  },
+  "export_source_sha256": "68707f590dd48489cfdf97b52c5cd7927319dbbb9dd9fc89dde3a32a9f3b5460",
+  "trace": [
+    {
+      "record": "trace_started",
+      "schema_version": 1,
+      "scope": "numeric_attribute_paths_only",
+      "owner_run": "20261206",
+      "at": "2026-12-06T05:46:57.475Z"
+    },
+    {
+      "record": "subscribe_request_paths",
+      "min_interval": 2,
+      "max_interval": 10,
+      "keep_subscriptions": false,
+      "fabric_filtered": true,
+      "attribute_paths": [
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 0
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 1
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 2
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 3
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 4
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 5
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 514,
+          "attributeId": 6
+        },
+        {
+          "endpointId": 1,
+          "clusterId": 6,
+          "attributeId": 0
+        }
+      ],
+      "omitted_attribute_paths": 0,
+      "event_path_count": 0,
+      "owner_run": "20261206",
+      "at": "2026-12-06T05:47:07.638Z"
+    },
+    {
+      "record": "trace_closed",
+      "request_records": 1,
+      "limited": false,
+      "write_errors": 0,
+      "owner_run": "20261206",
+      "at": "2026-12-06T05:47:13.039Z"
+    }
+  ],
+  "trace_semantics": "received SubscribeRequest before validation; native controller successful subscription and later callbacks independently establish this particular request completed",
+  "native_push": {
+    "status": "PASS_NATIVE_SUBSCRIPTION_PUSH",
+    "initial_priming_reports": 1,
+    "later_reports": 2,
+    "transitions": [
+      {
+        "stage": "ha_on75",
+        "callback_latency_from_ha_service_start_ms": 146,
+        "values": {
+          "fanMode": 3,
+          "percentSetting": 75,
+          "percentCurrent": 75,
+          "speedSetting": 3,
+          "speedCurrent": 3,
+          "onOff": true
+        }
+      },
+      {
+        "stage": "ha_off0",
+        "callback_latency_from_ha_service_start_ms": 135,
+        "values": {
+          "fanMode": 0,
+          "percentSetting": 0,
+          "percentCurrent": 0,
+          "speedSetting": 0,
+          "speedCurrent": 0,
+          "onOff": false
+        }
+      }
+    ],
+    "reads_by_phase": {
+      "commissioning": 4,
+      "setup": 4
+    },
+    "subscribes_by_phase": {
+      "subscription_priming": 1
+    },
+    "invokes_by_phase": {
+      "commissioning": 10
+    },
+    "writes_by_phase": {},
+    "automatic_subscription": false,
+    "sustain": false,
+    "automatic_resubscribe": false,
+    "comparison_with_uninstrumented_probe": "same expected callback values and zero observation reads; latency need not be identical",
+    "controller_source_identical_to_prior_probe": true
+  },
+  "cleanup": {
+    "processes": [
+      {
+        "name": "ha",
+        "pid": 2476970,
+        "start_ticks": "2302680882",
+        "exit_code": 0,
+        "exists": false
+      },
+      {
+        "name": "hub",
+        "pid": 2477070,
+        "start_ticks": "2302681083",
+        "exit_code": 0,
+        "exists": false
+      },
+      {
+        "name": "controller-fan",
+        "pid": 2477440,
+        "start_ticks": "2302681926",
+        "exit_code": 0,
+        "exists": false
+      }
+    ],
+    "hub_normal_exit_zero": true,
+    "trace_closed": true,
+    "subscription_closed": true,
+    "controller_closed": true,
+    "owned_node_deleted_get404": true,
+    "completed": true,
+    "errors": [],
+    "at": 1796536033.824063,
+    "task_port_listeners_remaining": [],
+    "tcp_time_wait": [
+      {
+        "table": "tcp",
+        "port": 22123
+      },
+      {
+        "table": "tcp",
+        "port": 22123
+      },
+      {
+        "table": "tcp6",
+        "port": 22482
+      },
+      {
+        "table": "tcp6",
+        "port": 22482
+      }
+    ],
+    "all_owned_processes_gone": true
+  },
+  "preserved": {
+    "original_bundle_sha256": "ac9599b1e45272181184a46e5a3a2dc72d8896601d34ceedc2253e8faaacfa82",
+    "original_bundle_modified": false,
+    "protected_files_count": 39,
+    "all_protected_hashes_unchanged": true,
+    "dependencies_copied": false,
+    "existing_node_modules_symlink": true,
+    "repository_modified": false,
+    "ci_started": false,
+    "images_created": false
+  },
+  "capacity": {
+    "guard": "0.1GiB immediately before8,205,453-byte bundle copy and again before runtime start",
+    "patched_cli_bytes": 8205453
+  },
+  "source_sha256": {
+    "run_instrumented_probe.py": "521b6cc302f2dab4727f308cef100bb1c37661bab7fd1495735e6d6db534ef37",
+    "fan-push.mjs": "2a040012ba9cc7296257064b4539486253c767b1f9baec9d9ce631e3bcf8939f",
+    "matter_subscribe_trace.mjs": "30b17460be0a5ccc786dba01915fa431bc93812cef8a22a3067078c73ed19b5c",
+    "hub-traced-cli.js": "a22cdb0694fd1373a4953077a8aa2b1e3f684a6a717a1159146e5c2dd0ccf89a",
+    "prepare-report.json": "3e757eea36322669a78619a1c1eb8129e612ec9c77f80a20d19da29247ab9923",
+    "summary.json": "3ad47c5b11749401d6ef3b2f339ef8497eba87b5be897d013df667da5f5a3419",
+    "results/fan.json": "92761441dca9757ecd578efe1c91fb6d0f605e9e50979d7fa5cf00f2fac2eb22",
+    "manifest.json": "6cc2cac843e81015db4cc78114747a6bbbdc7ec363a04092ec8706fc335d82d6",
+    "exported/matter-subscribe-paths.jsonl": "7b5dd46c15abe56cbe9b59bc0716b7c0517645840ca483f995a37b4957ca5c2e",
+    "exported/matter-subscribe-trace-summary.json": "90d743e99ba87c55b7b0606bfc8a2fff74eaaf48685b52af33472aea170c1f82"
+  },
+  "privacy_review": {
+    "original_export_gap": "Lifecycle exact keys and scalar schema were initially not validated; main fixed exporter before this export.",
+    "current_export_used": true,
+    "hook_unchanged": true,
+    "unknown_unvalidated_fields_exported": false
+  },
+  "limitations": [
+    "Native host session, fresh fabric and explicit2/10 intervals differ from the Android App session.",
+    "The hook itself records requests before protocol validation; a trace alone is not acceptance or report delivery proof.",
+    "Original pinned bundle and prior QA outputs were preserved."
+  ]
+}
