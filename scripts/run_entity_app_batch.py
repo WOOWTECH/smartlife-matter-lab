@@ -194,22 +194,37 @@ def run_case(repo, profile, batch):
         result.update(status='lab_precondition_failed' if result.get('lab_precondition_error') else 'case_failed', error_type=type(error).__name__,
                       error=str(error) if re.fullmatch('[A-Za-z][A-Za-z0-9]{0,80}', str(error)) else 'SeePrivateRuntime')
     finally:
+        # Every cleanup step runs even if an earlier one fails; each outcome is
+        # recorded separately and any failure keeps cleanup_verified False.
+        steps = result.setdefault('cleanup_steps', [])
         try:
             result['relay_cleanup_exit_code'] = call('android_dns_relay.py', 'stop', timeout=25).returncode
+            steps.append({'step': 'relay_stop', 'exit_code': result['relay_cleanup_exit_code']})
         except Exception as error:
             result['relay_cleanup_error'] = type(error).__name__
+            steps.append({'step': 'relay_stop', 'error_type': type(error).__name__})
         for proc in reversed(processes):
-            if proc.poll() is None:
-                os.killpg(proc.pid, signal.SIGTERM)
-                try:
-                    proc.wait(timeout=8)
-                except subprocess.TimeoutExpired:
-                    os.killpg(proc.pid, signal.SIGKILL); proc.wait(timeout=5)
+            try:
+                if proc.poll() is None:
+                    os.killpg(proc.pid, signal.SIGTERM)
+                    try:
+                        proc.wait(timeout=8)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(proc.pid, signal.SIGKILL); proc.wait(timeout=5)
+                steps.append({'step': 'owned_process_stop', 'pid': proc.pid, 'exit_code': proc.returncode})
+            except Exception as error:
+                result.setdefault('process_cleanup_errors', []).append(
+                    {'pid': proc.pid, 'error_type': type(error).__name__})
+                steps.append({'step': 'owned_process_stop', 'pid': proc.pid, 'error_type': type(error).__name__})
             for item in manifest['processes']:
                 if item['pid'] == proc.pid:
-                    item['status'] = 'stopped'; item['exit_code'] = proc.returncode
+                    item['status'] = 'stopped' if proc.returncode is not None else 'stop_unverified'
+                    item['exit_code'] = proc.returncode
         for handle in handles:
-            handle.close()
+            try:
+                handle.close()
+            except Exception as error:
+                steps.append({'step': 'log_handle_close', 'error_type': type(error).__name__})
         if audit_requested:
             audit = result['ha_service_audit']
             audit['process_stopped'] = audit_process is not None and audit_process.poll() is not None
@@ -228,12 +243,16 @@ def run_case(repo, profile, batch):
                 audit['verified'] = False
         try:
             call('smartlife_diagnostics.py', timeout=15)
+            steps.append({'step': 'diagnostics_capture', 'ok': True})
         except Exception as error:
             result['capture_status_error'] = type(error).__name__
+            steps.append({'step': 'diagnostics_capture', 'error_type': type(error).__name__})
         try:
             result['stack_cleanup_exit_code'] = call('matter_stack.py', 'stop', timeout=90).returncode
+            steps.append({'step': 'host_stack_stop', 'exit_code': result['stack_cleanup_exit_code']})
         except Exception as error:
             result['stack_cleanup_error'] = type(error).__name__
+            steps.append({'step': 'host_stack_stop', 'error_type': type(error).__name__})
         result['finished_at'] = time.time()
         if trace_requested:
             trace_summary=output/'matter-subscribe-trace-summary.json'
@@ -241,14 +260,23 @@ def run_case(repo, profile, batch):
                 if trace_summary.exists() else {'status':'UNVERIFIED_SUMMARY_MISSING'})
         relay_manifest=work/'runtime/android-controller/dns-relay-process.json'
         relay_report=output/'guest-dns-relay.json'
-        relay_data=json.loads(relay_report.read_text()) if relay_report.exists() else {}
-        relay_ok=(not relay_manifest.exists() or
-                  relay_cleanup_verified(relay_data,json.loads(relay_manifest.read_text())))
+        try:
+            relay_data=json.loads(relay_report.read_text()) if relay_report.exists() else {}
+            relay_ok=(not relay_manifest.exists() or
+                      relay_cleanup_verified(relay_data,json.loads(relay_manifest.read_text())))
+        except Exception as error:
+            relay_ok=False
+            steps.append({'step': 'relay_verify', 'error_type': type(error).__name__})
         stack_manifest=work/'runtime/matter/processes.json'
         stack_report=output/'matter-cleanup.json'
-        stack_ok=(not stack_manifest.exists() or (stack_report.exists() and
-                  json.loads(stack_report.read_text()).get('status')=='stopped'))
+        try:
+            stack_ok=(not stack_manifest.exists() or (stack_report.exists() and
+                      json.loads(stack_report.read_text()).get('status')=='stopped'))
+        except Exception as error:
+            stack_ok=False
+            steps.append({'step': 'host_stack_verify', 'error_type': type(error).__name__})
         result['cleanup_verified']=(relay_ok and stack_ok and
+                'process_cleanup_errors' not in result and
                 result.get('relay_cleanup_exit_code')==0 and
                 result.get('stack_cleanup_exit_code')==0 and
                 'relay_cleanup_error' not in result and 'stack_cleanup_error' not in result
@@ -263,6 +291,72 @@ def run_case(repo, profile, batch):
     return result
 
 
+def cleanup_profile(repo, profile, results):
+    """Fallback cleanup for one profile; every pending stop runs and is recorded."""
+    work=repo/'runtime/entity-app-batch'/profile['id']
+    if not (work/'runtime/matter/processes.json').exists():return
+    done=work/'artifacts/matter-cleanup.json'
+    relay_manifest=work/'runtime/android-controller/dns-relay-process.json'
+    relay_report=work/'artifacts/guest-dns-relay.json'
+    parse_errors=[]
+    def read_json(path):
+        try:return json.loads(path.read_text())
+        except Exception as error:
+            # Unreadable evidence is treated as unverified, so its stop still runs.
+            parse_errors.append({'stage':'read_'+path.name,'error_type':type(error).__name__});return None
+    relay_data=(read_json(relay_report) or {}) if relay_report.exists() else {}
+    relay_manifest_data=read_json(relay_manifest) if relay_manifest.exists() else None
+    relay_done=(not relay_manifest.exists() or (relay_manifest_data is not None and
+                relay_cleanup_verified(relay_data,relay_manifest_data)))
+    stack_done=done.exists() and (read_json(done) or {}).get('status')=='stopped'
+    audit_cleanup=cleanup_owned_audit(work,os.environ['GITHUB_RUN_ID'],profile['id'])
+    audit_done=audit_cleanup['process_exit_observed'] and not audit_cleanup['errors']
+    if relay_done and stack_done and audit_done:
+        if audit_cleanup['required']:
+            results.append({'profile':profile['id'],'errors':[],
+                'ha_service_audit':audit_cleanup,'relay_verified':True,
+                'stack_verified':True,'verified':True})
+        return
+    env={**os.environ,'SMARTLIFE_ENTITY_PROFILE':profile['id']}
+    item={'profile':profile['id'],'errors':list(parse_errors), 'ha_service_audit':audit_cleanup}
+    pending=[]
+    if not relay_done:pending.append(('android_dns_relay.py',30))
+    if not stack_done:pending.append(('matter_stack.py',90))
+    # Fallback reports have a separate destination: original per-case
+    # evidence and the hashes already recorded in batch.json are immutable.
+    fallback=work/'cleanup-context'
+    fallback_output=work/'artifacts/final-cleanup-evidence'
+    if pending:
+        fallback.mkdir(exist_ok=True);fallback_output.mkdir(exist_ok=True)
+        for name,target in [('runtime',work/'runtime'),('scripts',repo/'scripts'),
+                            ('fixtures',repo/'fixtures'),('artifacts',fallback_output.resolve())]:
+            link=fallback/name
+            if not link.exists():link.symlink_to(target,target_is_directory=True)
+    with (work/'runtime/final-cleanup-private.log').open('ab') as log:
+        # Stop only unverified resources; still stop host if ADB fails.
+        item['steps']=[]
+        for script,timeout in pending:
+            try:
+                done_run=subprocess.run([sys.executable,str(repo/'scripts'/script),'stop'],cwd=fallback,env=env,
+                               stdout=log,stderr=log,timeout=timeout,check=True)
+                item['steps'].append({'script':script,'exit_code':getattr(done_run,'returncode',None)})
+            except Exception as error:
+                record={'script':script,'error_type':type(error).__name__}
+                if isinstance(error,subprocess.CalledProcessError):record['exit_code']=error.returncode
+                item['errors'].append(record);item['steps'].append(dict(record))
+    final_relay=fallback_output/'guest-dns-relay.json'
+    final_stack=fallback_output/'matter-cleanup.json'
+    relay_final=(read_json(final_relay) or {}) if final_relay.exists() else {}
+    item['relay_verified']=(relay_done or (final_relay.exists() and relay_manifest_data is not None and
+            relay_cleanup_verified(relay_final,relay_manifest_data)))
+    item['stack_verified']=(stack_done or (final_stack.exists() and
+            json.loads(final_stack.read_text()).get('status')=='stopped'))
+    item['fallback_evidence_sha256']={str(p.relative_to(work/'artifacts')):
+            hashlib.sha256(p.read_bytes()).hexdigest() for p in fallback_output.rglob('*') if p.is_file()}
+    item['verified']=item['relay_verified'] and item['stack_verified'] and audit_done and not item['errors']
+    results.append(item)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--profiles', default=os.environ.get('SMARTLIFE_ENTITY_PROFILES', 'all'))
@@ -274,57 +368,12 @@ def main():
     if args.cleanup_only:
         cleanup_results = []
         for profile in catalogue():
-            work=repo/'runtime/entity-app-batch'/profile['id']
-            if not (work/'runtime/matter/processes.json').exists():continue
-            done=work/'artifacts/matter-cleanup.json'
-            relay_manifest=work/'runtime/android-controller/dns-relay-process.json'
-            relay_report=work/'artifacts/guest-dns-relay.json'
-            relay_data=json.loads(relay_report.read_text()) if relay_report.exists() else {}
-            relay_done=(not relay_manifest.exists() or
-                        relay_cleanup_verified(relay_data,json.loads(relay_manifest.read_text())))
-            stack_done=done.exists() and json.loads(done.read_text()).get('status')=='stopped'
-            audit_cleanup=cleanup_owned_audit(work,os.environ['GITHUB_RUN_ID'],profile['id'])
-            audit_done=audit_cleanup['process_exit_observed'] and not audit_cleanup['errors']
-            if relay_done and stack_done and audit_done:
-                if audit_cleanup['required']:
-                    cleanup_results.append({'profile':profile['id'],'errors':[],
-                        'ha_service_audit':audit_cleanup,'relay_verified':True,
-                        'stack_verified':True,'verified':True})
-                continue
-            env={**os.environ,'SMARTLIFE_ENTITY_PROFILE':profile['id']}
-            item={'profile':profile['id'],'errors':[], 'ha_service_audit':audit_cleanup}
-            pending=[]
-            if not relay_done:pending.append(('android_dns_relay.py',30))
-            if not stack_done:pending.append(('matter_stack.py',90))
-            # Fallback reports have a separate destination: original per-case
-            # evidence and the hashes already recorded in batch.json are immutable.
-            fallback=work/'cleanup-context'
-            fallback_output=work/'artifacts/final-cleanup-evidence'
-            if pending:
-                fallback.mkdir(exist_ok=True);fallback_output.mkdir(exist_ok=True)
-                for name,target in [('runtime',work/'runtime'),('scripts',repo/'scripts'),
-                                    ('fixtures',repo/'fixtures'),('artifacts',fallback_output.resolve())]:
-                    link=fallback/name
-                    if not link.exists():link.symlink_to(target,target_is_directory=True)
-            with (work/'runtime/final-cleanup-private.log').open('ab') as log:
-                # Stop only unverified resources; still stop host if ADB fails.
-                for script,timeout in pending:
-                    try:
-                        subprocess.run([sys.executable,str(repo/'scripts'/script),'stop'],cwd=fallback,env=env,
-                                       stdout=log,stderr=log,timeout=timeout,check=True)
-                    except Exception as error:
-                        item['errors'].append({'script':script,'error_type':type(error).__name__})
-            final_relay=fallback_output/'guest-dns-relay.json'
-            final_stack=fallback_output/'matter-cleanup.json'
-            relay_final=json.loads(final_relay.read_text()) if final_relay.exists() else {}
-            item['relay_verified']=(relay_done or (final_relay.exists() and
-                    relay_cleanup_verified(relay_final,json.loads(relay_manifest.read_text()))))
-            item['stack_verified']=(stack_done or (final_stack.exists() and
-                    json.loads(final_stack.read_text()).get('status')=='stopped'))
-            item['fallback_evidence_sha256']={str(p.relative_to(work/'artifacts')):
-                    hashlib.sha256(p.read_bytes()).hexdigest() for p in fallback_output.rglob('*') if p.is_file()}
-            item['verified']=item['relay_verified'] and item['stack_verified'] and audit_done and not item['errors']
-            cleanup_results.append(item)
+            try:
+                cleanup_profile(repo, profile, cleanup_results)
+            except Exception as error:
+                # One malformed manifest must not skip cleanup of later profiles.
+                cleanup_results.append({'profile':profile['id'],'verified':False,
+                    'errors':[{'stage':'cleanup_profile','error_type':type(error).__name__}]})
         target=repo/'artifacts/entity-types/final-cleanup.json'
         target.parent.mkdir(parents=True,exist_ok=True)
         target.write_text(json.dumps({'profiles':cleanup_results,
