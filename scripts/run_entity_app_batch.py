@@ -16,6 +16,7 @@ from lock_variant import validate_variant
 from climate_variant import validate_variant as validate_climate_variant
 from light_variant import validate_variant as validate_light_variant
 import extended_suite
+import mapping_experiment
 from instrument_matter_subscriptions import validate_trace_scope
 from reverse_window import selected_offsets
 from smartlife_control import bridge_child_discovery_enabled
@@ -64,6 +65,11 @@ def run_case(repo, profile, batch):
         result['fixture_climate_variant']=validate_climate_variant([profile],topology())
     if validate_light_variant([profile],topology())!='baseline':
         result['fixture_light_variant']=validate_light_variant([profile],topology())
+    mapping_name=mapping_experiment.current()
+    if mapping_name!='none':
+        # A downgrade is a separate variant: never report it as the original profile.
+        result['mapping_experiment']=mapping_experiment.describe(mapping_name,profile)
+        result['variant_not_original_profile']=True
     batch['cases'].append(result)
     processes, handles = [], []
     audit_process = None
@@ -111,6 +117,9 @@ def run_case(repo, profile, batch):
         result['guest_isolation'] = 'package_data_cleared' if installed else 'package_not_yet_installed'
         if call('matter_stack.py', 'start', timeout=180).returncode:
             raise RuntimeError('ProfileStackStartupFailed')
+        if mapping_name!='none':
+            readback=json.loads((output/'mapping-experiment-readback.json').read_text())
+            result['mapping_experiment']['readback']=readback.get('readback')
         if audit_requested:
             handle = (work / 'runtime/ha-service-audit-private.log').open('wb')
             handles.append(handle)
@@ -407,6 +416,7 @@ def main():
     validate_trace_scope(items,topology())
     selected_extended=extended_suite.validate_scope(items,topology())
     reverse_offsets=selected_offsets()  # invalid input fails before any lab resource starts
+    selected_mapping=mapping_experiment.validate(items,topology())
     if bridge_child_discovery_enabled() and topology()!='bridge':
         raise ValueError('BridgeChildDiscoveryRequiresBridge')
     batch = {'source': 'actual_smartlife_guest_app', 'profiles_requested': [p['id'] for p in items],
@@ -416,6 +426,10 @@ def main():
              **({'light_fixture_variant':selected_light_variant} if selected_light_variant!='baseline' else {}),
              **({'extended_suite':{'requested':True,'allowlist':list(extended_suite.ALLOWLIST)}} if selected_extended else {}),
              'reverse_sample_offsets':list(reverse_offsets),
+             **({'mapping_experiment':{'name':selected_mapping,'variant_not_original_profile':True,
+                 'scope':'hub_matterDeviceType_downgrade_workaround_not_original_type_support',
+                 'profiles':[mapping_experiment.describe(selected_mapping,p) for p in items]}}
+                if selected_mapping!='none' else {}),
              'cases': [], 'status': 'running', 'physical_devices': 'not_tested',
              'independent_controller_substitution': False}
     (repo / 'artifacts/entity-types').mkdir(parents=True, exist_ok=True)
@@ -435,7 +449,8 @@ def main():
     with summary.open('a') as file:
         file.write('## Real Smart Life entity cases\n\n| Profile | Pairing | App evidence |\n|---|---|---|\n')
         for case in batch['cases']:
-            file.write(f"| {case['profile']['id']} | {case.get('pairing_confirmed', False)} | {case.get('functional', {}).get('status', case['status'])} |\n")
+            label = case['profile']['id'] + (f" (variant mapping_experiment={case['mapping_experiment']['name']}, not original profile)" if 'mapping_experiment' in case else '')
+            file.write(f"| {label} | {case.get('pairing_confirmed', False)} | {case.get('functional', {}).get('status', case['status'])} |\n")
     # Collecting artifacts is not an integration success signal.
     return 0 if all(c.get('functional', {}).get('status') == 'PASS'
                     and (not c['ha_service_audit']['requested'] or c['ha_service_audit'].get('verified') is True)
