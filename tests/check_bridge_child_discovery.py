@@ -411,7 +411,7 @@ with TemporaryDirectory(prefix='bridge-discovery-batch-') as tmp:
 import yaml
 workflow = yaml.safe_load((REPO / '.github/workflows/entity-types.yml').read_text())
 inputs = workflow[True]['workflow_dispatch']['inputs']
-assert len(inputs) == 13 <= 25
+assert len(inputs) == 14 <= 25
 assert inputs['bridge_child_discovery']['type'] == 'boolean' and inputs['bridge_child_discovery']['default'] is False
 text = (REPO / '.github/workflows/entity-types.yml').read_text()
 assert 'SMARTLIFE_BRIDGE_CHILD_DISCOVERY: ${{ inputs.bridge_child_discovery }}' in text

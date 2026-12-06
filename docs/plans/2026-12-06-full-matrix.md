@@ -18,6 +18,7 @@
 | `reverse_window` | `10,30` | HA→App 反向觀察的取樣秒數 | 可選 `10,30,60` 或 `10,30,60,90` |
 | `matter_subscribe_trace`（放寬） | `false` | 觀察 SubscribeRequest 路徑 | 單一 `fan` 或 `lock`、standalone、且 `ha_service_audit=true` |
 | `bridge_child_discovery` | `false` | bridge 拓撲下，子卡標籤不在已審查清單時，仍只點一次閘道頁上唯一的子卡，並在 case 結果留下 `bridge_child_discovery`（`label`、`label_reviewed:false`、`method`、`source_capture`）；之後對該面板不做任何 App 輸入（控件一律 `NOT_TESTED_CONTROL_NOT_IDENTIFIED`，再開啟／Done／視覺定位改成 `unreviewed_discovery_panel_input_refused`）；控制類只做 HA→App 反向觀察（HA 寫入＋截圖、App 輸入 0），功能狀態為 `UNREVIEWED_DISCOVERY_REVERSE_OBSERVATION_ONLY_REQUIRES_VISUAL_REVIEW`；終態對話仍先停；感測器類不變 | 只限 bridge（否則啟動前以 `BridgeChildDiscoveryRequiresBridge` 失敗）；單一或多 profile 皆可；7 個已審查 profile 仍要求標籤相符；標籤不得空白；含動作字詞（add、scan、log in、sign up、retry、cancel、confirm、done、next、skip、delete、remove、share、edit 等，整詞、不分大小寫）即拒絕；泛用導覽字（ok、home、gateway、smart、me、close、back、more、settings）只在整串相同時拒絕，所以 `Smart Plug`、`Home Sensor` 可接受 |
+| `mapping_experiment` | `none` | hub 映射「降階繞道」實驗：配對前以 hub `PUT /api/entity-mappings/<bridge>/<entity>` 寫入 `matterDeviceType`（snake_case），再 `POST .../actions/refresh`，並由 `GET /api/matter/bridges/<id>/devices` 讀回實際裝置類型（寫入 `mapping-experiment-readback.json` 與 `matter-stack.json`），不符即 `MappingExperimentNotApplied`、不進 App。`workarounds_v1`：`valve`→`on_off_plugin_unit`（266，流程 `valve_as_plug`：沿用 switch 的 App 開關定位，HA 預期 `open`／`closed`，反向 `valve.open_valve`／`valve.close_valve`）；`light_rgb`／`light_rgbw`／`light_rgbww`→`color_temperature_light`（268，流程 `light_dimmable`，不做色溫／顏色步驟）；`smoke`／`carbon_monoxide`→`contact_sensor`（21，既有感測器流程，**僅診斷：不可宣稱支援煙霧／CO 警報**）。`rgb_as_dimmable`：三種 RGB 燈→`dimmable_light`（257，流程 `light_dimmable`）。case 與 batch 都寫 `mapping_experiment`（名稱、原 profile、覆寫、有效流程、讀回類型），case 另有 `variant_not_original_profile: true`；摘要表在 profile 後標示變體。cover 暫不納入 | 選了表外 profile、網域不符，或同時開 `light_variant`／`extended_suite`／`bridge_child_discovery`，在 `main()` 起手以 `MappingExperimentNotApplicable`／`MappingExperimentConflictsWithOtherExperiment` 失敗；不認得的值為 `UnknownMappingExperiment`；僅單一實驗室 |
 
 ## 預設路徑上仍存在的行為差異
 
@@ -31,6 +32,8 @@
 
 `bridge_child_discovery`（12-06 第五階段）在預設 `false` 時無新增差異：`gateway_child_card` 回傳值、batch.json 與 case 欄位都與先前相同。
 
+`mapping_experiment`（12-06 第五階段 E4）在預設 `none` 時無新增差異：`tests/check_mapping_experiment.py` 以父 commit 的腳本逐字比對 type_control 結果、batch.json、摘要與 run_case 結果。**降階結果不等於原類型支援**：例如 `valve` 以插座身分通過，只代表「降階繞道」可用，不能記為 valve 支援。
+
 ## 離線測試
 
 在倉庫根目錄：
@@ -40,7 +43,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B tests/check_<名稱>.py     # 每個 .py �
 node --test tests/<名稱>.mjs                                      # .mjs
 ```
 
-本機結果：26 通過、0 失敗（含新增的 `check_bridge_child_discovery.py`、`check_system_anr_dialog.py`）；`check_dns_relay_modes.py`（缺 `zeroconf`）與 `check_lock_fixture_variant.py`（缺 `voluptuous`）在沒有這兩個套件的機器上無法執行，CI 會安裝。`check_light_fixture_variant.py` 可用環境變數 `HUB_BUNDLE` 指向本機的 hub `dist/backend/cli.js`，額外核對原始碼事實。
+本機結果：27 通過、0 失敗（含新增的 `check_bridge_child_discovery.py`、`check_system_anr_dialog.py`、`check_mapping_experiment.py`）；`check_dns_relay_modes.py`（缺 `zeroconf`）與 `check_lock_fixture_variant.py`（缺 `voluptuous`）在沒有這兩個套件的機器上無法執行，CI 會安裝。`check_light_fixture_variant.py` 可用環境變數 `HUB_BUNDLE` 指向本機的 hub `dist/backend/cli.js`，額外核對原始碼事實。
 
 ## 仍需要 CI 才能驗證的部分
 
@@ -48,6 +51,7 @@ node --test tests/<名稱>.mjs                                      # .mjs
 - 90 秒反向觀察窗的實際耗時（每案例約多 120 秒）。
 - `light_variant`、`climate_variant` 在真實 HA 的讀回，以及 Matter 端與 Smart Life 的實際效果。
 - cover 控件辨識依即時 PNG，回放測試只能證明「沒有圖時會拒絕」。
+- `mapping_experiment` 的 hub 實際讀回類型、Smart Life 能否配對與控制降階後的裝置。
 
 ## 已知但尚未解決
 
@@ -55,4 +59,5 @@ node --test tests/<名稱>.mjs                                      # .mjs
 - `matter_subscribe_trace` 只記錄 SubscribeRequest，看不到 Lock 指令本身。
 - Fan Mode 恆為 Off 的原因尚未證實。
 - 系統「沒有回應」對話只在 guest 起始流程處理；配對成功後的面板控制流程（`smartlife_control`）遇到時仍會以未辨識結束。
+- `valve_as_plug`：hub 的插座 OnOff 以 `state !== "off"` 判斷開啟，valve 的 `closed` 會被當成「開」，預期 App 端初始顯示與實際相反，App→HA 可能逾時；這是 hub 行為，實驗如實記錄，不修改。
 - 變體或改映射即使通過，也只代表「變體」可行，不能說原本的 HA 實體可用；文件中必須分開列。

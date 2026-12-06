@@ -66,6 +66,14 @@ on:
           - '10,30,60'
           - '10,30,60,90'
         default: '10,30'
+      mapping_experiment:
+        description: 'Hub matterDeviceType downgrade workaround experiment; results stay separate from the original type; single lab only. workarounds_v1: valve|light_rgb*|smoke|carbon_monoxide; rgb_as_dimmable: light_rgb*'
+        type: choice
+        options:
+          - none
+          - workarounds_v1
+          - rgb_as_dimmable
+        default: none
       apk_url:
         description: 'Verified international Smart Life single APK HTTPS URL'
         type: string
@@ -101,6 +109,7 @@ jobs:
       SMARTLIFE_SUBSCRIBE_TRACE: ${{ inputs.matter_subscribe_trace }}
       SMARTLIFE_REVERSE_OFFSETS: ${{ inputs.reverse_window }}
       SMARTLIFE_BRIDGE_CHILD_DISCOVERY: ${{ inputs.bridge_child_discovery }}
+      SMARTLIFE_MAPPING_EXPERIMENT: ${{ inputs.mapping_experiment }}
       SMARTLIFE_MATTER_PAIRING: 'true'
       SMARTLIFE_IPV6_ULA: 'true'
       SMARTLIFE_ROUTABLE_ONLY: 'true'
