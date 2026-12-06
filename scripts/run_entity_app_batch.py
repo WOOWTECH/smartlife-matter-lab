@@ -13,6 +13,7 @@ import sys
 import time
 from entity_profiles import catalogue, topology
 from lock_variant import validate_variant
+from climate_variant import validate_variant as validate_climate_variant
 from instrument_matter_subscriptions import validate_trace_scope
 from android_dns_relay import cleanup_verified as relay_cleanup_verified
 from entity_audit_process import audit_argv, new_record, identity_matches, cleanup_owned_audit, diagnostics as audit_diagnostics
@@ -55,6 +56,8 @@ def run_case(repo, profile, batch):
               'real_app': 'com.tuya.smartlife', 'independent_controller_used': False}
     if profile['kind']=='lock':
         result['fixture_lock_variant']=validate_variant([profile],topology())
+    if profile['kind']=='climate':
+        result['fixture_climate_variant']=validate_climate_variant([profile],topology())
     batch['cases'].append(result)
     processes, handles = [], []
     audit_process = None
@@ -335,10 +338,12 @@ def main():
     signal.signal(signal.SIGTERM, interrupted)
     items = choose_profiles(args.profiles)
     selected_lock_variant=validate_variant(items,topology())
+    selected_climate_variant=validate_climate_variant(items,topology())
     validate_trace_scope(items,topology())
     batch = {'source': 'actual_smartlife_guest_app', 'profiles_requested': [p['id'] for p in items],
              'topology': topology(),
              'lock_fixture_variant':selected_lock_variant,
+             'climate_fixture_variant':selected_climate_variant,
              'cases': [], 'status': 'running', 'physical_devices': 'not_tested',
              'independent_controller_substitution': False}
     (repo / 'artifacts/entity-types').mkdir(parents=True, exist_ok=True)

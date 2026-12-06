@@ -24,6 +24,18 @@ on:
           - openable
           - binary_no_open
         default: openable
+      climate_variant:
+        description: 'Software capability experiment; requires profiles=climate; original results stay separate'
+        type: choice
+        options:
+          - baseline
+          - minimal
+          - no_onoff
+          - no_humidity
+          - no_auto
+          - rac_fan
+          - initial_heat
+        default: baseline
       matter_subscribe_trace:
         description: 'Observe numeric SubscribeRequest paths; requires profiles=fan, standalone and ha_service_audit=true'
         type: boolean
@@ -57,6 +69,7 @@ jobs:
       SMARTLIFE_ENTITY_TOPOLOGY: ${{ inputs.topology }}
       SMARTLIFE_HA_SERVICE_AUDIT: ${{ inputs.ha_service_audit }}
       SMARTLIFE_LOCK_VARIANT: ${{ inputs.lock_variant }}
+      SMARTLIFE_CLIMATE_VARIANT: ${{ inputs.climate_variant }}
       SMARTLIFE_SUBSCRIBE_TRACE: ${{ inputs.matter_subscribe_trace }}
       SMARTLIFE_MATTER_PAIRING: 'true'
       SMARTLIFE_IPV6_ULA: 'true'

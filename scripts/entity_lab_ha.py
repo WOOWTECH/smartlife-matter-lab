@@ -18,7 +18,7 @@ from homeassistant import bootstrap, loader
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
-from homeassistant.components.climate import HVACAction, HVACMode
+from homeassistant.components.climate import ClimateEntityFeature, HVACAction, HVACMode
 from homeassistant.components.cover import CoverDeviceClass, CoverEntityFeature
 from homeassistant.components.fan import FanEntityFeature
 from homeassistant.components.humidifier import HumidifierDeviceClass
@@ -34,6 +34,8 @@ from homeassistant.components.demo.lock import DemoLock
 from homeassistant.components.demo.sensor import DemoSensor
 from homeassistant.components.demo.switch import DemoSwitch
 from homeassistant.components.demo.valve import DemoValve
+
+from climate_variant import current_variant as current_climate_variant, fixture_kwargs as climate_fixture_kwargs
 
 
 def make_entity(hass, profile):
@@ -69,6 +71,16 @@ def make_entity(hass, profile):
                              target_temp_low=19,
                              hvac_modes=[HVACMode.OFF, HVACMode.HEAT, HVACMode.COOL,
                                          HVACMode.HEAT_COOL])
+        variant = current_climate_variant()
+        if variant != 'baseline':
+            # Opt-in experiment only; baseline keeps the constructor above untouched.
+            kw, clear = climate_fixture_kwargs(variant)
+            kw['hvac_mode'] = HVACMode(kw['hvac_mode'])
+            kw['hvac_action'] = HVACAction(kw['hvac_action'])
+            kw['hvac_modes'] = [HVACMode(m) for m in kw['hvac_modes']]
+            entity = DemoClimate(uid, name, **kw)
+            entity._attr_supported_features = ClimateEntityFeature(
+                int(entity._attr_supported_features) & ~clear)
     elif kind == 'fan':
         features = (FanEntityFeature.SET_SPEED | FanEntityFeature.DIRECTION |
                     FanEntityFeature.OSCILLATE | FanEntityFeature.TURN_ON |

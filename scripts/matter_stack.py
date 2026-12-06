@@ -10,6 +10,7 @@ import time
 import urllib.request
 from entity_profiles import selected as selected_profile, primary_entity, topology
 from lock_variant import validate_variant
+from climate_variant import validate_variant as validate_climate_variant, readback_mismatches as climate_readback_mismatches
 from instrument_matter_subscriptions import validate_trace_scope, prepare as prepare_subscribe_trace, export_trace
 
 ROOT = Path('runtime/matter').resolve()
@@ -78,6 +79,7 @@ def start():
     selected_topology = topology()
     profile = selected_profile()
     lock_variant = validate_variant([profile] if profile else [], selected_topology)
+    climate_variant = validate_climate_variant([profile] if profile else [], selected_topology)
     trace_enabled = validate_trace_scope([profile] if profile else [], selected_topology)
     ROOT.mkdir(parents=True, exist_ok=True)
     manifest = {'run': RUN, 'containers': []}
@@ -108,6 +110,8 @@ def start():
     if lock_variant=='binary_no_open':
         fixture_args.extend(['-e','SMARTLIFE_LOCK_VARIANT=binary_no_open',
                              '-e','SMARTLIFE_ENTITY_PROFILE=lock'])
+    if climate_variant!='baseline':
+        fixture_args.extend(['-e','SMARTLIFE_CLIMATE_VARIANT='+climate_variant])
     command('docker', 'run', '-d', '--name', name, '--label', 'woow.smartlife.run=' + RUN,
             '--network', 'host', '--user', owner, '--workdir', '/lab',
             '-v', str(ROOT) + ':/lab', '-v', str(Path('scripts').resolve()) + ':/scripts:ro',
@@ -120,6 +124,14 @@ def start():
     initial_state=until(lambda: request('http://127.0.0.1:18123/api/states/' + primary_entity(), token=token))
     if lock_variant=='binary_no_open' and initial_state.get('attributes',{}).get('supported_features')!=0:
         raise RuntimeError('BinaryLockFixtureStillAdvertisesOpen')
+    climate_readback = None
+    if climate_variant!='baseline':
+        climate_readback = climate_readback_mismatches(climate_variant, initial_state)
+        (OUT / 'climate-fixture-readback.json').write_text(json.dumps({'variant': climate_variant,
+            'mismatches': climate_readback, 'initial_state_attributes': initial_state.get('attributes', {}),
+            'initial_state': initial_state.get('state')}, indent=2))
+        if climate_readback:
+            raise RuntimeError('ClimateFixtureVariantNotApplied')
     route = json.loads(command('ip', '-j', 'route', 'show', 'default'))
     interface = route[0]['dev']
     ula = None
@@ -214,6 +226,10 @@ def start():
         if profile['kind']=='lock':
             report['fixture_lock_variant']=lock_variant
             report['fixture_lock_supported_features']=initial_state.get('attributes',{}).get('supported_features')
+        if profile['kind']=='climate':
+            report['fixture_climate_variant']=climate_variant
+            if climate_variant!='baseline':
+                report['fixture_climate_readback_verified']=climate_readback=={}
     (OUT / 'matter-stack.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report), flush=True)
 
